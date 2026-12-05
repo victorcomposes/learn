@@ -9,7 +9,7 @@ The site runs on GitHub Pages under a sub-path. Every URL is relative and every 
 ## Sections
 
 - **Today**: work that is due, the lesson to continue, lessons to re-learn, the day streak and overall progress.
-- **Learn**: the course tree with a status per lesson, and the lesson itself.
+- **Learn**: the course tree with a status per lesson, and the lesson itself. Courses, parts and modules collapse, and the choice is remembered in this browser.
 - **Review**: spaced recall. Cards come first, then links to each due lab.
 - **Labs**: write code in the browser and run the tests in a sandboxed worker.
 - **Cheatsheets**: one printable page per idea.
@@ -40,12 +40,16 @@ CI runs `npm ci`, `npm test` and `npm run build`. It never builds lessons. Run `
 ### Add a concept
 
 1. Create `concepts/<id>.json`. The file name equals `id`.
-2. Fields: `id`, `track` (`swe`, `security` or `devops`), `title`, `why`, optional `sources` (URLs), `lesson`, `cards`, optional `cheatsheet` and optional `lab`.
+2. Fields: `id`, `track` (`swe`, `security`, `devops` or `data`), `title`, `why`, optional `sources` (URLs), `lesson`, `cards`, optional `cheatsheet` and optional `lab`.
 3. `lesson` is a JSON document for the [animated-diagram](https://github.com/victorcomposes/animated-diagram) engine. Its `SKILL.md` describes the schema.
 4. Each card is `{ "id", "q", "a", "step" }` with optional `points`. `step` is a 1-based index into `lesson.steps`. `points` holds 2 or 3 short strings of 90 characters or fewer: the points a full answer needs.
 5. `cheatsheet` is `{ "summary", "points", "pitfalls" }`. The summary is 160 characters or fewer. There are 3 to 6 points and 1 to 3 pitfalls.
 6. `lab` is `{ "title", "prompt", "hints" }` with up to 3 hints. Inline text supports paragraphs, `code` and **bold**.
 7. Add the concept id to a module's `lessons` in `course.json`. The module's track must match the concept's track.
+
+### The course tree
+
+`course.json` is `{ "courses": [ { "id", "title", "note"?, "modules": [ ... ] } ] }`. Each module is `{ "id", "title", "track", "part"?, "lessons", "planned" }`. `part` is a heading that groups neighbouring modules, and a part's modules must stay together. `lessons` holds concept ids and may be empty when `planned` lists titles. Course and module ids are unique across the file, and every concept sits in exactly one module.
 
 ### Labs
 
@@ -66,4 +70,4 @@ Lesson pages are prebuilt by the [animated-diagram](https://github.com/victorcom
 Do not edit these by hand. `npm run build:content` rewrites them, and both are committed.
 
 - `public/lessons/<id>.html`: the prebuilt lesson pages.
-- `src/generated/content.json`: the validated content, with a hash of its sources.
+- `src/generated/content.json`: the validated content (`sourceHash`, `courses`, `concepts`), with a hash of its sources.

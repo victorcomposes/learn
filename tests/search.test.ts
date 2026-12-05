@@ -17,12 +17,17 @@ const concepts: Concept[] = [
 ];
 
 describe('search index', () => {
-  const index = buildIndex(concepts);
+  const index = buildIndex(concepts, new Map([['cache-hit', 'Patterns']]));
 
   it('indexes lessons, cards, cheatsheets and labs with links', () => {
     expect(index.map((e) => e.id)).toEqual(['lesson:cache-hit', 'card:cache-hit/c1', 'sheet:cache-hit', 'lab:cache-hit', 'lesson:oauth-pkce', 'card:oauth-pkce/c1']);
     expect(index.find((e) => e.kind === 'lab')?.href).toBe('#/labs/cache-hit');
     expect(index.find((e) => e.kind === 'card')?.href).toBe('#/review/cache-hit/c1');
+  });
+
+  it('carries the course title of each entry, empty when unknown', () => {
+    expect(index.filter((e) => e.id.includes('cache-hit')).map((e) => e.course)).toEqual(['Patterns', 'Patterns', 'Patterns', 'Patterns']);
+    expect(index.filter((e) => e.id.includes('oauth-pkce')).map((e) => e.course)).toEqual(['', '']);
   });
 
   it('needs every word, ignores case and markup, and ranks title hits first', () => {

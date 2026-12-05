@@ -1,5 +1,5 @@
 // Pure rules over the progress document: statuses, the Relearn flag, due work, streaks and spaced labs.
-import type { Concept, Content } from '../content/types.ts';
+import type { Concept, Content, Course } from '../content/types.ts';
 import { schedule, type Grade } from './sm2.ts';
 import { addDays, localDay } from './days.ts';
 import type { AppState, LabProgress } from './model.ts';
@@ -41,18 +41,29 @@ export function lessonStatus(concept: Concept, s: AppState): LessonStatus {
   return p.learned ? 'learned' : 'progress';
 }
 
-export function courseOrder(content: Content): string[] {
-  return content.course.flatMap((m) => m.lessons);
+/** The course that holds a lesson, or undefined when no course lists it. */
+export function courseOfLesson(content: Content, id: string | null | undefined): Course | undefined {
+  return id ? content.courses.find((c) => c.modules.some((m) => m.lessons.includes(id))) : undefined;
 }
 
-/** The lesson to continue: the last one opened if unfinished, else the first unfinished one in course order. */
+/** The lessons of a course in tree order. */
+export const courseLessonIds = (course: Course): string[] => course.modules.flatMap((m) => m.lessons);
+
+/**
+ * The lesson to continue: the last one opened if unfinished, else the first unfinished one in tree order
+ * in the course the learner last opened. A course with nothing left hands over to the next course in tree order.
+ */
 export function continueLesson(content: Content, s: AppState): Concept | null {
   const byId = new Map(content.concepts.map((c) => [c.id, c]));
   const last = s.lastLesson ? byId.get(s.lastLesson) : undefined;
   if (last && lessonStatus(last, s) !== 'learned') return last;
-  for (const id of courseOrder(content)) {
-    const c = byId.get(id);
-    if (c && lessonStatus(c, s) !== 'learned') return c;
+  const lastCourse = courseOfLesson(content, last?.id);
+  const order = lastCourse ? [lastCourse, ...content.courses.filter((c) => c !== lastCourse)] : content.courses;
+  for (const course of order) {
+    for (const id of courseLessonIds(course)) {
+      const c = byId.get(id);
+      if (c && lessonStatus(c, s) !== 'learned') return c;
+    }
   }
   return null;
 }

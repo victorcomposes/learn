@@ -78,19 +78,59 @@ describe('concept validation', () => {
 describe('course validation', () => {
   const concepts = new Map<string, Track | null>([['a', 'swe'], ['b', 'devops'], ['broken', null]]);
   const mod = (over: Record<string, unknown> = {}) => ({ id: 'm', title: 'M', track: 'swe', lessons: ['a'], planned: ['Later'], ...over });
+  const course = (modules: unknown[], over: Record<string, unknown> = {}) => ({ id: 'c', title: 'C', modules, ...over });
+  // places every concept once, so a test can add one more module and expect no other error
+  const full = [mod({ lessons: ['a', 'broken'] }), mod({ id: 'f', track: 'devops', lessons: ['b'] })];
+  const check = (courses: unknown[]) => validateCourse({ courses }, concepts);
 
-  it('accepts modules that place every concept once', () => {
-    expect(validateCourse({ modules: [mod({ lessons: ['a', 'broken'] }), mod({ id: 'n', track: 'devops', lessons: ['b'] })] }, concepts)).toEqual([]);
+  it('accepts courses that place every concept once, with parts, notes and planned-only modules', () => {
+    expect(check([
+      course([mod({ lessons: ['a', 'broken'] }), mod({ id: 'n', track: 'devops', lessons: ['b'] })], { note: 'A quiet line.' }),
+      course([mod({ id: 'p', lessons: [], part: 'One' }), mod({ id: 'q', lessons: [], part: 'One' }), mod({ id: 'r', lessons: [], part: 'Two' }), mod({ id: 's', lessons: [] })], { id: 'd' }),
+    ])).toEqual([]);
   });
 
   it('reports unknown, duplicate, missing and mismatched lessons', () => {
-    const errs = validateCourse({ modules: [mod({ lessons: ['a', 'zzz', 'b'] }), mod({ lessons: ['a'] })] }, concepts).join(' | ');
+    const errs = check([course([mod({ lessons: ['a', 'zzz', 'b'] }), mod({ lessons: ['a'] })])]).join(' | ');
     expect(errs).toMatch(/"zzz" is not a concept/);
     expect(errs).toMatch(/duplicate module id "m"/);
     expect(errs).toMatch(/"a" is already in module "m"/);
     expect(errs).toMatch(/"b" has track "devops", but the module has track "swe"/);
     expect(errs).toMatch(/concept "broken" is in no module/);
-    expect(validateCourse({}, concepts)[0]).toMatch(/must be \{ "modules"/);
+    expect(validateCourse({}, concepts)[0]).toMatch(/must be \{ "courses"/);
+    expect(validateCourse({ modules: [mod()] }, concepts)[0]).toMatch(/must be \{ "courses"/);
+  });
+
+  it('finds an orphan concept and a lesson placed in two courses', () => {
+    expect(check([course([mod({ lessons: ['a'] })])]).join(' | ')).toMatch(/concept "b" is in no module/);
+    const errs = check([course([mod({ lessons: ['a', 'b'] })]), course([mod({ id: 'n', lessons: ['a'] })], { id: 'd' })]).join(' | ');
+    expect(errs).toMatch(/"a" is already in module "m"/);
+  });
+
+  it('checks course fields and ids across courses', () => {
+    const errs = check([course([mod({ lessons: ['a', 'b', 'broken'], track: 'swe' })], { id: 'C 1', title: '', note: ' ', extra: 1 }), course([mod({ lessons: [] })], { id: 'C 1' })]).join(' | ');
+    expect(errs).toMatch(/courses\[0\] "id" must use lowercase/);
+    expect(errs).toMatch(/courses\[0\] missing or empty field "title"/);
+    expect(errs).toMatch(/courses\[0\] "note" must be a non-empty string/);
+    expect(errs).toMatch(/courses\[0\] has an unknown field "extra"/);
+    expect(errs).toMatch(/duplicate module id "m"/);
+    expect(check([course([mod()], { id: 'x' }), course([mod({ id: 'n' })], { id: 'x' })]).join(' | ')).toMatch(/duplicate course id "x"/);
+    expect(check([course([])]).join(' | ')).toMatch(/"modules" must be an array with at least one module/);
+  });
+
+  it('accepts a module with no lessons only when it has planned titles', () => {
+    expect(check([course([mod({ lessons: ['a', 'b'] }), mod({ id: 'n', lessons: [], planned: [] })])]).join(' | ')).toMatch(/modules\[1\] has no lessons and no planned titles/);
+    expect(check([course([...full, mod({ id: 'n', lessons: [], planned: ['Soon'] })])])).toEqual([]);
+  });
+
+  it('checks the data track and a module part', () => {
+    expect(check([course([...full, mod({ id: 'n', track: 'data', lessons: [] })])])).toEqual([]);
+    expect(check([course([mod({ lessons: ['a', 'b'], track: 'cooking', part: ' ' })])]).join(' | ')).toMatch(/unknown track "cooking"[\s\S]*"part" must be a non-empty string/);
+  });
+
+  it('keeps the modules of a part together', () => {
+    const errs = check([course([mod({ lessons: ['a', 'b'], part: 'One' }), mod({ id: 'n', lessons: [], part: 'Two' }), mod({ id: 'o', lessons: [], part: 'One' })])]).join(' | ');
+    expect(errs).toMatch(/modules\[2\] part "One" returns after another part/);
   });
 });
 

@@ -101,31 +101,55 @@ export function validateConcept(c: unknown, fileId?: string): ConceptReport {
 /**
  * Checks course.json against the concepts on disk.
  * `concepts` maps each concept file id to its track, or to null when the concept failed validation.
+ * course.json is `{ "courses": [ { id, title, note?, modules: [ { id, title, track, part?, lessons, planned } ] } ] }`.
  */
 export function validateCourse(course: unknown, concepts: ReadonlyMap<string, Track | null>): string[] {
-  if (!isObj(course) || !Array.isArray(course.modules) || course.modules.length === 0) return ['course.json must be { "modules": [ ... ] } with at least one module'];
-  const errs: string[] = [];
+  if (!isObj(course) || !Array.isArray(course.courses) || course.courses.length === 0) return ['course.json must be { "courses": [ ... ] } with at least one course'];
+  const errs = unknownKeys(course, ['courses'], 'course.json');
+  const courseIds = new Set<string>();
   const moduleIds = new Set<string>();
   const placed = new Map<string, string>();
-  course.modules.forEach((m: unknown, i: number) => {
-    const where = `modules[${i}]`;
-    if (!isObj(m)) { errs.push(`${where} is not an object`); return; }
-    errs.push(...unknownKeys(m, ['id', 'title', 'track', 'lessons', 'planned'], where));
-    if (!isText(m.id) || !ID.test(m.id)) errs.push(`${where} "id" must use lowercase letters, digits and "-"`);
-    else if (moduleIds.has(m.id)) errs.push(`${where} duplicate module id "${m.id}"`);
-    else moduleIds.add(m.id);
-    if (!isText(m.title)) errs.push(`${where} missing or empty field "title"`);
-    if (!isTrack(m.track)) errs.push(`${where} unknown track "${String(m.track)}", use one of ${TRACKS.join(', ')}`);
-    if (!Array.isArray(m.lessons)) errs.push(`${where} "lessons" must be an array of concept ids`);
-    else m.lessons.forEach((id: unknown, j: number) => {
-      if (typeof id !== 'string' || !concepts.has(id)) { errs.push(`${where}.lessons[${j}] "${String(id)}" is not a concept in concepts/`); return; }
-      const other = placed.get(id);
-      if (other !== undefined) errs.push(`${where}.lessons[${j}] "${id}" is already in module "${other}"`);
-      placed.set(id, String(m.id));
-      const track = concepts.get(id);
-      if (track && isTrack(m.track) && track !== m.track) errs.push(`${where}.lessons[${j}] "${id}" has track "${track}", but the module has track "${m.track}"`);
+  course.courses.forEach((c: unknown, ci: number) => {
+    const cw = `courses[${ci}]`;
+    if (!isObj(c)) { errs.push(`${cw} is not an object`); return; }
+    errs.push(...unknownKeys(c, ['id', 'title', 'note', 'modules'], cw));
+    if (!isText(c.id) || !ID.test(c.id)) errs.push(`${cw} "id" must use lowercase letters, digits and "-"`);
+    else if (courseIds.has(c.id)) errs.push(`${cw} duplicate course id "${c.id}"`);
+    else courseIds.add(c.id);
+    if (!isText(c.title)) errs.push(`${cw} missing or empty field "title"`);
+    if (c.note !== undefined && !isText(c.note)) errs.push(`${cw} "note" must be a non-empty string`);
+    if (!Array.isArray(c.modules) || c.modules.length === 0) { errs.push(`${cw} "modules" must be an array with at least one module`); return; }
+    // a part names a run of neighbouring modules, so it may not return after another part
+    const closedParts = new Set<string>();
+    let openPart: string | undefined;
+    c.modules.forEach((m: unknown, i: number) => {
+      const where = `${cw}.modules[${i}]`;
+      if (!isObj(m)) { errs.push(`${where} is not an object`); return; }
+      errs.push(...unknownKeys(m, ['id', 'title', 'track', 'part', 'lessons', 'planned'], where));
+      if (!isText(m.id) || !ID.test(m.id)) errs.push(`${where} "id" must use lowercase letters, digits and "-"`);
+      else if (moduleIds.has(m.id)) errs.push(`${where} duplicate module id "${m.id}"`);
+      else moduleIds.add(m.id);
+      if (!isText(m.title)) errs.push(`${where} missing or empty field "title"`);
+      if (!isTrack(m.track)) errs.push(`${where} unknown track "${String(m.track)}", use one of ${TRACKS.join(', ')}`);
+      if (m.part !== undefined && !isText(m.part)) errs.push(`${where} "part" must be a non-empty string`);
+      const part = isText(m.part) ? m.part : undefined;
+      if (part !== openPart) {
+        if (openPart !== undefined) closedParts.add(openPart);
+        if (part !== undefined && closedParts.has(part)) errs.push(`${where} part "${part}" returns after another part, keep a part's modules together`);
+        openPart = part;
+      }
+      if (!Array.isArray(m.lessons)) errs.push(`${where} "lessons" must be an array of concept ids`);
+      else m.lessons.forEach((id: unknown, j: number) => {
+        if (typeof id !== 'string' || !concepts.has(id)) { errs.push(`${where}.lessons[${j}] "${String(id)}" is not a concept in concepts/`); return; }
+        const other = placed.get(id);
+        if (other !== undefined) errs.push(`${where}.lessons[${j}] "${id}" is already in module "${other}"`);
+        placed.set(id, String(m.id));
+        const track = concepts.get(id);
+        if (track && isTrack(m.track) && track !== m.track) errs.push(`${where}.lessons[${j}] "${id}" has track "${track}", but the module has track "${m.track}"`);
+      });
+      if (!Array.isArray(m.planned) || !m.planned.every(isText)) errs.push(`${where} "planned" must be an array of lesson titles`);
+      else if (Array.isArray(m.lessons) && m.lessons.length === 0 && m.planned.length === 0) errs.push(`${where} has no lessons and no planned titles`);
     });
-    if (!Array.isArray(m.planned) || !m.planned.every(isText)) errs.push(`${where} "planned" must be an array of lesson titles`);
   });
   for (const id of concepts.keys()) if (!placed.has(id)) errs.push(`concept "${id}" is in no module, add it to a module's "lessons"`);
   return errs;

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateConcept, validateCourse } from '../src/content/validate.ts';
-import type { Concept, Content, CourseModule, Track } from '../src/content/types.ts';
+import type { Concept, Content, Course, Track } from '../src/content/types.ts';
 import { proveLab } from './labproof.ts';
 import { contentSourceHash } from './contentHash.ts';
 
@@ -92,20 +92,20 @@ fs.rmSync(tmp, { recursive: true, force: true });
 const built = new Set(concepts.map((c) => c.id));
 for (const f of fs.readdirSync(lessonsDir)) if (f.endsWith('.html') && !built.has(f.slice(0, -5))) fs.rmSync(path.join(lessonsDir, f));
 
-let course: CourseModule[] = [];
+let courses: Course[] = [];
 try {
   const raw: unknown = JSON.parse(fs.readFileSync(path.join(root, 'course.json'), 'utf8'));
   const errs = validateCourse(raw, tracks);
   errs.forEach((m) => fail('course.json', m));
   if (!errs.length) {
     // validated above
-    course = (raw as { modules: CourseModule[] }).modules.map((m) => ({ ...m, lessons: m.lessons.filter((id) => built.has(id)) }));
+    courses = (raw as { courses: Course[] }).courses.map((c) => ({ ...c, modules: c.modules.map((m) => ({ ...m, lessons: m.lessons.filter((id) => built.has(id)) })) }));
   }
 } catch (e) { fail('course.json', `not readable JSON (${(e as Error).message})`); }
 
 // the test suite compares this hash with the sources, so stale generated content fails `npm test`
-const content: Content = { sourceHash: contentSourceHash(root, conceptsDir), course, concepts };
+const content: Content = { sourceHash: contentSourceHash(root, conceptsDir), courses, concepts };
 fs.writeFileSync(outFile, JSON.stringify(content, null, 2) + '\n');
 const labs = concepts.filter((c) => c.lab).length, sheets = concepts.filter((c) => c.cheatsheet).length;
-console.log(`content: ${concepts.length} concepts, ${labs} labs proved, ${sheets} cheatsheets, ${course.length} modules, ${failures.length} failures`);
+console.log(`content: ${concepts.length} concepts, ${labs} labs proved, ${sheets} cheatsheets, ${courses.length} courses, ${courses.flatMap((c) => c.modules).length} modules, ${failures.length} failures`);
 if (failures.length) process.exitCode = 1;

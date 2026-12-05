@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { parseInline, parseParagraphs, type Span } from '../content/inline.ts';
+import { TRACK_NAMES, type Track } from '../content/types.ts';
 import type { LessonStatus, LabStatus } from '../state/rules.ts';
 import { LAB_STATUS_NAMES, STATUS_NAMES } from '../state/rules.ts';
 
@@ -40,6 +41,7 @@ const PATHS = {
   print: <><path d="M7 9V3.5h10V9" /><rect x="3.5" y="9" width="17" height="8" rx="2" /><path d="M7 14.5h10v6H7z" /></>,
   replay: <><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4.5h4.5" /></>,
   bulb: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></>,
+  chevron: <path d="m9 6 6 6-6 6" />,
   lock: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
 } as const;
 
@@ -62,6 +64,11 @@ export function Mark() {
       <path className="mark-base" d="M5 21.5h21" />
     </svg>
   );
+}
+
+/** A track name with its colour dot. */
+export function TrackLabel({ track }: { track: Track }) {
+  return <span className="eyebrow track-label"><span className={`track-dot t-${track}`} aria-hidden="true" />{TRACK_NAMES[track]}</span>;
 }
 
 export function Meter({ value, max, label }: { value: number; max: number; label: string }) {

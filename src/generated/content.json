@@ -1,74 +1,234 @@
 {
-  "sourceHash": "453a87ea95c31fb2bc22e969ad11c906c441a96d4c518cf0bcf52c0f78d13efd",
-  "course": [
+  "sourceHash": "c6f98528b4652a4d8ecfacb7589d891b740d23471c0c987b4f9427bc0504a19b",
+  "courses": [
     {
-      "id": "caching",
-      "title": "Caching and speed",
-      "track": "swe",
-      "lessons": [
-        "cache-hit"
-      ],
-      "planned": [
-        "Cache invalidation",
-        "Write-through and write-back",
-        "Request coalescing",
-        "Edge caching with a CDN"
+      "id": "patterns",
+      "title": "Patterns",
+      "modules": [
+        {
+          "id": "caching",
+          "title": "Caching and speed",
+          "track": "swe",
+          "lessons": [
+            "cache-hit"
+          ],
+          "planned": [
+            "Cache invalidation",
+            "Write-through and write-back",
+            "Request coalescing",
+            "Edge caching with a CDN"
+          ]
+        },
+        {
+          "id": "reliable-messaging",
+          "title": "Reliable messaging",
+          "track": "swe",
+          "lessons": [
+            "transactional-outbox"
+          ],
+          "planned": [
+            "Idempotent consumers",
+            "Dead-letter queues",
+            "The saga pattern",
+            "Ordering guarantees"
+          ]
+        },
+        {
+          "id": "auth",
+          "title": "Sign-in and access",
+          "track": "security",
+          "lessons": [
+            "oauth-pkce"
+          ],
+          "planned": [
+            "Validating a JWT",
+            "Refresh token rotation",
+            "Session cookies and SameSite",
+            "Scopes and consent"
+          ]
+        },
+        {
+          "id": "releasing",
+          "title": "Releasing safely",
+          "track": "devops",
+          "lessons": [
+            "blue-green-deploy"
+          ],
+          "planned": [
+            "Canary releases",
+            "Feature flags",
+            "Schema changes without downtime",
+            "Rollback playbooks"
+          ]
+        },
+        {
+          "id": "integrations",
+          "title": "Running integrations",
+          "track": "devops",
+          "lessons": [
+            "webhook-retry"
+          ],
+          "planned": [
+            "Signing webhook payloads",
+            "Backoff with jitter",
+            "Circuit breakers",
+            "Rate limits on outbound calls"
+          ]
+        }
       ]
     },
     {
-      "id": "reliable-messaging",
-      "title": "Reliable messaging",
-      "track": "swe",
-      "lessons": [
-        "transactional-outbox"
-      ],
-      "planned": [
-        "Idempotent consumers",
-        "Dead-letter queues",
-        "The saga pattern",
-        "Ordering guarantees"
-      ]
-    },
-    {
-      "id": "auth",
-      "title": "Sign-in and access",
-      "track": "security",
-      "lessons": [
-        "oauth-pkce"
-      ],
-      "planned": [
-        "Validating a JWT",
-        "Refresh token rotation",
-        "Session cookies and SameSite",
-        "Scopes and consent"
-      ]
-    },
-    {
-      "id": "releasing",
-      "title": "Releasing safely",
-      "track": "devops",
-      "lessons": [
-        "blue-green-deploy"
-      ],
-      "planned": [
-        "Canary releases",
-        "Feature flags",
-        "Schema changes without downtime",
-        "Rollback playbooks"
-      ]
-    },
-    {
-      "id": "integrations",
-      "title": "Running integrations",
-      "track": "devops",
-      "lessons": [
-        "webhook-retry"
-      ],
-      "planned": [
-        "Signing webhook payloads",
-        "Backoff with jitter",
-        "Circuit breakers",
-        "Rate limits on outbound calls"
+      "id": "data-systems",
+      "title": "Data systems",
+      "note": "Follows the chapter order of Designing Data-Intensive Applications by Martin Kleppmann. All lessons are written from primary sources.",
+      "modules": [
+        {
+          "id": "ds-01",
+          "title": "Reliable, scalable, maintainable",
+          "track": "data",
+          "part": "Foundations",
+          "lessons": [],
+          "planned": [
+            "Tolerating a hardware fault",
+            "Fan-out on read or write",
+            "Percentiles and tail latency"
+          ]
+        },
+        {
+          "id": "ds-02",
+          "title": "Data models and queries",
+          "track": "data",
+          "part": "Foundations",
+          "lessons": [],
+          "planned": [
+            "Document or relational",
+            "Many-to-many needs joins",
+            "Graph queries"
+          ]
+        },
+        {
+          "id": "ds-03",
+          "title": "Storage and retrieval",
+          "track": "data",
+          "part": "Foundations",
+          "lessons": [],
+          "planned": [
+            "A log with a hash index",
+            "SSTables and LSM-trees",
+            "B-trees and the write-ahead log",
+            "Column-oriented storage"
+          ]
+        },
+        {
+          "id": "ds-04",
+          "title": "Encoding and evolution",
+          "track": "data",
+          "part": "Foundations",
+          "lessons": [],
+          "planned": [
+            "Field tags and compatibility",
+            "Writer and reader schemas",
+            "Rolling upgrades and data flow"
+          ]
+        },
+        {
+          "id": "ds-05",
+          "title": "Replication",
+          "track": "data",
+          "part": "Distributed data",
+          "lessons": [],
+          "planned": [
+            "Leaders and followers",
+            "Failover and split brain",
+            "Replication lag anomalies",
+            "Multi-leader write conflicts",
+            "Quorum reads and writes",
+            "Concurrent writes and version vectors"
+          ]
+        },
+        {
+          "id": "ds-06",
+          "title": "Partitioning",
+          "track": "data",
+          "part": "Distributed data",
+          "lessons": [],
+          "planned": [
+            "Key range or hash partitioning",
+            "Hot spots and skew",
+            "Secondary indexes across partitions",
+            "Rebalancing and request routing"
+          ]
+        },
+        {
+          "id": "ds-07",
+          "title": "Transactions",
+          "track": "data",
+          "part": "Distributed data",
+          "lessons": [],
+          "planned": [
+            "Atomicity and ACID",
+            "Read committed",
+            "Snapshot isolation",
+            "Lost updates",
+            "Write skew and phantoms",
+            "Two-phase locking and serializable snapshots"
+          ]
+        },
+        {
+          "id": "ds-08",
+          "title": "Trouble with distributed systems",
+          "track": "data",
+          "part": "Distributed data",
+          "lessons": [],
+          "planned": [
+            "Timeouts and unbounded delays",
+            "Unreliable clocks",
+            "Process pauses and fencing tokens",
+            "Truth by majority"
+          ]
+        },
+        {
+          "id": "ds-09",
+          "title": "Consistency and consensus",
+          "track": "data",
+          "part": "Distributed data",
+          "lessons": [],
+          "planned": [
+            "Linearizability",
+            "Causality and Lamport timestamps",
+            "Total order broadcast",
+            "Two-phase commit",
+            "Consensus and leader election"
+          ]
+        },
+        {
+          "id": "ds-10",
+          "title": "Batch processing",
+          "track": "data",
+          "part": "Derived data",
+          "lessons": [],
+          "planned": [
+            "Unix pipelines",
+            "A MapReduce job",
+            "Joins in batch jobs",
+            "Dataflow engines"
+          ]
+        },
+        {
+          "id": "ds-11",
+          "title": "Stream processing",
+          "track": "data",
+          "part": "Derived data",
+          "lessons": [],
+          "planned": [
+            "Brokers or partitioned logs",
+            "Change data capture",
+            "Event sourcing",
+            "Event time and windows",
+            "Stream joins",
+            "Exactly-once effects"
+          ]
+        }
       ]
     }
   ],

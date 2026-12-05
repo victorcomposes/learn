@@ -3,7 +3,7 @@ import type { Concept, Content } from '../src/content/types.ts';
 import { emptyState, type AppState } from '../src/state/model.ts';
 import { startOfDay } from '../src/state/days.ts';
 import {
-  addDays, continueLesson, dueCards, dueLabs, gradeCard, gradeLab, labStatus, lessonStatus, localDay, markLessonStep,
+  addDays, continueLesson, courseOfLesson, dueCards, dueLabs, gradeCard, gradeLab, labStatus, lessonStatus, localDay, markLessonStep,
   openLab, recordLabRun, relearnAfterGrade, revealLabSolution, saveLabCode, streak, suggestGrade,
 } from '../src/state/rules.ts';
 
@@ -38,7 +38,7 @@ describe('lesson status', () => {
     let s = markLessonStep(markLessonStep(emptyState(), 'a', 2, 4), 'a', 4, 4);
     s = markLessonStep(s, 'a', 1, 4);
     expect(s.lessons.a).toEqual({ lastStep: 1, learned: true });
-    const content: Content = { sourceHash: '', course: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a'], planned: [] }], concepts: [A] };
+    const content: Content = { sourceHash: '', courses: [{ id: 'c', title: 'C', modules: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a'], planned: [] }] }], concepts: [A] };
     expect(continueLesson(content, s)).toBeNull();
   });
 
@@ -145,13 +145,40 @@ describe('due work and streaks', () => {
 
   it('continues the last unfinished lesson, else the first unfinished in course order', () => {
     const B = concept('b');
-    const content: Content = { sourceHash: '', course: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a', 'b'], planned: [] }], concepts: [A, B] };
+    const content: Content = { sourceHash: '', courses: [{ id: 'c', title: 'C', modules: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a', 'b'], planned: [] }] }], concepts: [A, B] };
     let s: AppState = emptyState();
     expect(continueLesson(content, s)?.id).toBe('a');
     s = markLessonStep(s, 'b', 2, 4);
     expect(continueLesson(content, s)?.id).toBe('b');
     s = markLessonStep(markLessonStep(s, 'b', 4, 4), 'a', 4, 4);
     expect(continueLesson(content, s)).toBeNull();
+  });
+
+  it('continues in the course the learner last opened, then falls back to the next course in tree order', () => {
+    const [x, y, z] = [concept('x'), concept('y'), concept('z')] as [Concept, Concept, Concept];
+    const mod = (id: string, lessons: string[]) => ({ id, title: id, track: 'swe' as const, lessons, planned: [] });
+    const content: Content = {
+      sourceHash: '',
+      courses: [
+        { id: 'one', title: 'One', modules: [mod('m1', ['x'])] },
+        { id: 'two', title: 'Two', modules: [mod('m2', ['y']), mod('m3', ['z'])] },
+        { id: 'empty', title: 'Empty', modules: [{ id: 'm4', title: 'm4', track: 'data', lessons: [], planned: ['Later'] }] },
+      ],
+      concepts: [x, y, z],
+    };
+    let s: AppState = emptyState();
+    expect(continueLesson(content, s)?.id).toBe('x');
+    // finish y in course two: the next lesson is z, not x
+    s = markLessonStep(s, 'y', 4, 4);
+    expect(continueLesson(content, s)?.id).toBe('z');
+    // finish z too: course two is done, so the first unfinished lesson of another course comes next
+    s = markLessonStep(s, 'z', 4, 4);
+    expect(continueLesson(content, s)?.id).toBe('x');
+    s = markLessonStep(s, 'x', 4, 4);
+    expect(continueLesson(content, s)).toBeNull();
+    expect(courseOfLesson(content, 'z')?.id).toBe('two');
+    expect(courseOfLesson(content, 'nope')).toBeUndefined();
+    expect(courseOfLesson(content, null)).toBeUndefined();
   });
 });
 

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { content } from '../content/content.ts';
+import { content, courseOf } from '../content/content.ts';
 import { buildIndex, KIND_NAMES, search } from './searchIndex.ts';
 import { Icon } from '../components/bits.tsx';
 
-const index = buildIndex(content.concepts);
+const index = buildIndex(content.concepts, new Map(content.concepts.flatMap((c) => { const t = courseOf.get(c.id)?.title; return t ? [[c.id, t] as const] : []; })));
 
 /** A modal search over lessons, cards, cheatsheets and labs. Focus returns to where it was on close. */
 export function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -72,7 +72,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               onClick={() => go(h.href)}
             >
               <span className={`pal-kind k-${h.kind}`}>{KIND_NAMES[h.kind]}</span>
-              <span className="pal-text"><span className="pal-title">{h.title.replace(/[`*]/g, '')}</span><span className="pal-ctx">{h.context}</span></span>
+              <span className="pal-text"><span className="pal-title">{h.title.replace(/[`*]/g, '')}</span><span className="pal-ctx">{h.course ? <b>{h.course}</b> : null}{h.course ? ' · ' : ''}{h.context}</span></span>
             </li>
           ))}
         </ul>

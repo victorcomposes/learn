@@ -1,10 +1,11 @@
-export const TRACKS = ['swe', 'security', 'devops'] as const;
+export const TRACKS = ['swe', 'security', 'devops', 'data'] as const;
 export type Track = (typeof TRACKS)[number];
 
 export const TRACK_NAMES: Record<Track, string> = {
   swe: 'Software engineering',
   security: 'Security',
   devops: 'DevOps',
+  data: 'Data systems',
 };
 
 export interface Card {
@@ -53,13 +54,24 @@ export interface CourseModule {
   id: string;
   title: string;
   track: Track;
+  /** A heading that groups consecutive modules, for example a part of a book. */
+  part?: string;
+  /** Built lessons, as concept ids. May be empty while `planned` holds titles. */
   lessons: string[];
   planned: string[];
+}
+
+export interface Course {
+  id: string;
+  title: string;
+  /** One quiet line shown at the top of the course. */
+  note?: string;
+  modules: CourseModule[];
 }
 
 export interface Content {
   /** sha256 of the content sources this file was built from. */
   sourceHash: string;
-  course: CourseModule[];
+  courses: Course[];
   concepts: Concept[];
 }

@@ -8,6 +8,8 @@ export interface SearchEntry {
   id: string;
   kind: HitKind;
   title: string;
+  /** The title of the course the lesson belongs to, or an empty string. */
+  course: string;
   /** Where the entry belongs, shown under the title. */
   context: string;
   href: string;
@@ -18,15 +20,17 @@ export interface SearchEntry {
 
 const norm = (s: string) => s.toLowerCase().replace(/[`*]/g, '');
 
-export function buildIndex(concepts: readonly Concept[]): SearchEntry[] {
+/** `courseTitles` maps a concept id to the title of its course. */
+export function buildIndex(concepts: readonly Concept[], courseTitles: ReadonlyMap<string, string> = new Map()): SearchEntry[] {
   const out: SearchEntry[] = [];
   const add = (e: Omit<SearchEntry, 'hay' | 'titleHay'>, body: string) => out.push({ ...e, hay: norm(`${e.title} ${body}`), titleHay: norm(e.title) });
   for (const c of concepts) {
-    add({ id: `lesson:${c.id}`, kind: 'lesson', title: c.title, context: `${c.steps} steps`, href: `#/learn/${c.id}` }, `${c.why} ${c.stepTitles.join(' ')}`);
+    const course = courseTitles.get(c.id) ?? '';
+    add({ id: `lesson:${c.id}`, kind: 'lesson', title: c.title, course, context: `${c.steps} steps`, href: `#/learn/${c.id}` }, `${c.why} ${c.stepTitles.join(' ')}`);
     // a card opens the concept quiz at that card
-    for (const card of c.cards) add({ id: `card:${c.id}/${card.id}`, kind: 'card', title: card.q, context: c.title, href: `#/review/${c.id}/${card.id}` }, `${card.a} ${(card.points ?? []).join(' ')}`);
-    if (c.cheatsheet) add({ id: `sheet:${c.id}`, kind: 'cheatsheet', title: c.title, context: c.cheatsheet.summary.replace(/[`*]/g, ''), href: `#/cheatsheets/${c.id}` }, `${c.cheatsheet.summary} ${c.cheatsheet.points.join(' ')} ${c.cheatsheet.pitfalls.join(' ')}`);
-    if (c.lab) add({ id: `lab:${c.id}`, kind: 'lab', title: c.lab.title, context: c.title, href: `#/labs/${c.id}` }, `${c.lab.prompt} ${c.lab.hints.join(' ')}`);
+    for (const card of c.cards) add({ id: `card:${c.id}/${card.id}`, kind: 'card', title: card.q, course, context: c.title, href: `#/review/${c.id}/${card.id}` }, `${card.a} ${(card.points ?? []).join(' ')}`);
+    if (c.cheatsheet) add({ id: `sheet:${c.id}`, kind: 'cheatsheet', title: c.title, course, context: c.cheatsheet.summary.replace(/[`*]/g, ''), href: `#/cheatsheets/${c.id}` }, `${c.cheatsheet.summary} ${c.cheatsheet.points.join(' ')} ${c.cheatsheet.pitfalls.join(' ')}`);
+    if (c.lab) add({ id: `lab:${c.id}`, kind: 'lab', title: c.lab.title, course, context: c.title, href: `#/labs/${c.id}` }, `${c.lab.prompt} ${c.lab.hints.join(' ')}`);
   }
   return out;
 }

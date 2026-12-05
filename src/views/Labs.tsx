@@ -1,40 +1,43 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { conceptById, orderedConcepts } from '../content/content.ts';
-import { TRACK_NAMES, type Concept } from '../content/types.ts';
+import { conceptById, groupByCourse, orderedConcepts } from '../content/content.ts';
+import { type Concept } from '../content/types.ts';
 import type { AppState } from '../state/model.ts';
 import { gradeLab, labEntry, labStatus, openLab, recordLabRun, revealLabSolution, saveLabCode } from '../state/rules.ts';
 import { GRADE_NAMES, intervalLabel } from '../state/sm2.ts';
 import { store } from '../state/store.ts';
 import { CodeView, Editor, type EditorHandle } from '../labs/Editor.tsx';
 import { runLab, type RunResult } from '../labs/runner.ts';
-import { Icon, LabPill, Prose, dateLabel, plural } from '../components/bits.tsx';
+import { Icon, LabPill, Prose, TrackLabel, dateLabel, plural } from '../components/bits.tsx';
 
 export function LabList({ state }: { state: AppState }) {
   const now = Date.now();
-  const withLab = orderedConcepts.filter((c) => c.lab);
+  const groups = groupByCourse((c) => c.lab !== undefined);
   const without = orderedConcepts.filter((c) => !c.lab);
   return (
     <div className="page">
       <h1 tabIndex={-1} className="page-title">Labs</h1>
       <p className="lede">Write the code yourself. Tests run in your browser, in a sandboxed worker. A passing lab comes back on your review schedule, to rebuild from memory.</p>
-      {withLab.length === 0 ? <div className="empty">No labs yet.</div> : (
-        <ul className="lab-grid">
-          {withLab.map((c) => {
-            const st = labStatus(c, state, now);
-            const sch = state.labs[c.id]?.schedule;
-            return (
-              <li key={c.id}>
-                <a className="tile lab-tile" href={`#/labs/${c.id}`}>
-                  <span className="tile-top"><span className="eyebrow">{TRACK_NAMES[c.track]}</span><LabPill status={st} due={sch?.due ?? null} /></span>
-                  <span className="tile-title">{c.lab?.title}</span>
-                  <span className="tile-sub">{c.title}</span>
-                  <span className="tile-foot">{st === 'due' ? 'Due now: rebuild it from memory' : sch ? `Returns ${dateLabel(sch.due, now)}` : st === 'started' ? 'Your code is saved' : 'Open it to start'}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      {groups.length === 0 ? <div className="empty">No labs yet.</div> : groups.map(({ course, concepts }) => (
+        <section key={course.id} className="course-group" aria-labelledby={`cg-${course.id}`}>
+          <h2 id={`cg-${course.id}`} className="group-h">{course.title}</h2>
+          <ul className="lab-grid">
+            {concepts.map((c) => {
+              const st = labStatus(c, state, now);
+              const sch = state.labs[c.id]?.schedule;
+              return (
+                <li key={c.id}>
+                  <a className="tile lab-tile" href={`#/labs/${c.id}`}>
+                    <span className="tile-top"><TrackLabel track={c.track} /><LabPill status={st} due={sch?.due ?? null} /></span>
+                    <span className="tile-title">{c.lab?.title}</span>
+                    <span className="tile-sub">{c.title}</span>
+                    <span className="tile-foot">{st === 'due' ? 'Due now: rebuild it from memory' : sch ? `Returns ${dateLabel(sch.due, now)}` : st === 'started' ? 'Your code is saved' : 'Open it to start'}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
       {without.length ? <p className="muted small">No lab yet for {without.map((c) => c.title).join(', ')}.</p> : null}
     </div>
   );

@@ -1,71 +1,162 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
-import { content, conceptById, moduleOf, nextConcept, orderedConcepts } from '../content/content.ts';
-import { TRACK_NAMES } from '../content/types.ts';
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { content, conceptById, courseConcepts, courseOf, moduleOf, nextConcept } from '../content/content.ts';
+import type { Concept, Course } from '../content/types.ts';
 import type { AppState } from '../state/model.ts';
-import { continueLesson, labStatus, lessonStatus, markLessonStep, STATUS_NAMES, type LessonStatus } from '../state/rules.ts';
+import { continueLesson, courseLessonIds, courseOfLesson, labStatus, lessonStatus, markLessonStep, STATUS_NAMES, type LessonStatus } from '../state/rules.ts';
 import { store } from '../state/store.ts';
+import { groupParts, startsOpen, treeChoices, useChoices } from '../state/tree.ts';
 import type { Theme } from '../theme.ts';
-import { Icon, Meter, Prose, StatusPill, plural } from '../components/bits.tsx';
+import { Icon, Meter, Prose, StatusPill, TrackLabel, plural } from '../components/bits.tsx';
 import { LessonFrame } from '../components/LessonFrame.tsx';
 import { useDialog } from '../components/useDialog.ts';
 
-function ProgressPanel({ state }: { state: AppState }) {
+function ProgressPanel({ state, course }: { state: AppState; course: Course }) {
   const counts: Record<LessonStatus, number> = { new: 0, progress: 0, learned: 0, relearn: 0 };
-  for (const c of orderedConcepts) counts[lessonStatus(c, state)]++;
-  const total = orderedConcepts.length;
+  const lessons = courseConcepts(course);
+  for (const c of lessons) counts[lessonStatus(c, state)]++;
+  const total = lessons.length;
+  const planned = course.modules.reduce((n, m) => n + m.planned.length, 0);
   return (
     <section className="progress-panel" aria-labelledby="progress-h">
       <div className="pp-head">
         <h2 id="progress-h" className="eyebrow">Your progress</h2>
-        <span className="pp-num">{counts.learned} of {total} learned</span>
+        {total ? <span className="pp-num">{counts.learned} of {total} learned</span> : null}
       </div>
-      <Meter value={counts.learned} max={total} label="Lessons learned" />
-      <ul className="pp-counts">
-        {(['progress', 'relearn', 'new'] as const).map((k) => (
-          <li key={k}><span className={`dot st-${k}`} aria-hidden="true" />{STATUS_NAMES[k]} <b>{counts[k]}</b></li>
-        ))}
-      </ul>
+      <p className="pp-course">{course.title}</p>
+      {total ? (
+        <>
+          <Meter value={counts.learned} max={total} label={`Lessons learned in ${course.title}`} />
+          <ul className="pp-counts">
+            {(['progress', 'relearn', 'new'] as const).map((k) => (
+              <li key={k}><span className={`dot st-${k}`} aria-hidden="true" />{STATUS_NAMES[k]} <b>{counts[k]}</b></li>
+            ))}
+          </ul>
+        </>
+      ) : <p className="muted small">No lesson is written yet. {plural(planned, 'lesson')} planned.</p>}
     </section>
   );
 }
 
-export function CourseTree({ state, current, onNavigate }: { state: AppState; current: string | null; onNavigate?: () => void }) {
+/** The number at the right of a tree heading: learned of built lessons, or how many are planned. */
+function Count({ learned, built, planned }: { learned: number; built: number; planned: number }) {
+  return built > 0
+    ? <span className="tg-count"><span aria-hidden="true">{learned}/{built}</span><span className="sr-only">{learned} of {built} learned</span></span>
+    : <span className="tg-count"><span aria-hidden="true">{planned} planned</span><span className="sr-only">{plural(planned, 'lesson')} planned</span></span>;
+}
+
+interface GroupProps {
+  kind: 'course' | 'part' | 'module';
+  Tag: 'h3' | 'h4' | 'h5';
+  title: string;
+  eyebrow?: ReactNode;
+  count: ReactNode;
+  open: boolean;
+  onToggle: () => void;
+  /** Shown under a closed heading, so a collapsed group never hides the current lesson. */
+  pinned: ReactNode;
+  children: ReactNode;
+}
+
+/** A collapsible tree level. The heading holds the one button, and the body is not rendered while closed. */
+function Group({ kind, Tag, title, eyebrow, count, open, onToggle, pinned, children }: GroupProps) {
+  const uid = useId();
   return (
-    <nav className="tree" aria-label="Course">
-      {content.course.map((m) => {
-        const lessons = m.lessons.map((id) => conceptById.get(id)).filter((c) => c !== undefined);
-        const learned = lessons.filter((c) => lessonStatus(c, state) === 'learned').length;
+    <section className={`tg tg-${kind}`} aria-labelledby={`${uid}h`}>
+      <Tag className="tg-h" id={`${uid}h`}>
+        <button type="button" className="tg-btn" aria-expanded={open} aria-controls={`${uid}b`} onClick={onToggle}>
+          <Icon name="chevron" size={16} />
+          <span className="tg-text">{eyebrow}<span className="tg-title">{title}</span></span>
+          {count}
+        </button>
+      </Tag>
+      <div id={`${uid}b`} className="tg-body" hidden={!open}>{open ? children : null}</div>
+      {open ? null : pinned}
+    </section>
+  );
+}
+
+function LessonRow({ c, state, current, onNavigate }: { c: Concept; state: AppState; current: string | null; onNavigate: (() => void) | undefined }) {
+  const st = lessonStatus(c, state);
+  return (
+    <li>
+      <a className="tm-row" href={`#/learn/${c.id}`} aria-current={c.id === current ? 'page' : undefined} onClick={onNavigate}>
+        <span className={`dot st-${st}`} aria-hidden="true" />
+        <span className="tm-title">{c.title}</span>
+        <StatusPill status={st} />
+      </a>
+    </li>
+  );
+}
+
+export function CourseTree({ state, current, onNavigate }: { state: AppState; current: string | null; onNavigate?: () => void }) {
+  const choices = useChoices();
+  const nav = useRef<HTMLElement>(null);
+  // the lesson Start here offers counts as the focus on the index, so its course and module start open
+  const focusId = current ?? continueLesson(content, state)?.id ?? null;
+  // the current lesson is rendered in every state of its groups, so it can always be scrolled to
+  useEffect(() => {
+    const row = nav.current?.querySelector('[aria-current="page"]');
+    const box = nav.current?.closest('.sidebar, .drawer');
+    if (!row || !box) return;
+    const r = row.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.top < b.top + 8 || r.bottom > b.bottom - 8) row.scrollIntoView({ block: 'center' });
+  }, [current]);
+  const tally = (ids: readonly string[]) => {
+    const found = ids.map((id) => conceptById.get(id)).filter((c): c is Concept => c !== undefined);
+    return { built: found.length, learned: found.filter((c) => lessonStatus(c, state) === 'learned').length };
+  };
+  const pinned = (ids: readonly string[]): ReactNode => {
+    const c = current && ids.includes(current) ? conceptById.get(current) : undefined;
+    return c ? <ul className="tm-list tg-pinned"><LessonRow c={c} state={state} current={current} onNavigate={onNavigate} /></ul> : null;
+  };
+  const flip = (key: string, open: boolean) => () => treeChoices.set(key, !open);
+
+  return (
+    <nav ref={nav} className="tree" aria-label="Courses">
+      {content.courses.map((course) => {
+        const ids = courseLessonIds(course);
+        const courseKey = `course:${course.id}`;
+        const courseOpen = choices[courseKey] ?? startsOpen(ids, focusId, state);
+        const mixed = new Set(course.modules.map((m) => m.track)).size > 1;
         return (
-          <section key={m.id} className="tree-module" aria-labelledby={`mod-${m.id}`}>
-            <div className="tm-head">
-              <div>
-                <span className="eyebrow">{TRACK_NAMES[m.track]}</span>
-                <h3 id={`mod-${m.id}`}>{m.title}</h3>
-              </div>
-              <span className="tm-count" aria-label={`${learned} of ${lessons.length} learned`}>{learned}/{lessons.length}</span>
-            </div>
-            <ol className="tm-list">
-              {lessons.map((c) => {
-                const st = lessonStatus(c, state);
+          <Group key={course.id} kind="course" Tag="h3" title={course.title} open={courseOpen} onToggle={flip(courseKey, courseOpen)} pinned={pinned(ids)}
+            count={<Count {...tally(ids)} planned={course.modules.reduce((n, m) => n + m.planned.length, 0)} />}>
+            {course.note ? <p className="tc-note">{course.note}</p> : null}
+            {groupParts(course.modules).map((g) => {
+              const modules = g.modules.map((m) => {
+                const mKey = `module:${m.id}`;
+                const mOpen = choices[mKey] ?? startsOpen(m.lessons, focusId, state);
                 return (
-                  <li key={c.id}>
-                    <a className="tm-row" href={`#/learn/${c.id}`} aria-current={c.id === current ? 'page' : undefined} onClick={onNavigate}>
-                      <span className={`dot st-${st}`} aria-hidden="true" />
-                      <span className="tm-title">{c.title}</span>
-                      <StatusPill status={st} />
-                    </a>
-                  </li>
+                  <Group key={m.id} kind="module" Tag={g.part ? 'h5' : 'h4'} title={m.title} open={mOpen} onToggle={flip(mKey, mOpen)} pinned={pinned(m.lessons)}
+                    eyebrow={mixed ? <TrackLabel track={m.track} /> : null}
+                    count={<Count {...tally(m.lessons)} planned={m.planned.length} />}>
+                    <ol className="tm-list">
+                      {m.lessons.map((id) => conceptById.get(id)).filter((c): c is Concept => c !== undefined).map((c) => (
+                        <LessonRow key={c.id} c={c} state={state} current={current} onNavigate={onNavigate} />
+                      ))}
+                      {m.planned.map((t) => (
+                        <li key={t} className="tm-row planned">
+                          <span className="dot" aria-hidden="true" />
+                          <span className="tm-title">{t}</span>
+                          {m.lessons.length ? <span className="pill planned-pill">Planned</span> : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </Group>
                 );
-              })}
-              {m.planned.map((t) => (
-                <li key={t} className="tm-row planned">
-                  <span className="dot" aria-hidden="true" />
-                  <span className="tm-title">{t}</span>
-                  <span className="pill planned-pill">Planned</span>
-                </li>
-              ))}
-            </ol>
-          </section>
+              });
+              if (g.part === undefined) return <div key="no-part" className="tg-modules">{modules}</div>;
+              const partKey = `part:${course.id}/${g.part}`;
+              const partOpen = choices[partKey] ?? true;
+              const partIds = g.modules.flatMap((m) => m.lessons);
+              return (
+                <Group key={g.part} kind="part" Tag="h4" title={g.part} open={partOpen} onToggle={flip(partKey, partOpen)} pinned={pinned(partIds)}
+                  count={<Count {...tally(partIds)} planned={g.modules.reduce((n, m) => n + m.planned.length, 0)} />}>
+                  <div className="tg-modules">{modules}</div>
+                </Group>
+              );
+            })}
+          </Group>
         );
       })}
     </nav>
@@ -73,9 +164,11 @@ export function CourseTree({ state, current, onNavigate }: { state: AppState; cu
 }
 
 function Sidebar({ state, current, onNavigate }: { state: AppState; current: string | null; onNavigate?: () => void }) {
+  // the course in focus: the current lesson's, else the one the learner last opened
+  const course = courseOfLesson(content, current) ?? courseOfLesson(content, state.lastLesson) ?? courseOfLesson(content, continueLesson(content, state)?.id) ?? content.courses[0];
   return (
     <div className="sidebar-inner">
-      <ProgressPanel state={state} />
+      {course ? <ProgressPanel state={state} course={course} /> : null}
       <CourseTree state={state} current={current} {...(onNavigate ? { onNavigate } : {})} />
     </div>
   );
@@ -90,7 +183,8 @@ function Drawer({ open, onClose, state, current, opener }: { open: boolean; onCl
         <span className="eyebrow">Course</span>
         <button type="button" className="btn icon-btn" onClick={onClose} aria-label="Close the course list"><Icon name="x" /></button>
       </div>
-      <Sidebar state={state} current={current} onNavigate={onClose} />
+      {/* mounted only while open, so the current lesson scrolls into view each time the drawer opens */}
+      {open ? <Sidebar state={state} current={current} onNavigate={onClose} /> : null}
     </dialog>
   );
 }
@@ -106,7 +200,7 @@ function LearnIndex({ state }: { state: AppState }) {
           <span className="eyebrow">{state.lessons[next.id]?.lastStep ? 'Continue' : 'Start here'}</span>
           <span className="cc-title">{next.title}</span>
           <Prose text={next.why} className="cc-why" />
-          <span className="cc-meta">{moduleOf.get(next.id)?.title} · {plural(next.steps, 'step')}</span>
+          <span className="cc-meta">{courseOf.get(next.id)?.title} · {moduleOf.get(next.id)?.title} · {plural(next.steps, 'step')}</span>
         </a>
       ) : (
         <div className="empty">You have learned every lesson. Review keeps them fresh.</div>
@@ -208,7 +302,8 @@ export function Learn({ id, state, theme, openSearch }: { id: string | null; sta
             <button type="button" className="btn small ghost" aria-controls="course-sidebar" aria-expanded={!hidden} onClick={() => setCollapsed(true)}>Hide</button>
           </div>
         ) : null}
-        <Sidebar state={state} current={id} />
+        {/* a new key when the sidebar returns, so the current lesson scrolls into view */}
+        <Sidebar key={hidden ? 'hidden' : 'shown'} state={state} current={id} />
       </aside>
     </div>
   );

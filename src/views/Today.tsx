@@ -1,4 +1,4 @@
-import { content, moduleOf, orderedConcepts } from '../content/content.ts';
+import { content, courseConcepts, courseOf, moduleOf, orderedConcepts } from '../content/content.ts';
 import type { AppState } from '../state/model.ts';
 import { addDays, continueLesson, dueCards, dueLabs, labStatus, lessonStatus, localDay, relearnPending, streak } from '../state/rules.ts';
 import { Icon, Meter, Prose, dateLabel, plural } from '../components/bits.tsx';
@@ -70,7 +70,7 @@ export function Today({ state }: { state: AppState }) {
             <>
               <h2 id="cont-h" className="tile-title">{next.title}</h2>
               <Prose text={next.why} className="muted tile-why" />
-              <p className="small muted">{moduleOf.get(next.id)?.title} · {progress ? `step ${progress.lastStep} of ${next.steps}` : plural(next.steps, 'step')}</p>
+              <p className="small muted">{courseOf.get(next.id)?.title} · {moduleOf.get(next.id)?.title} · {progress ? `step ${progress.lastStep} of ${next.steps}` : plural(next.steps, 'step')}</p>
               <div className="row-actions"><a className="btn" href={`#/learn/${next.id}`}>{progress ? 'Continue' : 'Start'} the lesson</a></div>
             </>
           ) : (
@@ -79,6 +79,26 @@ export function Today({ state }: { state: AppState }) {
               <p className="muted">New lessons appear in the course as they are written.</p>
             </>
           )}
+          <ul className="course-lines" aria-label="Courses">
+            {content.courses.map((course) => {
+              const lessons = courseConcepts(course);
+              const done = lessons.filter((c) => lessonStatus(c, state) === 'learned').length;
+              const open = lessons.find((c) => lessonStatus(c, state) !== 'learned');
+              const planned = course.modules.reduce((n, m) => n + m.planned.length, 0);
+              const body = (
+                <>
+                  <span className="cl-top"><b>{course.title}</b><span>{lessons.length ? `${done} of ${lessons.length} learned` : `${planned} planned`}</span></span>
+                  {lessons.length ? <Meter value={done} max={lessons.length} label={`Lessons learned in ${course.title}`} /> : null}
+                  {open ? <span className="cl-next">Next: {open.title}</span> : null}
+                </>
+              );
+              return (
+                <li key={course.id}>
+                  {open ? <a className="cl" href={`#/learn/${open.id}`} aria-label={`${course.title}, ${done} of ${lessons.length} learned. Open ${open.title}`}>{body}</a> : <div className="cl">{body}</div>}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section className="tile relearn-tile" aria-labelledby="re-h">
@@ -107,7 +127,6 @@ export function Today({ state }: { state: AppState }) {
         <section className="tile progress-tile" aria-labelledby="prog-h">
           <span className="eyebrow">Progress</span>
           <h2 id="prog-h" className="tile-title">Your progress</h2>
-          <Meter value={learned} max={orderedConcepts.length} label="Lessons learned" />
           <dl className="stats">
             <div><dt>Lessons learned</dt><dd>{learned} of {orderedConcepts.length}</dd></div>
             <div><dt>Labs done</dt><dd>{labsDone} of {withLab.length}</dd></div>
