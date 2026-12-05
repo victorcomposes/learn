@@ -1,0 +1,413 @@
+{
+  "id": "webhook-retry",
+  "track": "devops",
+  "title": "Webhook retry",
+  "why": "A webhook receiver that fails for a moment must not lose the event or create a duplicate order.",
+  "sources": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3",
+    "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+    "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+    "https://www.rabbitmq.com/docs/confirms",
+    "https://www.rabbitmq.com/docs/queues",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.9",
+    "https://www.rfc-editor.org/rfc/rfc6585.html#section-4"
+  ],
+  "lesson": {
+    "title": "Webhook retry",
+    "subtitle": "At-least-once delivery, step by step",
+    "layout": "network",
+    "style": "paper",
+    "description": "A sender service publishes an event. A queue delivers it to a receiver API as a webhook. The first delivery fails, so the queue waits, backs off and retries until the receiver accepts it.",
+    "facts": {
+      "Pattern": "At-least-once delivery",
+      "Backoff": "2 s, then doubling",
+      "Retry limit": "5 attempts",
+      "Dedupe key": "Event id"
+    },
+    "kinds": {
+      "event": {
+        "label": "Event",
+        "color": "blue"
+      },
+      "webhook": {
+        "label": "Webhook",
+        "color": "amber"
+      },
+      "error": {
+        "label": "Error",
+        "color": "rose"
+      },
+      "write": {
+        "label": "DB write",
+        "color": "purple"
+      },
+      "ok": {
+        "label": "Success",
+        "color": "green"
+      }
+    },
+    "nodes": [
+      {
+        "id": "sender",
+        "label": "Sender service",
+        "sub": "10.0.1.5",
+        "icon": "server",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "queue",
+        "label": "Delivery queue",
+        "sub": "mq.internal:5672",
+        "icon": "queue",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "receiver",
+        "label": "Receiver API",
+        "sub": "api.shop.test",
+        "icon": "api-gateway",
+        "x": 2,
+        "y": -2
+      },
+      {
+        "id": "db",
+        "label": "Orders DB",
+        "sub": "pg.internal:5432",
+        "icon": "database",
+        "x": 4,
+        "y": -2
+      }
+    ],
+    "links": [
+      {
+        "from": "sender",
+        "to": "queue"
+      },
+      {
+        "from": "queue",
+        "to": "receiver"
+      },
+      {
+        "from": "receiver",
+        "to": "db"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Publish the event",
+        "subtitle": "Sender hands over order.paid",
+        "body": "The sender service finishes a payment. It does not call the receiver itself. It puts an `order.paid` event on a queue and moves on.\n\nWith a durable queue and a persistent message, the queue stores the event on disk before it confirms the publish. A confirmed event survives a crash.",
+        "show": [
+          "sender",
+          "queue"
+        ],
+        "packets": [
+          {
+            "from": "sender",
+            "to": "queue",
+            "kind": "event",
+            "label": "order.paid",
+            "info": "PUBLISH order.paid id=evt_812",
+            "size": "412 B",
+            "time": "0 ms"
+          }
+        ],
+        "labels": [
+          {
+            "at": "queue",
+            "text": "event stored",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "Queued",
+          "Attempt": "0 of 5"
+        }
+      },
+      {
+        "title": "First delivery fails",
+        "subtitle": "Receiver answers 503",
+        "body": "A worker reads the event and sends it to the receiver as a webhook. The receiver is overloaded and answers `503 Service Unavailable`.\n\nA 503 means a temporary overload that will likely pass, so the queue keeps the event to retry later. A `501` or `505` means the server does not support the request, so the queue does not retry it.",
+        "show": [
+          "receiver"
+        ],
+        "packets": [
+          {
+            "from": "queue",
+            "to": "receiver",
+            "kind": "webhook",
+            "label": "POST /hooks",
+            "info": "POST /hooks/orders attempt=1",
+            "size": "1.2 KB",
+            "time": "18 ms"
+          },
+          {
+            "from": "receiver",
+            "to": "queue",
+            "kind": "error",
+            "label": "503",
+            "info": "503 Service Unavailable",
+            "size": "96 B",
+            "time": "46 ms"
+          }
+        ],
+        "labels": [
+          {
+            "at": "receiver",
+            "text": "503 overloaded",
+            "tone": "error",
+            "icon": "alert"
+          }
+        ],
+        "status": {
+          "receiver": "error"
+        },
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "Failed",
+          "Attempt": "1 of 5"
+        },
+        "focus": [
+          "queue",
+          "receiver"
+        ]
+      },
+      {
+        "title": "Back off and wait",
+        "subtitle": "Wait 2 s before retrying",
+        "body": "The queue does not retry at once. A hammered receiver needs room to recover. The queue waits 2 seconds, then doubles the wait on each failure.",
+        "callout": {
+          "kind": "tip",
+          "title": "Why backoff",
+          "text": "Retries in lockstep make an outage worse. Backoff alone keeps clients that fail together in step. Random jitter on each wait spreads them out. This lesson leaves jitter out."
+        },
+        "focus": [
+          "queue",
+          "receiver"
+        ],
+        "labels": [
+          {
+            "at": "queue",
+            "text": "wait 2 s",
+            "tone": "warn",
+            "icon": "hourglass"
+          }
+        ],
+        "status": {
+          "queue": "busy",
+          "receiver": "error"
+        },
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "Waiting",
+          "Next retry": "in 2 s",
+          "Attempt": "1 of 5"
+        }
+      },
+      {
+        "title": "Retry the delivery",
+        "subtitle": "Same event, second attempt",
+        "body": "The wait ends. The queue sends the same event again with the same event id. The receiver has recovered and accepts the request.",
+        "packets": [
+          {
+            "from": "queue",
+            "to": "receiver",
+            "kind": "webhook",
+            "label": "POST /hooks",
+            "info": "POST /hooks/orders attempt=2",
+            "size": "1.2 KB",
+            "time": "2.05 s"
+          }
+        ],
+        "labels": [
+          {
+            "at": "queue",
+            "text": "retry 2",
+            "tone": "info",
+            "icon": "retry"
+          }
+        ],
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "In flight",
+          "Attempt": "2 of 5"
+        },
+        "focus": [
+          "queue",
+          "receiver"
+        ]
+      },
+      {
+        "title": "Receiver stores it",
+        "subtitle": "Write once, using the event id",
+        "body": "The receiver writes the order to its database. It uses the event id as a unique key, so a repeated delivery never creates a second row.",
+        "callout": {
+          "kind": "idea",
+          "title": "Idempotency",
+          "text": "At-least-once delivery means duplicates can happen. The receiver must make them harmless."
+        },
+        "show": [
+          "db"
+        ],
+        "packets": [
+          {
+            "from": "receiver",
+            "to": "db",
+            "kind": "write",
+            "label": "INSERT",
+            "info": "INSERT orders (event_id = evt_812)",
+            "size": "320 B",
+            "time": "2.07 s"
+          }
+        ],
+        "labels": [
+          {
+            "at": "db",
+            "text": "1 row",
+            "tone": "ok",
+            "icon": "db"
+          }
+        ],
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "Processing",
+          "Row key": "evt_812"
+        },
+        "focus": [
+          "receiver",
+          "db"
+        ]
+      },
+      {
+        "title": "Delivery confirmed",
+        "subtitle": "Receiver answers 200 OK",
+        "body": "The receiver answers `200 OK`. The queue marks the event as delivered and removes it. The retry timer stops.",
+        "packets": [
+          {
+            "from": "receiver",
+            "to": "queue",
+            "kind": "ok",
+            "label": "200 OK",
+            "info": "200 OK evt_812 accepted",
+            "size": "88 B",
+            "time": "2.09 s"
+          }
+        ],
+        "labels": [
+          {
+            "at": "queue",
+            "text": "delivered",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "queue": "ok",
+          "receiver": "ok",
+          "db": "ok"
+        },
+        "focus": "all",
+        "info": {
+          "Event id": "evt_812",
+          "Delivery": "Done",
+          "Attempt": "2 of 5"
+        }
+      }
+    ],
+    "summary": {
+      "title": "Delivered on attempt 2",
+      "subtitle": "One failure, one retry, no duplicate",
+      "body": "The first call failed with a 503. The queue waited 2 seconds and sent the same event again. The receiver stored it once and confirmed it.",
+      "rows": {
+        "Attempts": "2 of 5",
+        "Total delay": "2.09 s",
+        "Rows written": "1",
+        "Final status": "200 OK"
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "The queue confirms a publish and then crashes. Why is the event not lost?",
+      "a": "With a durable queue and a persistent message, the queue stores the event on disk before it confirms the publish. A confirmed event survives a crash.",
+      "points": [
+        "The queue is durable and the message is persistent",
+        "The queue stores the event on disk before it confirms the publish"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "The receiver answers 503. What happens to the event?",
+      "a": "A 503 means a temporary overload that will likely pass, so the queue keeps the event to retry later.",
+      "points": [
+        "A 503 means a temporary overload that will likely pass",
+        "So the queue keeps the event and retries it later"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "Why does the queue wait before it retries, and how long does it wait?",
+      "a": "A hammered receiver needs room to recover. The queue waits 2 seconds, then doubles the wait on each failure.",
+      "points": [
+        "A hammered receiver needs room to recover",
+        "The queue waits 2 seconds before the first retry",
+        "The wait doubles after each failure"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "What goes wrong if many clients retry in lockstep, and what spreads them out?",
+      "a": "Retries in lockstep make an outage worse. Backoff alone keeps clients that fail together in step. Random jitter on each wait spreads them out.",
+      "points": [
+        "Retries in lockstep make an outage worse",
+        "Backoff alone keeps clients that failed together in step",
+        "Random jitter on each wait spreads them out"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c5",
+      "q": "Why can the receiver get the same event twice, and what stops a second order row?",
+      "a": "At-least-once delivery means duplicates can happen. The receiver writes the order with the event id as a unique key.",
+      "points": [
+        "At-least-once delivery means duplicates can happen",
+        "The receiver writes the order with the event id as a unique key"
+      ],
+      "step": 5
+    }
+  ],
+  "cheatsheet": {
+    "summary": "The queue keeps a failed webhook and retries it with growing waits. The receiver dedupes by event id, so a repeat is harmless.",
+    "points": [
+      "The sender puts the event on a queue and moves on. It never calls the receiver itself.",
+      "A `503 Service Unavailable` means a temporary overload, so the queue keeps the event and retries later. A `501` or `505` will not fix itself, so the queue does not retry it.",
+      "Backoff: wait 2 s, then double the wait after each failure. The limit is 5 attempts.",
+      "A retry sends the same event with the same event id.",
+      "Delivery is **at least once**. The receiver writes with the event id as a unique key, so a repeat adds no row.",
+      "On `200 OK` the queue marks the event delivered, removes it and stops the retry timer."
+    ],
+    "pitfalls": [
+      "Retrying at once hammers a receiver that needs room to recover.",
+      "A receiver without a unique key on the event id turns a retry into a duplicate order.",
+      "Backoff without random jitter keeps clients that failed together retrying together."
+    ]
+  },
+  "lab": {
+    "title": "Deliver a webhook with backoff",
+    "prompt": "Write `deliver(event, { send, sleep, maxAttempts = 5, baseDelayMs = 2000 })`. It is the delivery worker from the lesson. `send` and `sleep` are injected, so the tests run without a network or real waiting.\n\n**Contract.** `send(event, attempt)` resolves to an HTTP status code, with `attempt` starting at 1. A **2xx** means delivered: stop. A **5xx** other than `501` or `505` may be temporary: call `sleep(ms)`, then send the same event again. Any other status is final, `501` and `505` included: stop without a retry. Wait `baseDelayMs` before the first retry and double the wait before each later retry. Make at most `maxAttempts` attempts, and do not sleep after the last one.\n\nResolve to `{ delivered, attempts, status }`, where `status` is the status of the last attempt.\n\n**Example.** The receiver answers `503`, then `200`. `deliver` calls `send` twice and `sleep(2000)` once, and resolves to `{ delivered: true, attempts: 2, status: 200 }`.\n\n**A simplification.** This lab treats every status outside 2xx and 5xx as final. Real senders usually also retry `408 Request Timeout`: RFC 9110 section 15.5.9 says the client MAY repeat that request. They also retry `429 Too Many Requests`, the rate-limit status of RFC 6585 section 4. A `429` MAY carry a `Retry-After` header, and so may a `503`. It tells the sender how long to wait (RFC 9110 section 10.2.3), and a careful sender waits at least that long before it retries.",
+    "hints": [
+      "Loop over attempt numbers from 1. Each pass sends once and then decides: success, final failure, or wait and retry.",
+      "Keep the wait in a variable that starts at `baseDelayMs`. Double it after each `sleep`, so the waits run 2000, 4000, 8000, 16000.",
+      "Return early on `status >= 200 && status < 300`. Return a failure when the status is not 5xx, is `501` or `505`, or when `attempt >= maxAttempts`. Otherwise `await sleep(delay)`."
+    ]
+  }
+}

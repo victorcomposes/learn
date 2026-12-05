@@ -1,0 +1,39 @@
+{
+  "modules": [
+    {
+      "id": "caching",
+      "title": "Caching and speed",
+      "track": "swe",
+      "lessons": ["cache-hit"],
+      "planned": ["Cache invalidation", "Write-through and write-back", "Request coalescing", "Edge caching with a CDN"]
+    },
+    {
+      "id": "reliable-messaging",
+      "title": "Reliable messaging",
+      "track": "swe",
+      "lessons": ["transactional-outbox"],
+      "planned": ["Idempotent consumers", "Dead-letter queues", "The saga pattern", "Ordering guarantees"]
+    },
+    {
+      "id": "auth",
+      "title": "Sign-in and access",
+      "track": "security",
+      "lessons": ["oauth-pkce"],
+      "planned": ["Validating a JWT", "Refresh token rotation", "Session cookies and SameSite", "Scopes and consent"]
+    },
+    {
+      "id": "releasing",
+      "title": "Releasing safely",
+      "track": "devops",
+      "lessons": ["blue-green-deploy"],
+      "planned": ["Canary releases", "Feature flags", "Schema changes without downtime", "Rollback playbooks"]
+    },
+    {
+      "id": "integrations",
+      "title": "Running integrations",
+      "track": "devops",
+      "lessons": ["webhook-retry"],
+      "planned": ["Signing webhook payloads", "Backoff with jitter", "Circuit breakers", "Rate limits on outbound calls"]
+    }
+  ]
+}

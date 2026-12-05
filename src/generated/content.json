@@ -1,0 +1,616 @@
+{
+  "sourceHash": "453a87ea95c31fb2bc22e969ad11c906c441a96d4c518cf0bcf52c0f78d13efd",
+  "course": [
+    {
+      "id": "caching",
+      "title": "Caching and speed",
+      "track": "swe",
+      "lessons": [
+        "cache-hit"
+      ],
+      "planned": [
+        "Cache invalidation",
+        "Write-through and write-back",
+        "Request coalescing",
+        "Edge caching with a CDN"
+      ]
+    },
+    {
+      "id": "reliable-messaging",
+      "title": "Reliable messaging",
+      "track": "swe",
+      "lessons": [
+        "transactional-outbox"
+      ],
+      "planned": [
+        "Idempotent consumers",
+        "Dead-letter queues",
+        "The saga pattern",
+        "Ordering guarantees"
+      ]
+    },
+    {
+      "id": "auth",
+      "title": "Sign-in and access",
+      "track": "security",
+      "lessons": [
+        "oauth-pkce"
+      ],
+      "planned": [
+        "Validating a JWT",
+        "Refresh token rotation",
+        "Session cookies and SameSite",
+        "Scopes and consent"
+      ]
+    },
+    {
+      "id": "releasing",
+      "title": "Releasing safely",
+      "track": "devops",
+      "lessons": [
+        "blue-green-deploy"
+      ],
+      "planned": [
+        "Canary releases",
+        "Feature flags",
+        "Schema changes without downtime",
+        "Rollback playbooks"
+      ]
+    },
+    {
+      "id": "integrations",
+      "title": "Running integrations",
+      "track": "devops",
+      "lessons": [
+        "webhook-retry"
+      ],
+      "planned": [
+        "Signing webhook payloads",
+        "Backoff with jitter",
+        "Circuit breakers",
+        "Rate limits on outbound calls"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "blue-green-deploy",
+      "track": "devops",
+      "title": "Blue-green deployment",
+      "why": "When you plan a production release that must cut over fast and roll back fast, above all one that changes the database schema.",
+      "sources": [
+        "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+      ],
+      "steps": 7,
+      "stepTitles": [
+        "Blue is live",
+        "Test the release in green",
+        "Switch the router to green",
+        "Roll back by switching back to blue",
+        "A schema change goes out first, alone",
+        "Then switch to the new application",
+        "Clean up, then blue stages the next release"
+      ],
+      "cards": [
+        {
+          "id": "c1",
+          "q": "What must green pass before you switch the router to it?",
+          "a": "The final stage of testing, run in green. You switch only once the software works there.",
+          "step": 2,
+          "points": [
+            "The final stage of testing runs in green",
+            "You switch the router only once the software works there"
+          ]
+        },
+        {
+          "id": "c2",
+          "q": "What happens to traffic and to blue when you switch the router?",
+          "a": "All incoming requests go to green. Blue sits idle, still running the old version.",
+          "step": 3,
+          "points": [
+            "All incoming requests go to green",
+            "Blue sits idle",
+            "Blue still runs the old version"
+          ]
+        },
+        {
+          "id": "c3",
+          "q": "Why is a blue-green rollback fast?",
+          "a": "Blue still runs the old version, so you only switch the router back to it.",
+          "step": 4,
+          "points": [
+            "Blue still runs the old version",
+            "So a rollback is only a router switch back to blue"
+          ]
+        },
+        {
+          "id": "c4",
+          "q": "What does switching back to blue not fix by itself?",
+          "a": "Transactions that green took while it was live. Fowler suggests feeding both environments, or a read-only period before cut-over.",
+          "step": 4,
+          "points": [
+            "The switch does not handle transactions green took while it was live",
+            "One fix: feed transactions to both environments",
+            "Another fix: run read-only for a while before cut-over"
+          ]
+        },
+        {
+          "id": "c5",
+          "q": "Why deploy a schema change on its own, before the new application?",
+          "a": "A schema that supports both versions, deployed and checked alone, gives you a rollback point.",
+          "step": 5,
+          "points": [
+            "The schema change supports both the old and the new version",
+            "It is deployed and checked alone, before the new application",
+            "That gives you a rollback point"
+          ]
+        },
+        {
+          "id": "c6",
+          "q": "After the switch to v2, why do you keep the schema's support for v1 for now?",
+          "a": "Blue still runs v1. While the schema supports v1, blue stays a working rollback target.",
+          "step": 6,
+          "points": [
+            "Blue still runs v1",
+            "The schema's v1 support keeps blue a working rollback target"
+          ]
+        }
+      ],
+      "cheatsheet": {
+        "summary": "Run two production environments, test the release in the idle one, then switch the router. Roll back by switching back.",
+        "points": [
+          "Keep two production environments, as identical as possible. One is live at any time.",
+          "Run the final stage of testing in green. Switch the router only once the software works there.",
+          "The cut-over is one router change, so it is fast and keeps downtime low.",
+          "Rollback is the same switch in reverse: blue still runs the old version.",
+          "For a schema change, first deploy a schema that supports **both** versions and check it. Then deploy the new application.",
+          "Each environment cycles through live, previous version for rollback, and staging the next release."
+        ],
+        "pitfalls": [
+          "Switching back does not handle transactions green took while live. Feed both environments, or run read-only for a while before cut-over.",
+          "A schema change shipped with the application upgrade gives you no separate rollback point.",
+          "Remove the old version's schema support only after the upgrade has bedded down."
+        ]
+      },
+      "lab": {
+        "title": "Build a blue-green router",
+        "prompt": "Write `createRouter(initialLive)`. It returns a router with three methods: `route()`, `switchTo(target, healthCheck)` and `rollback()`. The health check is injected, so the tests decide whether green works.\n\n**Contracts.** `route()` returns the name of the live environment. `switchTo(target, healthCheck)` first awaits `healthCheck(target)`, while traffic stays on the current environment. If the check resolves `true`, `target` goes live, the old live environment becomes the rollback target, and the call resolves `true`. If the check resolves `false` or throws, nothing changes and the call resolves `false`.\n\n`rollback()` switches back to the previous live environment and returns its name. The environment it leaves becomes the new rollback target. It throws an `Error` when no switch has happened yet.\n\n**Example.** `const r = createRouter(\"blue\")`. `await r.switchTo(\"green\", async () => true)` resolves `true`, and `r.route()` returns `\"green\"`. `r.rollback()` returns `\"blue\"`.",
+        "hints": [
+          "The router needs two pieces of state: the live environment and the previous one.",
+          "Do not change the live environment until the check has passed. Wrap the `await healthCheck(target)` in `try`/`catch` so a throw counts as unhealthy.",
+          "Rollback swaps the two: `[live, previous] = [previous, live]`. Guard against `previous` being empty first."
+        ],
+        "starter": "/**\n * Create a blue-green router that sends all traffic to one live environment.\n *\n * Returns an object with three methods:\n *\n * - `route()`: the name of the live environment, for example `'blue'`.\n * - `switchTo(target, healthCheck)`: `await healthCheck(target)` first, while\n *   traffic stays on the current live environment. If it resolves `true`,\n *   make `target` live, remember the old live environment as the rollback\n *   target, and resolve `true`. If it resolves `false` or throws, change\n *   nothing and resolve `false`.\n * - `rollback()`: switch back to the previous live environment and return its\n *   name. The environment you leave becomes the new rollback target. Throw an\n *   `Error` if no switch has happened yet.\n *\n * @param {string} initialLive\n * @returns {{\n *   route(): string,\n *   switchTo(target: string, healthCheck: (env: string) => Promise<boolean>): Promise<boolean>,\n *   rollback(): string,\n * }}\n */\nexport function createRouter(initialLive) {\n  return {\n    route() {\n      throw new Error('Not implemented');\n    },\n    async switchTo(target, healthCheck) {\n      throw new Error('Not implemented');\n    },\n    rollback() {\n      throw new Error('Not implemented');\n    },\n  };\n}\n",
+        "solution": "/**\n * Create a blue-green router that sends all traffic to one live environment.\n *\n * @param {string} initialLive\n * @returns {{\n *   route(): string,\n *   switchTo(target: string, healthCheck: (env: string) => Promise<boolean>): Promise<boolean>,\n *   rollback(): string,\n * }}\n */\nexport function createRouter(initialLive) {\n  let live = initialLive;\n  let previous = null;\n\n  return {\n    route() {\n      return live;\n    },\n    async switchTo(target, healthCheck) {\n      let healthy;\n      try {\n        healthy = (await healthCheck(target)) === true;\n      } catch {\n        healthy = false;\n      }\n      if (!healthy) return false;\n      previous = live;\n      live = target;\n      return true;\n    },\n    rollback() {\n      if (previous === null) throw new Error('Nothing to roll back to');\n      [live, previous] = [previous, live];\n      return live;\n    },\n  };\n}\n",
+        "tests": "function assertEqual(actual, expected, what) {\n  const a = JSON.stringify(actual);\n  const e = JSON.stringify(expected);\n  if (a !== e) throw new Error(`${what}: expected ${e}, got ${a}`);\n}\n\nconst healthy = async () => true;\nconst unhealthy = async () => false;\n\nexport const tests = [\n  {\n    name: 'All traffic starts on the initial environment',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      assertEqual(router.route(), 'blue', 'route()');\n    },\n  },\n  {\n    name: 'A healthy target goes live after one check of that target',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      const checked = [];\n      const ok = await router.switchTo('green', async (env) => { checked.push(env); return true; });\n      assertEqual(ok, true, 'switchTo result');\n      assertEqual(checked, ['green'], 'environments health-checked');\n      assertEqual(router.route(), 'green', 'route() after the switch');\n    },\n  },\n  {\n    name: 'An unhealthy target is refused and blue stays live',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      const ok = await router.switchTo('green', unhealthy);\n      assertEqual(ok, false, 'switchTo result');\n      assertEqual(router.route(), 'blue', 'route() after a refused switch');\n    },\n  },\n  {\n    name: 'A health check that throws counts as unhealthy',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      let result;\n      try {\n        result = await router.switchTo('green', async () => { throw new Error('connection refused'); });\n      } catch (err) {\n        throw new Error(`switchTo: expected it to resolve false, got a rejection (${err.message})`);\n      }\n      assertEqual(result, false, 'switchTo result');\n      assertEqual(router.route(), 'blue', 'route() after a failed check');\n    },\n  },\n  {\n    name: 'Traffic stays on blue while green is being checked',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      let liveDuringCheck;\n      await router.switchTo('green', async () => {\n        liveDuringCheck = router.route();\n        return true;\n      });\n      assertEqual(liveDuringCheck, 'blue', 'route() during the health check');\n    },\n  },\n  {\n    name: 'rollback() switches back to blue',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      await router.switchTo('green', healthy);\n      assertEqual(router.rollback(), 'blue', 'rollback() result');\n      assertEqual(router.route(), 'blue', 'route() after rollback');\n    },\n  },\n  {\n    name: 'rollback() before any switch throws and keeps blue live',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      let threw = false;\n      try {\n        router.rollback();\n      } catch {\n        threw = true;\n      }\n      assertEqual(threw, true, 'rollback() with no previous environment throws');\n      assertEqual(router.route(), 'blue', 'route() after the refused rollback');\n    },\n  },\n  {\n    name: 'The next release cycles: the rollback target follows each switch',\n    run: async (m) => {\n      const router = m.createRouter('blue');\n      await router.switchTo('green', healthy);\n      await router.switchTo('blue', healthy);\n      assertEqual(router.route(), 'blue', 'route() after the second release');\n      assertEqual(router.rollback(), 'green', 'rollback() after the second release');\n    },\n  },\n];\n"
+      }
+    },
+    {
+      "id": "cache-hit",
+      "track": "swe",
+      "title": "Cache hit",
+      "why": "A cache hit skips the slow database query, so it shapes how fast a read-heavy page feels.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      ],
+      "steps": 6,
+      "stepTitles": [
+        "A request arrives",
+        "Look in the cache",
+        "Ask the database",
+        "Fill the cache",
+        "The second visit",
+        "Hit versus miss"
+      ],
+      "cards": [
+        {
+          "id": "c1",
+          "q": "Why does the first visit to a product page take longer than the second?",
+          "a": "The first visit is a miss: the cache is empty, so the app queries the database, 48 ms in this example. A hit skips that query.",
+          "step": 3,
+          "points": [
+            "The first visit is a cache miss because the cache is empty",
+            "On a miss the app queries the database, 48 ms in the example",
+            "On the second visit a hit skips that query"
+          ]
+        },
+        {
+          "id": "c2",
+          "q": "Why does the app save the result in the cache on a miss?",
+          "a": "It saves the result for 60 seconds, then answers you. A visitor in the next 60 seconds can skip the query.",
+          "step": 4,
+          "points": [
+            "The app stores the result in the cache for 60 seconds, then answers",
+            "A visitor in the next 60 seconds can skip the database query"
+          ]
+        },
+        {
+          "id": "c3",
+          "q": "How much time does the cache save in this lesson, and where does the saving come from?",
+          "a": "It saves 48 ms. The miss took 69 ms, the hit took 21 ms, and the hit skips one database query.",
+          "step": 6,
+          "points": [
+            "The cache saves 48 ms in the example",
+            "The miss took 69 ms and the hit took 21 ms",
+            "The saving comes from the hit skipping one database query"
+          ]
+        },
+        {
+          "id": "c4",
+          "q": "Why is the database still needed once the cache works?",
+          "a": "The database is the source of truth. The cache only holds copies of its answers.",
+          "step": 3,
+          "points": [
+            "The database is the source of truth",
+            "The cache only holds copies of the database's answers"
+          ]
+        },
+        {
+          "id": "c5",
+          "q": "Under what conditions does a cache pay off most?",
+          "a": "When many users ask for the same data and the data changes slowly.",
+          "step": 6,
+          "points": [
+            "Many users ask for the same data",
+            "The data changes slowly"
+          ]
+        }
+      ],
+      "cheatsheet": {
+        "summary": "A cache hit answers from a fast store of copies and skips the slow database query.",
+        "points": [
+          "On a **miss** the app queries the database, fills the cache with a TTL (60 s in the lesson), then answers.",
+          "On a **hit** the database is never called. In the example the hit took 21 ms, the miss 69 ms.",
+          "The saving is the skipped query: 48 ms of the 69 ms miss in the example.",
+          "The database stays the source of truth. The cache only holds copies of its answers.",
+          "A cache helps most when many users ask for the same data and the data changes slowly."
+        ],
+        "pitfalls": [
+          "A miss costs more than no cache: the cache lookup (1 ms in the example) comes before the query.",
+          "With a fixed TTL and no invalidation, a cached copy can be up to one TTL older than the database, so fast-changing data goes stale.",
+          "Keys that few users repeat rarely hit, so the cache adds a lookup and saves little."
+        ]
+      },
+      "lab": {
+        "title": "Build a cache-aside read",
+        "prompt": "Write `getOrLoad(key, cache, loadFromDb, ttlSeconds = 60)`. It is the read path from the lesson: look in the cache first, and go to the database only on a miss.\n\n**Contract.** `cache.get(key)` resolves to `undefined` on a miss. On a hit, return the cached value and do not call `loadFromDb`. On a miss, call `loadFromDb(key)` once, store the result with `cache.set(key, value, ttlSeconds)`, then return it.\n\n**Example.** The cache is empty. `await getOrLoad(\"product:42\", cache, load)` calls `load(\"product:42\")`, calls `cache.set(\"product:42\", row, 60)` and returns `row`. A second call with the same key returns `row` from the cache and does not call `load`.\n\nThe tests use a fake cache with a fake clock, so a TTL of 60 s expires without real waiting.",
+        "hints": [
+          "There are two paths: a hit returns early, and a miss does three things in order.",
+          "Test for a miss with `=== undefined`, not with a falsy check. A cached `0` is still a hit.",
+          "On a miss: `const value = await loadFromDb(key)`, then `await cache.set(key, value, ttlSeconds)`, then `return value`."
+        ],
+        "starter": "/**\n * Cache-aside read: answer from the cache on a hit, load from the database on a miss.\n *\n * - Call `cache.get(key)` first. It resolves to `undefined` on a miss.\n * - On a hit, return the cached value and do not call `loadFromDb`.\n * - On a miss, call `loadFromDb(key)` once, store the result with\n *   `cache.set(key, value, ttlSeconds)`, then return it.\n *\n * @param {string} key\n * @param {{ get(key: string): Promise<any> | any, set(key: string, value: any, ttlSeconds: number): Promise<void> | void }} cache\n * @param {(key: string) => Promise<any>} loadFromDb\n * @param {number} [ttlSeconds=60]\n * @returns {Promise<any>}\n */\nexport async function getOrLoad(key, cache, loadFromDb, ttlSeconds = 60) {\n  throw new Error('Not implemented');\n}\n",
+        "solution": "/**\n * Cache-aside read: answer from the cache on a hit, load from the database on a miss.\n *\n * @param {string} key\n * @param {{ get(key: string): Promise<any> | any, set(key: string, value: any, ttlSeconds: number): Promise<void> | void }} cache\n * @param {(key: string) => Promise<any>} loadFromDb\n * @param {number} [ttlSeconds=60]\n * @returns {Promise<any>}\n */\nexport async function getOrLoad(key, cache, loadFromDb, ttlSeconds = 60) {\n  const cached = await cache.get(key);\n  // Compare with undefined: a cached 0, '' or null is still a hit.\n  if (cached !== undefined) return cached;\n\n  const value = await loadFromDb(key);\n  await cache.set(key, value, ttlSeconds);\n  return value;\n}\n",
+        "tests": "function assertEqual(actual, expected, what) {\n  if (actual !== expected) {\n    throw new Error(`${what}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);\n  }\n}\n\n// A fake cache with a fake clock. Entries expire after their TTL.\nfunction fakeCache(clock = { now: 0 }) {\n  const entries = new Map();\n  const cache = {\n    gets: 0,\n    sets: [],\n    get(key) {\n      cache.gets++;\n      const e = entries.get(key);\n      if (!e || clock.now >= e.expiresAt) return undefined;\n      return e.value;\n    },\n    set(key, value, ttlSeconds) {\n      cache.sets.push({ key, value, ttlSeconds });\n      entries.set(key, { value, expiresAt: clock.now + ttlSeconds * 1000 });\n    },\n  };\n  return cache;\n}\n\nfunction countingLoader(rows) {\n  const loader = async (key) => {\n    loader.calls.push(key);\n    return rows[key];\n  };\n  loader.calls = [];\n  return loader;\n}\n\nexport const tests = [\n  {\n    name: 'A miss calls the loader and returns its value',\n    run: async (m) => {\n      const cache = fakeCache();\n      const load = countingLoader({ 'product:42': { name: 'Lamp' } });\n      const value = await m.getOrLoad('product:42', cache, load);\n      assertEqual(value && value.name, 'Lamp', 'value returned on a miss');\n      assertEqual(load.calls.length, 1, 'loader calls on a miss');\n    },\n  },\n  {\n    name: 'A miss fills the cache with the loaded value for 60 s',\n    run: async (m) => {\n      const cache = fakeCache();\n      const load = countingLoader({ 'product:42': 'row 42' });\n      await m.getOrLoad('product:42', cache, load);\n      assertEqual(cache.sets.length, 1, 'cache.set calls after one miss');\n      assertEqual(cache.sets[0].key, 'product:42', 'key passed to cache.set');\n      assertEqual(cache.sets[0].value, 'row 42', 'value passed to cache.set');\n      assertEqual(cache.sets[0].ttlSeconds, 60, 'default TTL passed to cache.set');\n    },\n  },\n  {\n    name: 'A hit returns the cached value and skips the loader',\n    run: async (m) => {\n      const cache = fakeCache();\n      cache.set('product:42', 'cached row', 60);\n      cache.sets.length = 0;\n      const load = countingLoader({ 'product:42': 'db row' });\n      const value = await m.getOrLoad('product:42', cache, load);\n      assertEqual(value, 'cached row', 'value returned on a hit');\n      assertEqual(load.calls.length, 0, 'loader calls on a hit');\n      assertEqual(cache.sets.length, 0, 'cache.set calls on a hit');\n    },\n  },\n  {\n    name: 'Two reads of one key run the loader once',\n    run: async (m) => {\n      const cache = fakeCache();\n      const load = countingLoader({ 'product:42': 'row 42' });\n      const first = await m.getOrLoad('product:42', cache, load);\n      const second = await m.getOrLoad('product:42', cache, load);\n      assertEqual(second, first, 'second read returns the same value');\n      assertEqual(load.calls.length, 1, 'loader calls for a miss then a hit');\n    },\n  },\n  {\n    name: 'A cached falsy value such as 0 is still a hit',\n    run: async (m) => {\n      const cache = fakeCache();\n      cache.set('stock:42', 0, 60);\n      const load = countingLoader({ 'stock:42': 99 });\n      const value = await m.getOrLoad('stock:42', cache, load);\n      assertEqual(value, 0, 'value returned for a cached 0');\n      assertEqual(load.calls.length, 0, 'loader calls when 0 is cached');\n    },\n  },\n  {\n    name: 'After the TTL ends, the next read is a miss again',\n    run: async (m) => {\n      const clock = { now: 0 };\n      const cache = fakeCache(clock);\n      const load = countingLoader({ 'product:42': 'row 42' });\n      await m.getOrLoad('product:42', cache, load, 60);\n      clock.now = 59_000;\n      await m.getOrLoad('product:42', cache, load, 60);\n      assertEqual(load.calls.length, 1, 'loader calls at 59 s');\n      clock.now = 61_000;\n      await m.getOrLoad('product:42', cache, load, 60);\n      assertEqual(load.calls.length, 2, 'loader calls at 61 s');\n    },\n  },\n];\n"
+      }
+    },
+    {
+      "id": "oauth-pkce",
+      "track": "security",
+      "title": "OAuth code flow with PKCE",
+      "why": "When you build or review OAuth sign-in for a public client, such as a native app that cannot keep a client secret.",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc7636",
+        "https://www.rfc-editor.org/rfc/rfc6749"
+      ],
+      "steps": 7,
+      "stepTitles": [
+        "Make a verifier and its challenge",
+        "Send the challenge, keep the verifier",
+        "The server binds the challenge to the code",
+        "A malicious app catches the redirect",
+        "Without PKCE, the code is enough",
+        "With PKCE, the stolen code fails",
+        "The real app proves it holds the verifier"
+      ],
+      "cards": [
+        {
+          "id": "c1",
+          "q": "Why does the authorization request carry the code challenge and not the code verifier?",
+          "a": "The verifier must stay secret inside the app. With S256 the challenge cannot be used without the verifier.",
+          "step": 2,
+          "points": [
+            "The verifier must stay secret inside the app",
+            "With S256 the challenge cannot be used without the verifier"
+          ]
+        },
+        {
+          "id": "c2",
+          "q": "What breaks if a client sends its challenge with the plain method?",
+          "a": "With plain the challenge equals the verifier, so anyone who sees the authorization request has the secret.",
+          "step": 2,
+          "points": [
+            "With plain, the challenge equals the verifier",
+            "So anyone who sees the authorization request has the secret"
+          ]
+        },
+        {
+          "id": "c3",
+          "q": "How can a malicious app on the same phone get the authorization code?",
+          "a": "It registers the same custom URI scheme as the real app, so the OS redirect can deliver the code to it.",
+          "step": 4,
+          "points": [
+            "It registers the same custom URI scheme as the real app",
+            "So the OS redirect can deliver the code to the malicious app"
+          ]
+        },
+        {
+          "id": "c4",
+          "q": "Without PKCE, what does an attacker gain from an intercepted authorization code?",
+          "a": "An access token: it redeems the code at the token endpoint. A native app's client secret is not confidential, so it does not stop this.",
+          "step": 5,
+          "points": [
+            "The attacker gets an access token",
+            "It redeems the stolen code at the token endpoint",
+            "A native app's client secret is not confidential, so it does not stop this"
+          ]
+        },
+        {
+          "id": "c5",
+          "q": "What happens when an attacker redeems a stolen code under PKCE?",
+          "a": "The server transforms the verifier it receives, finds no match with the stored challenge, and returns invalid_grant.",
+          "step": 6,
+          "points": [
+            "The server transforms the verifier it receives",
+            "It finds no match with the stored challenge",
+            "It returns `invalid_grant`"
+          ]
+        },
+        {
+          "id": "c6",
+          "q": "What does the server check before it gives the real app an access token?",
+          "a": "It computes BASE64URL(SHA256(code_verifier)) and compares it with the challenge it bound to the code.",
+          "step": 7,
+          "points": [
+            "The server computes `BASE64URL(SHA256(code_verifier))`",
+            "It compares the result with the challenge it bound to the code"
+          ]
+        }
+      ],
+      "cheatsheet": {
+        "summary": "PKCE binds the auth code to a per-request secret, so a stolen code is useless without the `code_verifier` that never left the app.",
+        "points": [
+          "`code_verifier`: high-entropy random, 43 to 128 characters. RFC 7636 recommends 32 random octets, base64url-encoded to 43 characters.",
+          "S256: `code_challenge = BASE64URL(SHA256(ASCII(code_verifier)))`. Base64url drops every trailing `=`.",
+          "The authorization request carries `code_challenge` and `code_challenge_method=S256`. The verifier stays in the app.",
+          "The server **must** associate the challenge and its method with the code it issues.",
+          "The token request carries `code_verifier`. The server recomputes the challenge and returns `invalid_grant` on a mismatch.",
+          "It stops code interception on public clients, where a malicious app claims the same custom URI scheme."
+        ],
+        "pitfalls": [
+          "With **plain** the challenge equals the verifier, so anyone who sees the authorization request has the secret.",
+          "`code_challenge_method` defaults to `plain` when it is missing. Send `S256` explicitly.",
+          "A client secret in a native app is not confidential, and every install shares one `client_id`. It does not replace PKCE."
+        ]
+      },
+      "lab": {
+        "title": "Compute and verify an S256 challenge",
+        "prompt": "Build the two halves of S256. The client derives the challenge from the verifier. The token endpoint checks a verifier against the stored challenge.\n\n**Contracts.** `base64url(bytes)` takes a `Uint8Array` and returns base64 with `-` for `+`, `_` for `/` and no trailing `=`. `challengeFromVerifier(verifier)` resolves to `BASE64URL(SHA256(ASCII(verifier)))`. `verify(verifier, storedChallenge)` resolves to `true` only when the challenge of `verifier` equals `storedChallenge`.\n\n**Example.** The tests use the RFC 7636 Appendix B values. `challengeFromVerifier(\"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\")` resolves to `\"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\"`.\n\nUse the Web Crypto API (`crypto.subtle`), `TextEncoder` and `btoa`. All three exist in browsers and in Node.",
+        "hints": [
+          "`btoa` takes a string of 8-bit characters. Build one from the bytes with `String.fromCharCode`, then fix the alphabet and the padding.",
+          "`crypto.subtle.digest(\"SHA-256\", data)` takes bytes and resolves to an `ArrayBuffer`. `new TextEncoder().encode(verifier)` gives the bytes.",
+          "`verify` must hash the verifier before it compares. Comparing `verifier === storedChallenge` is the **plain** method, and a test catches it."
+        ],
+        "starter": "/**\n * Base64url-encode bytes as RFC 7636 defines it: the URL-safe alphabet\n * (`-` for `+`, `_` for `/`) with every trailing `=` removed.\n *\n * @param {Uint8Array} bytes\n * @returns {string}\n */\nexport function base64url(bytes) {\n  throw new Error('Not implemented');\n}\n\n/**\n * Derive the S256 code challenge from a code verifier:\n * `BASE64URL(SHA256(ASCII(code_verifier)))`.\n *\n * @param {string} verifier\n * @returns {Promise<string>}\n */\nexport async function challengeFromVerifier(verifier) {\n  throw new Error('Not implemented');\n}\n\n/**\n * The token endpoint check for method S256: transform the received verifier\n * and compare it with the challenge stored with the code.\n *\n * @param {string} verifier the `code_verifier` from the token request\n * @param {string} storedChallenge the `code_challenge` bound to the code\n * @returns {Promise<boolean>} true only when they match\n */\nexport async function verify(verifier, storedChallenge) {\n  throw new Error('Not implemented');\n}\n",
+        "solution": "/**\n * Base64url-encode bytes as RFC 7636 defines it: the URL-safe alphabet\n * (`-` for `+`, `_` for `/`) with every trailing `=` removed.\n *\n * @param {Uint8Array} bytes\n * @returns {string}\n */\nexport function base64url(bytes) {\n  let binary = '';\n  for (const b of bytes) binary += String.fromCharCode(b);\n  return btoa(binary).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n}\n\n/**\n * Derive the S256 code challenge from a code verifier:\n * `BASE64URL(SHA256(ASCII(code_verifier)))`.\n *\n * @param {string} verifier\n * @returns {Promise<string>}\n */\nexport async function challengeFromVerifier(verifier) {\n  // The verifier alphabet is ASCII, so UTF-8 encoding equals ASCII here.\n  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));\n  return base64url(new Uint8Array(digest));\n}\n\n/**\n * The token endpoint check for method S256: transform the received verifier\n * and compare it with the challenge stored with the code.\n *\n * @param {string} verifier the `code_verifier` from the token request\n * @param {string} storedChallenge the `code_challenge` bound to the code\n * @returns {Promise<boolean>} true only when they match\n */\nexport async function verify(verifier, storedChallenge) {\n  return (await challengeFromVerifier(verifier)) === storedChallenge;\n}\n",
+        "tests": "function assertEqual(actual, expected, what) {\n  if (actual !== expected) {\n    throw new Error(`${what}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);\n  }\n}\n\n// RFC 7636 Appendix B: the 32 random octets, the verifier they encode to, and its S256 challenge.\nconst RFC_OCTETS = new Uint8Array([\n  116, 24, 223, 180, 151, 153, 224, 37, 79, 250, 96, 125, 216, 173,\n  187, 186, 22, 212, 37, 77, 105, 214, 191, 240, 91, 88, 5, 88, 83,\n  132, 141, 121,\n]);\nconst RFC_VERIFIER = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk';\nconst RFC_CHALLENGE = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM';\n\nexport const tests = [\n  {\n    name: 'base64url encodes the RFC 7636 octets to the RFC verifier',\n    run: async (m) => {\n      assertEqual(m.base64url(RFC_OCTETS), RFC_VERIFIER, 'base64url(Appendix B octets)');\n    },\n  },\n  {\n    name: 'base64url uses - and _ and drops = padding',\n    run: async (m) => {\n      // Standard base64 of these bytes is \"+/8=\".\n      assertEqual(m.base64url(new Uint8Array([251, 255])), '-_8', 'base64url([251, 255])');\n      // Standard base64 of this byte is \"/w==\".\n      assertEqual(m.base64url(new Uint8Array([255])), '_w', 'base64url([255])');\n    },\n  },\n  {\n    name: 'challengeFromVerifier matches the RFC 7636 S256 challenge',\n    run: async (m) => {\n      const challenge = await m.challengeFromVerifier(RFC_VERIFIER);\n      assertEqual(challenge, RFC_CHALLENGE, 'challengeFromVerifier(RFC verifier)');\n    },\n  },\n  {\n    name: 'The challenge is 43 characters with no padding',\n    run: async (m) => {\n      const challenge = await m.challengeFromVerifier('a'.repeat(128));\n      assertEqual(challenge.length, 43, 'challenge length for a SHA-256 digest');\n      assertEqual(/^[A-Za-z0-9_-]+$/.test(challenge), true, `challenge uses only the base64url alphabet (${challenge})`);\n    },\n  },\n  {\n    name: 'verify accepts the real verifier',\n    run: async (m) => {\n      assertEqual(await m.verify(RFC_VERIFIER, RFC_CHALLENGE), true, 'verify(RFC verifier, RFC challenge)');\n    },\n  },\n  {\n    name: 'verify rejects a guessed verifier',\n    run: async (m) => {\n      const guess = RFC_VERIFIER.slice(0, -1) + 'Y';\n      assertEqual(await m.verify(guess, RFC_CHALLENGE), false, 'verify(guess with one changed character, RFC challenge)');\n    },\n  },\n  {\n    name: 'verify rejects the challenge sent back as the verifier (no plain comparison)',\n    run: async (m) => {\n      assertEqual(await m.verify(RFC_CHALLENGE, RFC_CHALLENGE), false, 'verify(challenge, challenge)');\n    },\n  },\n];\n"
+      }
+    },
+    {
+      "id": "transactional-outbox",
+      "track": "swe",
+      "title": "Transactional outbox",
+      "why": "When a service saves a change to its database and must also publish a message about it to a broker.",
+      "sources": [
+        "https://microservices.io/patterns/data/transactional-outbox.html"
+      ],
+      "steps": 7,
+      "stepTitles": [
+        "Dual write: commit, then crash",
+        "Dual write: send, then roll back",
+        "Write the outbox row in the same transaction",
+        "The relay publishes the outbox row",
+        "The relay crashes before it records the send",
+        "The relay restarts and publishes again",
+        "The consumer must be idempotent"
+      ],
+      "cards": [
+        {
+          "id": "c1",
+          "q": "What happens if a service commits its change and crashes before it sends the message?",
+          "a": "The change is saved but the message never leaves. The message is lost.",
+          "step": 1,
+          "points": [
+            "The change is saved in the database",
+            "The message never leaves, so it is lost"
+          ]
+        },
+        {
+          "id": "c2",
+          "q": "What breaks if a service publishes inside a transaction that then rolls back?",
+          "a": "The consumer receives a message for a change that never committed. The message is invented.",
+          "step": 2,
+          "points": [
+            "The consumer still receives the message",
+            "The change never committed, so the message is invented"
+          ]
+        },
+        {
+          "id": "c3",
+          "q": "Why not wrap the database and the broker in one distributed transaction (2PC)?",
+          "a": "The database or the broker may not support 2PC, and it couples the service to both.",
+          "step": 2,
+          "points": [
+            "The database or the broker may not support 2PC",
+            "2PC couples the service to both the database and the broker"
+          ]
+        },
+        {
+          "id": "c4",
+          "q": "Why must the outbox row go in the same transaction as the business change?",
+          "a": "Both rows commit or roll back together, so the message is stored if and only if the change commits.",
+          "step": 3,
+          "points": [
+            "The outbox row and the business change commit or roll back together",
+            "So the message is stored if and only if the change commits"
+          ]
+        },
+        {
+          "id": "c5",
+          "q": "What happens when the relay crashes after it publishes and before it records the row as sent?",
+          "a": "On restart the relay finds the row still unsent and publishes the same message again.",
+          "step": 6,
+          "points": [
+            "On restart the relay finds the row still unsent",
+            "It publishes the same message again"
+          ]
+        },
+        {
+          "id": "c6",
+          "q": "Why must the consumer stay idempotent even with an outbox?",
+          "a": "The relay and the broker can each deliver a message more than once. The consumer tracks processed message IDs and skips repeats.",
+          "step": 7,
+          "points": [
+            "The relay and the broker can each deliver a message more than once",
+            "The consumer tracks processed message IDs and skips repeats"
+          ]
+        }
+      ],
+      "cheatsheet": {
+        "summary": "Save the business change and its message in one local transaction. A relay publishes the message later, and consumers dedupe.",
+        "points": [
+          "Dual writes fail two ways. Commit then crash **loses** the message. Send then roll back **invents** one.",
+          "2PC across the database and the broker is not an option: either may not support it, and it couples the service to both.",
+          "Insert the message into an `outbox` table in the same local transaction as the change. It is stored if and only if the change commits.",
+          "A separate message relay publishes unsent rows. It polls the table (polling publisher) or tails the transaction log.",
+          "The relay can crash after it publishes and before it marks the row sent. On restart it publishes the message again.",
+          "The consumer must be **idempotent**, for example by tracking processed message IDs and skipping repeats."
+        ],
+        "pitfalls": [
+          "Expect duplicates even with an outbox: the relay can repeat a message, and a broker can deliver one more than once.",
+          "A developer can forget to write the outbox message when updating the database.",
+          "The relay must publish messages in the order the service wrote them."
+        ]
+      },
+      "lab": {
+        "title": "Build an outbox relay and an idempotent consumer",
+        "prompt": "Write the two moving parts of the outbox pattern: one pass of the message relay, and a consumer that applies each message once. The outbox table, the broker and the processed-ID store are injected fakes.\n\n**Contracts.** `relayOnce(outbox, publish)`: read `await outbox.unsent()` (rows `{ id, type, payload }`, oldest first). For each row in order, `await publish(row)`, then `await outbox.markSent(row.id)`. If either call throws, stop and let the error propagate. Resolve to the number of rows published and marked.\n\n`handleOnce(message, processedIds, apply)`: if `processedIds.has(message.id)`, resolve `false` without calling `apply`. Otherwise `await apply(message)`, record the id with `processedIds.add`, and resolve `true`. If `apply` throws, do not record the id.\n\n**Example.** The outbox holds unsent rows `41` and `42`. `relayOnce` publishes `41`, marks it, publishes `42`, marks it, and resolves `2`. A second pass resolves `0`. Then `handleOnce` on message `42` resolves `true`, and on `42` again resolves `false`.\n\nOne test crashes the relay between publish and mark, runs it again, and checks that the consumer applies the message once.",
+        "hints": [
+          "Think about which order of publish and mark can lose a message, and which can only repeat one. The pattern accepts repeats.",
+          "In `relayOnce`, use a plain `for...of` with `await` inside, not `Promise.all`. Order matters, and a failure must stop the rows behind it.",
+          "In `handleOnce`, record the id only after `apply` succeeds: check `has`, then `apply`, then `add`."
+        ],
+        "starter": "/**\n * Message relay, one pass: publish every unsent outbox row, then record it as sent.\n *\n * - `outbox.unsent()` resolves to the unsent rows, oldest first: `{ id, type, payload }`.\n * - For each row in that order: `await publish(row)`, then `await outbox.markSent(row.id)`.\n * - If `publish` or `markSent` throws, stop and let the error propagate.\n *   Later rows stay unsent, so the next pass keeps the order.\n *\n * @param {{ unsent(): Promise<Array<{ id: string, type: string, payload: any }>>, markSent(id: string): Promise<void> }} outbox\n * @param {(row: { id: string, type: string, payload: any }) => Promise<void>} publish\n * @returns {Promise<number>} the number of rows published and marked sent\n */\nexport async function relayOnce(outbox, publish) {\n  throw new Error('Not implemented');\n}\n\n/**\n * Idempotent consumer: apply a message only the first time its id arrives.\n *\n * - `processedIds` holds the ids of messages already applied (`has`, `add`).\n * - A repeated id is skipped: return false and do not call `apply`.\n * - A new id: `await apply(message)`, then record the id, then return true.\n *   If `apply` throws, do not record the id, so a redelivery can apply it.\n *\n * @param {{ id: string, type: string, payload: any }} message\n * @param {{ has(id: string): boolean | Promise<boolean>, add(id: string): any }} processedIds\n * @param {(message: { id: string, type: string, payload: any }) => Promise<void>} apply\n * @returns {Promise<boolean>} true if applied, false if skipped as a repeat\n */\nexport async function handleOnce(message, processedIds, apply) {\n  throw new Error('Not implemented');\n}\n",
+        "solution": "/**\n * Message relay, one pass: publish every unsent outbox row, then record it as sent.\n *\n * @param {{ unsent(): Promise<Array<{ id: string, type: string, payload: any }>>, markSent(id: string): Promise<void> }} outbox\n * @param {(row: { id: string, type: string, payload: any }) => Promise<void>} publish\n * @returns {Promise<number>} the number of rows published and marked sent\n */\nexport async function relayOnce(outbox, publish) {\n  const rows = await outbox.unsent();\n  let count = 0;\n  for (const row of rows) {\n    // Publish first, mark second. A crash between the two repeats the message\n    // on the next pass, which the idempotent consumer absorbs. The reverse\n    // order would lose the message.\n    await publish(row);\n    await outbox.markSent(row.id);\n    count++;\n  }\n  return count;\n}\n\n/**\n * Idempotent consumer: apply a message only the first time its id arrives.\n *\n * @param {{ id: string, type: string, payload: any }} message\n * @param {{ has(id: string): boolean | Promise<boolean>, add(id: string): any }} processedIds\n * @param {(message: { id: string, type: string, payload: any }) => Promise<void>} apply\n * @returns {Promise<boolean>} true if applied, false if skipped as a repeat\n */\nexport async function handleOnce(message, processedIds, apply) {\n  if (await processedIds.has(message.id)) return false;\n  await apply(message);\n  await processedIds.add(message.id);\n  return true;\n}\n",
+        "tests": "function assertEqual(actual, expected, what) {\n  const a = JSON.stringify(actual);\n  const e = JSON.stringify(expected);\n  if (a !== e) throw new Error(`${what}: expected ${e}, got ${a}`);\n}\n\nasync function assertRejects(promise, what) {\n  try {\n    await promise;\n  } catch {\n    return;\n  }\n  throw new Error(`${what}: expected a rejection, got a normal return`);\n}\n\n// A fake outbox table. `crashOnMark` makes markSent throw once for that id.\nfunction fakeOutbox(ids, { sent = [], crashOnMark } = {}) {\n  const rows = ids.map((id) => ({ id, type: 'OrderPlaced', payload: { orderId: id }, sent: sent.includes(id) }));\n  let crashed = false;\n  return {\n    async unsent() {\n      return rows.filter((r) => !r.sent).map(({ id, type, payload }) => ({ id, type, payload }));\n    },\n    async markSent(id) {\n      if (id === crashOnMark && !crashed) {\n        crashed = true;\n        throw new Error(`relay crashed before marking ${id} sent`);\n      }\n      rows.find((r) => r.id === id).sent = true;\n    },\n    unsentIds() {\n      return rows.filter((r) => !r.sent).map((r) => r.id);\n    },\n  };\n}\n\n// A fake broker that records every published message.\nfunction fakeBroker({ failOn } = {}) {\n  const published = [];\n  const publish = async (row) => {\n    if (row.id === failOn) throw new Error(`broker unavailable for ${row.id}`);\n    published.push({ ...row });\n  };\n  return { publish, published, ids: () => published.map((r) => r.id) };\n}\n\nexport const tests = [\n  {\n    name: 'The relay publishes unsent rows oldest first and marks them sent',\n    run: async (m) => {\n      const outbox = fakeOutbox(['41', '42', '43']);\n      const broker = fakeBroker();\n      const count = await m.relayOnce(outbox, broker.publish);\n      assertEqual(count, 3, 'rows published');\n      assertEqual(broker.ids(), ['41', '42', '43'], 'published ids in order');\n      assertEqual(outbox.unsentIds(), [], 'unsent rows after the pass');\n      assertEqual(await m.relayOnce(outbox, broker.publish), 0, 'rows published by a second pass');\n    },\n  },\n  {\n    name: 'The relay skips rows already sent',\n    run: async (m) => {\n      const outbox = fakeOutbox(['41', '42'], { sent: ['41'] });\n      const broker = fakeBroker();\n      await m.relayOnce(outbox, broker.publish);\n      assertEqual(broker.ids(), ['42'], 'published ids');\n    },\n  },\n  {\n    name: 'A failed publish leaves that row and later rows unsent',\n    run: async (m) => {\n      const outbox = fakeOutbox(['41', '42', '43']);\n      const broker = fakeBroker({ failOn: '42' });\n      await assertRejects(m.relayOnce(outbox, broker.publish), 'relayOnce when publishing 42 fails');\n      assertEqual(broker.ids(), ['41'], 'published ids (43 must wait behind 42)');\n      assertEqual(outbox.unsentIds(), ['42', '43'], 'unsent rows after the failure');\n    },\n  },\n  {\n    name: 'The consumer applies a new message and skips its repeat',\n    run: async (m) => {\n      const processed = new Set();\n      const applied = [];\n      const apply = async (msg) => { applied.push(msg.id); };\n      const msg = { id: '42', type: 'OrderPlaced', payload: { orderId: '42' } };\n      assertEqual(await m.handleOnce(msg, processed, apply), true, 'first delivery returns');\n      assertEqual(await m.handleOnce({ ...msg }, processed, apply), false, 'second delivery returns');\n      assertEqual(applied, ['42'], 'messages applied');\n    },\n  },\n  {\n    name: 'The consumer applies different ids once each',\n    run: async (m) => {\n      const processed = new Set();\n      const applied = [];\n      const apply = async (msg) => { applied.push(msg.id); };\n      for (const id of ['41', '42', '41', '43', '42']) {\n        await m.handleOnce({ id, type: 'OrderPlaced', payload: {} }, processed, apply);\n      }\n      assertEqual(applied, ['41', '42', '43'], 'messages applied');\n    },\n  },\n  {\n    name: 'A failed apply is not recorded, so a redelivery applies it',\n    run: async (m) => {\n      const processed = new Set();\n      let calls = 0;\n      const flaky = async () => {\n        calls++;\n        if (calls === 1) throw new Error('billing database down');\n      };\n      const msg = { id: '42', type: 'OrderPlaced', payload: {} };\n      await assertRejects(m.handleOnce(msg, processed, flaky), 'handleOnce when apply throws');\n      assertEqual(await m.handleOnce(msg, processed, flaky), true, 'redelivery after a failed apply returns');\n      assertEqual(calls, 2, 'apply calls');\n    },\n  },\n  {\n    name: 'Relay crash between publish and mark: published twice, applied once',\n    run: async (m) => {\n      const outbox = fakeOutbox(['42'], { crashOnMark: '42' });\n      const broker = fakeBroker();\n      await assertRejects(m.relayOnce(outbox, broker.publish), 'relayOnce when it crashes before marking 42');\n      assertEqual(outbox.unsentIds(), ['42'], 'unsent rows after the crash');\n\n      await m.relayOnce(outbox, broker.publish);\n      assertEqual(broker.ids(), ['42', '42'], 'published ids after the restart');\n      assertEqual(outbox.unsentIds(), [], 'unsent rows after the restart');\n\n      const processed = new Set();\n      const applied = [];\n      for (const msg of broker.published) {\n        await m.handleOnce(msg, processed, async (x) => { applied.push(x.id); });\n      }\n      assertEqual(applied, ['42'], 'messages the consumer applied');\n    },\n  },\n];\n"
+      }
+    },
+    {
+      "id": "webhook-retry",
+      "track": "devops",
+      "title": "Webhook retry",
+      "why": "A webhook receiver that fails for a moment must not lose the event or create a duplicate order.",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6",
+        "https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3",
+        "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+        "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+        "https://www.rabbitmq.com/docs/confirms",
+        "https://www.rabbitmq.com/docs/queues",
+        "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.9",
+        "https://www.rfc-editor.org/rfc/rfc6585.html#section-4"
+      ],
+      "steps": 6,
+      "stepTitles": [
+        "Publish the event",
+        "First delivery fails",
+        "Back off and wait",
+        "Retry the delivery",
+        "Receiver stores it",
+        "Delivery confirmed"
+      ],
+      "cards": [
+        {
+          "id": "c1",
+          "q": "The queue confirms a publish and then crashes. Why is the event not lost?",
+          "a": "With a durable queue and a persistent message, the queue stores the event on disk before it confirms the publish. A confirmed event survives a crash.",
+          "step": 1,
+          "points": [
+            "The queue is durable and the message is persistent",
+            "The queue stores the event on disk before it confirms the publish"
+          ]
+        },
+        {
+          "id": "c2",
+          "q": "The receiver answers 503. What happens to the event?",
+          "a": "A 503 means a temporary overload that will likely pass, so the queue keeps the event to retry later.",
+          "step": 2,
+          "points": [
+            "A 503 means a temporary overload that will likely pass",
+            "So the queue keeps the event and retries it later"
+          ]
+        },
+        {
+          "id": "c3",
+          "q": "Why does the queue wait before it retries, and how long does it wait?",
+          "a": "A hammered receiver needs room to recover. The queue waits 2 seconds, then doubles the wait on each failure.",
+          "step": 3,
+          "points": [
+            "A hammered receiver needs room to recover",
+            "The queue waits 2 seconds before the first retry",
+            "The wait doubles after each failure"
+          ]
+        },
+        {
+          "id": "c4",
+          "q": "What goes wrong if many clients retry in lockstep, and what spreads them out?",
+          "a": "Retries in lockstep make an outage worse. Backoff alone keeps clients that fail together in step. Random jitter on each wait spreads them out.",
+          "step": 3,
+          "points": [
+            "Retries in lockstep make an outage worse",
+            "Backoff alone keeps clients that failed together in step",
+            "Random jitter on each wait spreads them out"
+          ]
+        },
+        {
+          "id": "c5",
+          "q": "Why can the receiver get the same event twice, and what stops a second order row?",
+          "a": "At-least-once delivery means duplicates can happen. The receiver writes the order with the event id as a unique key.",
+          "step": 5,
+          "points": [
+            "At-least-once delivery means duplicates can happen",
+            "The receiver writes the order with the event id as a unique key"
+          ]
+        }
+      ],
+      "cheatsheet": {
+        "summary": "The queue keeps a failed webhook and retries it with growing waits. The receiver dedupes by event id, so a repeat is harmless.",
+        "points": [
+          "The sender puts the event on a queue and moves on. It never calls the receiver itself.",
+          "A `503 Service Unavailable` means a temporary overload, so the queue keeps the event and retries later. A `501` or `505` will not fix itself, so the queue does not retry it.",
+          "Backoff: wait 2 s, then double the wait after each failure. The limit is 5 attempts.",
+          "A retry sends the same event with the same event id.",
+          "Delivery is **at least once**. The receiver writes with the event id as a unique key, so a repeat adds no row.",
+          "On `200 OK` the queue marks the event delivered, removes it and stops the retry timer."
+        ],
+        "pitfalls": [
+          "Retrying at once hammers a receiver that needs room to recover.",
+          "A receiver without a unique key on the event id turns a retry into a duplicate order.",
+          "Backoff without random jitter keeps clients that failed together retrying together."
+        ]
+      },
+      "lab": {
+        "title": "Deliver a webhook with backoff",
+        "prompt": "Write `deliver(event, { send, sleep, maxAttempts = 5, baseDelayMs = 2000 })`. It is the delivery worker from the lesson. `send` and `sleep` are injected, so the tests run without a network or real waiting.\n\n**Contract.** `send(event, attempt)` resolves to an HTTP status code, with `attempt` starting at 1. A **2xx** means delivered: stop. A **5xx** other than `501` or `505` may be temporary: call `sleep(ms)`, then send the same event again. Any other status is final, `501` and `505` included: stop without a retry. Wait `baseDelayMs` before the first retry and double the wait before each later retry. Make at most `maxAttempts` attempts, and do not sleep after the last one.\n\nResolve to `{ delivered, attempts, status }`, where `status` is the status of the last attempt.\n\n**Example.** The receiver answers `503`, then `200`. `deliver` calls `send` twice and `sleep(2000)` once, and resolves to `{ delivered: true, attempts: 2, status: 200 }`.\n\n**A simplification.** This lab treats every status outside 2xx and 5xx as final. Real senders usually also retry `408 Request Timeout`: RFC 9110 section 15.5.9 says the client MAY repeat that request. They also retry `429 Too Many Requests`, the rate-limit status of RFC 6585 section 4. A `429` MAY carry a `Retry-After` header, and so may a `503`. It tells the sender how long to wait (RFC 9110 section 10.2.3), and a careful sender waits at least that long before it retries.",
+        "hints": [
+          "Loop over attempt numbers from 1. Each pass sends once and then decides: success, final failure, or wait and retry.",
+          "Keep the wait in a variable that starts at `baseDelayMs`. Double it after each `sleep`, so the waits run 2000, 4000, 8000, 16000.",
+          "Return early on `status >= 200 && status < 300`. Return a failure when the status is not 5xx, is `501` or `505`, or when `attempt >= maxAttempts`. Otherwise `await sleep(delay)`."
+        ],
+        "starter": "/**\n * Deliver one webhook event with retries and exponential backoff.\n *\n * - `send(event, attempt)` posts the event and resolves to an HTTP status code.\n *   `attempt` starts at 1.\n * - A 2xx status means delivered: stop at once.\n * - A 5xx status other than 501 or 505 may be temporary: wait, then send the\n *   same event again. Wait `baseDelayMs` before the first retry and double the\n *   wait before each later retry (2000, 4000, 8000, ...). Call `sleep(ms)` to wait.\n * - Any other status is final, 501 and 505 included: stop without a retry.\n * - Make at most `maxAttempts` attempts in total. Do not sleep after the last one.\n *\n * @param {{ id: string }} event\n * @param {{\n *   send: (event: { id: string }, attempt: number) => Promise<number>,\n *   sleep: (ms: number) => Promise<void>,\n *   maxAttempts?: number,\n *   baseDelayMs?: number,\n * }} options\n * @returns {Promise<{ delivered: boolean, attempts: number, status: number }>}\n *   `status` is the status of the last attempt.\n */\nexport async function deliver(event, { send, sleep, maxAttempts = 5, baseDelayMs = 2000 }) {\n  throw new Error('Not implemented');\n}\n",
+        "solution": "/**\n * Deliver one webhook event with retries and exponential backoff.\n *\n * @param {{ id: string }} event\n * @param {{\n *   send: (event: { id: string }, attempt: number) => Promise<number>,\n *   sleep: (ms: number) => Promise<void>,\n *   maxAttempts?: number,\n *   baseDelayMs?: number,\n * }} options\n * @returns {Promise<{ delivered: boolean, attempts: number, status: number }>}\n */\nexport async function deliver(event, { send, sleep, maxAttempts = 5, baseDelayMs = 2000 }) {\n  let delay = baseDelayMs;\n  for (let attempt = 1; ; attempt++) {\n    const status = await send(event, attempt);\n    if (status >= 200 && status < 300) return { delivered: true, attempts: attempt, status };\n\n    // 501 and 505 mean the server does not support the request, so a retry cannot help.\n    const retryable = status >= 500 && status < 600 && status !== 501 && status !== 505;\n    if (!retryable || attempt >= maxAttempts) return { delivered: false, attempts: attempt, status };\n\n    await sleep(delay);\n    delay *= 2;\n  }\n}\n",
+        "tests": "function assertEqual(actual, expected, what) {\n  const a = JSON.stringify(actual);\n  const e = JSON.stringify(expected);\n  if (a !== e) throw new Error(`${what}: expected ${e}, got ${a}`);\n}\n\n// A fake receiver that answers the given statuses in order, and a fake sleep\n// that records each wait instead of waiting.\nfunction fakes(statuses) {\n  const sent = [];\n  const waits = [];\n  const send = async (event, attempt) => {\n    sent.push({ id: event.id, attempt });\n    if (sent.length > statuses.length) throw new Error(`send called ${sent.length} times, only ${statuses.length} answers scripted`);\n    return statuses[sent.length - 1];\n  };\n  const sleep = async (ms) => {\n    waits.push(ms);\n  };\n  return { send, sleep, sent, waits };\n}\n\nconst event = { id: 'evt_812', type: 'order.paid' };\n\nexport const tests = [\n  {\n    name: '200 on the first attempt: delivered, no wait',\n    run: async (m) => {\n      const f = fakes([200]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(result, { delivered: true, attempts: 1, status: 200 }, 'result');\n      assertEqual(f.waits, [], 'waits');\n    },\n  },\n  {\n    name: 'The lesson run: 503, wait 2 s, then 200',\n    run: async (m) => {\n      const f = fakes([503, 200]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(result, { delivered: true, attempts: 2, status: 200 }, 'result');\n      assertEqual(f.waits, [2000], 'waits');\n    },\n  },\n  {\n    name: 'The retry sends the same event id, with attempt numbers 1, 2, 3',\n    run: async (m) => {\n      const f = fakes([503, 502, 200]);\n      await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(f.sent, [\n        { id: 'evt_812', attempt: 1 },\n        { id: 'evt_812', attempt: 2 },\n        { id: 'evt_812', attempt: 3 },\n      ], 'calls to send');\n    },\n  },\n  {\n    name: 'Always 503: gives up after 5 attempts, waits double each time',\n    run: async (m) => {\n      const f = fakes([503, 503, 503, 503, 503]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(result, { delivered: false, attempts: 5, status: 503 }, 'result');\n      assertEqual(f.waits, [2000, 4000, 8000, 16000], 'waits (none after the last attempt)');\n    },\n  },\n  {\n    name: '500 and 502 are retried, then 204',\n    run: async (m) => {\n      const f = fakes([500, 502, 204]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(result, { delivered: true, attempts: 3, status: 204 }, 'result');\n      assertEqual(f.waits, [2000, 4000], 'waits');\n    },\n  },\n  {\n    name: 'A 400 is final: no retry, no wait',\n    run: async (m) => {\n      const f = fakes([400, 200]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n      assertEqual(result, { delivered: false, attempts: 1, status: 400 }, 'result');\n      assertEqual(f.waits, [], 'waits');\n    },\n  },\n  {\n    name: 'A 501 or a 505 is final: no retry, no wait',\n    run: async (m) => {\n      for (const status of [501, 505]) {\n        const f = fakes([status, 200]);\n        const result = await m.deliver(event, { send: f.send, sleep: f.sleep });\n        assertEqual(result, { delivered: false, attempts: 1, status }, `result for ${status}`);\n        assertEqual(f.waits, [], `waits for ${status}`);\n      }\n    },\n  },\n  {\n    name: 'maxAttempts and baseDelayMs options are respected',\n    run: async (m) => {\n      const f = fakes([503, 503, 503]);\n      const result = await m.deliver(event, { send: f.send, sleep: f.sleep, maxAttempts: 3, baseDelayMs: 100 });\n      assertEqual(result, { delivered: false, attempts: 3, status: 503 }, 'result');\n      assertEqual(f.waits, [100, 200], 'waits');\n    },\n  },\n];\n"
+      }
+    }
+  ]
+}

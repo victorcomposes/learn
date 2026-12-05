@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anneal</title>
+<meta name="description" content="Anneal: learn an idea with an animated lesson, build it in a lab, and keep it with spaced review.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1.5' y='1.5' width='27' height='25' rx='7' fill='%23f3d98b' stroke='%231d1a14' stroke-width='2.4'/%3E%3Cpath d='M6 19c1.5-7 3-7 4.5 0M12.5 19c1.6-9 3.4-9 5 0M20.5 19c1.6-11 3.4-11 5 0M5 21.5h21' fill='none' stroke='%231d1a14' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // set the theme before the first paint, so a dark page never flashes light
+  (function () {
+    var t = 'auto';
+    try { var s = JSON.parse(localStorage.getItem('anneal.v1') || '{}'); if (s && (s.theme === 'light' || s.theme === 'dark')) t = s.theme; } catch (e) {}
+    if (t === 'auto') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
