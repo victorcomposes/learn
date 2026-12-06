@@ -11,7 +11,7 @@ class MemStorage {
 const validDoc = () => ({
   ...emptyState(),
   cards: { 'cache-hit/c1': { reps: 1, interval: 1, ease: 2.5, lapses: 0, due: 5 } },
-  lessons: { 'cache-hit': { lastStep: 3, learned: false } },
+  lessons: { 'cache-hit': { lastStep: 3, learned: false, seen: 7 } },
   labs: { 'cache-hit': { code: 'x', ran: true, passed: false, schedule: null, lastPassing: null, rebuilding: false, awaitingGrade: false } },
   relearn: { 'cache-hit': ['c1'] },
   reviewDays: ['2026-12-02', '2026-12-01', '2026-12-02'],
@@ -31,11 +31,12 @@ describe('progress document', () => {
 
   it('rejects files with a bad shape and says why', () => {
     const bad = (patch: Record<string, unknown>) => { const r = checkState({ ...validDoc(), ...patch }); return r.ok ? 'ok' : r.reason; };
-    expect(bad({ version: 2 })).toMatch(/not an Anneal progress export/);
+    expect(bad({ version: 3 })).toMatch(/not an Anneal progress export/);
     expect(bad({ cards: { nokey: { reps: 1, interval: 1, ease: 2.5, lapses: 0, due: 5 } } })).toMatch(/cards/);
     expect(bad({ cards: { 'a/b': { reps: -1, interval: 1, ease: 2.5, lapses: 0, due: 5 } } })).toMatch(/cards/);
     expect(bad({ cards: { 'a/b': { reps: 1, interval: 1, ease: 1, lapses: 0, due: 5 } } })).toMatch(/cards/);
-    expect(bad({ lessons: { a: { lastStep: 'x', learned: true } } })).toMatch(/lessons/);
+    expect(bad({ lessons: { a: { lastStep: 'x', learned: true, seen: 0 } } })).toMatch(/lessons/);
+    expect(bad({ lessons: { a: { lastStep: 1, learned: 'yes' } } })).toMatch(/lessons/);
     expect(bad({ labs: { a: { code: 1 } } })).toMatch(/labs/);
     expect(bad({ relearn: { a: [1] } })).toMatch(/relearn/);
     expect(bad({ reviewDays: ['yesterday'] })).toMatch(/reviewDays/);
@@ -48,6 +49,58 @@ describe('progress document', () => {
     // the previous app exported a bare card map; it is not migrated
     const old = parseImport(JSON.stringify({ 'cache-hit/c1': { reps: 1, interval: 1, ease: 2.5, lapses: 0, due: 5 } }));
     expect(old.ok).toBe(false);
+  });
+});
+
+describe('the seen field', () => {
+  const doc = (lessons: unknown, version = 1) => ({ ...validDoc(), version, lessons });
+  const lessonsOf = (v: unknown) => { const r = checkState(v); if (!r.ok) throw new Error(r.reason); return r.state.lessons; };
+
+  it('stays version 1, derives a missing seen from the last step and keeps Learned', () => {
+    const r = checkState(doc({ a: { lastStep: 3, learned: false }, b: { lastStep: 8, learned: true }, c: { lastStep: 0, learned: false } }));
+    expect(r.ok && r.state.version).toBe(1);
+    expect(r.ok && r.state.lessons).toEqual({ a: { lastStep: 3, learned: false, seen: 4 }, b: { lastStep: 8, learned: true, seen: 128 }, c: { lastStep: 0, learned: false, seen: 0 } });
+  });
+
+  it('keeps a good seen', () => {
+    expect(lessonsOf(doc({ a: { lastStep: 3, learned: false, seen: 7 } })).a).toEqual({ lastStep: 3, learned: false, seen: 7 });
+  });
+
+  it('repairs a bad seen and keeps the rest of the document', () => {
+    for (const seen of [-1, 1.5, 2 ** 60, 1e300, Infinity, null, 'x', [], {}]) {
+      const r = checkState({ ...doc({ a: { lastStep: 3, learned: true, seen }, b: { lastStep: 1, learned: false, seen: 1 } }), theme: 'light' });
+      expect(r.ok, `seen ${String(seen)}`).toBe(true);
+      if (r.ok) {
+        expect(r.state.lessons).toEqual({ a: { lastStep: 3, learned: true, seen: 4 }, b: { lastStep: 1, learned: false, seen: 1 } });
+        expect(r.state.theme).toBe('light');
+        expect(Object.keys(r.state.cards)).toEqual(['cache-hit/c1']);
+      }
+    }
+    // a last step too large for a mask has no bit to derive
+    expect(lessonsOf(doc({ a: { lastStep: 60, learned: true, seen: 2 ** 60 } })).a?.seen).toBe(0);
+  });
+
+  it('still rejects a bad lastStep or learned, as version 1 code does', () => {
+    expect(checkState(doc({ a: { lastStep: 'x', learned: true } })).ok).toBe(false);
+    expect(checkState(doc({ a: { lastStep: 1, learned: 1 } })).ok).toBe(false);
+  });
+
+  it('reads a version 2 document like version 1, on import and from storage', () => {
+    const v2 = doc({ a: { lastStep: 2, learned: false, seen: 3 }, b: { lastStep: 2, learned: true } }, 2);
+    const imported = parseImport(JSON.stringify(v2));
+    expect(imported.ok && imported.state.version).toBe(1);
+    expect(imported.ok && imported.state.lessons).toEqual({ a: { lastStep: 2, learned: false, seen: 3 }, b: { lastStep: 2, learned: true, seen: 2 } });
+    const mem = new MemStorage();
+    mem.setItem(STORAGE_KEY, JSON.stringify(v2));
+    const s = createStore(mem);
+    expect(s.get().lessons.a).toEqual({ lastStep: 2, learned: false, seen: 3 });
+    expect(mem.getItem(BACKUP_KEY)).toBeNull();
+  });
+
+  it('writes version 1 to storage', () => {
+    const mem = new MemStorage();
+    createStore(mem).update((s) => ({ ...s, theme: 'dark' }));
+    expect(JSON.parse(mem.getItem(STORAGE_KEY) ?? '{}').version).toBe(1);
   });
 });
 

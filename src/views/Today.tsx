@@ -27,7 +27,7 @@ export function Today({ state }: { state: AppState }) {
   const days = streak(state.reviewDays, today);
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
   const learned = orderedConcepts.filter((c) => lessonStatus(c, state) === 'learned').length;
-  const withLab = orderedConcepts.filter((c) => c.lab);
+  const withLab = orderedConcepts.filter((c) => c.labTitle !== undefined);
   const labsDone = withLab.filter((c) => state.labs[c.id]?.passed).length;
   const inRotation = Object.keys(state.cards).length;
   const future = Object.values(state.cards).map((s) => s.due).concat(Object.values(state.labs).map((l) => l.schedule?.due ?? 0)).filter((d) => d > now);
@@ -52,7 +52,7 @@ export function Today({ state }: { state: AppState }) {
               <div className="row-actions"><a className="btn primary" href="#/review">Start review <Icon name="arrow" size={16} /></a></div>
               {labs.length ? (
                 <ul className="mini-list">
-                  {labs.map((c) => <li key={c.id}><a href={`#/labs/${c.id}`}>Lab: {c.lab?.title}</a></li>)}
+                  {labs.map((c) => <li key={c.id}><a href={`#/labs/${c.id}`}>Lab: {c.labTitle}</a></li>)}
                 </ul>
               ) : null}
             </>

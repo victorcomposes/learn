@@ -1,0 +1,528 @@
+{
+  "id": "hash-index-log",
+  "track": "data",
+  "title": "A log with a hash index",
+  "why": "When you run or choose a key-value store that appends every write to a file and finds values through an in-memory index, such as Bitcask under Riak.",
+  "sources": [
+    "https://riak.com/assets/bitcask-intro.pdf"
+  ],
+  "lesson": {
+    "title": "A log with a hash index",
+    "subtitle": "Append every write, keep the offsets in memory",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Storage"
+    ],
+    "outcomes": [
+      "Why every write is a plain append",
+      "How the keydir makes a read one seek",
+      "Why closed files need a merge",
+      "What a crash costs the store"
+    ],
+    "kinds": {
+      "write": {
+        "label": "Append",
+        "color": "purple"
+      },
+      "index": {
+        "label": "Keydir update",
+        "color": "blue"
+      },
+      "read": {
+        "label": "Read",
+        "color": "teal"
+      },
+      "merge": {
+        "label": "Merge",
+        "color": "green"
+      },
+      "rotate": {
+        "label": "Rotate",
+        "color": "gray"
+      }
+    },
+    "metrics": [
+      {
+        "id": "records",
+        "label": "Records on disk",
+        "icon": "list"
+      },
+      {
+        "id": "keys",
+        "label": "Keys in keydir",
+        "icon": "db"
+      },
+      {
+        "id": "seeks",
+        "label": "Seeks per read",
+        "icon": "gauge"
+      },
+      {
+        "id": "files",
+        "label": "Data files",
+        "icon": "layers"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "label": "Store process",
+        "icon": "server",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "keydir",
+        "label": "Keydir",
+        "sub": "hash table in RAM",
+        "icon": "cache",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "active",
+        "label": "Active data file",
+        "sub": "append only",
+        "icon": "storage",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "closed",
+        "label": "Closed data file",
+        "sub": "immutable",
+        "icon": "storage",
+        "col": 2,
+        "row": 6
+      },
+      {
+        "id": "merged",
+        "label": "Merged file",
+        "sub": "with hint file",
+        "icon": "storage",
+        "col": 0,
+        "row": 6
+      }
+    ],
+    "links": [
+      {
+        "from": "app",
+        "to": "keydir"
+      },
+      {
+        "from": "app",
+        "to": "active"
+      },
+      {
+        "from": "active",
+        "to": "closed"
+      },
+      {
+        "from": "closed",
+        "to": "merged"
+      },
+      {
+        "from": "app",
+        "to": "merged"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Append the record to the active file",
+        "short": "Append a record",
+        "tag": "Write",
+        "body": "The store keeps one **active** data file and only appends to it. `set ship-81 packed` adds one record at the end: a CRC, a timestamp, the key size, the value size, the key and the value.\n\nAn append is a sequential write, so the disk does not seek.",
+        "show": [
+          "app",
+          "active"
+        ],
+        "packets": [
+          {
+            "from": "app",
+            "to": "active",
+            "kind": "write",
+            "label": "ship-81 = packed"
+          }
+        ],
+        "labels": [
+          {
+            "at": "active",
+            "text": "record at offset 0",
+            "tone": "info",
+            "icon": "list"
+          }
+        ],
+        "metrics": {
+          "records": "1",
+          "files": "1"
+        },
+        "changed": [
+          "Active data file",
+          "One record appended"
+        ]
+      },
+      {
+        "title": "Point the keydir at the new record",
+        "short": "Update the keydir",
+        "tag": "Index",
+        "body": "After the append, the store updates the **keydir**, a hash table in memory. It maps every key to the file, offset and size of that key's newest record.\n\nThe keydir holds no values. It only says where each value is.",
+        "show": [
+          "keydir"
+        ],
+        "packets": [
+          {
+            "from": "app",
+            "to": "keydir",
+            "kind": "index",
+            "label": "ship-81: file 1, off 0"
+          }
+        ],
+        "labels": [
+          {
+            "at": "keydir",
+            "text": "key to file + offset",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "keys": "1"
+        },
+        "changed": [
+          "Keydir",
+          "ship-81 points at offset 0"
+        ]
+      },
+      {
+        "title": "A read is one lookup and one seek",
+        "short": "Read in one seek",
+        "tag": "Read",
+        "body": "`get ship-81` looks the key up in the keydir, in memory. The entry gives the file, the offset and the size.\n\nThe store reads those bytes from that file. A read never needs more than **one disk seek**.",
+        "packets": [
+          {
+            "from": "app",
+            "to": "keydir",
+            "kind": "read",
+            "label": "lookup ship-81"
+          },
+          {
+            "from": "keydir",
+            "to": "app",
+            "kind": "read",
+            "label": "file 1, off 0"
+          },
+          {
+            "from": "app",
+            "to": "active",
+            "kind": "read",
+            "label": "read at off 0"
+          },
+          {
+            "from": "active",
+            "to": "app",
+            "kind": "read",
+            "label": "packed"
+          }
+        ],
+        "labels": [
+          {
+            "at": "active",
+            "text": "one seek",
+            "tone": "ok",
+            "icon": "bolt"
+          }
+        ],
+        "metrics": {
+          "seeks": "1"
+        },
+        "changed": [
+          "Lookup in memory",
+          "One seek on disk"
+        ]
+      },
+      {
+        "title": "An overwrite appends a new record",
+        "short": "Overwrite appends",
+        "tag": "Overwrite",
+        "body": "`set ship-81 sent` appends a second record and moves the keydir entry to the new offset. The old record stays on disk, but no read reaches it.\n\nA delete is an append too: a special **tombstone** record.",
+        "packets": [
+          {
+            "from": "app",
+            "to": "active",
+            "kind": "write",
+            "label": "ship-81 = sent"
+          },
+          {
+            "from": "app",
+            "to": "keydir",
+            "kind": "index",
+            "label": "ship-81: new offset"
+          }
+        ],
+        "labels": [
+          {
+            "at": "active",
+            "text": "old record is dead",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "metrics": {
+          "records": "2",
+          "keys": "1"
+        },
+        "changed": [
+          "Second record for ship-81",
+          "Keydir moved to it"
+        ]
+      },
+      {
+        "title": "Close the active file at its size limit",
+        "short": "Close a full file",
+        "tag": "Rotate",
+        "body": "When the active file reaches a size threshold, the store closes it and creates a new active file.\n\nA closed file is **immutable**. The store never opens it for writing again.",
+        "show": [
+          "closed"
+        ],
+        "packets": [
+          {
+            "from": "active",
+            "to": "closed",
+            "kind": "rotate",
+            "label": "file 1 closed"
+          }
+        ],
+        "labels": [
+          {
+            "at": "closed",
+            "text": "never written again",
+            "tone": "info",
+            "icon": "lock"
+          }
+        ],
+        "metrics": {
+          "files": "2"
+        },
+        "changed": [
+          "Closed data file",
+          "New empty active file"
+        ]
+      },
+      {
+        "title": "Merge the closed files",
+        "short": "Merge closed files",
+        "tag": "Compact",
+        "body": "Dead records waste space. The **merge** reads only the immutable files and writes new files that hold just the newest record of each live key. Tombstones go too.\n\nNext to each merged file it writes a **hint file**: each key with the position and size of its value, without the value.",
+        "show": [
+          "merged"
+        ],
+        "focus": [
+          "closed",
+          "merged"
+        ],
+        "packets": [
+          {
+            "from": "closed",
+            "to": "merged",
+            "kind": "merge",
+            "label": "live records only"
+          }
+        ],
+        "labels": [
+          {
+            "at": "merged",
+            "text": "ship-81 = sent only",
+            "tone": "ok",
+            "icon": "check"
+          },
+          {
+            "at": "closed",
+            "text": "replaced by merge",
+            "tone": "info",
+            "icon": "minus"
+          }
+        ],
+        "metrics": {
+          "records": "1",
+          "files": "2"
+        },
+        "changed": [
+          "Merged file + hint file",
+          "Dead record dropped"
+        ]
+      },
+      {
+        "title": "A crash wipes the keydir",
+        "short": "Keydir lost",
+        "tag": "Crash",
+        "body": "The process crashes. The data files are safe on disk, but the keydir lived only in memory.\n\nWithout the keydir the store has no offsets. It cannot answer `get ship-81` until it rebuilds the keydir.",
+        "focus": [
+          "app",
+          "keydir",
+          "active"
+        ],
+        "status": {
+          "app": "error",
+          "keydir": "down"
+        },
+        "labels": [
+          {
+            "at": "keydir",
+            "text": "lost in the crash",
+            "tone": "error",
+            "icon": "x"
+          },
+          {
+            "at": "active",
+            "text": "files safe",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "keys": "0",
+          "seeks": ""
+        },
+        "changed": [
+          "Keydir empty",
+          "Data files intact"
+        ]
+      },
+      {
+        "title": "Rebuild the keydir from the files",
+        "short": "Rebuild from files",
+        "tag": "Recover",
+        "body": "On restart the store scans its data files, or their hint files where they exist, which is faster. It builds a new keydir. The data files are the log, so nothing else needs replay.\n\nThe keydir holds every key, so all keys must fit in memory.",
+        "focus": "all",
+        "status": {
+          "keydir": "ok",
+          "closed": "down"
+        },
+        "packets": [
+          {
+            "from": "merged",
+            "to": "app",
+            "kind": "read",
+            "label": "scan hint file"
+          },
+          {
+            "from": "active",
+            "to": "app",
+            "kind": "read",
+            "label": "scan records",
+            "together": true
+          },
+          {
+            "from": "app",
+            "to": "keydir",
+            "kind": "index",
+            "label": "keydir rebuilt"
+          }
+        ],
+        "labels": [
+          {
+            "at": "keydir",
+            "text": "rebuilt on start",
+            "tone": "ok",
+            "icon": "retry"
+          }
+        ],
+        "metrics": {
+          "keys": "1"
+        },
+        "changed": [
+          "Keydir rebuilt",
+          "Store answers again"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a write to this store not need a disk seek?",
+      "a": "The store only appends records to the end of the active file. An append is a sequential write, so the disk does not seek.",
+      "points": [
+        "The store only appends records to the end of the active file",
+        "An append is a sequential write, so the disk does not seek"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "Why does a read never need more than one disk seek?",
+      "a": "The keydir in memory gives the file, offset and size of the key's newest record. The store reads those bytes with one seek.",
+      "points": [
+        "The keydir in memory gives the file, offset and size of the newest record",
+        "The store reads those bytes with one seek"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What happens on disk when a key is overwritten?",
+      "a": "The store appends a new record and moves the keydir entry to its offset. The old record stays on disk, but no read reaches it.",
+      "points": [
+        "The store appends a new record and moves the keydir entry to it",
+        "The old record stays on disk, but no read reaches it"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "Why does the store need a merge, and which files does it read?",
+      "a": "Dead records waste space. The merge reads only the immutable closed files and keeps just the newest record of each live key.",
+      "points": [
+        "Dead records waste space on disk",
+        "The merge reads only the immutable closed files",
+        "It keeps just the newest record of each live key"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c5",
+      "q": "What does a crash cost a log with an in-memory hash index?",
+      "a": "The data files survive, but the keydir is lost. The store cannot find any key until it rebuilds the keydir.",
+      "points": [
+        "The data files survive, but the keydir in memory is lost",
+        "The store cannot find any key until it rebuilds the keydir"
+      ],
+      "step": 7
+    },
+    {
+      "id": "c6",
+      "q": "How does the store get its keydir back after a restart, and what limits its size?",
+      "a": "It scans the data files, or a hint file where one exists, which is faster. The keydir holds every key, so all keys must fit in memory.",
+      "points": [
+        "It scans the data files, or the faster hint file where one exists",
+        "The keydir holds every key, so all keys must fit in memory"
+      ],
+      "step": 8
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Append every write to a log file. An in-memory hash map from key to offset makes each read one seek. Merge closed files to drop dead records.",
+    "points": [
+      "A write appends a record (CRC, timestamp, sizes, key, value) to the **active** file. An append is sequential, so the disk does not seek.",
+      "The **keydir** maps each key to the file, offset and size of its newest record. A read is one lookup in memory and one seek.",
+      "An overwrite appends a new record. A delete appends a **tombstone**. Old records stay on disk until a merge.",
+      "A full active file is closed and becomes immutable. The **merge** rewrites closed files with only the newest record of each live key, plus a hint file.",
+      "After a crash the keydir is gone. The store rebuilds it by scanning the data files, or the hint files where they exist."
+    ],
+    "pitfalls": [
+      "Every key must fit in RAM: the keydir holds all of them.",
+      "Without merges, dead records keep growing the files on disk."
+    ]
+  },
+  "lab": {
+    "title": "Build a log-structured store with a hash index",
+    "prompt": "Build a tiny key-value store in the shape of the lesson. The data file is an array that you only append to. The index is a `Map` from key to offset: the position of the key's newest live record in that array.\n\n**Contracts.** A store is `{ file, index }`. A record is `{ key, value }` or a tombstone `{ key, tombstone: true }`.\n\n`set(store, key, value)` appends `{ key, value }`, points the index at it, and returns its offset. `get(store, key)` reads the one record the index points at and returns its value, or `undefined` for a key with no live record. It never scans the file. `remove(store, key)` appends a tombstone and drops the key from the index.\n\n`compact(store)` replaces `store.file` with only the records the index points at, in file order. It rebuilds `store.index` for the new offsets and returns how many records it dropped. `recover(file)` is the restart after a crash: it scans the file from offset 0 and returns a new store whose index matches the one that was lost.\n\n**Example.** `set ship-81 packed`, then `set ship-81 sent`. Now `get ship-81` returns `sent` after reading one record, and the file holds 2 records. `compact` returns 1 and leaves `[{ key: 'ship-81', value: 'sent' }]`, with the index pointing at offset 0.\n\n**Simplifications.** One array stands for all the data files, and `compact` rewrites the whole of it. The real merge reads only closed files and leaves the active file alone. Records carry no CRC, timestamp or sizes.",
+    "hints": [
+      "The index is the only thing that knows where the newest record is. Update it after every append, and a read needs nothing else.",
+      "For `compact`, the live records are exactly the offsets in `store.index.values()`. Sort them to keep file order.",
+      "For `recover`, walk the file with `forEach((record, offset) => ...)`. A record calls `index.set(key, offset)`. A tombstone calls `index.delete(key)`."
+    ]
+  }
+}

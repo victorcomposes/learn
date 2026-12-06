@@ -391,6 +391,15 @@
         "status": {
           "consumer": "ok"
         },
+        "packets": [
+          {
+            "from": "broker",
+            "to": "consumer",
+            "kind": "dup",
+            "label": "OrderPlaced 42",
+            "info": "Delivered again: id 42 is already processed"
+          }
+        ],
         "labels": [
           {
             "at": "consumer",

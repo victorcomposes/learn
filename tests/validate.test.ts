@@ -35,6 +35,19 @@ describe('concept validation', () => {
     expect(core([])).toMatch(/not a JSON object/);
   });
 
+  it('limits a lesson to 30 steps', () => {
+    const c = good();
+    c.lesson = { steps: Array.from({ length: 30 }, () => ({})) };
+    expect(core(c)).toBe('');
+    c.lesson = { steps: Array.from({ length: 31 }, () => ({})) };
+    expect(core(c)).toMatch(/31 steps, the limit is 30/);
+  });
+
+  it('reserves the id "module" for the route #/learn/module/<id>', () => {
+    const c = good(); c.id = 'module';
+    expect(core(c, 'module')).toMatch(/reserved/);
+  });
+
   it('checks the cheatsheet separately from the concept', () => {
     const c = good();
     c.cheatsheet = { summary: 's'.repeat(161), points: ['a', 'b'], pitfalls: [], extra: 1 };

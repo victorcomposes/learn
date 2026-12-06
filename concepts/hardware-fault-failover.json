@@ -1,0 +1,542 @@
+{
+  "id": "hardware-fault-failover",
+  "track": "data",
+  "title": "Tolerating a hardware fault",
+  "why": "When one machine or disk behind a service dies and users must keep getting answers.",
+  "sources": [
+    "https://drum.lib.umd.edu/handle/1903/6459",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+  ],
+  "lesson": {
+    "title": "Tolerating a hardware fault",
+    "subtitle": "Redundancy keeps a fault from becoming a failure",
+    "layout": "network",
+    "style": "paper",
+    "description": "A load balancer spreads requests over two nodes and checks their health. One node loses its disk. Requests sent to it before detection can fail. Then the balancer routes around it, and users get answers again. When the last node fails too, every request fails.",
+    "facts": {
+      "Fault": "The cause of an error",
+      "Failure": "Service deviates from correct",
+      "Check interval": "30 s (AWS default)",
+      "Unhealthy after": "2 failed checks",
+      "Healthy after": "5 passed checks",
+      "No healthy target": "ALB fails open"
+    },
+    "kinds": {
+      "req": {
+        "label": "Request",
+        "color": "amber"
+      },
+      "res": {
+        "label": "Response",
+        "color": "green"
+      },
+      "check": {
+        "label": "Health check",
+        "color": "teal"
+      },
+      "fail": {
+        "label": "Failure",
+        "color": "rose"
+      }
+    },
+    "nodes": [
+      {
+        "id": "client",
+        "label": "Client",
+        "sub": "browser",
+        "icon": "laptop",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "lb",
+        "label": "Load balancer",
+        "sub": "checks every 30 s",
+        "icon": "load-balancer",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "web1",
+        "label": "web-1",
+        "sub": "10.0.1.11",
+        "icon": "server",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "web2",
+        "label": "web-2",
+        "sub": "10.0.1.12",
+        "icon": "server",
+        "col": 4,
+        "row": 6
+      }
+    ],
+    "links": [
+      {
+        "from": "client",
+        "to": "lb"
+      },
+      {
+        "from": "lb",
+        "to": "web1"
+      },
+      {
+        "from": "lb",
+        "to": "web2"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two nodes share the traffic",
+        "short": "Two nodes share load",
+        "subtitle": "A spare is already in service",
+        "body": "The load balancer spreads requests over `web-1` and `web-2`. Both run the same code, so either one can answer any request.\n\nThe second node is **redundancy**: spare capacity that is already in service.",
+        "packets": [
+          {
+            "path": [
+              "client",
+              "lb",
+              "web1"
+            ],
+            "kind": "req",
+            "label": "GET /orders",
+            "info": "Routed to web-1"
+          },
+          {
+            "path": [
+              "web1",
+              "lb",
+              "client"
+            ],
+            "kind": "res",
+            "label": "200 OK",
+            "info": "Answer from web-1"
+          },
+          {
+            "path": [
+              "client",
+              "lb",
+              "web2"
+            ],
+            "kind": "req",
+            "label": "GET /orders",
+            "info": "Routed to web-2"
+          },
+          {
+            "path": [
+              "web2",
+              "lb",
+              "client"
+            ],
+            "kind": "res",
+            "label": "200 OK",
+            "info": "Answer from web-2"
+          }
+        ],
+        "info": {
+          "Healthy targets": "2 of 2",
+          "Service": "answering"
+        },
+        "focus": "all"
+      },
+      {
+        "title": "The balancer checks each node",
+        "short": "Health checks",
+        "subtitle": "GET /health every interval",
+        "body": "Every 30 seconds the balancer sends `GET /health` to each node. A `200` within 5 seconds is a pass.\n\nTwo failed checks in a row mark a node **unhealthy**. Five passes in a row bring it back. These four numbers are AWS Application Load Balancer defaults.",
+        "focus": [
+          "lb",
+          "web1",
+          "web2"
+        ],
+        "packets": [
+          {
+            "from": "lb",
+            "to": "web1",
+            "kind": "check",
+            "label": "GET /health",
+            "info": "Health check to web-1"
+          },
+          {
+            "from": "lb",
+            "to": "web2",
+            "kind": "check",
+            "label": "GET /health",
+            "info": "Health check to web-2",
+            "together": true
+          },
+          {
+            "from": "web1",
+            "to": "lb",
+            "kind": "res",
+            "label": "200",
+            "info": "web-1 passes"
+          },
+          {
+            "from": "web2",
+            "to": "lb",
+            "kind": "res",
+            "label": "200",
+            "info": "web-2 passes",
+            "together": true
+          }
+        ],
+        "info": {
+          "Unhealthy after": "2 failed checks",
+          "Healthy after": "5 passed checks"
+        }
+      },
+      {
+        "title": "A disk dies on web-1: a fault",
+        "short": "Disk dies: a fault",
+        "subtitle": "Check 1 of 2 fails",
+        "body": "The disk in `web-1` dies: a **fault**, the cause of an error. Here `/health` reads from that disk, so the check times out.\n\nA **failure** is when the service users receive deviates from correct service. One failed check is below the threshold, so `web-1` stays in service.",
+        "focus": [
+          "lb",
+          "web1",
+          "web2"
+        ],
+        "status": {
+          "web1": "error"
+        },
+        "packets": [
+          {
+            "from": "lb",
+            "to": "web1",
+            "kind": "fail",
+            "label": "GET /health",
+            "info": "No answer within the 5 s timeout",
+            "drop": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "web1",
+            "text": "disk failed",
+            "tone": "error",
+            "icon": "x"
+          },
+          {
+            "at": "lb",
+            "text": "web-1: 1 of 2 fails",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "info": {
+          "web-1": "1 failed check",
+          "In service": "web-1, web-2"
+        }
+      },
+      {
+        "title": "Second failed check: web-1 is unhealthy",
+        "short": "Marked unhealthy",
+        "subtitle": "Taken out of service",
+        "body": "The second check also times out. Two failures in a row reach the threshold, so the balancer marks the node **unhealthy** and takes it out of service.\n\nUntil now `web-1` still counted as healthy, so requests routed to it in that detection window could fail.",
+        "focus": [
+          "lb",
+          "web1",
+          "web2"
+        ],
+        "status": {
+          "web1": "error"
+        },
+        "packets": [
+          {
+            "from": "lb",
+            "to": "web1",
+            "kind": "fail",
+            "label": "GET /health",
+            "info": "Second timeout in a row",
+            "drop": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "web1",
+            "text": "unhealthy",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "info": {
+          "web-1": "unhealthy",
+          "In service": "web-2"
+        }
+      },
+      {
+        "title": "Traffic routes around web-1",
+        "short": "Route around it",
+        "subtitle": "The fault is tolerated",
+        "body": "The balancer now sends every request to `web-2`, the only healthy target, and users get answers again. Only requests in the detection window could fail.\n\nThis is fault tolerance: exclude the faulty part, and give its work to the parts that still work.",
+        "status": {
+          "web1": "down"
+        },
+        "packets": [
+          {
+            "path": [
+              "client",
+              "lb",
+              "web2"
+            ],
+            "kind": "req",
+            "label": "GET /orders",
+            "info": "Routed to web-2, the only healthy target"
+          },
+          {
+            "path": [
+              "web2",
+              "lb",
+              "client"
+            ],
+            "kind": "res",
+            "label": "200 OK",
+            "info": "Answer from web-2"
+          },
+          {
+            "path": [
+              "client",
+              "lb",
+              "web2"
+            ],
+            "kind": "req",
+            "label": "GET /cart",
+            "info": "Routed to web-2 again"
+          },
+          {
+            "path": [
+              "web2",
+              "lb",
+              "client"
+            ],
+            "kind": "res",
+            "label": "200 OK",
+            "info": "Answer from web-2"
+          }
+        ],
+        "labels": [
+          {
+            "at": "web1",
+            "text": "out of service",
+            "tone": "warn",
+            "icon": "minus"
+          },
+          {
+            "at": "client",
+            "text": "answered again",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "info": {
+          "Healthy targets": "1 of 2",
+          "Service": "answering",
+          "Outcome": "Fault tolerated"
+        }
+      },
+      {
+        "title": "One node left: no spare",
+        "short": "No spare left",
+        "subtitle": "Redundancy is used up",
+        "body": "From outside, nothing looks wrong. But the spare is gone: `web-2` now carries all the traffic alone.\n\nMasking a fault also hides the **loss of redundancy**. So the system must detect and report the fault, not only route around it. Replace `web-1` before the next fault.",
+        "focus": [
+          "lb",
+          "web1",
+          "web2"
+        ],
+        "status": {
+          "web1": "down",
+          "web2": "warn"
+        },
+        "packets": [
+          {
+            "from": "lb",
+            "to": "web2",
+            "kind": "check",
+            "label": "GET /health",
+            "info": "Health check to web-2"
+          },
+          {
+            "from": "web2",
+            "to": "lb",
+            "kind": "res",
+            "label": "200",
+            "info": "web-2 passes"
+          }
+        ],
+        "labels": [
+          {
+            "at": "web2",
+            "text": "last healthy node",
+            "tone": "warn",
+            "icon": "alert"
+          },
+          {
+            "at": "web1",
+            "text": "report and replace",
+            "tone": "info",
+            "icon": "bell"
+          }
+        ],
+        "info": {
+          "Healthy targets": "1 of 2",
+          "Spare capacity": "none"
+        }
+      },
+      {
+        "title": "web-2 dies too: now a failure",
+        "short": "Fault becomes failure",
+        "subtitle": "No healthy target left",
+        "body": "Now `web-2` loses its disk as well. With no healthy target left, an Application Load Balancer **fails open**: it routes to all targets, whatever their health.\n\nEvery request reaches a dead node and fails. With no redundancy left, this hardware fault became a **service failure**.",
+        "status": {
+          "web1": "error",
+          "web2": "error",
+          "client": "error"
+        },
+        "packets": [
+          {
+            "path": [
+              "client",
+              "lb",
+              "web1"
+            ],
+            "kind": "fail",
+            "label": "GET /orders",
+            "info": "Fail open: routed to dead web-1",
+            "drop": true
+          },
+          {
+            "path": [
+              "client",
+              "lb",
+              "web2"
+            ],
+            "kind": "fail",
+            "label": "GET /cart",
+            "info": "Fail open: routed to dead web-2",
+            "drop": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "client",
+            "text": "requests fail",
+            "tone": "error",
+            "icon": "x"
+          },
+          {
+            "at": "lb",
+            "text": "fail open",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "info": {
+          "Healthy targets": "0 of 2",
+          "Routing": "fail open: all targets",
+          "Outcome": "Service failure"
+        }
+      }
+    ],
+    "summary": {
+      "title": "A fault is not a failure",
+      "subtitle": "Until the redundancy runs out",
+      "body": "The balancer routed around the dead disk after two failed checks, so users got answers again. Only requests in the detection window could fail. The second fault had no spare left, and every request failed.",
+      "rows": {
+        "Fault 1": "tolerated after detection",
+        "Detection": "2 failed checks",
+        "Fault 2": "service failure",
+        "Lesson": "report the lost spare"
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why is a dead disk on one node not yet a failure?",
+      "a": "A dead disk is a fault: the cause of an error. A failure happens only when the service users receive deviates from correct service.",
+      "points": [
+        "A dead disk is a fault: the cause of an error",
+        "A failure is when the service users receive deviates from correct service"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c2",
+      "q": "With AWS defaults, what must happen before the balancer takes a node out of service, and before it brings it back?",
+      "a": "Two failed health checks in a row take it out. Five passed checks in a row bring it back.",
+      "points": [
+        "Two failed health checks in a row take the node out of service",
+        "Five passed checks in a row bring it back"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "What can happen to a request sent to a dead node before it reaches the unhealthy threshold?",
+      "a": "The node still counts as healthy and stays in service, so a request routed to it in that detection window can fail.",
+      "points": [
+        "Below the threshold the node still counts as healthy and stays in service",
+        "A request routed to it in that detection window can fail"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What happens next once web-1 is marked unhealthy?",
+      "a": "The balancer sends every request to web-2, the only healthy target. Users get answers again, so the fault is tolerated.",
+      "points": [
+        "The balancer sends every request to the only healthy target",
+        "Users get answers again, so the fault is tolerated"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why is the service at risk even though users see no errors after the failover?",
+      "a": "The spare is used up, and masking the fault also hides that loss of redundancy. So the system must detect and report the fault, not only route around it.",
+      "points": [
+        "The spare node is used up",
+        "Masking the fault also hides the loss of redundancy",
+        "So the system must detect and report the fault"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What does an Application Load Balancer do when every target is unhealthy, and what do users see here?",
+      "a": "It fails open and routes to all targets, whatever their health. Every target here is dead, so the requests fail.",
+      "points": [
+        "It fails open and routes to all targets, whatever their health",
+        "Every target here is dead, so the requests fail"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A fault is a cause. A failure is what users get. Redundancy and health checks stop a fault from becoming a failure, until the spares run out.",
+    "points": [
+      "A **fault** is the cause of an error. A **failure** is when the delivered service deviates from correct service.",
+      "The balancer sends `GET /health` to each node every interval. AWS ALB defaults: 30 s interval, 5 s timeout.",
+      "AWS ALB defaults: **2** failed checks in a row mark a target unhealthy, **5** passes in a row bring it back.",
+      "Once a dead node is out of service, routing only to healthy targets gets users answers again.",
+      "Masking a fault hides the loss of redundancy. Detect and report it, then replace the node.",
+      "With no healthy target, an ALB **fails open** and routes to all targets, whatever their health."
+    ],
+    "pitfalls": [
+      "A dead node stays in service until it reaches the unhealthy threshold. Requests in that detection window can fail.",
+      "Fail open sends traffic to dead targets. It does not save a service with no healthy node left."
+    ]
+  },
+  "lab": {
+    "title": "Build a health-checked balancer",
+    "prompt": "Write a load balancer that routes around a dead node. Health checks come from an injected `probe`, so the tests decide which node is up.\n\n**Contracts.** `createBalancer(nodes, { unhealthyThreshold = 2, healthyThreshold = 5 } = {})` returns an object with three methods. `nodes` is an array of node names in a fixed order.\n\n`recordCheck(node, ok)` records one health check result. After `unhealthyThreshold` failures in a row, a healthy node becomes unhealthy. After `healthyThreshold` passes in a row, an unhealthy node becomes healthy again. A result of the other kind resets the run.\n\n`checkAll(probe)` is async. It calls `await probe(node)` for each node in order and records the result. `true` is a pass. Any other value, or a thrown error, is a failure.\n\n`pick()` returns the next node in round-robin order over the healthy nodes, in `nodes` order. Count every call to `pick()` from 0: call `k` returns `healthy[k % healthy.length]`. If no node is healthy, fail open: use all nodes the same way.\n\n**Example.** With nodes `web-1` and `web-2`, three calls to `pick()` return `web-1`, `web-2`, `web-1`. After two failed checks for `web-1`, every `pick()` returns `web-2`.\n\n**Simplifications.** Every node starts healthy, while a real ALB first waits for an initial check to pass. There is no timeout: the probe's answer is the result.",
+    "hints": [
+      "Keep a small record per node: is it healthy, and how long is its current run of failures and of passes.",
+      "In `checkAll`, wrap `await probe(node)` in `try`/`catch` and treat the `catch` as a failed check. Use `for...of` so the checks run in order.",
+      "In `pick`, filter the healthy nodes first. If the list is empty, use `nodes` instead. Then index it with a pick counter that you increment on every call."
+    ]
+  }
+}

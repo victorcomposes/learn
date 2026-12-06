@@ -1,0 +1,265 @@
+{
+  "id": "many-to-many-joins",
+  "track": "data",
+  "title": "Many-to-many needs joins",
+  "why": "When several records share one entity, such as orders that buy from the same supplier, and you choose between copying it and referencing it by id.",
+  "sources": [
+    "https://www.mongodb.com/docs/manual/data-modeling/referencing/",
+    "https://www.mongodb.com/docs/manual/tutorial/model-referenced-one-to-many-relationships-between-documents/",
+    "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/",
+    "https://www.mongodb.com/docs/manual/reference/operator/query/in/",
+    "https://www.mongodb.com/docs/manual/core/transactions/",
+    "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying"
+  ],
+  "lesson": {
+    "title": "Many-to-many needs joins",
+    "subtitle": "A shared supplier, copied or referenced by id",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": ["7 min", "Intermediate"],
+    "outcomes": [
+      "Why copies of a shared entity drift",
+      "What a reference by id fixes",
+      "Who performs the join",
+      "Why one call per order is slow",
+      "How batching ids cuts round trips"
+    ],
+    "kinds": {
+      "write": { "label": "write", "color": "purple" },
+      "read": { "label": "query", "color": "blue" },
+      "result": { "label": "result", "color": "green" },
+      "repeat": { "label": "extra trip", "color": "orange" },
+      "fail": { "label": "failure", "color": "rose" }
+    },
+    "metrics": [
+      { "id": "copies", "label": "Copies of Acme", "icon": "layers" },
+      { "id": "rows", "label": "Records to update", "icon": "list" },
+      { "id": "trips", "label": "Round trips", "icon": "send" }
+    ],
+    "nodes": [
+      { "id": "clerk", "label": "Clerk", "icon": "user", "col": 0, "row": 0 },
+      { "id": "app", "label": "Order service", "icon": "server", "col": 2, "row": 0 },
+      { "id": "db", "label": "Database", "icon": "database", "col": 4, "row": 0 }
+    ],
+    "links": [
+      { "from": "clerk", "to": "app" },
+      { "from": "app", "to": "db" }
+    ],
+    "steps": [
+      {
+        "title": "Copy the supplier into every order",
+        "short": "Copy the supplier",
+        "tag": "Copies",
+        "body": "Orders 1001, 1002 and 1003 each buy from supplier S7, Acme Tools. In the denormalised form every order stores its own **copy** of Acme's name and phone.\n\nOne order can buy from several suppliers, and one supplier serves many orders. That is a many-to-many relationship, and each new order adds another copy.",
+        "show": ["app", "db"],
+        "packets": [
+          { "from": "app", "to": "db", "kind": "write", "label": "save 3 orders", "info": "Each order embeds { supplier: S7, name: Acme Tools, phone }" }
+        ],
+        "labels": [
+          { "at": "db", "text": "Acme copied x3", "tone": "warn", "icon": "layers" }
+        ],
+        "metrics": { "copies": "3", "rows": "", "trips": "" },
+        "changed": ["3 orders, 3 copies of Acme"]
+      },
+      {
+        "title": "Acme changes its phone number",
+        "short": "Supplier changes",
+        "tag": "Update",
+        "body": "Acme gets a new phone number. With copies, the service must find **every order** that holds Acme and rewrite each one.\n\nMongoDB's modelling guide suggests references instead of embedding when embedding duplicates data without enough read benefit, for example when the embedded data changes often.",
+        "packets": [
+          { "from": "app", "to": "db", "kind": "write", "label": "update 1001", "info": "Rewrite Acme's phone inside order 1001" },
+          { "from": "app", "to": "db", "kind": "write", "label": "update 1002", "info": "Rewrite Acme's phone inside order 1002" }
+        ],
+        "labels": [
+          { "at": "db", "text": "1001, 1002 fixed", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "rows": "3 orders" },
+        "changed": ["One change, three rewrites"]
+      },
+      {
+        "title": "One copy is missed",
+        "short": "A copy is missed",
+        "tag": "Drift",
+        "body": "The service runs the rewrites with no transaction around them, and crashes before it rewrites order 1003. Now the copies disagree: two show the new number and one the old.\n\nA clerk opens order 1003 and gets the old number. MongoDB supports multi-document transactions, and an aborted one discards all its changes. Without one, nothing says which copy is right.",
+        "show": ["clerk"],
+        "focus": "all",
+        "status": { "app": "error" },
+        "packets": [
+          { "from": "app", "to": "db", "kind": "fail", "label": "update 1003", "info": "Never written: the service crashed first", "drop": true },
+          { "from": "clerk", "to": "app", "kind": "read", "label": "open order 1003" },
+          { "from": "app", "to": "clerk", "kind": "result", "label": "old phone" }
+        ],
+        "labels": [
+          { "at": "app", "text": "crashed", "tone": "error", "icon": "x" },
+          { "at": "clerk", "text": "old number", "tone": "error", "icon": "alert" }
+        ],
+        "metrics": { "copies": "2 new, 1 old" },
+        "changed": ["Copies disagree"]
+      },
+      {
+        "title": "Store the supplier once and refer to it",
+        "short": "Reference by id",
+        "tag": "Reference",
+        "body": "The normalised form keeps Acme in one `suppliers` row. Each order line stores only `supplier_id = 'S7'`.\n\nA foreign key makes the database check that every `supplier_id` matches a row in `suppliers`. Changing the phone is now one `UPDATE` of one row.",
+        "focus": ["app", "db"],
+        "status": { "db": "ok" },
+        "packets": [
+          { "from": "app", "to": "db", "kind": "write", "label": "UPDATE suppliers", "info": "UPDATE suppliers SET phone = ... WHERE id = 'S7'" },
+          { "from": "db", "to": "app", "kind": "result", "label": "1 row" }
+        ],
+        "labels": [
+          { "at": "db", "text": "Acme stored once", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "copies": "1", "rows": "1 row" },
+        "changed": ["order_lines.supplier_id", "Foreign key to suppliers"]
+      },
+      {
+        "title": "The database performs the join",
+        "short": "Database joins",
+        "tag": "DB join",
+        "body": "To show order lines with supplier names, the service sends one query that joins `order_lines` to `suppliers` on `supplier_id`.\n\nThe database pairs the rows and returns them in **one round trip**. MongoDB can do the same inside the database with `$lookup`, a left outer join to another collection.",
+        "focus": ["app", "db"],
+        "packets": [
+          { "from": "app", "to": "db", "kind": "read", "label": "SELECT ... JOIN", "info": "order_lines JOIN suppliers ON order_lines.supplier_id = suppliers.id" },
+          { "from": "db", "to": "app", "kind": "result", "label": "lines + suppliers" }
+        ],
+        "labels": [
+          { "at": "db", "text": "joins in place", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "trips": "1" },
+        "changed": ["The database joins", "One round trip"]
+      },
+      {
+        "title": "The application joins, one call per order",
+        "short": "One call per order",
+        "tag": "N+1",
+        "body": "Now the service joins in code. It loads the orders, then fetches the suppliers **for each order**, one call at a time.\n\nThree orders cost 1 + 3 round trips, and the count grows with every order. EF Core's documentation calls this the N+1 problem and warns that it can cause very significant performance issues.",
+        "focus": ["app", "db"],
+        "status": { "app": "warn" },
+        "packets": [
+          { "from": "app", "to": "db", "kind": "read", "label": "load orders" },
+          { "from": "db", "to": "app", "kind": "result", "label": "3 orders" },
+          { "from": "app", "to": "db", "kind": "repeat", "label": "S7 for 1001" },
+          { "from": "db", "to": "app", "kind": "result", "label": "Acme" },
+          { "from": "app", "to": "db", "kind": "repeat", "label": "S7 for 1002" },
+          { "from": "db", "to": "app", "kind": "result", "label": "Acme" },
+          { "from": "app", "to": "db", "kind": "repeat", "label": "S7, S9 for 1003" },
+          { "from": "db", "to": "app", "kind": "result", "label": "Acme, Bolt" }
+        ],
+        "labels": [
+          { "at": "app", "text": "Acme fetched 3x", "tone": "warn", "icon": "retry" }
+        ],
+        "metrics": { "trips": "1 + 3 = 4" },
+        "changed": ["One extra trip per order"]
+      },
+      {
+        "title": "Batch the ids into one call",
+        "short": "Batch the ids",
+        "tag": "Batch",
+        "body": "Better: collect the distinct supplier ids from all orders, `S7` and `S9`, and fetch them in **one call**. In MongoDB that is one query with `$in`.\n\nThe service then attaches each supplier to its lines from a lookup table in memory. It makes two round trips, however many orders it loads.",
+        "focus": ["app", "db"],
+        "status": { "app": "ok" },
+        "packets": [
+          { "from": "app", "to": "db", "kind": "read", "label": "load orders" },
+          { "from": "db", "to": "app", "kind": "result", "label": "3 orders" },
+          { "from": "app", "to": "db", "kind": "read", "label": "suppliers S7, S9", "info": "{ _id: { $in: ['S7', 'S9'] } }" },
+          { "from": "db", "to": "app", "kind": "result", "label": "2 suppliers" }
+        ],
+        "labels": [
+          { "at": "app", "text": "join in memory", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "trips": "2" },
+        "changed": ["Distinct ids, one call", "Attach from a map"]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a change to a shared supplier cost more when every order holds a copy?",
+      "a": "The service must find and rewrite every order that holds the copy, not one record.",
+      "points": [
+        "The service must find every order that holds a copy",
+        "It rewrites each of them, not one record"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What goes wrong if the service crashes halfway through rewriting the copies of a supplier's phone?",
+      "a": "Without a transaction around all the rewrites, the copies disagree: some orders show the new number and some the old. Nothing in the data says which copy is right.",
+      "points": [
+        "Without a transaction, some orders show the new number and some the old",
+        "Nothing in the data says which copy is right"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What changes when the supplier is stored once and order lines hold only supplier_id?",
+      "a": "A phone change is one UPDATE of one row. A foreign key makes the database check that every supplier_id matches a supplier row.",
+      "points": [
+        "A phone change is one UPDATE of one suppliers row",
+        "A foreign key checks that every supplier_id matches a supplier row"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What does the service gain when the database performs the join?",
+      "a": "The database pairs order lines with suppliers itself and returns the result in one round trip.",
+      "points": [
+        "The database pairs order lines with their suppliers itself",
+        "The result comes back in one round trip"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What breaks when the application fetches the suppliers once per order?",
+      "a": "Each fetch is its own round trip, so N orders cost 1 + N round trips. EF Core's documentation calls this the N+1 problem.",
+      "points": [
+        "Each fetch is its own round trip",
+        "N orders cost 1 + N round trips, the N+1 problem"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "How does an application-side join avoid one call per order?",
+      "a": "It collects the distinct supplier ids, fetches them in one call, and attaches each supplier from a lookup table in memory.",
+      "points": [
+        "Collect the distinct supplier ids from all orders",
+        "Fetch them in one call",
+        "Attach each supplier from a lookup table in memory"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Copy a shared entity and every change must reach every copy. Reference it by id, then join in the database or in one batched call.",
+    "points": [
+      "In a many-to-many relationship, copying the shared entity into each record adds a copy per record.",
+      "A change must reach **every copy**. Without a transaction around the rewrites, a crash halfway leaves copies that disagree.",
+      "The normalised form stores the entity once. Records hold its id, and a foreign key checks that the id exists.",
+      "The database can join in **one round trip**: a SQL `JOIN`, or `$lookup` in MongoDB.",
+      "An application join that fetches per record costs 1 + N round trips: the **N+1** problem.",
+      "Batch instead: collect distinct ids, fetch them in one call (MongoDB `$in`), attach from a map."
+    ],
+    "pitfalls": [
+      "EF Core lazy loading makes the N+1 problem easy to trigger, and its documentation recommends avoiding it.",
+      "Embed shared data only when it rarely changes. MongoDB's guide prefers references when embedded data changes often."
+    ]
+  },
+  "lab": {
+    "title": "Join suppliers in one batched call",
+    "prompt": "Write `attachSuppliers(orders, fetchSuppliersByIds)`: the application-side join from the lesson, with one call for all suppliers instead of one call per order.\n\n**Contract.** `orders` is an array of `{ id, lines }`, and each line is `{ sku, supplierId }`. `await fetchSuppliersByIds(ids)` resolves to an array of suppliers `{ id, name, phone }` in any order. An id with no supplier is simply missing from the result.\n\nCollect the distinct `supplierId` values in the order they first appear, orders first, then lines. Call `fetchSuppliersByIds` **once** with that array. If there are no ids, do not call it. Resolve to a new array of orders with the same fields, where each line becomes `{ ...line, supplier }`. `supplier` is the matching supplier object, or `null` if none came back. Do not change the input. If the fetch throws, let the error propagate.\n\n**Example.** Orders `1001` (line from `S7`) and `1003` (lines from `S7` and `S9`). The function calls `fetchSuppliersByIds(['S7', 'S9'])` once. Both `S7` lines get the Acme object, and the `S9` line gets the Bolt object.\n\n**Simplification.** A real batch may need splitting when the id list is very long. Here one call takes any number of ids.",
+    "hints": [
+      "Do the work in three passes: collect ids, make one call, then build the result.",
+      "A `Set` keeps insertion order and drops repeats. A `Map` from supplier id to supplier gives a direct lookup per line.",
+      "`const byId = new Map(suppliers.map((s) => [s.id, s]))`, then for each line `{ ...line, supplier: byId.get(line.supplierId) ?? null }`."
+    ]
+  }
+}

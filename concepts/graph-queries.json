@@ -1,0 +1,268 @@
+{
+  "id": "graph-queries",
+  "track": "data",
+  "title": "Graph queries",
+  "why": "When a question follows links of unknown depth, such as whether a user can read a resource through nested groups.",
+  "sources": [
+    "https://neo4j.com/docs/getting-started/graph-database/",
+    "https://neo4j.com/docs/cypher-manual/current/patterns/variable-length-paths/",
+    "https://neo4j.com/docs/cypher-manual/current/patterns/match-modes/",
+    "https://www.postgresql.org/docs/current/queries-with.html"
+  ],
+  "lesson": {
+    "title": "Graph queries",
+    "subtitle": "Follow group membership to any depth",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": ["7 min", "Intermediate"],
+    "outcomes": [
+      "Why edges are rows of data",
+      "Why fixed joins miss deep paths",
+      "How a traversal follows any depth",
+      "Why a cycle needs a visited set",
+      "How SQL and Cypher express it"
+    ],
+    "kinds": {
+      "member": { "label": "MEMBER_OF", "color": "blue" },
+      "grant": { "label": "CAN_READ", "color": "green" },
+      "loop": { "label": "loop", "color": "orange" },
+      "fail": { "label": "stopped", "color": "rose" }
+    },
+    "metrics": [
+      { "id": "hops", "label": "Hops followed", "icon": "arrow" },
+      { "id": "found", "label": "Groups found", "icon": "layers" },
+      { "id": "answer", "label": "Can Alice read?", "icon": "lock" }
+    ],
+    "nodes": [
+      { "id": "alice", "label": "Alice", "icon": "user", "col": 0, "row": 0 },
+      { "id": "team", "label": "Team Blue", "icon": "generic-box", "col": 2, "row": 0, "tone": "blue" },
+      { "id": "eng", "label": "Engineering", "icon": "generic-box", "col": 4, "row": 0, "tone": "purple" },
+      { "id": "payroll", "label": "Payroll share", "icon": "storage", "col": 4, "row": 3, "tone": "green" },
+      { "id": "staff", "label": "All staff", "icon": "generic-box", "col": 2, "row": 3, "tone": "amber" }
+    ],
+    "links": [
+      { "from": "alice", "to": "team" },
+      { "from": "team", "to": "eng" },
+      { "from": "eng", "to": "payroll" },
+      { "from": "eng", "to": "staff" },
+      { "from": "staff", "to": "team" }
+    ],
+    "steps": [
+      {
+        "title": "Vertices and edges are data",
+        "short": "Edges are data",
+        "tag": "Model",
+        "body": "Alice, two groups and the payroll share are **vertices**. Each fact between them is an **edge** with a type and a direction: Alice `MEMBER_OF` Team Blue, Team Blue `MEMBER_OF` Engineering, Engineering `CAN_READ` Payroll.\n\nIn a relational database the edges can be rows of one table, `edges(src, dst, label)`. In Neo4j a relationship has a start node, an end node and exactly one type.",
+        "show": ["alice", "team", "eng", "payroll"],
+        "focus": "all",
+        "packets": [
+          { "from": "alice", "to": "team", "kind": "member", "label": "MEMBER_OF" },
+          { "from": "team", "to": "eng", "kind": "member", "label": "MEMBER_OF" },
+          { "from": "eng", "to": "payroll", "kind": "grant", "label": "CAN_READ" }
+        ],
+        "metrics": { "hops": "0", "found": "0", "answer": "?" },
+        "changed": ["3 edges, each a row", "Types: MEMBER_OF, CAN_READ"]
+      },
+      {
+        "title": "A fixed number of joins misses deeper paths",
+        "short": "Fixed joins fall short",
+        "tag": "Fixed joins",
+        "body": "A query that joins two copies of `edges`, on `e1.dst = e2.src`, follows exactly two hops: Alice to her group, then that group to a share. Team Blue has no grant, so the answer is **no**.\n\nThat answer is wrong. Engineering grants access, one hop deeper. Each extra level of nesting needs one more copy and join, and the query cannot know the depth in advance.",
+        "focus": "all",
+        "status": { "payroll": "error" },
+        "packets": [
+          { "from": "alice", "to": "team", "kind": "member", "label": "e1: hop 1" },
+          { "from": "team", "to": "eng", "kind": "fail", "label": "e2: no grant", "info": "Team Blue has no CAN_READ edge, and the query has no third join", "drop": true }
+        ],
+        "labels": [
+          { "at": "team", "text": "no CAN_READ here", "tone": "warn", "icon": "alert" },
+          { "at": "payroll", "text": "never reached", "tone": "error", "icon": "x" }
+        ],
+        "metrics": { "hops": "2, fixed", "found": "1", "answer": "no (wrong)" },
+        "changed": ["Two copies, two hops", "Wrong answer: no"]
+      },
+      {
+        "title": "Follow edges until nothing is new",
+        "short": "Traverse to any depth",
+        "tag": "Traverse",
+        "body": "A traversal does not fix the depth. It keeps a **frontier**, the vertices reached in the last hop, and follows their `MEMBER_OF` edges to build the next one. It stops when a hop adds nothing.\n\nHop 1 reaches Team Blue and hop 2 reaches Engineering. Engineering has a `CAN_READ` edge to Payroll, so Alice can read it.",
+        "focus": "all",
+        "status": { "payroll": "ok" },
+        "packets": [
+          { "from": "alice", "to": "team", "kind": "member", "label": "hop 1" },
+          { "from": "team", "to": "eng", "kind": "member", "label": "hop 2" },
+          { "from": "eng", "to": "payroll", "kind": "grant", "label": "CAN_READ" }
+        ],
+        "labels": [
+          { "at": "eng", "text": "grants read", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "hops": "2", "found": "2", "answer": "yes" },
+        "changed": ["Frontier, hop by hop", "Right answer: yes"]
+      },
+      {
+        "title": "A membership cycle",
+        "short": "A cycle appears",
+        "tag": "Cycle",
+        "body": "Engineering is a member of All staff. An admin then makes All staff a member of Team Blue by mistake, and the edges form a **loop**.\n\nA traversal that follows every edge with no memory goes Team Blue, Engineering, All staff, Team Blue, and never stops. PostgreSQL's documentation warns that a recursive graph query loops when the links contain cycles.",
+        "show": ["staff"],
+        "focus": ["team", "eng", "staff"],
+        "status": { "staff": "error" },
+        "packets": [
+          { "path": ["team", "eng", "staff", "team"], "kind": "loop", "label": "round 1" },
+          { "path": ["team", "eng", "staff", "team"], "kind": "loop", "label": "round 2" }
+        ],
+        "labels": [
+          { "at": "staff", "text": "loops forever", "tone": "error", "icon": "retry" }
+        ],
+        "metrics": { "hops": "no end", "found": "repeats", "answer": "never" },
+        "changed": ["All staff MEMBER_OF Team Blue", "Loop with no exit"]
+      },
+      {
+        "title": "A visited set stops the loop",
+        "short": "Remember visited",
+        "tag": "Visited set",
+        "body": "Keep a **visited** set. Before a vertex joins the next frontier, skip it if it is already visited.\n\nFrom All staff the edge leads back to Team Blue, which is visited, so nothing new is added. The frontier is empty and the traversal ends. Each vertex enters the frontier at most once.",
+        "focus": "all",
+        "status": { "team": "ok" },
+        "packets": [
+          { "from": "alice", "to": "team", "kind": "member", "label": "hop 1" },
+          { "from": "team", "to": "eng", "kind": "member", "label": "hop 2" },
+          { "from": "eng", "to": "staff", "kind": "member", "label": "hop 3" },
+          { "from": "staff", "to": "team", "kind": "fail", "label": "visited: skip", "info": "Team Blue is already visited, so it is not added again", "drop": true }
+        ],
+        "labels": [
+          { "at": "team", "text": "already visited", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "hops": "3", "found": "3", "answer": "yes" },
+        "changed": ["Visited set", "Traversal ends"]
+      },
+      {
+        "title": "In SQL: WITH RECURSIVE",
+        "short": "SQL: WITH RECURSIVE",
+        "tag": "SQL",
+        "body": "In PostgreSQL, `WITH RECURSIVE` joins `edges` to the rows found in the last round.\n\nWith `UNION`, rows that repeat an earlier result are discarded, which acts as the visited set. The query stops when a round adds no rows.",
+        "callout": {
+          "kind": "note",
+          "title": "The query",
+          "text": "WITH RECURSIVE g(id) AS (SELECT dst FROM edges WHERE src = 'alice' AND label = 'MEMBER_OF' UNION SELECT e.dst FROM edges e JOIN g ON e.src = g.id WHERE e.label = 'MEMBER_OF') SELECT id FROM g"
+        },
+        "focus": "all",
+        "packets": [
+          { "from": "alice", "to": "team", "kind": "member", "label": "first term" },
+          { "from": "team", "to": "eng", "kind": "member", "label": "round 1" },
+          { "from": "eng", "to": "staff", "kind": "member", "label": "round 2" },
+          { "from": "staff", "to": "team", "kind": "fail", "label": "UNION drops it", "info": "Team Blue duplicates an earlier result row, so round 3 adds no rows", "drop": true }
+        ],
+        "labels": [
+          { "at": "staff", "text": "no new rows: stop", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "hops": "3 rounds", "found": "3", "answer": "yes" }      },
+      {
+        "title": "In Cypher: a quantified relationship",
+        "short": "Cypher: any depth",
+        "tag": "Cypher",
+        "body": "Neo4j's Cypher puts the depth in a quantifier after the relationship. `(u:User)-[:MEMBER_OF]->{1,10}(g:Group)-[:CAN_READ]->(s:Share)` matches one to ten `MEMBER_OF` hops, then a grant.\n\nBy default Cypher does not traverse the same relationship twice in one match. The manual still advises a finite upper bound, because an unbounded pattern can match a very large number of paths.",
+        "focus": "all",
+        "status": { "payroll": "ok" },
+        "packets": [
+          { "path": ["alice", "team", "eng"], "kind": "member", "label": "{1,10} hops" },
+          { "from": "eng", "to": "payroll", "kind": "grant", "label": "CAN_READ" }
+        ],
+        "labels": [
+          { "at": "payroll", "text": "match found", "tone": "ok", "icon": "check" }
+        ],
+        "metrics": { "hops": "1 to 10", "answer": "yes" },
+        "changed": ["Quantifier {1,10}", "Bounded depth"]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a query that joins two copies of the edges table wrongly deny Alice?",
+      "a": "Two copies of edges follow exactly two hops. The grant sits on Engineering, one hop deeper, so the query never reaches it.",
+      "points": [
+        "Two copies of edges follow exactly two hops",
+        "The grant sits on Engineering, one hop deeper, so the query never reaches it"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "How does a traversal find the grant without knowing the depth in advance?",
+      "a": "It follows the MEMBER_OF edges of the last frontier to build the next one, and stops when a hop adds nothing. Then it checks the groups for a CAN_READ edge.",
+      "points": [
+        "It follows the MEMBER_OF edges of the last frontier to build the next one",
+        "It stops when a hop adds nothing new",
+        "It checks the groups it reached for a CAN_READ edge"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What happens to a traversal with no memory when group memberships form a loop?",
+      "a": "It walks round the loop, Team Blue, Engineering, All staff, Team Blue, and never stops.",
+      "points": [
+        "It walks round the loop, back to Team Blue",
+        "It never stops"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "How does a visited set make the traversal end on a cycle?",
+      "a": "A vertex already visited is skipped, so it never rejoins the frontier. The frontier empties and the traversal ends.",
+      "points": [
+        "A vertex already visited is skipped, so it never rejoins the frontier",
+        "The frontier empties and the traversal ends"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "In a recursive SQL query, what does UNION do that UNION ALL does not?",
+      "a": "UNION discards rows that duplicate an earlier result, so a vertex is not expanded again. The query stops when a round adds no rows.",
+      "points": [
+        "UNION discards rows that duplicate an earlier result",
+        "So a vertex is not expanded again",
+        "The query stops when a round adds no rows"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "How does Cypher express one to ten levels of nested groups, and why keep the upper bound?",
+      "a": "With a quantified relationship such as `-[:MEMBER_OF]->{1,10}`. An unbounded pattern can match a very large number of paths.",
+      "points": [
+        "A quantified relationship such as -[:MEMBER_OF]->{1,10}",
+        "An unbounded pattern can match a very large number of paths"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Store edges as data and follow them hop by hop with a visited set. A fixed number of joins only reaches a fixed depth.",
+    "points": [
+      "A graph is **vertices** plus **edges**, each edge with a type and a direction. In SQL: `edges(src, dst, label)`.",
+      "A join over N copies of `edges` follows exactly N hops. Nesting deeper than that is missed.",
+      "A traversal expands a frontier hop by hop and stops when a hop adds nothing new.",
+      "A **visited set** skips vertices already seen, so a cycle ends the walk instead of looping.",
+      "PostgreSQL: `WITH RECURSIVE` with `UNION` discards repeated rows and stops when a round adds none.",
+      "Cypher: `-[:MEMBER_OF]->{1,10}` is a quantified relationship, one to ten hops."
+    ],
+    "pitfalls": [
+      "`UNION ALL` keeps repeats, so a recursive query over a cycle loops.",
+      "Adding a depth column defeats `UNION` deduplication. Use the `CYCLE` clause or a path column.",
+      "An unbounded Cypher quantifier can match very many paths. Give it a finite upper bound."
+    ]
+  },
+  "lab": {
+    "title": "Traverse a graph with a visited set",
+    "prompt": "Write `reachable(start, edges, label)`: the traversal from the lesson. It returns every vertex that `start` can reach by following one or more edges of type `label`, in the direction they point.\n\n**Contract.** `edges` is an array of `{ from, to, label }`. Return an array of vertex ids in breadth-first order: every vertex one hop away, then two hops, and so on. Within a hop, take the frontier in order, and for each vertex its matching edges in array order. Each id appears once. Do not include `start`, even when a cycle leads back to it. The function must end on graphs with cycles.\n\n**Example.** With the edges `alice > team`, `team > eng`, `eng > staff` and `staff > team`, all `MEMBER_OF`, and `eng > payroll` as `CAN_READ`, `reachable('alice', edges, 'MEMBER_OF')` returns `['team', 'eng', 'staff']`.\n\n**Simplification.** A graph database finds a vertex's edges through an index. Here you may scan the whole `edges` array on every hop.",
+    "hints": [
+      "Keep two things: a queue of vertices to expand, and a set of vertices already seen. Put `start` in both at the beginning.",
+      "Take vertices from the front of the queue, not the back, or the order becomes depth-first.",
+      "For each vertex taken, loop over `edges`. When `e.from === v && e.label === label && !seen.has(e.to)`, add `e.to` to `seen`, to the queue and to the result."
+    ]
+  }
+}

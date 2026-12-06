@@ -33,7 +33,7 @@ npm run build          # type-check and build the site into dist/
 npm run dev            # local dev server
 ```
 
-CI runs `npm ci`, `npm test` and `npm run build`. It never builds lessons. Run `npm run build:content` locally and commit its output with the sources. `npm test` fails when `src/generated/content.json` is older than `concepts/`, `labs/` or `course.json`.
+CI runs `npm ci`, `npm test` and `npm run build`. It never builds lessons. Run `npm run build:content` locally and commit its output with the sources. `npm test` fails when a generated file is older than `concepts/`, `labs/` or `course.json`, or was edited by hand. See Generated files.
 
 ## Content
 
@@ -67,7 +67,21 @@ Lesson pages are prebuilt by the [animated-diagram](https://github.com/victorcom
 
 ## Generated files
 
-Do not edit these by hand. `npm run build:content` rewrites them, and both are committed.
+Do not edit these by hand. `npm run build:content` rewrites them, and all are committed.
 
 - `public/lessons/<id>.html`: the prebuilt lesson pages.
-- `src/generated/content.json`: the validated content (`sourceHash`, `courses`, `concepts`), with a hash of its sources.
+- `src/generated/content.json`: the index (`sourceHash`, `generatedHash`, `courses`, `concepts`). It stays in the main bundle.
+- `src/generated/concepts/<id>.json`: the cards, cheatsheet and lab of one lesson. Each file is its own chunk, loaded on demand.
+- `src/generated/search.json`: the search index, loaded when search first opens.
+
+`npm test` fails when a generated file is stale or was edited by hand:
+
+- `sourceHash` must equal the hash of `concepts/`, `labs/` and `course.json`.
+- `generatedHash` must equal the hash of every `src/generated/concepts/<id>.json` and of `src/generated/search.json`.
+- Each concept in the index has exactly one chunk, and no other chunk exists.
+- Each chunk agrees with the index: the same card ids, and a cheatsheet or lab exactly when the index says so.
+- `src/generated/search.json` equals what the search index builder returns for the generated data.
+
+A lesson has at most 30 steps, and the concept id `module` is reserved, because `#/learn/module/<id>` opens the tree at a module.
+
+Progress is saved as version 1 of the document, with an optional `seen` field per lesson. Older code in an open tab must still read it, so the version stays 1.

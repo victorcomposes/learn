@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
-import { conceptById, orderedConcepts } from '../content/content.ts';
-import type { Concept } from '../content/types.ts';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { content, conceptById, nextConcept, orderedConcepts, useConcepts } from '../content/content.ts';
+import type { Concept, ConceptMeta } from '../content/types.ts';
 import type { AppState } from '../state/model.ts';
-import { cardKey, dueCards, dueLabs, gradeCard, lessonStatus, relearnPending, suggestGrade } from '../state/rules.ts';
+import { cardKey, continueLesson, dueCards, dueLabs, gradeCard, lessonStatus, relearnPending, suggestGrade } from '../state/rules.ts';
 import { afterGrade, itemLabel, newSession, sessionSummary, type Session } from '../state/session.ts';
 import { GRADE_NAMES, intervalLabel, type Grade } from '../state/sm2.ts';
 import { store } from '../state/store.ts';
 import type { Theme } from '../theme.ts';
-import { Icon, Inline, dateLabel, plural } from '../components/bits.tsx';
+import { Icon, Inline, LoadState, dateLabel, plural } from '../components/bits.tsx';
 import { LessonFrame } from '../components/LessonFrame.tsx';
 import { useDialog } from '../components/useDialog.ts';
 
 /** A concept quiz holds all its cards; a review holds the due cards, then the due labs. */
-function startSession(conceptId: string | null, cardId: string | null, state: AppState): { session: Session; labs: Concept[] } {
+function startSession(conceptId: string | null, cardId: string | null, state: AppState): { session: Session; labs: ConceptMeta[] } {
   const now = Date.now();
   const c = conceptId ? conceptById.get(conceptId) : undefined;
-  const cards = c ? c.cards.map((card) => ({ conceptId: c.id, cardId: card.id })) : dueCards(orderedConcepts, state, now).map((d) => ({ conceptId: d.concept.id, cardId: d.cardId }));
+  const cards = c ? c.cardIds.map((id) => ({ conceptId: c.id, cardId: id })) : dueCards(orderedConcepts, state, now).map((d) => ({ conceptId: d.concept.id, cardId: d.cardId }));
   return { session: newSession(cards, c && cardId ? `${c.id}/${cardId}` : undefined), labs: c ? [] : dueLabs(orderedConcepts, state, now) };
 }
 
@@ -34,7 +34,8 @@ function ReplayDialog({ open, onClose, opener, concept, step, cardId, theme }: R
   return (
     <dialog ref={ref} className="replay-dialog" aria-labelledby="replay-h" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <div className="rd-head">
-        <h2 id="replay-h"><span className="eyebrow">Replay · step {step} of {concept.steps}</span>{concept.stepTitles[step - 1] ?? concept.title}</h2>
+        {/* the lesson inside names itself and the step, so the heading only says where the learner is */}
+        <h2 id="replay-h" className="eyebrow">Replay · step {step} of {concept.steps}<span className="sr-only">: {concept.stepTitles[step - 1] ?? concept.title}</span></h2>
         <button type="button" className="btn small" onClick={onClose}><Icon name="x" size={16} /> Close <kbd>Esc</kbd></button>
       </div>
       {open ? (
@@ -45,18 +46,46 @@ function ReplayDialog({ open, onClose, opener, concept, step, cardId, theme }: R
   );
 }
 
-function LabLinks({ labs }: { labs: Concept[] }) {
+function LabLinks({ labs }: { labs: ConceptMeta[] }) {
   return (
     <ul className="link-list">
       {labs.map((c) => (
-        <li key={c.id}><a href={`#/labs/${c.id}`}><span><b>{c.lab?.title}</b><small>{c.title}</small></span><Icon name="arrow" size={16} /></a></li>
+        <li key={c.id}><a href={`#/labs/${c.id}`}><span><b>{c.labTitle}</b><small>{c.title}</small></span><Icon name="arrow" size={16} /></a></li>
       ))}
     </ul>
   );
 }
 
+/** The next sensible steps after a quiz: its lab, the next lesson, and the reviews that are due. */
+function NextActions({ conceptId, state }: { conceptId: string | null; state: AppState }) {
+  const now = Date.now();
+  const meta = conceptId ? conceptById.get(conceptId) : undefined;
+  const due = dueCards(orderedConcepts, state, now).length + dueLabs(orderedConcepts, state, now).length;
+  const next = meta ? nextConcept(meta.id) : continueLesson(content, state);
+  const labOpen = meta?.labTitle !== undefined && !state.labs[meta.id]?.passed;
+  return (
+    <div className="row-actions end-actions">
+      {meta && labOpen ? <a className="btn primary" href={`#/labs/${meta.id}`}>Open the lab</a> : null}
+      {next ? <a className={`btn${meta && labOpen ? '' : ' primary'}`} href={`#/learn/${next.id}`}>{meta ? 'Next lesson' : 'Continue'}: {next.title} <Icon name="arrow" size={16} /></a> : null}
+      {meta && due ? <a className="btn" href="#/review">Review {due} due</a> : null}
+      <a className="btn" href="#/">Back to Today</a>
+    </div>
+  );
+}
+
 export function Review({ conceptId, cardId, state, theme }: { conceptId: string | null; cardId: string | null; state: AppState; theme: Theme }) {
   const [start] = useState(() => startSession(conceptId, cardId, state));
+  // the session is planned from the index; the card text loads for the lessons it holds
+  const ids = useMemo(() => [...new Set(start.session.queue.map((i) => i.conceptId))], [start]);
+  const loaded = useConcepts(ids);
+  if (conceptId && !conceptById.get(conceptId)) {
+    return <div className="page narrow"><h1 tabIndex={-1} className="page-title">Not found</h1><p>This lesson does not exist. <a href="#/learn">See all lessons</a>.</p></div>;
+  }
+  if (loaded.status !== 'ready') return <LoadState load={loaded} what="the cards" title="Review" />;
+  return <ReviewSession start={start} concepts={loaded.value} conceptId={conceptId} state={state} theme={theme} />;
+}
+
+function ReviewSession({ start, concepts, conceptId, state, theme }: { start: { session: Session; labs: ConceptMeta[] }; concepts: Map<string, Concept>; conceptId: string | null; state: AppState; theme: Theme }) {
   const labs = start.labs;
   const [session, setSession] = useState(start.session);
   const [touched, setTouched] = useState(false);
@@ -69,7 +98,7 @@ export function Review({ conceptId, cardId, state, theme }: { conceptId: string 
   const answerRef = useRef<HTMLDivElement>(null);
   const replayBtn = useRef<HTMLButtonElement>(null);
   const item = session.queue[0];
-  const concept = item ? conceptById.get(item.conceptId) : undefined;
+  const concept = item ? concepts.get(item.conceptId) : undefined;
   const card = concept?.cards.find((c) => c.id === item?.cardId);
   const points = card?.points ?? [];
   const suggested = suggestGrade(ticks.size, points.length, touched);
@@ -108,13 +137,9 @@ export function Review({ conceptId, cardId, state, theme }: { conceptId: string 
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  if (conceptId && !conceptById.get(conceptId)) {
-    return <div className="page narrow"><h1 tabIndex={-1} className="page-title">Not found</h1><p>This lesson does not exist. <a href="#/learn">See all lessons</a>.</p></div>;
-  }
-
   if (!item || !concept || !card) {
     const sum = sessionSummary(session);
-    const relearn = session.again.map((id) => conceptById.get(id)).filter((c): c is Concept => !!c && lessonStatus(c, state) === 'relearn');
+    const relearn = session.again.map((id) => conceptById.get(id)).filter((c): c is ConceptMeta => !!c && lessonStatus(c, state) === 'relearn');
     const nd = nextDue(state);
     if (session.total === 0 && labs.length === 0) {
       return (
@@ -153,7 +178,7 @@ export function Review({ conceptId, cardId, state, theme }: { conceptId: string 
             <LabLinks labs={labs} />
           </section>
         ) : labs.length ? <LabLinks labs={labs} /> : null}
-        <div className="row-actions"><a className="btn" href="#/">Back to Today</a></div>
+        {session.total ? <NextActions conceptId={conceptId} state={state} /> : <div className="row-actions"><a className="btn" href="#/">Back to Today</a></div>}
       </div>
     );
   }

@@ -1,0 +1,567 @@
+{
+  "id": "tail-latency-percentiles",
+  "track": "data",
+  "title": "Percentiles and tail latency",
+  "why": "When you set a latency target or alert, or when one request calls many backends in parallel.",
+  "sources": [
+    "https://www.barroso.org/publications/TheTailAtScale.pdf",
+    "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "https://sre.google/sre-book/service-level-objectives/",
+    "https://www.rfc-editor.org/rfc/rfc2330.html"
+  ],
+  "lesson": {
+    "title": "Percentiles and tail latency",
+    "subtitle": "The mean hides the slow requests, and fan-out finds them",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Intermediate"
+    ],
+    "outcomes": [
+      "Why the mean hides slow requests",
+      "How to read p50, p95 and p99",
+      "Why fan-out makes the tail common",
+      "How a hedged request trims the tail"
+    ],
+    "kinds": {
+      "req": {
+        "label": "request",
+        "color": "amber"
+      },
+      "fast": {
+        "label": "fast reply",
+        "color": "green"
+      },
+      "slow": {
+        "label": "slow reply",
+        "color": "rose"
+      },
+      "hedge": {
+        "label": "hedged request",
+        "color": "purple"
+      }
+    },
+    "metrics": [
+      {
+        "id": "mean",
+        "label": "Mean",
+        "icon": "gauge"
+      },
+      {
+        "id": "p50",
+        "label": "p50",
+        "icon": "clock"
+      },
+      {
+        "id": "p95",
+        "label": "p95",
+        "icon": "clock"
+      },
+      {
+        "id": "p99",
+        "label": "p99",
+        "icon": "alert"
+      },
+      {
+        "id": "leaves",
+        "label": "Leaves called",
+        "icon": "layers"
+      },
+      {
+        "id": "pslow",
+        "label": "Slow user requests",
+        "icon": "hourglass"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "user",
+        "label": "Users",
+        "icon": "user",
+        "col": 0,
+        "row": 4
+      },
+      {
+        "id": "root",
+        "label": "Front end",
+        "icon": "server",
+        "col": 2,
+        "row": 4
+      },
+      {
+        "id": "leaf1",
+        "label": "Leaf 1",
+        "icon": "server",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "leaf2",
+        "label": "Leaf 2",
+        "icon": "server",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "id": "leaf100",
+        "label": "Leaf 100",
+        "icon": "server",
+        "col": 4,
+        "row": 6
+      },
+      {
+        "id": "replica",
+        "label": "Leaf 100 replica",
+        "icon": "server",
+        "col": 4,
+        "row": 9
+      }
+    ],
+    "links": [
+      {
+        "from": "user",
+        "to": "root"
+      },
+      {
+        "from": "root",
+        "to": "leaf1"
+      },
+      {
+        "from": "root",
+        "to": "leaf2"
+      },
+      {
+        "from": "root",
+        "to": "leaf100"
+      },
+      {
+        "from": "root",
+        "to": "replica"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Twenty requests, one misleading mean",
+        "short": "A misleading mean",
+        "tag": "Mean",
+        "body": "A front end served 20 requests. 18 took between 8 and 16 ms. Two took 400 ms and 1,200 ms.\n\nThe mean is 1,810 ms / 20 = **90.5 ms**. No request took anything close to 90 ms. The mean blurs most fast requests and a few very slow ones into one number.",
+        "show": [
+          "user",
+          "root"
+        ],
+        "focus": [
+          "user",
+          "root"
+        ],
+        "packets": [
+          {
+            "from": "user",
+            "to": "root",
+            "kind": "req",
+            "label": "20 requests"
+          },
+          {
+            "from": "root",
+            "to": "user",
+            "kind": "fast",
+            "label": "18 fast"
+          },
+          {
+            "from": "root",
+            "to": "user",
+            "kind": "slow",
+            "label": "2 slow",
+            "together": true
+          }
+        ],
+        "metrics": {
+          "mean": "90.5 ms"
+        },
+        "changed": [
+          "Mean: 90.5 ms",
+          "18 fast, 2 slow"
+        ]
+      },
+      {
+        "title": "Sort the sample, then count to a rank",
+        "short": "Sort, then rank",
+        "tag": "p50",
+        "body": "Sort the 20 values from fastest to slowest. By the nearest-rank method, percentile p is the value at rank `ceil(p * n / 100)`, counting from 1. It is the smallest value with at least p% of the sample at or below it.\n\nFor p50: `ceil(50 * 20 / 100)` = 10. The 10th value is **12 ms**. Half the requests took 12 ms or less.",
+        "focus": [
+          "user",
+          "root"
+        ],
+        "labels": [
+          {
+            "at": "root",
+            "text": "20 values sorted",
+            "tone": "info",
+            "icon": "list"
+          }
+        ],
+        "metrics": {
+          "p50": "12 ms"
+        },
+        "changed": [
+          "Rank = ceil(p * n / 100)",
+          "p50: rank 10 = 12 ms"
+        ]
+      },
+      {
+        "title": "p95 and p99 land in the tail",
+        "short": "p95 and p99",
+        "tag": "Tail",
+        "body": "p95: rank `ceil(95 * 20 / 100)` = 19, so **400 ms**. p99: rank 20, so **1,200 ms**. p90 would be rank 18: only 16 ms.\n\nA high percentile shows a plausible worst case that the mean blurred. With only 20 samples, p99 is simply the slowest request.",
+        "focus": [
+          "user",
+          "root"
+        ],
+        "status": {
+          "root": "warn"
+        },
+        "labels": [
+          {
+            "at": "root",
+            "text": "p95 = 400 ms",
+            "tone": "warn",
+            "icon": "alert"
+          },
+          {
+            "at": "user",
+            "text": "p99 = 1,200 ms",
+            "tone": "error",
+            "icon": "clock"
+          }
+        ],
+        "metrics": {
+          "p95": "400 ms",
+          "p99": "1,200 ms"
+        },
+        "changed": [
+          "p95: rank 19 = 400 ms",
+          "p99: rank 20 = 1,200 ms"
+        ]
+      },
+      {
+        "title": "One leaf: one slow request in 100",
+        "short": "One leaf",
+        "tag": "1 leaf",
+        "body": "Now look behind the front end. Dean and Barroso picture a server that typically answers in 10 ms, but whose p99 is 1 second.\n\nIf each user request uses one such leaf, 1 request in 100 is slow.",
+        "show": [
+          "leaf1"
+        ],
+        "focus": [
+          "root",
+          "leaf1"
+        ],
+        "packets": [
+          {
+            "from": "root",
+            "to": "leaf1",
+            "kind": "req",
+            "label": "query"
+          },
+          {
+            "from": "leaf1",
+            "to": "root",
+            "kind": "fast",
+            "label": "10 ms"
+          }
+        ],
+        "metrics": {
+          "mean": "",
+          "p50": "",
+          "p95": "",
+          "p99": "1 s per leaf",
+          "leaves": "1",
+          "pslow": "1%"
+        },
+        "changed": [
+          "Leaf p99: 1 s",
+          "Slow requests: 1 in 100"
+        ]
+      },
+      {
+        "title": "Fan out to 100 leaves: 63% are slow",
+        "short": "Fan out to 100",
+        "tag": "Fan-out",
+        "body": "Now each user request goes to 100 leaves in parallel, and the front end must wait for all of them. One slow leaf makes the whole request slow.\n\nIf leaves are slow independently, all 100 are fast with chance 0.99^100, about 0.37. So about **63%** of user requests take more than a second.",
+        "callout": {
+          "kind": "warn",
+          "title": "Rarer outliers still hurt",
+          "text": "At 1 slow request in 10,000 per server, a request that fans out to 2,000 servers is still slow almost 1 time in 5."
+        },
+        "show": [
+          "leaf2",
+          "leaf100"
+        ],
+        "status": {
+          "leaf100": "warn"
+        },
+        "packets": [
+          {
+            "from": "root",
+            "to": "leaf1",
+            "kind": "req",
+            "label": "query"
+          },
+          {
+            "from": "root",
+            "to": "leaf2",
+            "kind": "req",
+            "label": "query",
+            "together": true
+          },
+          {
+            "from": "root",
+            "to": "leaf100",
+            "kind": "req",
+            "label": "query",
+            "together": true
+          },
+          {
+            "from": "leaf1",
+            "to": "root",
+            "kind": "fast",
+            "label": "10 ms"
+          },
+          {
+            "from": "leaf2",
+            "to": "root",
+            "kind": "fast",
+            "label": "10 ms",
+            "together": true
+          },
+          {
+            "from": "leaf100",
+            "to": "root",
+            "kind": "slow",
+            "label": "1 s"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leaf100",
+            "text": "one slow leaf",
+            "tone": "error",
+            "icon": "hourglass"
+          },
+          {
+            "at": "root",
+            "text": "waits for all 100",
+            "tone": "warn",
+            "icon": "clock"
+          }
+        ],
+        "metrics": {
+          "leaves": "100",
+          "pslow": "63%"
+        },
+        "changed": [
+          "100 leaves per request",
+          "Slow requests: 63%"
+        ]
+      },
+      {
+        "title": "Measured: the last leaves set the latency",
+        "short": "Measured at Google",
+        "tag": "Measured",
+        "body": "Dean and Barroso measured a real Google service at the root of its fan-out tree. At p99, one random leaf finished in 10 ms. 95% of the leaves finished in 70 ms. All leaves took 140 ms.\n\nWaiting for the slowest 5% of leaves cost half of the total p99.",
+        "focus": [
+          "root",
+          "leaf1",
+          "leaf2",
+          "leaf100"
+        ],
+        "packets": [
+          {
+            "from": "leaf1",
+            "to": "root",
+            "kind": "fast",
+            "label": "one leaf: 10 ms"
+          },
+          {
+            "from": "leaf100",
+            "to": "root",
+            "kind": "slow",
+            "label": "all leaves: 140 ms"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leaf100",
+            "text": "slowest 5%",
+            "tone": "warn",
+            "icon": "alert"
+          },
+          {
+            "at": "root",
+            "text": "p99 for all: 140 ms",
+            "tone": "error",
+            "icon": "clock"
+          }
+        ],
+        "metrics": {
+          "p99": "140 ms",
+          "pslow": ""
+        },
+        "changed": [
+          "One leaf p99: 10 ms",
+          "All leaves p99: 140 ms"
+        ]
+      },
+      {
+        "title": "Hedge: ask a replica when a call runs late",
+        "short": "Hedged request",
+        "tag": "Hedge",
+        "body": "A **hedged request** is one tail-tolerant fix. If a leaf has not answered by the 95th-percentile expected latency, send the same request to a replica. Use the first answer and cancel the other.\n\nDean and Barroso report that this limits the extra load to about 5% and shortens the tail a lot.",
+        "callout": {
+          "kind": "note",
+          "title": "A measured hedge",
+          "text": "Google benchmark, 1,000 keys on 100 BigTable servers: a hedge after 10 ms cut p99.9 from 1,800 ms to 74 ms, with 2% more requests."
+        },
+        "show": [
+          "replica"
+        ],
+        "focus": [
+          "root",
+          "leaf100",
+          "replica"
+        ],
+        "status": {
+          "leaf100": "warn",
+          "replica": "ok"
+        },
+        "packets": [
+          {
+            "from": "root",
+            "to": "leaf100",
+            "kind": "req",
+            "label": "query"
+          },
+          {
+            "from": "root",
+            "to": "replica",
+            "kind": "hedge",
+            "label": "same query"
+          },
+          {
+            "from": "replica",
+            "to": "root",
+            "kind": "fast",
+            "label": "first answer"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leaf100",
+            "text": "late: past p95",
+            "tone": "warn",
+            "icon": "hourglass"
+          },
+          {
+            "at": "replica",
+            "text": "first answer wins",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "leaves": "100 + hedges"
+        },
+        "changed": [
+          "Hedge after p95",
+          "Extra load: about 5%"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a mean latency of 90.5 ms mislead you about these 20 requests?",
+      "a": "No request took close to 90 ms. 18 were fast and 2 were very slow, and the mean blurs both into one number.",
+      "points": [
+        "No request took close to 90 ms",
+        "18 were fast and 2 were very slow, and the mean blurs both into one number"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "How do you read p50 from a sorted sample of 20 by the nearest-rank method?",
+      "a": "Take rank ceil(50 * 20 / 100) = 10, counting from 1. The 10th value, 12 ms, is the p50.",
+      "points": [
+        "Take rank ceil(50 * 20 / 100) = 10, counting from 1",
+        "The 10th value, 12 ms, is the p50"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "Why does p99 of a 20-request sample equal its slowest request?",
+      "a": "The rank is ceil(99 * 20 / 100) = 20, the last value. With so few samples, p99 is the maximum.",
+      "points": [
+        "The rank is ceil(99 * 20 / 100) = 20, the last value",
+        "With so few samples, p99 is the maximum"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "What happens when each request fans out to 100 leaves that are each slow 1% of the time?",
+      "a": "The request waits for all 100, so one slow leaf makes it slow. About 63% of user requests take more than a second.",
+      "points": [
+        "The request waits for all 100 leaves, so one slow leaf makes it slow",
+        "About 63% of user requests take more than a second"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why did the slowest 5% of leaves matter so much in the measured Google service?",
+      "a": "At p99, 95% of the leaves finished in 70 ms, but all leaves took 140 ms. Waiting for the last 5% cost half of the total.",
+      "points": [
+        "At p99, 95% of the leaves finished in 70 ms, but all leaves took 140 ms",
+        "Waiting for the last 5% cost half of the total p99"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Why does a hedged request add little extra load?",
+      "a": "The second copy goes out only when the first call passes the 95th-percentile expected latency. That limits the extra load to about 5%.",
+      "points": [
+        "The second copy goes out only after the 95th-percentile expected latency",
+        "That limits the extra load to about 5%"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "The mean hides slow requests. Read the tail with p95 and p99, and expect a fan-out request to inherit its slowest call.",
+    "points": [
+      "Nearest-rank percentile: sort, then take the value at rank `ceil(p * n / 100)`, counting from 1.",
+      "p50 shows the typical request. p99 and p99.9 show a plausible worst case.",
+      "Chance that a fan-out of N calls hits a slow one: `1 - (1 - q) ** N`, if calls are slow independently.",
+      "1% slow per leaf and 100 leaves per request: about **63%** of requests are slow.",
+      "Google measured p99 at the root: 10 ms for one random leaf, 140 ms for all leaves.",
+      "**Hedged request**: after the p95 expected latency, ask a replica too. About 5% extra load."
+    ],
+    "pitfalls": [
+      "Do not alert on mean latency alone: the tail can change a lot while the mean shows no change.",
+      "With few samples, a high percentile is just the maximum. p99 of 20 requests is the slowest one.",
+      "`p / 100 * n` can land just above an integer in floating point. Compute `p * n / 100`."
+    ]
+  },
+  "lab": {
+    "title": "Compute percentiles and fan-out risk",
+    "prompt": "Write two small functions: a percentile by the nearest-rank method, and the chance that a fan-out request meets at least one slow call.\n\n**Contracts.** `percentile(samples, p)`: `samples` is a non-empty array of numbers in any order, and `p` is a number with `0 < p <= 100`. Return the value at rank `ceil(p * n / 100)` of the sorted sample, where `n` is the sample size and ranks count from 1. Do not change the caller's array. Throw a `RangeError` for an empty sample or a `p` out of range.\n\n`fanOutSlowChance(q, n)`: each of `n` parallel calls is slow with probability `q`. Return the probability that at least one of them is slow.\n\n**Example.** For the sample `[30, 10, 20, 40]`, `percentile(sample, 50)` is `20` (rank 2) and `percentile(sample, 99)` is `40` (rank 4). `fanOutSlowChance(0.01, 100)` is about `0.634`.\n\n**Simplification.** `fanOutSlowChance` treats the calls as independent. A real cause of slowness can hit many servers at once.",
+    "hints": [
+      "At least one slow call is the opposite of all calls fast.",
+      "Sort a copy: `[...samples].sort((a, b) => a - b)`. Without a compare function, `sort` compares numbers as strings.",
+      "Ranks count from 1 and arrays from 0, so read index `rank - 1`. Compute `p * n / 100`, not `p / 100 * n`: the second can land just above an integer."
+    ]
+  }
+}

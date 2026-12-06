@@ -1,0 +1,458 @@
+{
+  "id": "field-tags-compatibility",
+  "track": "data",
+  "title": "Field tags and compatibility",
+  "why": "When you change a Protocol Buffers message that services or stored data already use, and old and new code must keep reading each other's bytes.",
+  "sources": [
+    "https://protobuf.dev/programming-guides/encoding/",
+    "https://protobuf.dev/programming-guides/proto3/",
+    "https://protobuf.dev/best-practices/dos-donts/",
+    "https://protobuf.dev/programming-guides/field_presence/"
+  ],
+  "lesson": {
+    "title": "Field tags and compatibility",
+    "subtitle": "Follow one Protocol Buffers message through three versions of a service",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Intermediate"
+    ],
+    "outcomes": [
+      "Read a tag as field number and wire type",
+      "Why the field name is not on the wire",
+      "How old code skips a new field",
+      "How new code reads data without a field",
+      "Why a field number is never reused"
+    ],
+    "kinds": {
+      "enc": {
+        "label": "Encoded record",
+        "color": "blue"
+      },
+      "unk": {
+        "label": "Unknown tag",
+        "color": "amber"
+      },
+      "def": {
+        "label": "Old data",
+        "color": "green"
+      },
+      "fail": {
+        "label": "Misread",
+        "color": "rose"
+      }
+    },
+    "metrics": [
+      {
+        "id": "size",
+        "label": "Message size",
+        "icon": "layers"
+      },
+      {
+        "id": "tags",
+        "label": "Field numbers",
+        "icon": "list"
+      },
+      {
+        "id": "skip",
+        "label": "Bytes skipped",
+        "icon": "minus"
+      },
+      {
+        "id": "cur",
+        "label": "Field 3 reads as",
+        "icon": "info"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "w2",
+        "label": "New code (v2)",
+        "sub": "the writer",
+        "icon": "server",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "id": "wire",
+        "label": "Message bytes",
+        "sub": "no field names",
+        "icon": "generic-box",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "r1",
+        "label": "Old code (v1)",
+        "sub": "knows fields 1 and 2",
+        "icon": "server",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "db",
+        "label": "Rows from v1",
+        "sub": "written before field 3",
+        "icon": "database",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "r3",
+        "label": "Newer code (v3)",
+        "sub": "reused number 3",
+        "icon": "server",
+        "col": 4,
+        "row": 3
+      }
+    ],
+    "links": [
+      {
+        "from": "w2",
+        "to": "wire"
+      },
+      {
+        "from": "wire",
+        "to": "r1"
+      },
+      {
+        "from": "db",
+        "to": "w2"
+      },
+      {
+        "from": "wire",
+        "to": "r3"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Each field is a tag, then a value",
+        "short": "Tag, then value",
+        "tag": "Wire format",
+        "body": "New code encodes an invoice with `id = 7` and `customer = \"acme\"`. Each field becomes one record: a tag, then a value.\n\nThe tag is `(field_number << 3) | wire_type`. `08` is field 1 with wire type 0 (VARINT), then the value `07`. `12` is field 2 with wire type 2 (LEN), then the length `04` and the 4 bytes of `acme`.",
+        "show": [
+          "w2",
+          "wire"
+        ],
+        "packets": [
+          {
+            "from": "w2",
+            "to": "wire",
+            "kind": "enc",
+            "label": "08 07 12 04 61 63 6d 65"
+          }
+        ],
+        "labels": [
+          {
+            "at": "wire",
+            "text": "2 records, 8 bytes",
+            "tone": "info",
+            "icon": "layers"
+          }
+        ],
+        "metrics": {
+          "size": "8 bytes",
+          "tags": "1, 2"
+        },
+        "changed": [
+          "Tag = number + wire type",
+          "Message: 8 bytes"
+        ]
+      },
+      {
+        "title": "The field name never travels",
+        "short": "No names on the wire",
+        "tag": "Names",
+        "body": "The bytes carry field numbers, not names. Old code has its own `.proto` file, which says field 1 is `id` and field 2 is `customer`.\n\nThe name and the declared type of a field exist only at the decoding end. The field number is what writer and reader must agree on.",
+        "show": [
+          "r1"
+        ],
+        "packets": [
+          {
+            "from": "wire",
+            "to": "r1",
+            "kind": "enc",
+            "label": "fields 1 and 2"
+          }
+        ],
+        "labels": [
+          {
+            "at": "r1",
+            "text": "1 is id, 2 is customer",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "r1": "ok"
+        },
+        "metrics": {
+          "tags": "1, 2"
+        },
+        "changed": [
+          "Old code (v1)",
+          "Schema maps number to name"
+        ]
+      },
+      {
+        "title": "New code adds field 3",
+        "short": "Add field 3",
+        "tag": "New field",
+        "body": "Version 2 adds `string currency = 3` and sets it to `EUR`. One more record goes into the message: `1a 03 45 55 52`.\n\n`1a` is 26, which is `(3 << 3) | 2`: field 3, wire type LEN, length 3. Old code v1 is still running and has never heard of field 3.",
+        "packets": [
+          {
+            "from": "w2",
+            "to": "wire",
+            "kind": "enc",
+            "label": "adds 1a 03 45 55 52"
+          }
+        ],
+        "labels": [
+          {
+            "at": "wire",
+            "text": "3 records, 13 bytes",
+            "tone": "info",
+            "icon": "layers"
+          }
+        ],
+        "metrics": {
+          "size": "13 bytes",
+          "tags": "1, 2, 3"
+        },
+        "changed": [
+          "Field 3: currency",
+          "Message: 13 bytes"
+        ]
+      },
+      {
+        "title": "Old code skips the unknown tag",
+        "short": "Old code skips it",
+        "tag": "Forward",
+        "body": "v1 reads fields 1 and 2 as before. At `1a` it finds field 3, which its schema lacks. The wire type LEN says a length follows, so v1 reads `03` and skips 3 bytes.\n\nThis is **forward compatibility**: old code reads data from new code. A proto3 parser keeps the skipped record as an unknown field and writes it out again when it serializes the message.",
+        "packets": [
+          {
+            "from": "wire",
+            "to": "r1",
+            "kind": "unk",
+            "label": "field 3: skip 3 bytes"
+          }
+        ],
+        "labels": [
+          {
+            "at": "r1",
+            "text": "id 7, customer acme",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "r1": "ok"
+        },
+        "metrics": {
+          "skip": "3 bytes",
+          "cur": "unknown to v1"
+        },
+        "changed": [
+          "Wire type gives the length",
+          "Unknown field kept"
+        ]
+      },
+      {
+        "title": "New code reads old data",
+        "short": "New code, old data",
+        "tag": "Backward",
+        "body": "v2 reads an invoice that v1 stored before field 3 existed. An absent field reads as its default, so v2 sees `currency = \"\"`. This is **backward compatibility**.\n\nDeclared as plain `string`, the field has implicit presence: v2 cannot tell never set from set to `\"\"`. Declared `optional string`, it gets a `has_currency` check.",
+        "show": [
+          "db"
+        ],
+        "packets": [
+          {
+            "from": "db",
+            "to": "w2",
+            "kind": "def",
+            "label": "08 07 12 04 61 63 6d 65"
+          }
+        ],
+        "labels": [
+          {
+            "at": "w2",
+            "text": "currency is \"\"",
+            "tone": "warn",
+            "icon": "info"
+          }
+        ],
+        "metrics": {
+          "size": "8 bytes",
+          "tags": "1, 2",
+          "skip": "",
+          "cur": "\"\" (default)"
+        },
+        "changed": [
+          "Rows from v1",
+          "optional adds has_currency"
+        ]
+      },
+      {
+        "title": "Reusing number 3 corrupts the data",
+        "short": "Reused number",
+        "tag": "Failure",
+        "body": "v3 deletes `currency`, then adds `string note = 3`. Old v2 messages still hold field 3 = `EUR`, so v3 reads `note = \"EUR\"`.\n\nIt parses as a valid string, so no error warns anyone. The docs warn of data corruption and leaked personal data.",
+        "callout": {
+          "kind": "warn",
+          "title": "Changing a type",
+          "text": "Most type changes break it too. A few are wire-compatible, such as int32 and int64, but an old reader truncates large values."
+        },
+        "show": [
+          "r3"
+        ],
+        "packets": [
+          {
+            "from": "wire",
+            "to": "r3",
+            "kind": "fail",
+            "label": "field 3 = EUR"
+          }
+        ],
+        "labels": [
+          {
+            "at": "r3",
+            "text": "note = EUR",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "status": {
+          "r3": "error"
+        },
+        "metrics": {
+          "size": "13 bytes",
+          "tags": "1, 2, 3",
+          "cur": "note = EUR"
+        },
+        "changed": [
+          "Newer code (v3)",
+          "Number 3 reused"
+        ]
+      },
+      {
+        "title": "Reserve every number you delete",
+        "short": "Reserve numbers",
+        "tag": "Rule",
+        "body": "When you delete a field, add its number to the reserved list, for example `reserved 3;`. The protoc compiler then rejects any new field that uses 3.\n\nRenumbering is no escape: changing a field number equals deleting the field and adding a new one. Adding and removing fields is safe, as long as no number is ever used again.",
+        "focus": "all",
+        "labels": [
+          {
+            "at": "r3",
+            "text": "reserved 3",
+            "tone": "ok",
+            "icon": "lock"
+          },
+          {
+            "at": "r1",
+            "text": "skips new fields",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "cur": "reserved"
+        },
+        "changed": [
+          "reserved 3;",
+          "Numbers are forever"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What does the byte `12` in front of a protobuf value tell the parser?",
+      "a": "It is the tag `(field_number << 3) | wire_type`: field 2 with wire type 2 (LEN). So a length follows, then that many bytes.",
+      "points": [
+        "A tag is (field_number << 3) | wire_type",
+        "0x12 is field 2 with wire type 2, LEN",
+        "So a length follows, then that many bytes"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "Why must writer and reader agree on field numbers but not on field names?",
+      "a": "The bytes carry only the field number. The name and declared type exist only in the reader's own .proto file.",
+      "points": [
+        "The bytes carry only the field number",
+        "The name and type exist only in the reader's .proto file"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "What happens when old code meets a tag for a field it does not know?",
+      "a": "The wire type tells it how long the value is, so it skips those bytes and reads on. A proto3 parser keeps them as an unknown field.",
+      "points": [
+        "The wire type tells the parser how long the value is",
+        "So old code skips those bytes and reads on",
+        "A proto3 parser keeps them as an unknown field"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "New code reads a message written before a field existed. What value does it see?",
+      "a": "The absent field reads as its default, such as \"\" for a string. With implicit presence the code cannot tell that from a set \"\". Declared optional, it gets a has_ check.",
+      "points": [
+        "The absent field reads as its default, such as \"\" for a string",
+        "With implicit presence, never set and set to \"\" look the same",
+        "An optional field gets a has_ check that tells them apart"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What breaks if you delete a field and later reuse its number for a new field of the same type?",
+      "a": "Old messages still hold the old value under that number, so new code reads it as the new field. It parses cleanly, so no error warns anyone.",
+      "points": [
+        "Old messages still hold the old value under that number",
+        "New code decodes it as the new field",
+        "It parses cleanly, so no error warns anyone"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Why is renumbering a field no safe way to change it?",
+      "a": "Changing a field number equals deleting the field and adding a new one. Reserve deleted numbers so protoc rejects any reuse.",
+      "points": [
+        "Renumbering equals deleting the field and adding a new one",
+        "Reserve deleted numbers so protoc rejects any reuse"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Protobuf writes each field as a tag (number and wire type) plus a value. Numbers, not names, are the contract, so never reuse one.",
+    "points": [
+      "A tag is `(field_number << 3) | wire_type`. `08` is field 1 VARINT, `12` is field 2 LEN.",
+      "Field names never go on the wire. The reader's `.proto` file maps numbers to names and types.",
+      "**Forward**: old code skips an unknown tag, because the wire type gives the value's length. Proto3 keeps it as an unknown field.",
+      "**Backward**: an absent field reads as its default. Only an `optional` field can tell never set from set to the default.",
+      "Adding and removing fields is safe. Changing a field's number equals deleting it and adding a new field.",
+      "Put every deleted number in `reserved` so the protoc compiler rejects reuse."
+    ],
+    "pitfalls": [
+      "Reusing a field number makes old data decode as the new field. At best a parse error. It can also corrupt data or leak personal data.",
+      "Most type changes break decoding like a reused number. A few are wire-compatible, such as `int32` and `int64`, but an old reader truncates large values."
+    ]
+  },
+  "lab": {
+    "title": "Decode tags and skip unknown fields",
+    "prompt": "Write `decode(bytes, schema)` for a tiny tag-length-value format modelled on Protocol Buffers. It must read data from newer writers by skipping unknown tags, and data from older writers by filling defaults.\n\n**Format.** Every number on the wire is a base-128 varint: 7 bits per byte, low group first, and a byte below `0x80` is the last one. A record is a tag varint `(fieldNumber << 3) | wireType`, then a value. Wire type 0 (VARINT) is one varint. Wire type 2 (LEN) is a varint length, then that many bytes of UTF-8 text. Any other wire type throws.\n\n**Contract.** `schema` maps a field number to `{ name, type, default }`, where `type` is `'int'` or `'string'`. Return an object with one entry per schema field, by name. Skip a field number that is not in the schema. Give a missing field its `default`. If a number appears twice, the last value wins. Throw if a LEN record runs past the end, or if a known field's wire type does not match its type (`int` needs 0, `string` needs 2). Both errors name the field number as `field <n>`, for example `field 2`.\n\n**Example.** With `schema = { 1: { name: 'id', type: 'int', default: 0 }, 2: { name: 'customer', type: 'string', default: '' } }`, the bytes `08 07 1a 03 45 55 52 12 04 61 63 6d 65` decode to `{ id: 7, customer: 'acme' }`. Field 3 is skipped.\n\n**Simplifications.** Real Protocol Buffers has six wire types, and it keeps skipped fields as unknown fields so it can write them out again. Throwing on a wire type mismatch is a rule of this lab only.",
+    "hints": [
+      "Write one small helper that reads a varint at the current position and moves the position past it. Tags, ints and lengths all use it.",
+      "Split a tag with `Math.floor(tag / 8)` for the field number and `tag % 8` for the wire type. Read the value first, whatever the field, so the same code skips an unknown field and reads a known one.",
+      "Start the result with every schema default, then overwrite it as records arrive. That handles missing fields and last-value-wins together."
+    ]
+  }
+}

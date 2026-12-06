@@ -1,0 +1,511 @@
+{
+  "id": "column-storage",
+  "track": "data",
+  "title": "Column-oriented storage",
+  "why": "When you pick a storage format or engine for analytics, such as Parquet files or a column store, instead of the row store behind your transactional database.",
+  "sources": [
+    "https://www.cs.umd.edu/~abadi/vldb.pdf",
+    "https://parquet.apache.org/docs/overview/",
+    "https://parquet.apache.org/docs/file-format/",
+    "https://parquet.apache.org/docs/file-format/data-pages/encodings/"
+  ],
+  "lesson": {
+    "title": "Column-oriented storage",
+    "subtitle": "Store each column apart, read only what the query needs",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Storage"
+    ],
+    "outcomes": [
+      "What each layout reads for an analytic query",
+      "How columns line up by position",
+      "Why sorted columns compress well",
+      "What column storage costs on insert"
+    ],
+    "kinds": {
+      "read": {
+        "label": "Column read",
+        "color": "teal"
+      },
+      "waste": {
+        "label": "Wasted read",
+        "color": "amber"
+      },
+      "step": {
+        "label": "Query step",
+        "color": "blue"
+      },
+      "write": {
+        "label": "Insert",
+        "color": "purple"
+      }
+    },
+    "metrics": [
+      {
+        "id": "layout",
+        "label": "Layout",
+        "icon": "layers"
+      },
+      {
+        "id": "cols",
+        "label": "Columns read",
+        "icon": "gauge"
+      },
+      {
+        "id": "depot",
+        "label": "depot entries",
+        "icon": "list"
+      },
+      {
+        "id": "writes",
+        "label": "Writes per insert",
+        "icon": "db"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "engine",
+        "label": "Database engine",
+        "icon": "server",
+        "col": 0,
+        "row": 5
+      },
+      {
+        "id": "rows",
+        "label": "Row file",
+        "sub": "whole rows together",
+        "icon": "storage",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "depot",
+        "label": "depot column",
+        "icon": "storage",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "km",
+        "label": "km column",
+        "icon": "storage",
+        "col": 2,
+        "row": 6
+      },
+      {
+        "id": "others",
+        "label": "4 other columns",
+        "sub": "id, day, driver, status",
+        "icon": "storage",
+        "col": 2,
+        "row": 9
+      }
+    ],
+    "links": [
+      {
+        "from": "engine",
+        "to": "rows"
+      },
+      {
+        "from": "engine",
+        "to": "depot"
+      },
+      {
+        "from": "engine",
+        "to": "km"
+      },
+      {
+        "from": "engine",
+        "to": "others"
+      }
+    ],
+    "steps": [
+      {
+        "title": "One table, two layouts",
+        "short": "Two layouts",
+        "tag": "Layout",
+        "body": "Take a `deliveries` table with six columns and millions of rows. A **row store** keeps the values of each row together, so one disk write puts a whole row on disk.\n\nA **column store** keeps the values of each column together. Here each column has its own file.",
+        "show": [
+          "rows",
+          "depot",
+          "km",
+          "others"
+        ],
+        "focus": "all",
+        "labels": [
+          {
+            "at": "rows",
+            "text": "row after row",
+            "tone": "info",
+            "icon": "list"
+          },
+          {
+            "at": "depot",
+            "text": "one column per file",
+            "tone": "info",
+            "icon": "layers"
+          }
+        ],
+        "metrics": {
+          "layout": "row vs column",
+          "writes": "1 (row file)"
+        },
+        "changed": [
+          "Row file",
+          "One file per column"
+        ]
+      },
+      {
+        "title": "The query needs two of six columns",
+        "short": "Two columns needed",
+        "tag": "Query",
+        "body": "`SELECT SUM(km) FROM deliveries WHERE depot = 'Leeds'` scans many rows but uses only two columns: `depot` and `km`.\n\nWarehouse queries often look like this: an aggregate over a large number of rows and a few columns.",
+        "show": [
+          "engine"
+        ],
+        "focus": "all",
+        "labels": [
+          {
+            "at": "engine",
+            "text": "2 of 6 columns",
+            "tone": "info",
+            "icon": "info"
+          }
+        ],
+        "changed": [
+          "Analytic query",
+          "Needs depot and km"
+        ]
+      },
+      {
+        "title": "The row store reads every column",
+        "short": "Row store reads all",
+        "tag": "Row read",
+        "body": "In the row file, each `depot` and `km` value sits inside a row, next to four values the query does not need.\n\nWhen it scans the table, the row store reads whole rows, so it brings all six columns into memory to use two.",
+        "focus": [
+          "engine",
+          "rows"
+        ],
+        "status": {
+          "rows": "warn"
+        },
+        "packets": [
+          {
+            "from": "rows",
+            "to": "engine",
+            "kind": "waste",
+            "label": "whole rows"
+          }
+        ],
+        "labels": [
+          {
+            "at": "rows",
+            "text": "4 columns wasted",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "metrics": {
+          "layout": "row",
+          "cols": "6 of 6"
+        },
+        "changed": [
+          "Whole rows read",
+          "Two thirds unused"
+        ]
+      },
+      {
+        "title": "The column store reads two files",
+        "short": "Read two columns",
+        "tag": "Column read",
+        "body": "The column store reads only the `depot` and `km` files. The other four columns stay on disk.\n\nParquet files work the same way. A reader first reads the file metadata to find the column chunks it needs, then reads only those.",
+        "focus": [
+          "engine",
+          "depot",
+          "km",
+          "others"
+        ],
+        "packets": [
+          {
+            "from": "depot",
+            "to": "engine",
+            "kind": "read",
+            "label": "depot values"
+          },
+          {
+            "from": "km",
+            "to": "engine",
+            "kind": "read",
+            "label": "km values",
+            "together": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "others",
+            "text": "not read",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "layout": "column",
+          "cols": "2 of 6"
+        },
+        "changed": [
+          "Two files read",
+          "Four files skipped"
+        ]
+      },
+      {
+        "title": "Columns line up by position",
+        "short": "Match by position",
+        "tag": "Position",
+        "body": "Every column file stores its values in the same row order. The 7th value of `depot` and the 7th value of `km` belong to the same row.\n\nSo the engine finds the positions where depot is Leeds, then sums `km` at those positions. No row ids are stored.",
+        "focus": [
+          "engine",
+          "depot",
+          "km"
+        ],
+        "packets": [
+          {
+            "from": "depot",
+            "to": "engine",
+            "kind": "step",
+            "label": "Leeds positions"
+          },
+          {
+            "from": "engine",
+            "to": "km",
+            "kind": "step",
+            "label": "km at those positions"
+          }
+        ],
+        "labels": [
+          {
+            "at": "engine",
+            "text": "same position, same row",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "changed": [
+          "Filter on depot",
+          "Sum km by position"
+        ]
+      },
+      {
+        "title": "Sort the rows, and repeats form runs",
+        "short": "Runs of repeats",
+        "tag": "Runs",
+        "body": "Sort the rows by `depot`, and every column follows that order. In a 9-row sample, Hull appears 2 times, then Leeds 4, then York 3.\n\nStore each run once as value, first position and count: (Hull, 1, 2), (Leeds, 3, 4), (York, 7, 3). A sorted column needs one entry per distinct value.",
+        "focus": [
+          "engine",
+          "depot"
+        ],
+        "packets": [
+          {
+            "from": "depot",
+            "to": "engine",
+            "kind": "read",
+            "label": "3 runs"
+          }
+        ],
+        "labels": [
+          {
+            "at": "depot",
+            "text": "(Leeds, 3, 4)",
+            "tone": "ok",
+            "icon": "layers"
+          }
+        ],
+        "metrics": {
+          "depot": "3 runs (of 9)"
+        },
+        "changed": [
+          "Rows sorted by depot",
+          "depot stored as runs"
+        ]
+      },
+      {
+        "title": "Compression trades CPU for disk bandwidth",
+        "short": "Compress",
+        "tag": "Compress",
+        "body": "CPUs have grown faster than disk bandwidth, so spending CPU to read fewer bytes pays off. Parquet, for one, can store each distinct value once in a dictionary and write the ids with a run-length and bit-packing hybrid.\n\nThe engine can work on runs directly: (Leeds, 3, 4) means sum `km` at positions 3 to 6.",
+        "focus": [
+          "engine",
+          "depot",
+          "km"
+        ],
+        "packets": [
+          {
+            "from": "engine",
+            "to": "km",
+            "kind": "step",
+            "label": "positions 3 to 6"
+          },
+          {
+            "from": "km",
+            "to": "engine",
+            "kind": "read",
+            "label": "4 km values"
+          }
+        ],
+        "labels": [
+          {
+            "at": "engine",
+            "text": "no decompression",
+            "tone": "ok",
+            "icon": "bolt"
+          }
+        ],
+        "changed": [
+          "Dictionary ids, RLE/bit-packed",
+          "Sum over runs"
+        ]
+      },
+      {
+        "title": "The cost: inserts touch every column",
+        "short": "Inserts cost more",
+        "tag": "Trade-off",
+        "body": "In the row store one new row is one write. In the column store it is a write to every column file, and sorted columns make inserts very difficult and expensive.\n\nC-Store sends inserts to a small **writeable store** and moves them in batches into the sorted, compressed read store.",
+        "focus": "all",
+        "status": {
+          "others": "warn"
+        },
+        "packets": [
+          {
+            "from": "engine",
+            "to": "rows",
+            "kind": "write",
+            "label": "1 row, 1 write"
+          },
+          {
+            "from": "engine",
+            "to": "depot",
+            "kind": "write",
+            "label": "insert"
+          },
+          {
+            "from": "engine",
+            "to": "km",
+            "kind": "write",
+            "label": "insert",
+            "together": true
+          },
+          {
+            "from": "engine",
+            "to": "others",
+            "kind": "write",
+            "label": "insert",
+            "together": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "others",
+            "text": "every column file",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "metrics": {
+          "writes": "6 files"
+        },
+        "changed": [
+          "One write per column",
+          "Batch inserts help"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a row store read wasted data when it scans a table for a query that uses two of six columns?",
+      "a": "Each needed value sits inside a row, next to columns the query does not use. A table scan reads whole rows, so all six columns come into memory.",
+      "points": [
+        "Each needed value sits inside a row, next to columns the query does not use",
+        "A table scan reads whole rows, so all six columns come into memory"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c2",
+      "q": "What does a column store read for SUM(km) WHERE depot = 'Leeds'?",
+      "a": "Only the depot and km column files. The other four columns stay on disk.",
+      "points": [
+        "Only the depot and km column files",
+        "The other four columns stay on disk"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c3",
+      "q": "How does a column store match values from two columns to the same row without stored row ids?",
+      "a": "Every column keeps the same row order. The 7th value of each column belongs to the same row.",
+      "points": [
+        "Every column file keeps the same row order",
+        "The nth value of each column belongs to the same row"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c4",
+      "q": "Why does a sorted column compress so well?",
+      "a": "Sorting puts equal values next to each other. Each run is stored once as value, first position and count, so the column needs one entry per distinct value.",
+      "points": [
+        "Sorting puts equal values next to each other",
+        "Each run is stored once as value, first position and count",
+        "So a sorted column needs one entry per distinct value"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c5",
+      "q": "Why does a column store spend CPU on compression instead of reading plain values?",
+      "a": "CPUs have grown faster than disk bandwidth, so reading fewer bytes pays off. The engine can even work on runs without decompressing them.",
+      "points": [
+        "CPUs have grown faster than disk bandwidth, so fewer bytes read pays off",
+        "The engine can work on runs directly, without decompressing them"
+      ],
+      "step": 7
+    },
+    {
+      "id": "c6",
+      "q": "What does column storage cost when one row is inserted, and how does C-Store soften it?",
+      "a": "The row needs a write to every column file, and sorted columns make inserts expensive. C-Store puts inserts in a small writeable store and moves them in batches.",
+      "points": [
+        "One new row needs a write to every column file",
+        "Sorted columns make inserts very difficult and expensive",
+        "C-Store buffers inserts in a writeable store and moves them in batches"
+      ],
+      "step": 8
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Store each column apart. An analytic query reads only the columns it needs, and sorted, repetitive columns compress into runs.",
+    "points": [
+      "A **row store** keeps each row together, so one write stores a row. A **column store** keeps each column together.",
+      "For an aggregate over many rows and few columns, a column store reads only those columns. A row store scanning the table reads whole rows.",
+      "Columns share one row order. The nth value of each column belongs to row n, so no row ids are stored.",
+      "Sorting puts equal values together. Each run is stored once as (value, first position, count).",
+      "CPU is cheaper than disk bandwidth. Run-length encoding and work on compressed runs save reads."
+    ],
+    "pitfalls": [
+      "Inserting one row writes to every column file. Batch the inserts, as C-Store does with its writeable store.",
+      "One stored copy has one sort order. C-Store keeps overlapping groups of columns, projections, in different sort orders."
+    ]
+  },
+  "lab": {
+    "title": "Encode columns and scan only what you need",
+    "prompt": "Build the core of a column store scan: compress a column into runs, and answer a filtered sum while touching only the columns the query names.\n\n**Contracts.** A table in column layout is an object of equal-length arrays, one per column. Position `i` in every array is row `i`.\n\n`runLengthEncode(values)` turns a column into runs of equal neighbours: `{ value, start, count }`, where `start` is the 0-based position of the run's first value. `sumWhere(table, filterColumn, equals, sumColumn)` returns the sum of `sumColumn` over the rows where `filterColumn === equals`, or 0. It reads only those two columns. `sumWhereRuns(filterRuns, equals, sumValues)` answers the same query from an encoded filter column. It does not expand the runs: a matching run gives the block of positions to add up, and other runs are skipped whole.\n\n**Example.** The depot column `['Hull', 'Hull', 'Leeds', 'Leeds', 'Leeds', 'Leeds', 'York', 'York', 'York']` encodes to `[{ value: 'Hull', start: 0, count: 2 }, { value: 'Leeds', start: 2, count: 4 }, { value: 'York', start: 6, count: 3 }]`. With km `[12, 30, 8, 15, 22, 5, 40, 18, 9]`, the sum for Leeds is 8 + 15 + 22 + 5 = 50.\n\nThe lesson counts positions from 1, as C-Store does. The lab counts from 0, like JavaScript arrays.\n\n**Simplifications.** Columns are plain arrays in memory, not files. The lab encodes runs only, with no bit packing and no dictionary.",
+    "hints": [
+      "A run ends where the value changes. Compare each value with the value of the last run you started.",
+      "In `sumWhere`, take `table[filterColumn]` and `table[sumColumn]` once, then loop over positions. Never loop over `Object.keys(table)`.",
+      "In `sumWhereRuns`, skip a run whose value differs. For a match, add `sumValues[i]` for each `i` from `run.start` to `run.start + run.count - 1`."
+    ]
+  }
+}

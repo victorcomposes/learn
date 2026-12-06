@@ -6,6 +6,10 @@ const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
 const isTrack = (v: unknown): v is Track => typeof v === 'string' && (TRACKS as readonly string[]).includes(v);
 const ID = /^[a-z0-9][a-z0-9-]*$/;
+/** `#/learn/module/<id>` opens the tree at a module, so no concept may have this id. */
+const RESERVED_ID = 'module';
+/** The progress document keeps the steps a learner has seen as one number, one bit per step. Keep it far below 2^52. */
+export const MAX_STEPS = 30;
 
 function unknownKeys(o: Obj, allowed: readonly string[], where: string): string[] {
   return Object.keys(o).filter((k) => !allowed.includes(k)).map((k) => `${where} has an unknown field "${k}", allowed: ${allowed.join(', ')}`);
@@ -66,6 +70,7 @@ export function validateConcept(c: unknown, fileId?: string): ConceptReport {
   for (const k of ['id', 'track', 'title', 'why']) if (!isText(c[k])) errs.push(`missing or empty field "${k}"`);
   if (isText(c.id)) {
     if (!ID.test(c.id)) errs.push(`id "${c.id}" must use lowercase letters, digits and "-"`);
+    if (c.id === RESERVED_ID) errs.push(`id "${c.id}" is reserved for the route #/learn/module/<id>`);
     if (fileId !== undefined && c.id !== fileId) errs.push(`id "${c.id}" must equal the file name "${fileId}"`);
   }
   if (isText(c.track) && !isTrack(c.track)) errs.push(`unknown track "${c.track}", use one of ${TRACKS.join(', ')}`);
@@ -76,6 +81,7 @@ export function validateConcept(c: unknown, fileId?: string): ConceptReport {
   const steps = isObj(lesson) && Array.isArray(lesson.steps) ? lesson.steps.length : 0;
   if (!isObj(lesson)) errs.push('missing field "lesson"');
   else if (steps === 0) errs.push('"lesson.steps" must be a non-empty array');
+  else if (steps > MAX_STEPS) errs.push(`"lesson.steps" has ${steps} steps, the limit is ${MAX_STEPS}`);
   if (!Array.isArray(c.cards) || c.cards.length === 0) errs.push('"cards" must be a non-empty array');
   else {
     const seen = new Set<string>();

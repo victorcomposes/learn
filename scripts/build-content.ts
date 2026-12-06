@@ -1,6 +1,7 @@
 // npm run build:content
 // Validates concepts/*.json and course.json, builds each lesson with the animated-diagram engine
-// into public/lessons/<id>.html, proves each lab in Node, and writes src/generated/content.json.
+// into public/lessons/<id>.html, proves each lab in Node, and writes src/generated/content.json (the index),
+// src/generated/concepts/<id>.json (the text of each lesson) and src/generated/search.json.
 // It writes every part that passed, prints one FAIL line per problem, and exits 1 if any part failed.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,14 +9,17 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateConcept, validateCourse } from '../src/content/validate.ts';
-import type { Concept, Content, Course, Track } from '../src/content/types.ts';
+import { splitConcept, type BuiltConcept, type Content, type Course, type Track } from '../src/content/types.ts';
+import { buildIndex } from '../src/search/searchIndex.ts';
 import { proveLab } from './labproof.ts';
-import { contentSourceHash } from './contentHash.ts';
+import { contentSourceHash, generatedHash } from './contentHash.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.ANIMATED_DIAGRAM_BUILD || path.join(os.homedir(), '.claude', 'skills', 'animated-diagram', 'build.mjs');
 const lessonsDir = path.join(root, 'public', 'lessons');
 const outFile = path.join(root, 'src', 'generated', 'content.json');
+const bodiesDir = path.join(root, 'src', 'generated', 'concepts');
+const searchFile = path.join(root, 'src', 'generated', 'search.json');
 // a test hook: build from a copy of the concepts, for example to try a schema change before the real files have it
 const conceptsDir = process.env.ANNEAL_CONCEPTS_DIR ? path.resolve(process.env.ANNEAL_CONCEPTS_DIR) : path.join(root, 'concepts');
 
@@ -30,7 +34,7 @@ if (!fs.existsSync(engine)) {
 fs.mkdirSync(lessonsDir, { recursive: true });
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anneal-'));
-const concepts: Concept[] = [];
+const concepts: BuiltConcept[] = [];
 const tracks = new Map<string, Track | null>();
 
 const files = fs.readdirSync(conceptsDir).filter((f) => f.endsWith('.json')).sort();
@@ -46,8 +50,8 @@ for (const file of files) {
   // shortcut: a cast after validation instead of a parser that returns typed data, upgrade if the schema grows
   const c = raw as {
     id: string; track: Track; title: string; why: string; sources?: string[];
-    lesson: { steps: { title?: unknown }[] }; cards: Concept['cards'];
-    cheatsheet?: Concept['cheatsheet']; lab?: { title: string; prompt: string; hints?: string[] };
+    lesson: { steps: { title?: unknown }[] }; cards: BuiltConcept['cards'];
+    cheatsheet?: BuiltConcept['cheatsheet']; lab?: { title: string; prompt: string; hints?: string[] };
   };
 
   const lessonJson = path.join(tmp, `${id}.json`);
@@ -61,7 +65,7 @@ for (const file of files) {
   }
   tracks.set(id, c.track);
 
-  const concept: Concept = {
+  const concept: BuiltConcept = {
     id: c.id, track: c.track, title: c.title, why: c.why, sources: c.sources ?? [],
     steps: c.lesson.steps.length,
     stepTitles: c.lesson.steps.map((s, i) => (typeof s.title === 'string' ? s.title : `Step ${i + 1}`)),
@@ -103,8 +107,16 @@ try {
   }
 } catch (e) { fail('course.json', `not readable JSON (${(e as Error).message})`); }
 
-// the test suite compares this hash with the sources, so stale generated content fails `npm test`
-const content: Content = { sourceHash: contentSourceHash(root, conceptsDir), courses, concepts };
+// the index stays in the main bundle. Each lesson's text is its own file, loaded on demand, and search has its own lazy file.
+// The test suite compares the index's two hashes with the sources and with the generated files, so stale or hand-edited output fails `npm test`.
+const split = concepts.map(splitConcept);
+fs.mkdirSync(bodiesDir, { recursive: true });
+for (const f of fs.readdirSync(bodiesDir)) if (f.endsWith('.json') && !built.has(f.slice(0, -5))) fs.rmSync(path.join(bodiesDir, f));
+for (const { meta, body } of split) fs.writeFileSync(path.join(bodiesDir, `${meta.id}.json`), JSON.stringify(body) + '\n');
+fs.writeFileSync(searchFile, JSON.stringify(buildIndex(concepts, courses)) + '\n');
+// the index goes last, because it holds the hash of the files above
+// the app never reads `generatedHash`: only the test suite does, so it is not part of the `Content` type
+const content: Content & { generatedHash: string } = { sourceHash: contentSourceHash(root, conceptsDir), generatedHash: generatedHash(root), courses, concepts: split.map((x) => x.meta) };
 fs.writeFileSync(outFile, JSON.stringify(content, null, 2) + '\n');
 const labs = concepts.filter((c) => c.lab).length, sheets = concepts.filter((c) => c.cheatsheet).length;
 console.log(`content: ${concepts.length} concepts, ${labs} labs proved, ${sheets} cheatsheets, ${courses.length} courses, ${courses.flatMap((c) => c.modules).length} modules, ${failures.length} failures`);

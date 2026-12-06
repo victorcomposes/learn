@@ -1,0 +1,256 @@
+{
+  "id": "document-or-relational",
+  "track": "data",
+  "title": "Document or relational",
+  "why": "When you decide whether an aggregate such as an order with its lines lives in one document or in several joined tables.",
+  "sources": [
+    "https://www.mongodb.com/docs/manual/data-modeling/embedding/",
+    "https://www.mongodb.com/docs/manual/tutorial/model-referenced-one-to-many-relationships-between-documents/",
+    "https://www.mongodb.com/docs/manual/reference/operator/update/positional/",
+    "https://www.postgresql.org/docs/current/datatype-json.html",
+    "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying"
+  ],
+  "lesson": {
+    "title": "Document or relational",
+    "subtitle": "One order stored as one document or as joined rows",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": ["7 min", "Intermediate"],
+    "outcomes": [
+      "What a full read costs in each shape",
+      "Why the document has better locality",
+      "When a small read gains nothing",
+      "Why edits to one document contend",
+      "When to embed and when to split"
+    ],
+    "kinds": {
+      "write": { "label": "write", "color": "purple" },
+      "read": { "label": "read", "color": "amber" },
+      "result": { "label": "result", "color": "green" },
+      "fail": { "label": "contention", "color": "rose" }
+    },
+    "metrics": [
+      { "id": "op", "label": "Operation", "icon": "list" },
+      { "id": "doc", "label": "Document store", "icon": "layers" },
+      { "id": "rel", "label": "Relational DB", "icon": "db" }
+    ],
+    "nodes": [
+      { "id": "app", "label": "Order service", "icon": "server", "col": 2, "row": 0 },
+      { "id": "doc", "label": "Document store", "icon": "database", "col": 0, "row": 3, "tone": "teal" },
+      { "id": "rel", "label": "Relational DB", "icon": "database", "col": 4, "row": 3, "tone": "purple" }
+    ],
+    "links": [
+      { "from": "app", "to": "doc" },
+      { "from": "app", "to": "rel" }
+    ],
+    "steps": [
+      {
+        "title": "Save one order in two shapes",
+        "short": "Two shapes",
+        "tag": "Two shapes",
+        "body": "Order 1001 has a customer, a status and three lines. The document store keeps it as **one document**: the lines are an array inside the order. MongoDB writes it in a single atomic operation.\n\nThe relational database splits it into **one row** in `orders` and **three rows** in `order_lines`. Each line row holds `order_id = 1001`. Four rows are written, so the service wraps them in a transaction.",
+        "packets": [
+          { "from": "app", "to": "doc", "kind": "write", "label": "insert 1 document", "info": "{ id: 1001, status, lines: [3 items] }" },
+          { "from": "app", "to": "rel", "kind": "write", "label": "INSERT 1 + 3 rows", "info": "1 row in orders, 3 rows in order_lines" }
+        ],
+        "labels": [
+          { "at": "doc", "text": "lines inside", "tone": "ok", "icon": "layers" },
+          { "at": "rel", "text": "2 tables", "tone": "info", "icon": "list" }
+        ],
+        "metrics": { "op": "save order", "doc": "1 document", "rel": "4 rows" },
+        "changed": ["Document: lines inside", "Rows: 1 order + 3 lines"]
+      },
+      {
+        "title": "Read the whole order from the document",
+        "short": "Read the document",
+        "tag": "Full read",
+        "body": "The service needs the full order to show it. The document store finds document 1001 and returns it with its lines in **a single database operation**.\n\nThe lines sit inside the order record, so nothing has to be matched up. MongoDB's guide says that rolling small related records up into one document gives sequential reads and fewer random disk accesses.",
+        "focus": ["app", "doc"],
+        "packets": [
+          { "from": "app", "to": "doc", "kind": "read", "label": "find order 1001" },
+          { "from": "doc", "to": "app", "kind": "result", "label": "1 document" }
+        ],
+        "labels": [
+          { "at": "doc", "text": "order + 3 lines", "tone": "ok", "icon": "check" }
+        ],
+        "status": { "doc": "ok" },
+        "metrics": { "op": "read all", "doc": "1 operation", "rel": "" },
+        "changed": ["One operation, no matching"]
+      },
+      {
+        "title": "Read the whole order through a join",
+        "short": "Read through a join",
+        "tag": "Join",
+        "body": "The relational database answers the same request with a **join**. It pairs each `order_lines` row with the `orders` row whose `id` matches its `order_id`.\n\nThe result is three rows, and each one repeats the order's columns. The service folds the three rows back into one order object. Each extra one-to-many table in the join can grow the repeated data further.",
+        "focus": ["app", "rel"],
+        "packets": [
+          { "from": "app", "to": "rel", "kind": "read", "label": "SELECT ... JOIN", "info": "orders JOIN order_lines ON order_lines.order_id = orders.id" },
+          { "from": "rel", "to": "app", "kind": "result", "label": "3 joined rows" }
+        ],
+        "labels": [
+          { "at": "rel", "text": "order repeated x3", "tone": "warn", "icon": "layers" },
+          { "at": "app", "text": "fold into 1 order", "tone": "info", "icon": "retry" }
+        ],
+        "metrics": { "op": "read all", "rel": "1 join, 3 rows" },
+        "changed": ["Join pairs rows by order_id", "App folds 3 rows into 1"]
+      },
+      {
+        "title": "Read only the status",
+        "short": "Read one field",
+        "tag": "Small read",
+        "body": "A dashboard needs only the status of order 1001. The relational database reads one `orders` row and skips `order_lines`: no join.\n\nIn the document store the status sits inside the whole order. MongoDB's guide warns that if you often need only a subset, rolling records up may not perform better. If PostgreSQL holds the order as a document, a `json` value is reparsed on each execution. A `jsonb` value is stored decomposed and needs no reparse.",
+        "focus": "all",
+        "packets": [
+          { "from": "app", "to": "rel", "kind": "read", "label": "SELECT status" },
+          { "from": "rel", "to": "app", "kind": "result", "label": "1 row" },
+          { "from": "app", "to": "doc", "kind": "read", "label": "status of 1001" },
+          { "from": "doc", "to": "app", "kind": "result", "label": "status" }
+        ],
+        "labels": [
+          { "at": "rel", "text": "1 narrow row", "tone": "ok", "icon": "check" },
+          { "at": "doc", "text": "inside the order", "tone": "warn", "icon": "alert" }
+        ],
+        "metrics": { "op": "read status", "doc": "may not gain", "rel": "1 row, no join" },
+        "changed": ["Rows: no join needed", "Document: little gain"]
+      },
+      {
+        "title": "Edit one nested line",
+        "short": "Edit line 2",
+        "tag": "Nested edit",
+        "body": "A clerk changes the quantity on line 2. In SQL that is an `UPDATE` of one `order_lines` row.\n\nIn MongoDB the positional `$` operator updates the **first** array element that the query matched, so the query must name the array field: filter on `lines.sku`, then set `lines.$.qty`. If PostgreSQL holds the order as a `jsonb` document, that document is one row, and any update locks the **whole row**.",
+        "focus": "all",
+        "packets": [
+          { "from": "app", "to": "rel", "kind": "write", "label": "UPDATE line 2", "info": "UPDATE order_lines SET qty = 5 WHERE order_id = 1001 AND line_no = 2" },
+          { "from": "app", "to": "doc", "kind": "write", "label": "$set lines.$.qty", "info": "updateOne({ _id: 1001, \"lines.sku\": \"B\" }, { $set: { \"lines.$.qty\": 5 } })" }
+        ],
+        "labels": [
+          { "at": "rel", "text": "1 line row", "tone": "ok", "icon": "check" },
+          { "at": "rel", "text": "jsonb: whole row", "tone": "warn", "icon": "lock" },
+          { "at": "doc", "text": "first match", "tone": "info", "icon": "check" }
+        ],
+        "metrics": { "op": "edit line 2", "doc": "1st match ($)", "rel": "1 line row" },
+        "changed": ["MongoDB: $ sets first match", "PostgreSQL jsonb: whole row"]
+      },
+      {
+        "title": "Two edits to one jsonb document contend",
+        "short": "Edits contend",
+        "tag": "Contention",
+        "body": "Two clerks edit line 1 and line 3 at the same moment. With separate `order_lines` rows they update two different rows.\n\nIf PostgreSQL stores the order as one `jsonb` document instead, both edits update the same row and contend for its lock. PostgreSQL's documentation suggests keeping JSON documents to a manageable size to decrease lock contention.",
+        "focus": ["app", "rel"],
+        "packets": [
+          { "from": "app", "to": "rel", "kind": "write", "label": "UPDATE 2 line rows", "info": "Two UPDATEs: the row of line 1 and the row of line 3" },
+          { "from": "app", "to": "rel", "kind": "fail", "label": "jsonb: edit line 1", "info": "Updates the row that holds the jsonb document 1001" },
+          { "from": "app", "to": "rel", "kind": "fail", "label": "jsonb: edit line 3", "info": "Needs the same row lock as the edit of line 1", "together": true }
+        ],
+        "labels": [
+          { "at": "rel", "text": "jsonb: same row lock", "tone": "error", "icon": "lock" },
+          { "at": "rel", "text": "rows: 2 rows", "tone": "ok", "icon": "check" }
+        ],
+        "status": { "rel": "warn" },
+        "metrics": { "op": "2 edits", "doc": "", "rel": "jsonb: 1 row" },
+        "changed": ["Rows: two separate rows", "jsonb: one row, contention"]
+      },
+      {
+        "title": "Choose by how the data is used",
+        "short": "Choose the shape",
+        "tag": "Recap",
+        "body": "Embed when the parts are read and written together, such as an order and its lines. You get one read and good locality.\n\nKeep separate rows when the application often needs a small part or edits parts on their own. PostgreSQL's guidance: a JSON document should be an atomic datum that cannot reasonably be split into smaller parts modified independently. Both shapes can co-exist in one application.",
+        "focus": "all",
+        "labels": [
+          { "at": "doc", "text": "read as a unit", "tone": "ok", "icon": "layers" },
+          { "at": "rel", "text": "parts alone", "tone": "info", "icon": "list" }
+        ],
+        "metrics": { "op": "choose", "doc": "read together", "rel": "parts apart" },
+        "changed": ["Embed: read as a unit", "Split: parts used alone"]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why can the document store return a whole order in one operation?",
+      "a": "The lines are stored inside the order record, so one database operation returns the order and its lines with nothing to match up.",
+      "points": [
+        "The lines are stored inside the order record",
+        "One database operation returns the order and its lines, with no matching"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What comes back when the relational database joins an order to its three lines, and what must the service do next?",
+      "a": "Three rows come back, each repeating the order's columns. The service folds them back into one order object.",
+      "points": [
+        "Three rows come back, one per line",
+        "Each row repeats the order's columns",
+        "The service folds the rows back into one order object"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "Why may embedding gain nothing when a dashboard needs only the order status?",
+      "a": "The relational side reads one orders row with no join. MongoDB warns that rolling records up may not perform better when you often need only a subset.",
+      "points": [
+        "The relational side reads one orders row with no join",
+        "Rolling records up may not perform better when you often need only a subset"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "How do you change one line inside a MongoDB order document?",
+      "a": "Filter on a field of the array, such as `lines.sku`, and set `lines.$.qty`. The positional `$` operator updates the first array element the query matched.",
+      "points": [
+        "The query must name the array field, for example lines.sku",
+        "Set lines.$.qty: $ stands for the first element the query matched"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What goes wrong when two clerks edit different lines of one order stored as a PostgreSQL jsonb document?",
+      "a": "Both edits update the same row, so they contend for the same row lock. As separate rows, the edits touch different rows.",
+      "points": [
+        "Both edits update the same row, so they contend for its lock",
+        "With separate line rows, the two edits touch different rows"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "When should an aggregate be one document rather than several rows?",
+      "a": "When its parts are read and written together, and it cannot reasonably be split into parts that are modified independently.",
+      "points": [
+        "Its parts are read and written together",
+        "It cannot reasonably be split into parts modified independently"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Store an aggregate as one document when it is read and written as a unit. Use joined rows when its parts are read or edited alone.",
+    "points": [
+      "A **document** keeps child items inside the parent. MongoDB returns it with its lines in a single database operation.",
+      "A **join** pairs `order_lines` rows with the `orders` row by `order_id`. Each result row repeats the order's columns.",
+      "Embedding gains locality: MongoDB says rolled-up records give sequential reads and fewer random disk accesses.",
+      "If you often need only a part, the row model reads one narrow row, and embedding may not perform better.",
+      "MongoDB's positional `$`, as in `lines.$.qty`, updates the first array element the query matched. The query must name the array field.",
+      "In PostgreSQL any update to a `jsonb` document locks its whole row, so concurrent edits of one document contend."
+    ],
+    "pitfalls": [
+      "MongoDB documents must be smaller than 16 MiB. Avoid embedded arrays that grow without bound.",
+      "In PostgreSQL prefer `jsonb` to `json`: a `json` value is reparsed on each execution."
+    ]
+  },
+  "lab": {
+    "title": "Shred a document into rows and back",
+    "prompt": "Write the two conversions between the shapes in the lesson. `shred` splits an order document into rows for two tables. `assemble` builds the document back from those rows.\n\n**Contracts.** `shred(doc)`: `doc` is `{ id, customer, status, lines }`, and each line is `{ sku, qty, price }`. Return `{ orders, order_lines }`. `orders` holds one row `{ id, customer, status }`. `order_lines` holds one row per line, `{ order_id, line_no, sku, qty, price }`, where `line_no` is the 1-based position of the line in the array. Do not change `doc`.\n\n`assemble(rows)`: `rows` is `{ orders, order_lines }`. If `orders` does not hold exactly one row, throw an `Error` whose message contains `exactly one order row`. Return `{ id, customer, status, lines }`. Take the line rows whose `order_id` equals the order's `id`, sort them by `line_no`, and keep only `sku`, `qty` and `price`. An order with no lines gets `lines: []`.\n\n**Example.** `shred({ id: 1001, customer: 'C-7', status: 'open', lines: [{ sku: 'A', qty: 2, price: 5 }] })` returns `{ orders: [{ id: 1001, customer: 'C-7', status: 'open' }], order_lines: [{ order_id: 1001, line_no: 1, sku: 'A', qty: 2, price: 5 }] }`. `assemble` of that result returns the original document.\n\n**Simplification.** A real schema has keys, types and constraints, and a join returns one combined row per line. Here the rows are plain objects grouped by table, and the order of the lines survives only through `line_no`.",
+    "hints": [
+      "The order row is the document without `lines`. Each line row is the line plus `order_id` and `line_no`.",
+      "Rows from a database come back in no fixed order. Filter the line rows to this order, then sort them by `line_no` before you build the array.",
+      "In `assemble`: `rows.order_lines.filter((r) => r.order_id === order.id).sort((a, b) => a.line_no - b.line_no).map(({ sku, qty, price }) => ({ sku, qty, price }))`."
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { Concept } from '../src/content/types.ts';
+import type { BuiltConcept, Course } from '../src/content/types.ts';
 import { buildIndex, search } from '../src/search/searchIndex.ts';
 import { parseInline, parseParagraphs } from '../src/content/inline.ts';
 
-const concepts: Concept[] = [
+const concepts: BuiltConcept[] = [
   {
     id: 'cache-hit', track: 'swe', title: 'Cache hit', why: 'Skips the slow database read.', sources: [], steps: 2, stepTitles: ['Look in the cache', 'Fill'],
     cards: [{ id: 'c1', q: 'What does a cache miss cost?', a: 'A DB query of about 48 ms', step: 1 }],
@@ -16,13 +16,28 @@ const concepts: Concept[] = [
   },
 ];
 
+const courses: Course[] = [{
+  id: 'patterns', title: 'Patterns',
+  modules: [
+    { id: 'caching', title: 'Caching and speed', track: 'swe', lessons: ['cache-hit'], planned: ['Cache invalidation'] },
+    { id: 'replication', title: 'Replication', track: 'data', lessons: [], planned: ['Quorum reads and writes', 'Failover and split brain'] },
+  ],
+}];
+
 describe('search index', () => {
-  const index = buildIndex(concepts, new Map([['cache-hit', 'Patterns']]));
+  const index = buildIndex(concepts, courses);
 
   it('indexes lessons, cards, cheatsheets and labs with links', () => {
-    expect(index.map((e) => e.id)).toEqual(['lesson:cache-hit', 'card:cache-hit/c1', 'sheet:cache-hit', 'lab:cache-hit', 'lesson:oauth-pkce', 'card:oauth-pkce/c1']);
+    expect(index.filter((e) => e.kind !== 'planned').map((e) => e.id)).toEqual(['lesson:cache-hit', 'card:cache-hit/c1', 'sheet:cache-hit', 'lab:cache-hit', 'lesson:oauth-pkce', 'card:oauth-pkce/c1']);
     expect(index.find((e) => e.kind === 'lab')?.href).toBe('#/labs/cache-hit');
     expect(index.find((e) => e.kind === 'card')?.href).toBe('#/review/cache-hit/c1');
+  });
+
+  it('indexes planned lesson titles as results that open the Learn tree at their module (B10)', () => {
+    const hit = search(index, 'quorum')[0];
+    expect(hit).toMatchObject({ kind: 'planned', title: 'Quorum reads and writes', course: 'Patterns', context: 'Replication', href: '#/learn/module/replication' });
+    expect(search(index, 'invalidation').map((e) => e.id)).toEqual(['planned:caching/0']);
+    expect(search(index, 'quorum').filter((e) => e.kind !== 'planned')).toEqual([]);
   });
 
   it('carries the course title of each entry, empty when unknown', () => {
@@ -37,6 +52,9 @@ describe('search index', () => {
     expect(search(index, 'plain').map((e) => e.kind)).toEqual(['card']);
     expect(search(index, 'read-through').map((e) => e.kind)).toEqual(['lab']);
     expect(search(index, '   ')).toEqual([]);
+    // words split on whitespace, in any order: a split on the letter s would keep 'hit cache' as one word and find nothing
+    expect(search(index, 'hit cache')[0]?.id).toBe('lesson:cache-hit');
+    expect(search(index, 'slow\t  database').map((e) => e.id)).toEqual(['lesson:cache-hit']);
   });
 
   it('finds a lab by its prompt and a card by its answer', () => {

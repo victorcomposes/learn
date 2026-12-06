@@ -1,0 +1,463 @@
+{
+  "id": "rolling-upgrade-data-flow",
+  "track": "data",
+  "title": "Rolling upgrades and data flow",
+  "why": "When you deploy a schema change with a rolling update and old and new pods share a database, service calls and topics.",
+  "sources": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+    "https://protobuf.dev/programming-guides/proto3/",
+    "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html",
+    "https://avro.apache.org/docs/1.12.0/specification/"
+  ],
+  "lesson": {
+    "title": "Rolling upgrades and data flow",
+    "subtitle": "Old and new code share rows, calls and messages",
+    "layout": "network",
+    "style": "paper",
+    "description": "During a rolling update, old pods (v1) and new pods (v2) of an orders service run at the same time. v2 adds a field, giftNote. Data then flows new to old and old to new through three paths: a shared table, a service call and a topic. One path loses the field.",
+    "facts": {
+      "Deploy": "Rolling update",
+      "Running": "v1 and v2 together",
+      "New field": "giftNote (v2 only)",
+      "Paths": "Row, call, message",
+      "Risk": "Old code drops the field",
+      "Fix": "Keep unknown fields"
+    },
+    "kinds": {
+      "write": {
+        "label": "Write",
+        "color": "purple"
+      },
+      "read": {
+        "label": "Read",
+        "color": "teal"
+      },
+      "call": {
+        "label": "Call",
+        "color": "amber"
+      },
+      "msg": {
+        "label": "Message",
+        "color": "blue"
+      },
+      "fail": {
+        "label": "Field lost",
+        "color": "rose"
+      }
+    },
+    "nodes": [
+      {
+        "id": "v1",
+        "label": "Orders v1",
+        "sub": "old pods",
+        "icon": "server",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "id": "v2",
+        "label": "Orders v2",
+        "sub": "new pods, knows giftNote",
+        "icon": "server",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "db",
+        "label": "orders table",
+        "sub": "one encoded doc per row",
+        "icon": "database",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "ship",
+        "label": "Shipping v1",
+        "sub": "old request schema",
+        "icon": "container",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "topic",
+        "label": "order-events",
+        "sub": "topic",
+        "icon": "queue",
+        "col": 0,
+        "row": 6
+      },
+      {
+        "id": "bill",
+        "label": "Billing v1",
+        "sub": "old event schema",
+        "icon": "function",
+        "col": 2,
+        "row": 6
+      }
+    ],
+    "links": [
+      {
+        "from": "v1",
+        "to": "db"
+      },
+      {
+        "from": "v2",
+        "to": "db"
+      },
+      {
+        "from": "v2",
+        "to": "ship"
+      },
+      {
+        "from": "v2",
+        "to": "topic"
+      },
+      {
+        "from": "topic",
+        "to": "bill"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Old and new pods serve at the same time",
+        "short": "Both versions run",
+        "subtitle": "A rolling update",
+        "body": "A rolling update replaces pods a few at a time. Kubernetes scales up the new ReplicaSet while it scales down the old one, so old and new pods run together until it ends.\n\nBoth versions write to the same orders table. v2 writes a field, `giftNote`, that v1 does not know.",
+        "show": [
+          "v1",
+          "v2",
+          "db"
+        ],
+        "packets": [
+          {
+            "from": "v1",
+            "to": "db",
+            "kind": "write",
+            "label": "save order 8",
+            "info": "v1 saves order 8: id, status"
+          },
+          {
+            "from": "v2",
+            "to": "db",
+            "kind": "write",
+            "label": "save order 9",
+            "info": "v2 saves order 9: id, status, giftNote",
+            "together": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "v2",
+            "text": "adds giftNote",
+            "tone": "info",
+            "icon": "info"
+          }
+        ],
+        "info": {
+          "Running": "v1 and v2 pods",
+          "Shared": "orders table",
+          "Order 9": "written by v2"
+        }
+      },
+      {
+        "title": "Old code reads a row that new code wrote",
+        "short": "v1 reads order 9",
+        "subtitle": "New to old through the table",
+        "body": "Each row holds the order as one encoded document. A request for order 9 lands on a v1 pod.\n\nv1's parser meets `giftNote`, a field its schema lacks, and skips it. v1 reads `id` and `status` correctly.",
+        "focus": [
+          "v1",
+          "db"
+        ],
+        "packets": [
+          {
+            "from": "db",
+            "to": "v1",
+            "kind": "read",
+            "label": "load order 9",
+            "info": "Row 9: id 9, status packed, giftNote"
+          }
+        ],
+        "labels": [
+          {
+            "at": "v1",
+            "text": "giftNote unknown",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "info": {
+          "v1 sees": "id 9, status packed",
+          "Skipped": "giftNote"
+        }
+      },
+      {
+        "title": "Old code writes the row back: the field is lost",
+        "short": "Field lost",
+        "subtitle": "Read, modify, write",
+        "body": "v1 marks order 9 shipped. It copies the fields it knows into a new message, sets `status` and saves that as the whole document.\n\nThe protobuf docs say a field-by-field copy loses unknown fields. `giftNote` is gone, and **nothing failed**.",
+        "packets": [
+          {
+            "from": "v1",
+            "to": "db",
+            "kind": "fail",
+            "label": "save order 9",
+            "info": "Saves a field-by-field copy"
+          },
+          {
+            "from": "db",
+            "to": "v2",
+            "kind": "fail",
+            "label": "load order 9",
+            "info": "v2 reads order 9: giftNote is gone"
+          }
+        ],
+        "labels": [
+          {
+            "at": "db",
+            "text": "giftNote gone",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "status": {
+          "db": "error"
+        },
+        "info": {
+          "Row 9": "id, status shipped",
+          "giftNote": "lost",
+          "Error raised": "none"
+        }
+      },
+      {
+        "title": "Keep the fields you do not know",
+        "short": "Keep unknown fields",
+        "subtitle": "Change the message in place",
+        "body": "A proto3 parser keeps unknown fields and writes them out again when it serializes the message. If v1 changes `status` on the parsed message, or copies it with `CopyFrom()`, `giftNote` survives.\n\nA field-by-field copy into a new message, or serializing to JSON, loses unknown fields.",
+        "focus": [
+          "v1",
+          "db",
+          "v2"
+        ],
+        "packets": [
+          {
+            "from": "db",
+            "to": "v1",
+            "kind": "read",
+            "label": "load order 9",
+            "info": "Parse row 9, keep giftNote as an unknown field"
+          },
+          {
+            "from": "v1",
+            "to": "db",
+            "kind": "write",
+            "label": "save order 9",
+            "info": "Save status shipped and the unknown giftNote"
+          },
+          {
+            "from": "db",
+            "to": "v2",
+            "kind": "read",
+            "label": "load order 9",
+            "info": "v2 reads giftNote again"
+          }
+        ],
+        "labels": [
+          {
+            "at": "db",
+            "text": "giftNote kept",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "db": "ok"
+        },
+        "info": {
+          "Row 9": "status shipped",
+          "giftNote": "kept",
+          "Lost by": "field copy, JSON"
+        }
+      },
+      {
+        "title": "A service call between versions",
+        "short": "Service call",
+        "subtitle": "New to old, then old to new",
+        "body": "v2 calls Shipping v1 with a request that carries `giftNote`. Shipping v1 parses it and ignores the field it does not know.\n\nThe reply flows the other way, from old code to new. A response field that only v2 knows is absent, so v2 reads its default value.",
+        "show": [
+          "ship"
+        ],
+        "packets": [
+          {
+            "from": "v2",
+            "to": "ship",
+            "kind": "call",
+            "label": "CreateShipment",
+            "info": "Request: orderId 9, giftNote (new field)"
+          },
+          {
+            "from": "ship",
+            "to": "v2",
+            "kind": "call",
+            "label": "reply",
+            "info": "Reply in the old schema: fields new to v2 are absent"
+          }
+        ],
+        "labels": [
+          {
+            "at": "ship",
+            "text": "ignores giftNote",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "info": {
+          "Request": "new to old",
+          "Reply": "old to new",
+          "Missing field": "reads as default"
+        }
+      },
+      {
+        "title": "A message for an older consumer",
+        "short": "Old consumer",
+        "subtitle": "New to old through a topic",
+        "body": "v2 publishes `OrderShipped` with `giftNote`. Billing v1 reads it with its old schema, ignores `giftNote` and bills order 9.\n\nThat needs FORWARD or FULL compatibility. Confluent's default, BACKWARD, says to upgrade consumers first.",
+        "show": [
+          "topic",
+          "bill"
+        ],
+        "packets": [
+          {
+            "from": "v2",
+            "to": "topic",
+            "kind": "msg",
+            "label": "OrderShipped",
+            "info": "New schema, with giftNote"
+          },
+          {
+            "from": "topic",
+            "to": "bill",
+            "kind": "msg",
+            "label": "OrderShipped",
+            "info": "Old schema: giftNote ignored"
+          }
+        ],
+        "labels": [
+          {
+            "at": "bill",
+            "text": "ignores giftNote",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "bill": "ok"
+        },
+        "info": {
+          "Billing v1": "ignores giftNote",
+          "Result": "order 9 billed",
+          "Needs": "FORWARD or FULL"
+        }
+      }
+    ],
+    "summary": {
+      "title": "Every path runs both ways",
+      "subtitle": "Plan for old and new at once",
+      "body": "While a rolling update runs, old code reads new data and new code reads old data. Old code that writes data back must keep the fields it does not know.",
+      "rows": {
+        "Table": "keep unknown fields",
+        "Call": "ignore new, default missing",
+        "Topic": "FORWARD or FULL",
+        "Silent failure": "lost field on write-back"
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why must old code read data written by new code during a rolling update?",
+      "a": "Kubernetes scales up the new ReplicaSet while it scales down the old one. So both versions run at once and share the same table.",
+      "points": [
+        "The new ReplicaSet scales up while the old one scales down",
+        "So both versions run at once and share the same table"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "Old code loads a record with a field it does not know, changes another field and saves it. What can go wrong?",
+      "a": "If it copies its known fields one by one into a new message and saves that, the unknown field is lost. Nothing fails.",
+      "points": [
+        "Old code copies its known fields into a new message",
+        "Saving that copy loses the unknown field",
+        "Nothing fails, so nobody is told"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "How can old code keep a field it does not know when it writes a record back?",
+      "a": "It changes the parsed message in place, or copies it with CopyFrom(). A proto3 parser keeps unknown fields and writes them out again on serialize.",
+      "points": [
+        "Change the parsed message in place, or copy it with CopyFrom()",
+        "Proto3 keeps unknown fields and writes them out on serialize"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "Which actions lose proto3 unknown fields even though the parser keeps them?",
+      "a": "A field-by-field copy into a new message, and serializing the message to JSON.",
+      "points": [
+        "A field-by-field copy into a new message",
+        "Serializing the message to JSON"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c5",
+      "q": "New code calls an old service with a new request field. What happens to it, and what does new code see in the reply?",
+      "a": "The old service ignores the field it does not know. A reply field that only new code knows is absent, so new code reads its default.",
+      "points": [
+        "The old service ignores the new request field",
+        "A reply field only new code knows is absent",
+        "So new code reads that field's default"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c6",
+      "q": "New producers start before old consumers are upgraded. Which Confluent compatibility type does the subject need?",
+      "a": "FORWARD or FULL, so old consumers can read data in the new schema. The default, BACKWARD, expects consumers to upgrade first.",
+      "points": [
+        "FORWARD or FULL, so old consumers read the new schema data",
+        "The default, BACKWARD, expects consumers to upgrade first"
+      ],
+      "step": 6
+    }
+  ],
+  "cheatsheet": {
+    "summary": "In a rolling update old and new code run together, so data flows both ways through rows, calls and messages. Old code must keep unknown fields.",
+    "points": [
+      "A rolling update scales up the new ReplicaSet while it scales down the old one, so both versions serve at once.",
+      "**Shared table**: new code writes a field, and old code reads the row and skips that field.",
+      "**Write-back**: old code that copies its known fields into a new message and saves it loses the unknown field.",
+      "Proto3 keeps unknown fields through parse and serialize. A field-by-field copy or serializing to JSON drops them. `CopyFrom()` keeps them.",
+      "**Service call**: an old server ignores a new request field. New code reads a field absent from an old reply as its default.",
+      "**Topic**: an old consumer ignores a new field. If producers upgrade first, the subject needs FORWARD or FULL, not the default BACKWARD."
+    ],
+    "pitfalls": [
+      "The lost-field bug raises no error. It shows only when new code reads the record and the field is gone.",
+      "Reading a record into a model loses nothing in storage. The field is lost when old code saves that model back as the whole document."
+    ]
+  },
+  "lab": {
+    "title": "Write back a record without losing fields",
+    "prompt": "Old code (v1) knows `id` and `status`. New code (v2) also writes `giftNote`. During a rolling update a v1 pod loads an order that v2 wrote, changes `status` and saves it. Write the naive write-back that loses `giftNote`, and the safe one that keeps it.\n\n**Contracts.** `updateNaive(record, changes, knownFields)`: start from an empty object, copy each field in `knownFields` that `record` has, apply `changes` on top and return the result. Fields not in `knownFields` are not copied. That is the bug.\n\n`updatePreservingUnknown(record, changes, knownFields)`: return a new object with every field of `record`, known or not, with `changes` applied on top. A known field that `record` lacks is added.\n\nBoth throw an error that names the field if `changes` names a field that is not in `knownFields`. Neither changes `record`.\n\n**Example.** For the record `{ id: 9, status: 'packed', giftNote: 'Happy birthday' }`, the changes `{ status: 'shipped' }` and the known fields `['id', 'status']`, `updateNaive` returns `{ id: 9, status: 'shipped' }`. `updatePreservingUnknown` returns `{ id: 9, status: 'shipped', giftNote: 'Happy birthday' }`.\n\n**Simplification.** Records here are plain objects. A real service decodes bytes, and a proto3 parser keeps unknown fields for you as long as you change the parsed message, or copy it with `CopyFrom()`, instead of copying it field by field.",
+    "hints": [
+      "The naive version is how many mappers behave: they build the model from a list of known properties.",
+      "Check `changes` against `knownFields` first, in a helper that both functions call.",
+      "For the safe version, spread the whole record, then spread the changes on top."
+    ]
+  }
+}

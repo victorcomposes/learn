@@ -33,10 +33,10 @@ const THEMES: { value: ThemePref; label: string; icon: 'auto' | 'sun' | 'moon' }
 
 function pageTitle(route: Route): string {
   const c = route.id ? conceptById.get(route.id) : undefined;
-  const missing = route.section === 'notfound' || (route.id !== null && !c) || (c && route.section === 'labs' && !c.lab) || (c && route.section === 'cheatsheets' && !c.cheatsheet);
+  const missing = route.section === 'notfound' || (route.id !== null && !c) || (c && route.section === 'labs' && c.labTitle === undefined) || (c && route.section === 'cheatsheets' && !c.sheet);
   if (missing) return 'Not found - Anneal';
   const name = { today: 'Today', learn: 'Learn', review: 'Review', labs: 'Labs', cheatsheets: 'Cheatsheets', notfound: 'Not found' }[route.section];
-  if (c && route.section === 'labs' && c.lab) return `${c.lab.title} - Anneal`;
+  if (c && route.section === 'labs' && c.labTitle !== undefined) return `${c.labTitle} - Anneal`;
   if (c && route.section !== 'learn') return `${name}: ${c.title} - Anneal`;
   return `${c ? c.title : name} - Anneal`;
 }
@@ -107,7 +107,7 @@ export function App() {
   let view;
   switch (route.section) {
     case 'today': view = <Today state={state} />; break;
-    case 'learn': view = <Learn id={route.id} state={state} theme={theme} openSearch={() => setPalette(true)} />; break;
+    case 'learn': view = <Learn id={route.id} module={route.sub} state={state} theme={theme} openSearch={() => setPalette(true)} />; break;
     case 'review': view = <Review key={hash} conceptId={route.id} cardId={route.sub} state={state} theme={theme} />; break;
     case 'labs': view = <LoadBoundary key={hash}><Suspense fallback={<div className="page"><p className="muted" role="status">Loading the lab</p></div>}><Labs id={route.id} state={state} /></Suspense></LoadBoundary>; break;
     case 'cheatsheets': view = <Cheatsheets id={route.id} />; break;

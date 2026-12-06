@@ -3,16 +3,22 @@ import type { Concept, Content } from '../src/content/types.ts';
 import { emptyState, type AppState } from '../src/state/model.ts';
 import { startOfDay } from '../src/state/days.ts';
 import {
-  addDays, continueLesson, courseOfLesson, dueCards, dueLabs, gradeCard, gradeLab, labStatus, lessonStatus, localDay, markLessonStep,
+  addDays, continueLesson, seenEnough, withStep, courseOfLesson, dueCards, dueLabs, gradeCard, gradeLab, labStatus, lessonStatus, localDay, markLessonStep,
   openLab, recordLabRun, relearnAfterGrade, revealLabSolution, saveLabCode, streak, suggestGrade,
 } from '../src/state/rules.ts';
 
 const concept = (id: string, cards = ['c1', 'c2'], lab = true): Concept => ({
   id, track: 'swe', title: id, why: 'w', sources: [], steps: 4, stepTitles: ['a', 'b', 'c', 'd'],
+  cardIds: cards,
   cards: cards.map((c) => ({ id: c, q: `q ${c}`, a: `a ${c}`, step: 1 })),
-  ...(lab ? { lab: { title: 'L', prompt: 'P', hints: [], starter: 'STARTER', solution: 'SOLUTION', tests: 'TESTS' } } : {}),
+  ...(lab ? { labTitle: 'L', lab: { title: 'L', prompt: 'P', hints: [], starter: 'STARTER', solution: 'SOLUTION', tests: 'TESTS' } } : {}),
 });
 const A = concept('a');
+/** Plays through these steps in order, as a learner who presses Next, with the steps of the sitting kept as the lesson view keeps them. */
+const visit = (s: AppState, id: string, steps: number[], total: number): AppState => {
+  let seen = 0;
+  return steps.reduce((acc, step) => { seen = withStep(seen, step); return markLessonStep(acc, id, step, total, seen); }, s);
+};
 const now = new Date(2026, 11, 5, 10).getTime();
 const tomorrow = startOfDay(now, 1);
 
@@ -25,25 +31,63 @@ describe('lesson status', () => {
   });
 
   it('moves to In progress past step 1, to Learned at the last step, and Relearn wins over all', () => {
-    let s = markLessonStep(emptyState(), 'a', 2, 4);
+    let s = visit(emptyState(), 'a', [1, 2], 4);
     expect(lessonStatus(A, s)).toBe('progress');
     expect(s.lastLesson).toBe('a');
-    s = markLessonStep(s, 'a', 4, 4);
+    s = visit(s, 'a', [3, 4], 4);
     expect(lessonStatus(A, s)).toBe('learned');
     s = gradeCard(s, A, 'c1', 1, now);
     expect(lessonStatus(A, s)).toBe('relearn');
   });
 
   it('a Learned lesson opened again stays Learned and is not offered to continue', () => {
-    let s = markLessonStep(markLessonStep(emptyState(), 'a', 2, 4), 'a', 4, 4);
+    let s = visit(emptyState(), 'a', [1, 2, 3, 4], 4);
     s = markLessonStep(s, 'a', 1, 4);
-    expect(s.lessons.a).toEqual({ lastStep: 1, learned: true });
+    expect(s.lessons.a).toEqual({ lastStep: 1, learned: true, seen: 15 });
     const content: Content = { sourceHash: '', courses: [{ id: 'c', title: 'C', modules: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a'], planned: [] }] }], concepts: [A] };
     expect(continueLesson(content, s)).toBeNull();
   });
 
+  it('jumping to the last step proves nothing: Learned needs every step, or the last step after more than half', () => {
+    // a click on the last dot, with no other step seen (B8)
+    expect(lessonStatus(A, markLessonStep(emptyState(), 'a', 4, 4))).toBe('progress');
+    // 1, then 4: two of four is not more than half
+    expect(lessonStatus(A, visit(emptyState(), 'a', [1, 4], 4))).toBe('progress');
+    // 1, 2, 4: three of four, with the last step, is enough
+    expect(lessonStatus(A, visit(emptyState(), 'a', [1, 2, 4], 4))).toBe('learned');
+    // more than half but not the last step is not enough
+    expect(lessonStatus(A, visit(emptyState(), 'a', [1, 2, 3], 4))).toBe('progress');
+  });
+
+  it('counts steps seen in an earlier visit, in any order', () => {
+    let s = visit(emptyState(), 'a', [1, 2, 3], 4);
+    expect(lessonStatus(A, s)).toBe('progress');
+    s = markLessonStep(s, 'a', 4, 4);
+    expect(lessonStatus(A, s)).toBe('learned');
+    expect(s.lessons.a?.seen).toBe(15);
+    // a jump to step 3 then step 2 in a new sitting only adds to the record
+    const t = visit(visit(emptyState(), 'a', [1, 2], 4), 'a', [3, 4], 4);
+    expect(t.lessons.a).toEqual({ lastStep: 4, learned: true, seen: 15 });
+  });
+
+  it('ignores steps outside the lesson and keeps a Learned lesson Learned', () => {
+    const s = visit(emptyState(), 'a', [1, 2, 3, 4], 4);
+    expect(markLessonStep(s, 'a', 9, 4)).toBe(s);
+    expect(markLessonStep(markLessonStep(emptyState(), 'a', 0, 4), 'a', 5, 4)).toEqual(emptyState());
+  });
+
+  it('seenEnough follows the rule for small and odd lessons', () => {
+    expect(seenEnough(0, 3)).toBe(false);
+    expect(seenEnough(0b101, 3)).toBe(true); // steps 1 and 3 of 3
+    expect(seenEnough(0b100, 3)).toBe(false); // only the last
+    expect(seenEnough(0b11, 2)).toBe(true);
+    expect(seenEnough(0b10, 2)).toBe(false);
+    expect(seenEnough(1, 1)).toBe(true);
+    expect(seenEnough(0, 0)).toBe(false);
+  });
+
   it('a one-step lesson is Learned at step 1', () => {
-    expect(markLessonStep(emptyState(), 'a', 1, 1).lessons.a).toEqual({ lastStep: 1, learned: true });
+    expect(markLessonStep(emptyState(), 'a', 1, 1).lessons.a).toEqual({ lastStep: 1, learned: true, seen: 1 });
   });
 
   it('returns the same object when nothing changes', () => {
@@ -148,9 +192,9 @@ describe('due work and streaks', () => {
     const content: Content = { sourceHash: '', courses: [{ id: 'c', title: 'C', modules: [{ id: 'm', title: 'M', track: 'swe', lessons: ['a', 'b'], planned: [] }] }], concepts: [A, B] };
     let s: AppState = emptyState();
     expect(continueLesson(content, s)?.id).toBe('a');
-    s = markLessonStep(s, 'b', 2, 4);
+    s = visit(s, 'b', [1, 2], 4);
     expect(continueLesson(content, s)?.id).toBe('b');
-    s = markLessonStep(markLessonStep(s, 'b', 4, 4), 'a', 4, 4);
+    s = visit(visit(s, 'b', [3, 4], 4), 'a', [1, 2, 3, 4], 4);
     expect(continueLesson(content, s)).toBeNull();
   });
 
@@ -169,12 +213,12 @@ describe('due work and streaks', () => {
     let s: AppState = emptyState();
     expect(continueLesson(content, s)?.id).toBe('x');
     // finish y in course two: the next lesson is z, not x
-    s = markLessonStep(s, 'y', 4, 4);
+    s = visit(s, 'y', [1, 2, 3, 4], 4);
     expect(continueLesson(content, s)?.id).toBe('z');
     // finish z too: course two is done, so the first unfinished lesson of another course comes next
-    s = markLessonStep(s, 'z', 4, 4);
+    s = visit(s, 'z', [1, 2, 3, 4], 4);
     expect(continueLesson(content, s)?.id).toBe('x');
-    s = markLessonStep(s, 'x', 4, 4);
+    s = visit(s, 'x', [1, 2, 3, 4], 4);
     expect(continueLesson(content, s)).toBeNull();
     expect(courseOfLesson(content, 'z')?.id).toBe('two');
     expect(courseOfLesson(content, 'nope')).toBeUndefined();

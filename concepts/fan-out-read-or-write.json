@@ -1,0 +1,588 @@
+{
+  "id": "fan-out-read-or-write",
+  "track": "data",
+  "title": "Fan-out on read or write",
+  "why": "When you build a feed or inbox that shows each user the newest items from everyone they follow.",
+  "sources": [
+    "https://jazco.dev/2025/02/19/imperfection/",
+    "https://www.linkedin.com/blog/engineering/feed/followfeed-linkedin-s-feed-made-faster-and-smarter",
+    "https://github.com/mastodon/mastodon/blob/main/app/services/fan_out_on_write_service.rb",
+    "https://www.barroso.org/publications/TheTailAtScale.pdf"
+  ],
+  "lesson": {
+    "title": "Fan-out on read or write",
+    "subtitle": "The same home timeline built two ways",
+    "layout": "network",
+    "style": "paper",
+    "description": "A home timeline shows each user the newest posts of the accounts they follow. Fan-out on write copies a reference to every follower's timeline when a post is made. Fan-out on read saves the post once and builds the timeline when a user reads it. A very large account shows where each design pays.",
+    "facts": {
+      "On write": "One timeline write per follower",
+      "On write, read": "One timeline lookup",
+      "On read, write": "Save the post once",
+      "On read, read": "Query and merge followees",
+      "Big account": "Millions of writes per post"
+    },
+    "kinds": {
+      "req": {
+        "label": "Request",
+        "color": "amber"
+      },
+      "write": {
+        "label": "Write",
+        "color": "purple"
+      },
+      "read": {
+        "label": "Read",
+        "color": "teal"
+      },
+      "res": {
+        "label": "Response",
+        "color": "green"
+      },
+      "flood": {
+        "label": "Write flood",
+        "color": "rose"
+      }
+    },
+    "nodes": [
+      {
+        "id": "author",
+        "label": "Author",
+        "sub": "Ada, then City News",
+        "icon": "phone",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "id": "reader",
+        "label": "Reader",
+        "sub": "Ben",
+        "icon": "laptop",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "api",
+        "label": "Timeline API",
+        "icon": "server",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "posts",
+        "label": "Posts store",
+        "sub": "posts + follows",
+        "icon": "database",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "tl",
+        "label": "Timeline store",
+        "sub": "one list per user",
+        "icon": "cache",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "fanout",
+        "label": "Fan-out worker",
+        "sub": "runs after each post",
+        "icon": "function",
+        "col": 4,
+        "row": 3
+      }
+    ],
+    "links": [
+      {
+        "from": "author",
+        "to": "api"
+      },
+      {
+        "from": "reader",
+        "to": "api"
+      },
+      {
+        "from": "api",
+        "to": "posts"
+      },
+      {
+        "from": "api",
+        "to": "tl"
+      },
+      {
+        "from": "posts",
+        "to": "fanout"
+      },
+      {
+        "from": "fanout",
+        "to": "tl"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Write time: save the post once",
+        "short": "Save the post",
+        "subtitle": "Fan-out on write",
+        "body": "In the first design, **fan-out on write**, the work happens when a post is made. Ada has 3 followers: Ben, Cy and Dee.\n\nShe posts. The API saves the post once, in the posts store.",
+        "show": [
+          "author",
+          "api",
+          "posts"
+        ],
+        "packets": [
+          {
+            "from": "author",
+            "to": "api",
+            "kind": "req",
+            "label": "POST by ada",
+            "info": "POST /posts, author ada"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "write",
+            "label": "INSERT post 9",
+            "info": "INSERT post 9 (author ada)"
+          }
+        ],
+        "info": {
+          "Design": "fan-out on write",
+          "Followers of ada": "3",
+          "Writes so far": "1"
+        }
+      },
+      {
+        "title": "Copy a reference to every follower",
+        "short": "Copy to followers",
+        "subtitle": "One write per follower",
+        "body": "A fan-out worker reads Ada's follower list. It inserts a reference to post 9 at the top of each follower's timeline: a precomputed list per user, trimmed to a target length.\n\n3 followers cost 3 timeline writes. The cost of a post grows with the author's **follower count**.",
+        "show": [
+          "fanout",
+          "tl"
+        ],
+        "packets": [
+          {
+            "from": "posts",
+            "to": "fanout",
+            "kind": "read",
+            "label": "3 followers",
+            "info": "Followers of ada: ben, cy, dee"
+          },
+          {
+            "from": "fanout",
+            "to": "tl",
+            "kind": "write",
+            "label": "ben: +post 9",
+            "info": "Push post 9 to the top of ben's timeline"
+          },
+          {
+            "from": "fanout",
+            "to": "tl",
+            "kind": "write",
+            "label": "cy: +post 9",
+            "info": "Push post 9 to the top of cy's timeline"
+          },
+          {
+            "from": "fanout",
+            "to": "tl",
+            "kind": "write",
+            "label": "dee: +post 9",
+            "info": "Push post 9 to the top of dee's timeline"
+          }
+        ],
+        "labels": [
+          {
+            "at": "tl",
+            "text": "3 timelines updated",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "info": {
+          "Post writes": "1",
+          "Timeline writes": "3",
+          "Total writes": "4"
+        }
+      },
+      {
+        "title": "Reading is one lookup",
+        "short": "Read: one lookup",
+        "subtitle": "The timeline is ready",
+        "body": "Ben opens his home timeline. The API fetches a page of post references from Ben's timeline, then loads those posts.\n\nNo merge happens at read time. The work was done when each post was written.",
+        "show": [
+          "reader"
+        ],
+        "packets": [
+          {
+            "from": "reader",
+            "to": "api",
+            "kind": "req",
+            "label": "GET /home",
+            "info": "GET /home for ben"
+          },
+          {
+            "from": "api",
+            "to": "tl",
+            "kind": "read",
+            "label": "ben: page 1",
+            "info": "Read the first page of ben's timeline"
+          },
+          {
+            "from": "tl",
+            "to": "api",
+            "kind": "res",
+            "label": "refs 9, 7, 4",
+            "info": "Post references 9, 7, 4"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "read",
+            "label": "load 9, 7, 4",
+            "info": "Load posts 9, 7 and 4"
+          },
+          {
+            "from": "posts",
+            "to": "api",
+            "kind": "res",
+            "label": "3 posts",
+            "info": "Posts 9, 7 and 4"
+          },
+          {
+            "from": "api",
+            "to": "reader",
+            "kind": "res",
+            "label": "200 timeline",
+            "info": "Ben's timeline, newest first"
+          }
+        ],
+        "info": {
+          "Timeline reads": "1",
+          "Merge at read": "none"
+        }
+      },
+      {
+        "title": "A big account posts: 2,000,000 writes",
+        "short": "2,000,000 writes",
+        "subtitle": "Write cost follows followers",
+        "body": "One City News post means 2,000,000 timeline writes. Each timeline gets it only when its write lands.\n\nBluesky: about 600 microseconds per write, 20 minutes one at a time, 1.2 s at 1,000 at once. Tail writes can stretch it to minutes.",
+        "status": {
+          "fanout": "busy",
+          "tl": "warn"
+        },
+        "packets": [
+          {
+            "from": "author",
+            "to": "api",
+            "kind": "req",
+            "label": "POST by citynews",
+            "info": "POST /posts, author citynews"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "write",
+            "label": "INSERT post 10",
+            "info": "INSERT post 10 (author citynews)"
+          },
+          {
+            "from": "posts",
+            "to": "fanout",
+            "kind": "read",
+            "label": "2,000,000 followers",
+            "info": "Followers of citynews: 2,000,000 ids"
+          },
+          {
+            "from": "fanout",
+            "to": "tl",
+            "kind": "flood",
+            "label": "2,000,000 pushes",
+            "info": "One timeline write per follower"
+          }
+        ],
+        "labels": [
+          {
+            "at": "fanout",
+            "text": "2,000,000 writes",
+            "tone": "warn",
+            "icon": "hourglass"
+          },
+          {
+            "at": "tl",
+            "text": "followers wait",
+            "tone": "error",
+            "icon": "clock"
+          }
+        ],
+        "info": {
+          "Writes for 1 post": "2,000,001",
+          "One at a time": "about 20 min",
+          "1,000 at a time": "about 1.2 s"
+        }
+      },
+      {
+        "title": "Read time: save the post, nothing more",
+        "short": "Fan-out on read",
+        "subtitle": "No timeline to fill",
+        "body": "In the second design, **fan-out on read**, no timeline is precomputed. The City News post goes into the posts store, and nothing else is written.\n\nA post is one write, whatever the follower count.",
+        "focus": [
+          "author",
+          "api",
+          "posts"
+        ],
+        "status": {
+          "fanout": "none",
+          "tl": "none"
+        },
+        "packets": [
+          {
+            "from": "author",
+            "to": "api",
+            "kind": "req",
+            "label": "POST by citynews",
+            "info": "POST /posts, author citynews"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "write",
+            "label": "INSERT post 10",
+            "info": "INSERT post 10 (author citynews)"
+          }
+        ],
+        "labels": [
+          {
+            "at": "posts",
+            "text": "1 write, done",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "info": {
+          "Design": "fan-out on read",
+          "Writes for 1 post": "1",
+          "Timelines filled": "none"
+        }
+      },
+      {
+        "title": "Each read gathers from every followee",
+        "short": "Read: gather, merge",
+        "subtitle": "The work moves to read time",
+        "body": "Ben follows Ada, Cy and City News. To build his timeline, the API asks the posts store for the newest posts of each one and merges them, newest first.\n\nA read now does one query per followee, and the reply waits for the slowest of them.",
+        "focus": [
+          "reader",
+          "api",
+          "posts"
+        ],
+        "packets": [
+          {
+            "from": "reader",
+            "to": "api",
+            "kind": "req",
+            "label": "GET /home",
+            "info": "GET /home for ben"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "read",
+            "label": "newest by ada",
+            "info": "Newest posts by ada"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "read",
+            "label": "newest by cy",
+            "info": "Newest posts by cy",
+            "together": true
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "read",
+            "label": "newest by citynews",
+            "info": "Newest posts by citynews",
+            "together": true
+          },
+          {
+            "from": "posts",
+            "to": "api",
+            "kind": "res",
+            "label": "3 lists",
+            "info": "Three lists of posts, one per followee"
+          },
+          {
+            "from": "api",
+            "to": "reader",
+            "kind": "res",
+            "label": "200 timeline",
+            "info": "Merged timeline, newest first"
+          }
+        ],
+        "labels": [
+          {
+            "at": "api",
+            "text": "merge newest first",
+            "tone": "info",
+            "icon": "layers"
+          }
+        ],
+        "info": {
+          "Queries per read": "1 per followee",
+          "Reply waits for": "the slowest query"
+        }
+      },
+      {
+        "title": "Each design pays somewhere",
+        "short": "The trade-off",
+        "subtitle": "Followers versus followees",
+        "body": "Fan-out on write makes a read one lookup, but every post pays per follower and stores a copy per follower. LinkedIn measured 62 times more data in its fan-out-on-write experiment.\n\nFan-out on read writes once, but every read queries and merges. LinkedIn chose fan-out on read for its feed.",
+        "focus": "all",
+        "labels": [
+          {
+            "at": "tl",
+            "text": "copy per follower",
+            "tone": "warn",
+            "icon": "layers"
+          },
+          {
+            "at": "posts",
+            "text": "1 row per post",
+            "tone": "ok",
+            "icon": "db"
+          }
+        ],
+        "info": {
+          "On write: cost per post": "1 + followers",
+          "On read: cost per read": "1 query per followee",
+          "LinkedIn data size": "62x with on write"
+        },
+        "packets": [
+          {
+            "from": "fanout",
+            "to": "tl",
+            "kind": "write",
+            "label": "1 write per follower",
+            "info": "Fan-out on write: every post writes one reference per follower"
+          },
+          {
+            "from": "api",
+            "to": "posts",
+            "kind": "read",
+            "label": "1 query per followee",
+            "info": "Fan-out on read: every timeline read queries each followee"
+          },
+          {
+            "from": "posts",
+            "to": "api",
+            "kind": "res",
+            "label": "merge on every read",
+            "info": "Fan-out on read: the API merges the followee lists on every read"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "title": "Pay at write or pay at read",
+      "subtitle": "Same timeline, different cost",
+      "body": "Fan-out on write precomputes each timeline: a read is one lookup, but a big account posts millions of writes. Fan-out on read writes once and merges at read time. LinkedIn chose fan-out on read for its feed.",
+      "rows": {
+        "Ada posts, on write": "4 writes",
+        "City News, on write": "2,000,001 writes",
+        "Any post, on read": "1 write",
+        "Ben reads, on read": "3 queries + merge",
+        "LinkedIn data, on write": "62x more"
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does the cost of a post depend on its author under fan-out on write?",
+      "a": "Each post adds a reference to every follower's timeline. So the write count grows with the author's follower count.",
+      "points": [
+        "Each post adds a reference to every follower's timeline",
+        "So the write count grows with the author's follower count"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "Why is reading a home timeline cheap under fan-out on write?",
+      "a": "The timeline was built as each post was written. A read fetches one page of references and loads those posts, with no merge.",
+      "points": [
+        "The timeline was built as each post was written",
+        "A read fetches one page of references and loads the posts, with no merge"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What breaks when an account with 2,000,000 followers posts under fan-out on write?",
+      "a": "One post needs 2,000,000 timeline writes, about 20 minutes one at a time at Bluesky's 600 microseconds each. The post reaches each follower's timeline only when the fan-out writes it there.",
+      "points": [
+        "One post needs 2,000,000 timeline writes",
+        "At about 600 microseconds each, that is 20 minutes one at a time",
+        "The post reaches each follower's timeline only when the fan-out writes it there"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "Why does the City News post cost only one write under fan-out on read?",
+      "a": "No timeline is precomputed, so the post is saved once and nothing else is written. The follower count does not matter at write time.",
+      "points": [
+        "No timeline is precomputed",
+        "So the post is saved once and nothing else is written",
+        "The follower count does not matter at write time"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why does a timeline read cost more under fan-out on read?",
+      "a": "The API queries the newest posts of every followed account and merges them. The reply waits for the slowest of those queries.",
+      "points": [
+        "The API queries the newest posts of every followed account and merges them",
+        "The reply waits for the slowest of those queries"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What did LinkedIn's experiment show against fan-out on write for its feed?",
+      "a": "Storing a copy per follower gave 62 times more data. LinkedIn chose fan-out on read.",
+      "points": [
+        "Storing a copy per follower gave 62 times more data",
+        "LinkedIn chose fan-out on read for its feed"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Fan-out on write precomputes timelines: cheap reads, one write per follower. Fan-out on read saves once and merges followees' posts on each read.",
+    "points": [
+      "**Fan-out on write**: on each post, insert a reference into every follower's timeline. Writes per post: 1 + followers.",
+      "A read under fan-out on write is one timeline lookup plus loading the posts. No merge.",
+      "A 2,000,000-follower account means 2,000,000 timeline writes per post. Bluesky: about 20 min one at a time.",
+      "**Fan-out on read**: save the post once. Each read queries every followee's newest posts and merges them.",
+      "A fan-out read waits for its slowest query.",
+      "LinkedIn measured 62x more data with fan-out on write and chose fan-out on read for its feed."
+    ],
+    "pitfalls": [
+      "Under fan-out on write, a big account's post reaches each follower's timeline only when the fan-out writes it there, which can take minutes.",
+      "Concurrency hides the write cost but does not remove it. Bluesky's 2,000,000 writes still take about 1.2 s at 1,000 at once."
+    ]
+  },
+  "lab": {
+    "title": "Build both timeline designs",
+    "prompt": "Build the home timeline two ways over an in-memory store, and count what each one writes and reads. The store is injected, and it counts its own calls.\n\n**Store.** `store.followersOf(user)` and `store.followeesOf(user)` return arrays of user ids. `store.savePost(post)` saves a post. `store.pushToTimeline(user, post)` puts a post at the top of that user's precomputed timeline. `store.postsBy(user)` returns that author's posts, newest first. A post is `{ id, author, at }`, and a larger `at` is newer.\n\n**Contracts.** `postFanOutOnWrite(store, post)`: save the post once, then push it to the timeline of each follower of `post.author`. Return the number of writes: 1 plus the number of followers.\n\n`timelineFanOutOnRead(store, user, limit)`: call `postsBy` once for each account that `user` follows, merge the results newest first by `at`, and return the first `limit` posts. It writes nothing.\n\n**Example.** Ada has the followers ben, cy and dee. `postFanOutOnWrite(store, { id: 'p9', author: 'ada', at: 9 })` returns `4`. If ben follows ada and cy, and they posted at times 9 and 7, `timelineFanOutOnRead(store, 'ben', 10)` returns the post at 9, then the post at 7.\n\n**Simplifications.** Store calls are synchronous, timelines are never trimmed, and the read design queries once per followee. A real store may spread followees over partitions and query each partition instead.",
+    "hints": [
+      "Under fan-out on write, the post itself is one write and each follower's timeline is one more.",
+      "In `timelineFanOutOnRead`, collect every followee's posts into one array before you sort it.",
+      "Sort with `(a, b) => b.at - a.at` for newest first, then `slice(0, limit)`."
+    ]
+  }
+}

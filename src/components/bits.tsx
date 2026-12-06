@@ -91,3 +91,22 @@ export function dateLabel(ms: number, now = Date.now()): string {
   if (days === 1) return 'tomorrow';
   return new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
+
+/** The page shown while a lesson's text loads, and when the load fails. */
+export function LoadState({ load, what, title }: { load: { status: 'loading' } | { status: 'error'; retry: () => void } | { status: 'ready' }; what: string; title?: string }) {
+  if (load.status === 'error') {
+    return (
+      <div className="page narrow" role="alert">
+        <h1 tabIndex={-1} className="page-title">Could not load {what}</h1>
+        <p>{title ? `${title} did not load. ` : ''}Check your connection, then try again.</p>
+        <div className="row-actions"><button type="button" className="btn primary" onClick={load.retry}>Try again</button></div>
+      </div>
+    );
+  }
+  return (
+    <div className="page narrow">
+      <h1 tabIndex={-1} className="page-title">{title ?? 'Loading'}</h1>
+      <p className="muted" role="status">Loading {what}</p>
+    </div>
+  );
+}

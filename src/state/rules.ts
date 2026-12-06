@@ -1,8 +1,8 @@
 // Pure rules over the progress document: statuses, the Relearn flag, due work, streaks and spaced labs.
-import type { Concept, Content, Course } from '../content/types.ts';
+import type { ConceptMeta, Content, Course, Lab } from '../content/types.ts';
 import { schedule, type Grade } from './sm2.ts';
 import { addDays, localDay } from './days.ts';
-import type { AppState, LabProgress } from './model.ts';
+import { stepBit, type AppState, type LabProgress } from './model.ts';
 
 export type LessonStatus = 'new' | 'progress' | 'learned' | 'relearn';
 export const STATUS_NAMES: Record<LessonStatus, string> = { new: 'New', progress: 'In progress', learned: 'Learned', relearn: 'Relearn' };
@@ -10,6 +10,9 @@ export const STATUS_NAMES: Record<LessonStatus, string> = { new: 'New', progress
 /** `again`: the last attempt was given up with Show solution, so the lab returns soon. */
 export type LabStatus = 'new' | 'started' | 'done' | 'due' | 'again';
 export const LAB_STATUS_NAMES: Record<LabStatus, string> = { new: 'Not started', started: 'Started', done: 'Done', due: 'Due', again: 'Due soon' };
+
+/** What the lab rules need of a lesson: its id and, once loaded, its lab. */
+export interface LabHost { id: string; lab?: Lab | undefined }
 
 export const cardKey = (conceptId: string, cardId: string) => `${conceptId}/${cardId}`;
 
@@ -29,12 +32,12 @@ export function streak(days: readonly string[], today: string): number {
 }
 
 /** The concept's pending Relearn cards that still exist in the content. */
-export function relearnPending(concept: Concept, s: AppState): string[] {
-  const ids = new Set(concept.cards.map((c) => c.id));
+export function relearnPending(concept: ConceptMeta, s: AppState): string[] {
+  const ids = new Set(concept.cardIds);
   return (s.relearn[concept.id] ?? []).filter((id) => ids.has(id));
 }
 
-export function lessonStatus(concept: Concept, s: AppState): LessonStatus {
+export function lessonStatus(concept: ConceptMeta, s: AppState): LessonStatus {
   if (relearnPending(concept, s).length) return 'relearn';
   const p = s.lessons[concept.id];
   if (!p) return 'new';
@@ -53,7 +56,7 @@ export const courseLessonIds = (course: Course): string[] => course.modules.flat
  * The lesson to continue: the last one opened if unfinished, else the first unfinished one in tree order
  * in the course the learner last opened. A course with nothing left hands over to the next course in tree order.
  */
-export function continueLesson(content: Content, s: AppState): Concept | null {
+export function continueLesson(content: Content, s: AppState): ConceptMeta | null {
   const byId = new Map(content.concepts.map((c) => [c.id, c]));
   const last = s.lastLesson ? byId.get(s.lastLesson) : undefined;
   if (last && lessonStatus(last, s) !== 'learned') return last;
@@ -68,46 +71,64 @@ export function continueLesson(content: Content, s: AppState): Concept | null {
   return null;
 }
 
+const hasSeen = (mask: number, step: number): boolean => Math.floor(mask / stepBit(step)) % 2 === 1;
+/** The mask with this 1-based step added. */
+export const withStep = (mask: number, step: number): number => (hasSeen(mask, step) ? mask : mask + stepBit(step));
+const countSeen = (mask: number, total: number): number => { let n = 0; for (let i = 1; i <= total; i++) if (hasSeen(mask, i)) n++; return n; };
+const addSeen = (a: number, b: number, total: number): number => { let m = 0; for (let i = 1; i <= total; i++) if (hasSeen(a, i) || hasSeen(b, i)) m += stepBit(i); return m; };
+
 /**
- * A step the lesson reports. Opening a lesson changes nothing: it becomes In progress once the learner
- * moves past step 1, and Learned at the last step. Step 0 is a network overview and never counts.
- * A Learned lesson stays Learned when it is opened again.
+ * The Learned rule. A lesson is Learned when the learner has seen every step, or has seen the last step
+ * and more than half of all steps, counting visits in this and earlier sittings. Jumping to the last dot
+ * therefore proves nothing, and a learner who skims past one step still finishes.
  */
-export function markLessonStep(s: AppState, conceptId: string, step: number, total: number): AppState {
+export function seenEnough(seen: number, total: number): boolean {
+  const n = countSeen(seen, total);
+  return total > 0 && (n === total || (hasSeen(seen, total) && n * 2 > total));
+}
+
+/**
+ * A step the lesson reports. `visited` holds the steps already seen in this sitting, as bits, for step 1:
+ * opening a lesson changes nothing, so step 1 is only remembered once the learner moves on.
+ * A lesson becomes In progress past step 1 and Learned by the rule in `seenEnough`.
+ * Step 0 is a network overview and never counts. A Learned lesson stays Learned when it is opened again.
+ */
+export function markLessonStep(s: AppState, conceptId: string, step: number, total: number, visited = 0): AppState {
   const prev = s.lessons[conceptId];
-  if (step < 1 || (!prev && step === 1 && total > 1)) return s;
-  const learned = (prev?.learned ?? false) || step >= total;
-  if (prev && prev.lastStep === step && prev.learned === learned && s.lastLesson === conceptId) return s;
-  return { ...s, lastLesson: conceptId, lessons: { ...s.lessons, [conceptId]: { lastStep: step, learned } } };
+  if (step < 1 || step > total || (!prev && step === 1 && total > 1)) return s;
+  const seen = addSeen(addSeen(prev?.seen ?? 0, visited, total), stepBit(step), total);
+  const learned = (prev?.learned ?? false) || seenEnough(seen, total);
+  if (prev && prev.lastStep === step && prev.learned === learned && prev.seen === seen && s.lastLesson === conceptId) return s;
+  return { ...s, lastLesson: conceptId, lessons: { ...s.lessons, [conceptId]: { lastStep: step, learned, seen } } };
 }
 
-export interface DueCard { concept: Concept; cardId: string }
+export interface DueCard { concept: ConceptMeta; cardId: string }
 
-export function dueCards(concepts: readonly Concept[], s: AppState, now: number): DueCard[] {
-  return concepts.flatMap((concept) => concept.cards
-    .filter((card) => { const st = s.cards[cardKey(concept.id, card.id)]; return st !== undefined && st.due <= now; })
-    .map((card) => ({ concept, cardId: card.id })));
+export function dueCards(concepts: readonly ConceptMeta[], s: AppState, now: number): DueCard[] {
+  return concepts.flatMap((concept) => concept.cardIds
+    .filter((cardId) => { const st = s.cards[cardKey(concept.id, cardId)]; return st !== undefined && st.due <= now; })
+    .map((cardId) => ({ concept, cardId })));
 }
 
-export function dueLabs(concepts: readonly Concept[], s: AppState, now: number): Concept[] {
-  return concepts.filter((c) => { const sch = c.lab ? s.labs[c.id]?.schedule : null; return !!sch && sch.due <= now; });
+export function dueLabs(concepts: readonly ConceptMeta[], s: AppState, now: number): ConceptMeta[] {
+  return concepts.filter((c) => { const sch = c.labTitle !== undefined ? s.labs[c.id]?.schedule : null; return !!sch && sch.due <= now; });
 }
 
 /** Flags a concept Relearn: every one of its cards must next be graded Good or Easy. */
-function flagRelearn(relearn: AppState['relearn'], concept: Concept): AppState['relearn'] {
-  return { ...relearn, [concept.id]: concept.cards.map((c) => c.id) };
+function flagRelearn(relearn: AppState['relearn'], concept: ConceptMeta): AppState['relearn'] {
+  return { ...relearn, [concept.id]: [...concept.cardIds] };
 }
 
 /**
  * The Relearn rule. Again on any card flags the concept and resets the list to all its cards.
  * Good or Easy clears that card from the list. Hard leaves it on the list. An empty list clears the flag.
  */
-export function relearnAfterGrade(relearn: AppState['relearn'], concept: Concept, cardId: string, grade: Grade): AppState['relearn'] {
+export function relearnAfterGrade(relearn: AppState['relearn'], concept: ConceptMeta, cardId: string, grade: Grade): AppState['relearn'] {
   if (grade === 1) return flagRelearn(relearn, concept);
   const pending = relearn[concept.id];
   if (!pending || grade === 2) return relearn;
   // a card removed from the content can never be graded, so it must not keep the flag alive
-  const ids = new Set(concept.cards.map((c) => c.id));
+  const ids = new Set(concept.cardIds);
   const rest = pending.filter((id) => id !== cardId && ids.has(id));
   const next = { ...relearn };
   if (rest.length) next[concept.id] = rest; else delete next[concept.id];
@@ -118,7 +139,7 @@ export function relearnAfterGrade(relearn: AppState['relearn'], concept: Concept
  * A grade. A card that is scheduled but not due yet, as in a concept quiz, keeps its schedule:
  * only the Relearn list changes. Again still schedules it, so it returns for relearning.
  */
-export function gradeCard(s: AppState, concept: Concept, cardId: string, grade: Grade, now: number): AppState {
+export function gradeCard(s: AppState, concept: ConceptMeta, cardId: string, grade: Grade, now: number): AppState {
   const key = cardKey(concept.id, cardId);
   const cur = s.cards[key];
   if (cur && cur.due > now && grade !== 1) return { ...s, relearn: relearnAfterGrade(s.relearn, concept, cardId, grade) };
@@ -142,13 +163,13 @@ export function suggestGrade(ticked: number, total: number, touched: boolean): G
 
 /* ---------- spaced labs ---------- */
 
-export function labEntry(s: AppState, concept: Concept): LabProgress {
+export function labEntry(s: AppState, concept: LabHost): LabProgress {
   return s.labs[concept.id] ?? {
     code: concept.lab?.starter ?? '', ran: false, passed: false, schedule: null, lastPassing: null, rebuilding: false, awaitingGrade: false,
   };
 }
 
-export function labStatus(concept: Concept, s: AppState, now: number): LabStatus {
+export function labStatus(concept: ConceptMeta, s: AppState, now: number): LabStatus {
   const e = s.labs[concept.id];
   if (!e) return 'new';
   if (e.schedule && e.schedule.due <= now) return 'due';
@@ -163,13 +184,13 @@ const putLab = (s: AppState, id: string, e: LabProgress): AppState => ({ ...s, l
  * Opening a lab changes nothing, except for a due lab: that starts a rebuild. The editor gets the
  * starter code, and the last passing code stays hidden.
  */
-export function openLab(s: AppState, concept: Concept, now: number): AppState {
+export function openLab(s: AppState, concept: LabHost, now: number): AppState {
   const e = s.labs[concept.id];
   if (!concept.lab || !e?.schedule || e.schedule.due > now || e.rebuilding || e.awaitingGrade) return s;
   return putLab(s, concept.id, { ...e, code: concept.lab.starter, ran: false, rebuilding: true });
 }
 
-export function saveLabCode(s: AppState, concept: Concept, code: string): AppState {
+export function saveLabCode(s: AppState, concept: LabHost, code: string): AppState {
   const e = labEntry(s, concept);
   return e.code === code && s.labs[concept.id] ? s : putLab(s, concept.id, { ...e, code });
 }
@@ -179,7 +200,7 @@ export function saveLabCode(s: AppState, concept: Concept, code: string): AppSta
  * It keeps `code` as the last passing code, and never touches the saved editor code: the learner may have
  * typed or reset while the tests ran.
  */
-export function recordLabRun(s: AppState, concept: Concept, code: string, allPassed: boolean, now: number): AppState {
+export function recordLabRun(s: AppState, concept: LabHost, code: string, allPassed: boolean, now: number): AppState {
   const e = { ...labEntry(s, concept), ran: true };
   if (allPassed) {
     e.passed = true;
@@ -190,7 +211,7 @@ export function recordLabRun(s: AppState, concept: Concept, code: string, allPas
   return putLab(s, concept.id, e);
 }
 
-export function gradeLab(s: AppState, concept: Concept, grade: 2 | 3 | 4, now: number): AppState {
+export function gradeLab(s: AppState, concept: LabHost, grade: 2 | 3 | 4, now: number): AppState {
   const e = labEntry(s, concept);
   if (!e.awaitingGrade) return s;
   const next = putLab(s, concept.id, { ...e, schedule: schedule(e.schedule, grade, now), rebuilding: false, awaitingGrade: false });
@@ -201,7 +222,7 @@ export function gradeLab(s: AppState, concept: Concept, grade: 2 | 3 | 4, now: n
  * Show solution. During a rebuild, after at least one run, it counts as Again:
  * the lab returns the next day and the concept is flagged Relearn. Outside a rebuild it changes nothing.
  */
-export function revealLabSolution(s: AppState, concept: Concept, now: number): AppState {
+export function revealLabSolution(s: AppState, concept: ConceptMeta, now: number): AppState {
   const e = labEntry(s, concept);
   if (!e.ran || !e.rebuilding || e.awaitingGrade) return s;
   const next = putLab(s, concept.id, { ...e, schedule: schedule(e.schedule, 1, now), rebuilding: false });

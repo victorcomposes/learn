@@ -18,9 +18,9 @@ describe('tree groups', () => {
     expect(startsOpen(['a', 'b'], null, s)).toBe(false);
     expect(startsOpen(['a', 'b'], 'b', s)).toBe(true);
     expect(startsOpen([], 'b', s)).toBe(false);
-    s = markLessonStep(s, 'a', 2, 4);
+    s = markLessonStep(s, 'a', 2, 4, 3);
     expect(startsOpen(['a'], null, s)).toBe(true);
-    s = markLessonStep(s, 'a', 4, 4);
+    s = markLessonStep(markLessonStep(s, 'a', 3, 4, 7), 'a', 4, 4, 15);
     expect(startsOpen(['a'], null, s)).toBe(false);
   });
 });

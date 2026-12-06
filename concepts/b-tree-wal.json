@@ -1,0 +1,571 @@
+{
+  "id": "b-tree-wal",
+  "track": "data",
+  "title": "B-trees and the WAL",
+  "why": "When you reason about index lookups, page splits or crash recovery in a relational database such as PostgreSQL or SQLite.",
+  "sources": [
+    "https://www.postgresql.org/docs/current/btree.html",
+    "https://raw.githubusercontent.com/postgres/postgres/master/src/backend/access/nbtree/README",
+    "https://www.postgresql.org/docs/current/storage-page-layout.html",
+    "https://www.postgresql.org/docs/current/wal-intro.html",
+    "https://www.postgresql.org/docs/current/wal-reliability.html",
+    "https://www.sqlite.org/fileformat2.html",
+    "https://www.sqlite.org/wal.html"
+  ],
+  "lesson": {
+    "title": "B-trees and the WAL",
+    "subtitle": "Fixed pages, splits, and a log that makes them crash safe",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "8 min",
+      "Storage"
+    ],
+    "outcomes": [
+      "How a lookup walks from the root to a leaf",
+      "What a page split changes",
+      "What a crash mid-split can break",
+      "How the log and right-links repair it"
+    ],
+    "kinds": {
+      "read": {
+        "label": "Page read",
+        "color": "teal"
+      },
+      "write": {
+        "label": "Page write",
+        "color": "purple"
+      },
+      "log": {
+        "label": "WAL record",
+        "color": "blue"
+      },
+      "replay": {
+        "label": "Redo",
+        "color": "orange"
+      },
+      "fail": {
+        "label": "Failure",
+        "color": "rose"
+      }
+    },
+    "metrics": [
+      {
+        "id": "depth",
+        "label": "Tree depth",
+        "icon": "layers"
+      },
+      {
+        "id": "reads",
+        "label": "Pages read",
+        "icon": "gauge"
+      },
+      {
+        "id": "writes",
+        "label": "Pages changed",
+        "icon": "db"
+      },
+      {
+        "id": "log",
+        "label": "Write-ahead log",
+        "icon": "list"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "label": "Database server",
+        "icon": "server",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "id": "wal",
+        "label": "Write-ahead log",
+        "sub": "sequential file",
+        "icon": "storage",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "root",
+        "label": "Root page",
+        "sub": "interior",
+        "icon": "generic-box",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "leafA",
+        "label": "Leaf page A",
+        "icon": "generic-box",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "leafN",
+        "label": "New leaf page",
+        "icon": "generic-box",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "id": "leafB",
+        "label": "Leaf page B",
+        "icon": "generic-box",
+        "col": 6,
+        "row": 3
+      }
+    ],
+    "links": [
+      {
+        "from": "app",
+        "to": "root"
+      },
+      {
+        "from": "app",
+        "to": "wal"
+      },
+      {
+        "from": "root",
+        "to": "leafA"
+      },
+      {
+        "from": "root",
+        "to": "leafN"
+      },
+      {
+        "from": "root",
+        "to": "leafB"
+      },
+      {
+        "from": "leafA",
+        "to": "leafN"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The index is a tree of fixed-size pages",
+        "short": "Fixed-size pages",
+        "tag": "Pages",
+        "body": "An index on `invoice_no` is stored as fixed-size **pages**: usually 8 kB in PostgreSQL. SQLite allows a power of two from 512 to 65536 bytes, the same for every page.\n\nIn PostgreSQL, leaf pages hold the keys and point to table rows. Interior pages hold separator keys and pointers to child pages.",
+        "show": [
+          "app",
+          "root",
+          "leafA",
+          "leafB"
+        ],
+        "focus": [
+          "root",
+          "leafA",
+          "leafB"
+        ],
+        "labels": [
+          {
+            "at": "root",
+            "text": "key 300",
+            "tone": "info",
+            "icon": "list"
+          },
+          {
+            "at": "leafA",
+            "text": "120 190 250 300",
+            "tone": "info",
+            "icon": "list"
+          },
+          {
+            "at": "leafB",
+            "text": "410 520",
+            "tone": "info",
+            "icon": "list"
+          }
+        ],
+        "metrics": {
+          "depth": "2 levels"
+        },
+        "changed": [
+          "Root page with one key",
+          "Two leaf pages"
+        ]
+      },
+      {
+        "title": "A lookup walks from the root to a leaf",
+        "short": "Root to leaf",
+        "tag": "Lookup",
+        "body": "To find 250, the server reads the root. In PostgreSQL a downlink key is a strict lower bound, so the right child holds only keys above 300. 250 follows the left pointer.\n\nIt reads leaf A and finds 250. Each level costs one page read.",
+        "packets": [
+          {
+            "from": "app",
+            "to": "root",
+            "kind": "read",
+            "label": "read root"
+          },
+          {
+            "from": "root",
+            "to": "leafA",
+            "kind": "read",
+            "label": "250 is at most 300"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leafA",
+            "text": "found 250",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "reads": "2"
+        },
+        "changed": [
+          "Root read",
+          "Leaf A read"
+        ]
+      },
+      {
+        "title": "An insert reaches a full leaf",
+        "short": "Leaf is full",
+        "tag": "Full",
+        "body": "Now insert 280. It belongs in leaf A, between 250 and 300, but leaf A has no free space left.\n\nThe server cannot fit the key in place. It must **split** the page.",
+        "packets": [
+          {
+            "from": "root",
+            "to": "leafA",
+            "kind": "write",
+            "label": "insert 280"
+          }
+        ],
+        "status": {
+          "leafA": "warn"
+        },
+        "labels": [
+          {
+            "at": "leafA",
+            "text": "page full",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "metrics": {
+          "reads": "2"
+        },
+        "changed": [
+          "Insert 280",
+          "No room in leaf A"
+        ],
+        "focus": [
+          "root",
+          "leafA"
+        ]
+      },
+      {
+        "title": "Split the leaf into two pages",
+        "short": "Split the page",
+        "tag": "Split",
+        "body": "A **page split** moves part of the keys to a new page. Leaf A keeps 120, 190 and 250. The new page takes 280 and 300.\n\nIn PostgreSQL, leaf A also gets a **right-link** to the new page, and a **high key** that caps the keys allowed on leaf A.",
+        "show": [
+          "leafN"
+        ],
+        "focus": [
+          "root",
+          "leafA",
+          "leafN"
+        ],
+        "packets": [
+          {
+            "from": "leafA",
+            "to": "leafN",
+            "kind": "write",
+            "label": "280, 300 move"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leafA",
+            "text": "120 190 250",
+            "tone": "info",
+            "icon": "list"
+          },
+          {
+            "at": "leafN",
+            "text": "280 300",
+            "tone": "info",
+            "icon": "list"
+          }
+        ],
+        "metrics": {
+          "writes": "2 pages"
+        },
+        "changed": [
+          "New leaf page",
+          "Right-link from leaf A"
+        ]
+      },
+      {
+        "title": "Add a downlink to the parent",
+        "short": "Update the parent",
+        "tag": "Parent",
+        "body": "The split inserts a **downlink** in the parent: the separator 250 and a pointer to the new page. The root now holds 250 and 300.\n\nA full parent splits in turn. When the root splits, a new root is created and the tree grows one level.",
+        "focus": [
+          "root",
+          "leafA",
+          "leafN",
+          "leafB"
+        ],
+        "packets": [
+          {
+            "from": "leafN",
+            "to": "root",
+            "kind": "write",
+            "label": "downlink 250"
+          }
+        ],
+        "labels": [
+          {
+            "at": "root",
+            "text": "keys 250 300",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "writes": "3 pages"
+        },
+        "changed": [
+          "Root gains key 250",
+          "Three pages changed"
+        ]
+      },
+      {
+        "title": "Without a log, a crash can lose keys",
+        "short": "Crash, no log",
+        "tag": "Crash",
+        "body": "Picture a B-tree with no write-ahead log. The server writes the new leaf A, holding 120 to 250, then crashes before the new page reaches disk. Keys 280 and 300 are gone.\n\nEven one page can tear: power fails partway through its 8 kB write, so it is half old and half new.",
+        "focus": [
+          "root",
+          "leafA",
+          "leafN"
+        ],
+        "status": {
+          "leafN": "error"
+        },
+        "packets": [
+          {
+            "from": "root",
+            "to": "leafA",
+            "kind": "write",
+            "label": "write leaf A"
+          },
+          {
+            "from": "root",
+            "to": "leafN",
+            "kind": "fail",
+            "label": "never written",
+            "drop": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "leafA",
+            "text": "120 190 250 only",
+            "tone": "warn",
+            "icon": "alert"
+          },
+          {
+            "at": "leafN",
+            "text": "never on disk",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "metrics": {
+          "writes": "1 of 3 on disk"
+        },
+        "changed": [
+          "Hypothetical: no log",
+          "280 and 300 lost"
+        ]
+      },
+      {
+        "title": "Log first, redo after a crash",
+        "short": "Log first",
+        "tag": "WAL",
+        "body": "With a **write-ahead log**, the WAL records for a change reach disk before the changed pages. After a crash, recovery redoes the change from the log, so the split is whole again.\n\nPostgreSQL also logs full page images, so recovery can restore a partly written page.",
+        "focus": [
+          "app",
+          "wal",
+          "root"
+        ],
+        "packets": [
+          {
+            "from": "app",
+            "to": "wal",
+            "kind": "log",
+            "label": "split records"
+          },
+          {
+            "from": "wal",
+            "to": "app",
+            "kind": "replay",
+            "label": "redo after crash"
+          }
+        ],
+        "labels": [
+          {
+            "at": "wal",
+            "text": "flushed first",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "log": "flushed first",
+          "writes": "3 of 3 redone"
+        },
+        "changed": [
+          "WAL records first",
+          "Redo after a crash"
+        ]
+      },
+      {
+        "title": "A right-link covers a missing downlink",
+        "short": "Right-link",
+        "tag": "Right-link",
+        "body": "PostgreSQL logs the split and the new downlink as two records. A crash between them leaves the new page with no downlink.\n\nSearches still work: 300 is above leaf A's high key, so the search follows the right-link. The next insert that meets the page adds the downlink. A tree without right-links would miss 300.",
+        "focus": [
+          "root",
+          "leafA",
+          "leafN"
+        ],
+        "status": {
+          "leafN": "warn"
+        },
+        "packets": [
+          {
+            "from": "root",
+            "to": "leafA",
+            "kind": "read",
+            "label": "search 300"
+          },
+          {
+            "from": "leafA",
+            "to": "leafN",
+            "kind": "read",
+            "label": "follow right-link"
+          }
+        ],
+        "labels": [
+          {
+            "at": "leafA",
+            "text": "300 above high key",
+            "tone": "info",
+            "icon": "arrow"
+          },
+          {
+            "at": "leafN",
+            "text": "found 300",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "reads": "3",
+          "log": "2 records"
+        },
+        "changed": [
+          "Search moves right",
+          "Downlink added later"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a B-tree lookup cost one page read per level?",
+      "a": "It starts at the root and follows one child pointer per interior page until it reaches a leaf. Each page on that path is one read.",
+      "points": [
+        "It starts at the root and follows one child pointer per level",
+        "Each page on the path to the leaf is one read"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What happens when an insert reaches a leaf with no free space?",
+      "a": "The page splits: part of its keys move to a new page. In PostgreSQL the old page also gets a right-link to the new page and a high key.",
+      "points": [
+        "The page splits: part of its keys move to a new page",
+        "In PostgreSQL the old page gets a right-link to the new page and a high key"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c3",
+      "q": "What does a page split change in the parent, and when does the tree grow taller?",
+      "a": "The parent gets a downlink: the separator key and a pointer to the new page. A full parent splits too, and a root split adds a level.",
+      "points": [
+        "The parent gets the separator key and a pointer to the new page",
+        "A full parent splits in turn",
+        "A root split creates a new root, so the tree grows one level"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c4",
+      "q": "What could a crash mid-split do to a B-tree with no write-ahead log?",
+      "a": "Some changed pages reach disk and others do not, so keys can be lost. A single page can also tear, half old and half new.",
+      "points": [
+        "Some changed pages reach disk and others do not, so keys can be lost",
+        "A single page can tear: half old and half new"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c5",
+      "q": "How does the write-ahead log make a page split survive a crash?",
+      "a": "The WAL records for the change reach disk before the changed pages. After a crash, recovery redoes the change, and full page images restore a partly written page.",
+      "points": [
+        "The WAL records reach disk before the changed pages",
+        "After a crash, recovery redoes the change from the log",
+        "Full page images let recovery restore a partly written page"
+      ],
+      "step": 7
+    },
+    {
+      "id": "c6",
+      "q": "In PostgreSQL, how does a search find a new page whose downlink was lost in a crash?",
+      "a": "The key is above the old page's high key, so the search follows the right-link to the new page. The next insert that meets the page adds the downlink.",
+      "points": [
+        "The key is above the old page's high key",
+        "So the search follows the right-link to the new page",
+        "The next insert that meets the page adds the missing downlink"
+      ],
+      "step": 8
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A B-tree keeps keys in fixed-size pages. Lookups walk root to leaf, and full pages split. A write-ahead log makes multi-page changes crash safe.",
+    "points": [
+      "Pages have a fixed size: usually 8 kB in PostgreSQL, a power of two from 512 to 65536 bytes in SQLite.",
+      "An interior page holds separator keys and child pointers. A lookup reads one page per level, root to leaf.",
+      "A full leaf **splits**: part of its keys move to a new page, and the parent gets a **downlink** to it. A root split adds a level.",
+      "**Write-ahead rule**: the WAL records for a change reach disk before the changed pages. Recovery redoes them, and full page images repair torn pages.",
+      "PostgreSQL pages carry a **right-link** and a **high key**. A search for a key above the high key moves right, so a missing downlink only slows searches."
+    ],
+    "pitfalls": [
+      "Without a log, a crash between page writes can lose keys or leave a torn page.",
+      "In PostgreSQL the split and the downlink are two WAL records. A crash between them leaves an incomplete split that the next insert finishes."
+    ]
+  },
+  "lab": {
+    "title": "Split a B-tree leaf and update its parent",
+    "prompt": "Build the three page operations of a B-tree insert: pick a child on the way down, insert into a leaf and split it when full, and add the downlink to the parent.\n\n**Contracts.** A leaf page is an array of numbers in ascending order. An interior page is `{ keys, children }` with K separator keys and K + 1 child page ids. Child `i` holds keys greater than `keys[i - 1]` and at most `keys[i]`, the ranges the PostgreSQL B-tree README gives.\n\n`findChild(keys, key)` returns the index of the first separator that is `>= key`, or `keys.length` when there is none. `insertIntoLeaf(page, key, capacity)` returns `{ page }` when the key fits or is already there. When the page would hold `capacity + 1` keys, it returns `{ left, right, separator }`: `left` gets the first `Math.ceil(n / 2)` sorted keys, `right` gets the rest, and `separator` is the last key of `left`. `addDownlink(parent, separator, newChildId)` returns a new parent with the separator in its keys and the new page id just after the child that split. No function changes its inputs.\n\n**Example.** `insertIntoLeaf([120, 190, 250, 300], 280, 4)` returns `{ left: [120, 190, 250], right: [280, 300], separator: 250 }`. Then `addDownlink({ keys: [300], children: ['A', 'B'] }, 250, 'N')` returns `{ keys: [250, 300], children: ['A', 'N', 'B'] }`.\n\nThe lab pages have no right-links. One test leaves out the downlink and shows that a lookup for 300 then misses. PostgreSQL pages avoid that with a right-link and a high key.\n\n**Simplifications.** Keys are numbers with no row pointers. The parent always has room, so it never splits. The lab has no write-ahead log, no right-links and no high keys.",
+    "hints": [
+      "`findChild` is a scan, or a binary search, for the first separator that is not smaller than the key.",
+      "In `insertIntoLeaf`, copy the page, insert the key at the index `findChild` gives, then compare the length with `capacity`.",
+      "In `addDownlink`, let `i = findChild(parent.keys, separator)`. The separator goes in at `keys` index `i`, and the new page id at `children` index `i + 1`."
+    ]
+  }
+}

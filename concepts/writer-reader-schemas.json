@@ -1,0 +1,487 @@
+{
+  "id": "writer-reader-schemas",
+  "track": "data",
+  "title": "Writer and reader schemas",
+  "why": "When producers and consumers of Avro data, such as a Kafka topic with a schema registry, change their schemas at different times.",
+  "sources": [
+    "https://avro.apache.org/docs/1.12.0/specification/",
+    "https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html",
+    "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
+  ],
+  "lesson": {
+    "title": "Writer and reader schemas",
+    "subtitle": "Follow one Avro record from a producer to a consumer with a different schema",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Intermediate"
+    ],
+    "outcomes": [
+      "Why Avro bytes cannot be read alone",
+      "How a reader gets the writer's schema",
+      "How fields are matched by name",
+      "Why a new field needs a default"
+    ],
+    "kinds": {
+      "data": {
+        "label": "Avro data",
+        "color": "blue"
+      },
+      "schema": {
+        "label": "Schema",
+        "color": "purple"
+      },
+      "fail": {
+        "label": "Failure",
+        "color": "rose"
+      }
+    },
+    "metrics": [
+      {
+        "id": "wsch",
+        "label": "Writer schema",
+        "icon": "send"
+      },
+      {
+        "id": "rsch",
+        "label": "Reader schema",
+        "icon": "user"
+      },
+      {
+        "id": "match",
+        "label": "Matched by name",
+        "icon": "list"
+      },
+      {
+        "id": "result",
+        "label": "Consumer sees",
+        "icon": "check"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "reg",
+        "label": "Schema registry",
+        "sub": "schema by id",
+        "icon": "database",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "id": "prod",
+        "label": "Producer",
+        "sub": "writer schema v1",
+        "icon": "server",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "topic",
+        "label": "shipments topic",
+        "sub": "Avro messages",
+        "icon": "queue",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "cons",
+        "label": "Consumer",
+        "sub": "own reader schema",
+        "icon": "container",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "id": "file",
+        "label": "Avro file",
+        "sub": "schema in the header",
+        "icon": "storage",
+        "col": 2,
+        "row": 6
+      }
+    ],
+    "links": [
+      {
+        "from": "prod",
+        "to": "topic"
+      },
+      {
+        "from": "topic",
+        "to": "cons"
+      },
+      {
+        "from": "prod",
+        "to": "reg"
+      },
+      {
+        "from": "cons",
+        "to": "reg"
+      },
+      {
+        "from": "prod",
+        "to": "file"
+      },
+      {
+        "from": "file",
+        "to": "cons"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Only the values go on the wire",
+        "short": "Values only",
+        "tag": "Encoding",
+        "body": "The producer writes a shipment with `id 5`, `weight 12` and `carrier \"dhl\"`, using its schema v1. Avro encodes a record as the values of its fields, in the order the schema declares them, one after another.\n\nThe bytes hold no field names, no tags and no separators.",
+        "show": [
+          "prod",
+          "topic"
+        ],
+        "packets": [
+          {
+            "from": "prod",
+            "to": "topic",
+            "kind": "data",
+            "label": "5 | 12 | dhl"
+          }
+        ],
+        "labels": [
+          {
+            "at": "topic",
+            "text": "values, no names",
+            "tone": "info",
+            "icon": "layers"
+          }
+        ],
+        "metrics": {
+          "wsch": "v1"
+        },
+        "changed": [
+          "Writer schema v1",
+          "Values in declared order"
+        ]
+      },
+      {
+        "title": "The bytes need the writer's schema",
+        "short": "Bytes alone fail",
+        "tag": "Problem",
+        "body": "The consumer has its own schema, v2: `carrier`, `id` and a new `priority`, and no `weight`. From the bytes alone it cannot tell where `id` ends or that the second value is `weight`.\n\nAvro binary data carries no type information and no field names, so a reader depends on the exact schema the writer used.",
+        "show": [
+          "cons"
+        ],
+        "packets": [
+          {
+            "from": "topic",
+            "to": "cons",
+            "kind": "data",
+            "label": "5 | 12 | dhl"
+          }
+        ],
+        "labels": [
+          {
+            "at": "cons",
+            "text": "which value is which?",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "status": {
+          "cons": "warn"
+        },
+        "metrics": {
+          "rsch": "v2",
+          "result": "unreadable"
+        },
+        "changed": [
+          "Reader schema v2",
+          "Writer schema needed"
+        ]
+      },
+      {
+        "title": "A file carries the writer's schema",
+        "short": "Schema in the file",
+        "tag": "File",
+        "body": "An Avro object container file starts with the bytes `O`, `b`, `j` and 1. Then comes file metadata, where `avro.schema` holds the writer's schema as JSON, and a 16-byte sync marker.\n\nA reader takes the schema from the header and decodes every block of the file with it.",
+        "show": [
+          "file"
+        ],
+        "packets": [
+          {
+            "from": "prod",
+            "to": "file",
+            "kind": "data",
+            "label": "header + blocks"
+          },
+          {
+            "from": "file",
+            "to": "cons",
+            "kind": "schema",
+            "label": "avro.schema = v1"
+          }
+        ],
+        "labels": [
+          {
+            "at": "file",
+            "text": "Obj 1 + metadata",
+            "tone": "info",
+            "icon": "list"
+          }
+        ],
+        "status": {
+          "cons": "ok"
+        },
+        "metrics": {
+          "result": "decodable"
+        },
+        "changed": [
+          "Avro file",
+          "Schema in the header"
+        ]
+      },
+      {
+        "title": "A single record carries a schema reference",
+        "short": "Schema id + registry",
+        "tag": "Registry",
+        "body": "A record sent on its own has no file header. The Avro spec's single-object encoding puts `C3 01` and an 8-byte fingerprint of the writer's schema first. Confluent Schema Registry writes a version byte `0` and a 4-byte schema id instead.\n\nHere the consumer reads id 41, an example, and fetches that schema from the registry.",
+        "show": [
+          "reg"
+        ],
+        "packets": [
+          {
+            "from": "prod",
+            "to": "reg",
+            "kind": "schema",
+            "label": "register v1"
+          },
+          {
+            "from": "reg",
+            "to": "prod",
+            "kind": "schema",
+            "label": "id 41"
+          },
+          {
+            "from": "prod",
+            "to": "topic",
+            "kind": "data",
+            "label": "0 | 41 | data"
+          },
+          {
+            "from": "topic",
+            "to": "cons",
+            "kind": "data",
+            "label": "0 | 41 | data"
+          },
+          {
+            "from": "cons",
+            "to": "reg",
+            "kind": "schema",
+            "label": "get id 41"
+          },
+          {
+            "from": "reg",
+            "to": "cons",
+            "kind": "schema",
+            "label": "schema v1"
+          }
+        ],
+        "metrics": {
+          "result": "decodable"
+        },
+        "changed": [
+          "Schema registry",
+          "4-byte id, big-endian"
+        ]
+      },
+      {
+        "title": "Fields are matched by name",
+        "short": "Match by name",
+        "tag": "Resolve",
+        "body": "The consumer now resolves the writer's schema v1 against its reader schema v2. Fields are matched by name, so their order may differ.\n\n`weight` is only in the writer's schema, so its value is ignored. `priority` is only in the reader's schema, so it takes its default, `false`.",
+        "focus": [
+          "topic",
+          "cons"
+        ],
+        "labels": [
+          {
+            "at": "cons",
+            "text": "weight ignored",
+            "tone": "info",
+            "icon": "minus"
+          },
+          {
+            "at": "cons",
+            "text": "priority = false",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "status": {
+          "cons": "ok"
+        },
+        "metrics": {
+          "match": "id, carrier",
+          "result": "dhl, 5, false"
+        },
+        "changed": [
+          "Writer-only field ignored",
+          "Reader-only field: default"
+        ]
+      },
+      {
+        "title": "A new field with no default fails",
+        "short": "No default",
+        "tag": "Failure",
+        "focus": [
+          "topic",
+          "cons"
+        ],
+        "body": "The team ships reader schema v3 with a new field `region` and no default. The producer still writes with v1, which has no `region`.\n\nResolution has no value to give `region`, so it signals an error. The consumer cannot read the shipment at all.",
+        "packets": [
+          {
+            "from": "topic",
+            "to": "cons",
+            "kind": "fail",
+            "label": "0 | 41 | data"
+          }
+        ],
+        "labels": [
+          {
+            "at": "cons",
+            "text": "region: no default",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "status": {
+          "cons": "error"
+        },
+        "metrics": {
+          "rsch": "v3 adds region",
+          "match": "id, carrier",
+          "result": "error"
+        },
+        "changed": [
+          "Reader schema v3",
+          "Resolution error"
+        ]
+      },
+      {
+        "title": "Add or remove a field only with a default",
+        "short": "Use defaults",
+        "tag": "Rule",
+        "body": "Confluent Schema Registry checks each new schema against a compatibility type. **BACKWARD**, the default, means new consumers read the last schema's data, so you upgrade consumers first. **FORWARD** means old consumers read the new schema's data, so you upgrade producers first.\n\nAdding or removing a field with a default is a **FULL** change: both hold.",
+        "focus": "all",
+        "labels": [
+          {
+            "at": "reg",
+            "text": "BACKWARD by default",
+            "tone": "info",
+            "icon": "info"
+          },
+          {
+            "at": "cons",
+            "text": "region default \"\"",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "rsch": "v3 + default",
+          "result": "region = \"\""
+        },
+        "changed": [
+          "Compatibility types",
+          "Defaults make FULL"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why can an Avro reader not decode a record from the bytes alone?",
+      "a": "Avro bytes carry no field names and no type information. The reader depends on the exact schema the writer used.",
+      "points": [
+        "Avro bytes carry no field names and no type information",
+        "The reader depends on the exact schema the writer used"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "How does a reader of an Avro object container file get the writer's schema?",
+      "a": "From the file header. After the magic bytes, the `avro.schema` metadata entry holds the writer's schema as JSON.",
+      "points": [
+        "The writer's schema is in the file header",
+        "The avro.schema metadata entry holds it as JSON"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "How does a consumer using Confluent Schema Registry learn which schema wrote a message?",
+      "a": "The message starts with a version byte `0` and a 4-byte schema id. The consumer fetches that schema from the registry.",
+      "points": [
+        "The message starts with byte 0 and a 4-byte schema id",
+        "The consumer fetches that schema from the registry by id"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "The writer's schema has `weight`. The reader's schema has `priority` with a default. What does the reader see?",
+      "a": "Fields are matched by name. The writer's `weight` value is ignored, and `priority` takes the reader's default.",
+      "points": [
+        "Fields are matched by name",
+        "The writer-only weight value is ignored",
+        "The reader-only priority takes the reader's default"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What happens when a reader schema adds a field with no default and reads data from the old writer?",
+      "a": "Resolution has no value for the field, so it signals an error. The record cannot be read.",
+      "points": [
+        "Resolution has no value for the new field",
+        "It signals an error, so the record cannot be read"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Under Confluent's default compatibility type, BACKWARD, which side do you upgrade first, and why?",
+      "a": "Consumers first. BACKWARD means consumers on the new schema can read data written with the last schema.",
+      "points": [
+        "Upgrade the consumers first",
+        "New-schema consumers can read data from the last schema"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Avro bytes are bare values. The reader resolves the writer's schema against its own: match by name, ignore extras, default the missing.",
+    "points": [
+      "A record is encoded as its field values in declared order, with no names, tags or separators.",
+      "The reader needs the writer's schema: from the `avro.schema` entry in a file header, or a schema fingerprint or id before a single record.",
+      "Confluent wire format: byte `0`, a 4-byte big-endian schema id, then the data. The consumer fetches the schema by id.",
+      "Resolution matches fields **by name**. A writer-only field is ignored. A reader-only field takes its default.",
+      "A reader-only field with **no default** is an error, so add or remove fields only with a default.",
+      "Confluent: BACKWARD (the default) upgrades consumers first, FORWARD upgrades producers first, FULL allows either order."
+    ],
+    "pitfalls": [
+      "Adding a reader field with no default breaks reading every record written before it.",
+      "BACKWARD expects consumers to upgrade first. To upgrade producers first, use FORWARD or FULL.",
+      "Renaming a field breaks matching by name, unless the reader's schema maps the old name with an alias and the implementation supports aliases."
+    ]
+  },
+  "lab": {
+    "title": "Resolve a writer's record into a reader's schema",
+    "prompt": "Write `resolve(record, writerSchema, readerSchema)`, the record part of Avro schema resolution. The record has already been decoded with the writer's schema, so it is a plain object of field values by name.\n\n**Contract.** A schema is `{ name, fields: [{ name, type, default? }] }`. Throw if the two record names differ. Walk the reader's fields in order and match each one to a writer field by name. If both have it, throw when the `type` strings differ, else copy the value. If only the reader has it, use its `default`, which may be `false`, `0`, `\"\"` or `null`. If it has no `default` key, throw an error that names the field. The other two errors also name what failed: the type error names the field, and the name error names both record names. Drop fields that only the writer has. Return a new object with keys in reader order, and leave `record` unchanged.\n\n**Example.** Writer `Shipment { id, weight, carrier }` wrote `{ id: 5, weight: 12, carrier: 'dhl' }`. Reader `Shipment { carrier, id, priority (default false) }` sees `{ carrier: 'dhl', id: 5, priority: false }`.\n\n**Simplifications.** Real Avro also resolves nested records, enums, arrays, maps and unions, promotes some types (for example `int` to `long`), and may use aliases. Here the types must be equal strings.",
+    "hints": [
+      "Build a lookup of the writer's fields by name first. Then loop over the reader's fields only.",
+      "Test for a default with `'default' in field`, not with `field.default`: a default of `false` or `0` is still a default.",
+      "Writer-only fields need no code. If you copy only the reader's fields into a fresh object, they are dropped."
+    ]
+  }
+}
