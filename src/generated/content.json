@@ -1,6 +1,6 @@
 {
-  "sourceHash": "b3f3a8dc932885dd06c49a500b59327dddc1f1e41cf937f3d1967d825813b14f",
-  "generatedHash": "cc25662006444436d25aef83fd50fa766adec8364b5b16a07ceaf4599d3eeae7",
+  "sourceHash": "3291b2ac51ded3bbfe1651c8171b6dd5189b7083212354c3833e6fc2fa85bb66",
+  "generatedHash": "9684df04fa5f90a1fa7be504e28e1ae08fac5a217d78549cb9dfbba5b5db359c",
   "courses": [
     {
       "id": "patterns",
@@ -228,6 +228,165 @@
             "Event time and windows",
             "Stream joins",
             "Exactly-once effects"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biases",
+      "title": "Biases",
+      "note": "Cognitive, social and memory biases from psychology, plus the biases that distort studies and data.",
+      "modules": [
+        {
+          "id": "bias-01",
+          "title": "Anchoring and framing",
+          "track": "mind",
+          "part": "Judgement and decisions",
+          "lessons": [],
+          "planned": [
+            "Anchoring",
+            "Framing effect",
+            "Decoy effect",
+            "Default effect",
+            "Contrast effect",
+            "Mere exposure effect"
+          ]
+        },
+        {
+          "id": "bias-02",
+          "title": "Belief and evidence",
+          "track": "mind",
+          "part": "Judgement and decisions",
+          "lessons": [],
+          "planned": [
+            "Confirmation bias",
+            "Belief perseverance",
+            "Motivated reasoning",
+            "Availability heuristic",
+            "Representativeness heuristic",
+            "Base rate neglect",
+            "Conjunction fallacy",
+            "Illusory correlation",
+            "Survivorship bias"
+          ]
+        },
+        {
+          "id": "bias-03",
+          "title": "Probability and risk",
+          "track": "mind",
+          "part": "Judgement and decisions",
+          "lessons": [],
+          "planned": [
+            "Gambler's fallacy",
+            "Hot-hand fallacy",
+            "Clustering illusion",
+            "Neglect of probability",
+            "Zero-risk bias",
+            "Optimism bias",
+            "Normalcy bias",
+            "Ambiguity aversion"
+          ]
+        },
+        {
+          "id": "bias-04",
+          "title": "Value and loss",
+          "track": "mind",
+          "part": "Judgement and decisions",
+          "lessons": [],
+          "planned": [
+            "Loss aversion",
+            "Endowment effect",
+            "Sunk cost fallacy",
+            "Status quo bias",
+            "Hyperbolic discounting",
+            "IKEA effect",
+            "Scarcity effect"
+          ]
+        },
+        {
+          "id": "bias-05",
+          "title": "Judging yourself",
+          "track": "mind",
+          "part": "Judgement and decisions",
+          "lessons": [],
+          "planned": [
+            "Overconfidence effect",
+            "Dunning-Kruger effect",
+            "Planning fallacy",
+            "Illusion of control",
+            "Bias blind spot",
+            "Curse of knowledge",
+            "Hindsight bias",
+            "Outcome bias"
+          ]
+        },
+        {
+          "id": "bias-06",
+          "title": "Judging other people",
+          "track": "mind",
+          "part": "Social biases",
+          "lessons": [],
+          "planned": [
+            "Fundamental attribution error",
+            "Actor-observer bias",
+            "Self-serving bias",
+            "Halo effect",
+            "Horn effect",
+            "Just-world hypothesis",
+            "Stereotyping",
+            "Implicit bias"
+          ]
+        },
+        {
+          "id": "bias-07",
+          "title": "Groups and conformity",
+          "track": "mind",
+          "part": "Social biases",
+          "lessons": [],
+          "planned": [
+            "In-group favouritism",
+            "Out-group homogeneity",
+            "Groupthink",
+            "Bandwagon effect",
+            "Authority bias",
+            "False consensus effect",
+            "Bystander effect",
+            "Social desirability bias"
+          ]
+        },
+        {
+          "id": "bias-08",
+          "title": "Memory",
+          "track": "mind",
+          "part": "Memory biases",
+          "lessons": [],
+          "planned": [
+            "Misinformation effect",
+            "Peak-end rule",
+            "Serial position effect",
+            "Rosy retrospection",
+            "Source confusion",
+            "Zeigarnik effect",
+            "Spacing effect",
+            "Testing effect"
+          ]
+        },
+        {
+          "id": "bias-09",
+          "title": "Studies and data",
+          "track": "mind",
+          "part": "Research biases",
+          "lessons": [],
+          "planned": [
+            "Sampling bias",
+            "Selection bias",
+            "Publication bias",
+            "Observer-expectancy effect",
+            "Hawthorne effect",
+            "Placebo effect",
+            "Response bias",
+            "Attrition bias",
+            "Automation bias"
           ]
         }
       ]
