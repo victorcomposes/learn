@@ -1,0 +1,498 @@
+{
+  "id": "sunk-cost-fallacy",
+  "track": "mind",
+  "title": "Sunk cost fallacy",
+  "why": "When a half-built project, migration or tool is over budget and someone says we have come too far to stop.",
+  "sources": [
+    "https://web.archive.org/web/20260927030553/https://cognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf",
+    "https://gwern.net/doc/psychology/cognitive-bias/sunk-cost/1976-staw.pdf",
+    "https://web.stanford.edu/~knutson/jdm/thaler18.pdf",
+    "https://link.springer.com/content/pdf/10.1007/s40685-014-0014-8.pdf",
+    "https://journals.ue.poznan.pl/ebr/article/view/428"
+  ],
+  "lesson": {
+    "title": "Sunk cost fallacy",
+    "subtitle": "Decide on future costs and benefits, not on what is already spent",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "7 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a sunk cost is and why it should not count",
+      "Why people keep investing anyway",
+      "What the experiments found, and how strong it is",
+      "When continuing is a sound choice",
+      "Three counter-moves for your next project review"
+    ],
+    "kinds": {
+      "sunk": {
+        "label": "already spent",
+        "color": "gray"
+      },
+      "future": {
+        "label": "future cost or value",
+        "color": "green"
+      },
+      "pull": {
+        "label": "pull of the spend",
+        "color": "orange"
+      },
+      "loss": {
+        "label": "growing loss",
+        "color": "rose"
+      },
+      "rule": {
+        "label": "fresh decision",
+        "color": "blue"
+      }
+    },
+    "metrics": [
+      {
+        "id": "spent",
+        "label": "Spent",
+        "icon": "hourglass"
+      },
+      {
+        "id": "netA",
+        "label": "Net of A",
+        "icon": "gauge"
+      },
+      {
+        "id": "netB",
+        "label": "Net of B",
+        "icon": "gauge"
+      },
+      {
+        "id": "choice",
+        "label": "Choice",
+        "icon": "check"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "spent",
+        "label": "Already spent",
+        "icon": "storage",
+        "tone": "gray",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "id": "decide",
+        "label": "Decision today",
+        "icon": "user",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "id": "finish",
+        "label": "A: finish in-house",
+        "icon": "server",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "id": "buy",
+        "label": "B: buy a vault",
+        "icon": "cloud",
+        "col": 4,
+        "row": 6
+      }
+    ],
+    "links": [
+      {
+        "from": "spent",
+        "to": "decide",
+        "dashed": true
+      },
+      {
+        "from": "decide",
+        "to": "finish"
+      },
+      {
+        "from": "decide",
+        "to": "buy"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A half-built vault",
+        "short": "What is sunk",
+        "tag": "Sunk cost",
+        "body": "An invented example. Your team has spent 8 months and **$400k** on an in-house secrets vault. It is half done.\n\nThat spend is a **sunk cost**: gone whichever option you pick. Arkes and Blumer define the sunk cost effect as a greater tendency to continue once money, effort or time is invested.",
+        "show": [
+          "spent",
+          "decide"
+        ],
+        "focus": [
+          "spent",
+          "decide"
+        ],
+        "packets": [
+          {
+            "from": "spent",
+            "to": "decide",
+            "kind": "sunk",
+            "label": "$400k, 8 months"
+          }
+        ],
+        "labels": [
+          {
+            "at": "spent",
+            "text": "gone either way",
+            "tone": "info",
+            "icon": "lock"
+          }
+        ],
+        "metrics": {
+          "spent": "$400k"
+        },
+        "changed": [
+          "Spent: $400k",
+          "Gone either way"
+        ]
+      },
+      {
+        "title": "Judge only the future",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "**A**: finish in-house. It needs **$300k** more for **$400k** of value. **B**: buy a managed vault for **$150k** and get the same **$400k**.\n\nCompare only future cost and value. A nets +$100k and B nets +$250k. The $400k is spent under both, so it cannot change which is better.",
+        "show": [
+          "finish",
+          "buy"
+        ],
+        "focus": "all",
+        "packets": [
+          {
+            "from": "finish",
+            "to": "decide",
+            "kind": "future",
+            "label": "+$100k"
+          },
+          {
+            "from": "buy",
+            "to": "decide",
+            "kind": "future",
+            "label": "+$250k",
+            "together": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "finish",
+            "text": "$400k - $300k",
+            "tone": "info"
+          },
+          {
+            "at": "buy",
+            "text": "$400k - $150k",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "netA": "+$100k",
+          "netB": "+$250k",
+          "choice": "B"
+        },
+        "changed": [
+          "A: +$100k",
+          "B: +$250k"
+        ]
+      },
+      {
+        "title": "The pull of the spend",
+        "short": "The pull",
+        "tag": "Trap",
+        "body": "\"If we buy, the $400k was wasted.\" That charges the spend to B only. B looks like -$150k, and A wins.\n\nWhy: stopping admits the money was wasted (Arkes and Blumer). It makes the spend a certain loss, and losses hurt more than equal gains please (prospect theory). People also justify their own earlier choice (Staw).",
+        "focus": "all",
+        "status": {
+          "buy": "warn"
+        },
+        "packets": [
+          {
+            "path": [
+              "spent",
+              "decide",
+              "finish"
+            ],
+            "kind": "pull",
+            "label": "don't waste it"
+          }
+        ],
+        "labels": [
+          {
+            "at": "decide",
+            "text": "B - $400k? wrong",
+            "tone": "error",
+            "icon": "x"
+          }
+        ],
+        "metrics": {
+          "netB": "-$150k wrong",
+          "choice": "A (trap)"
+        },
+        "changed": [
+          "Spend charged to B",
+          "Choice flips to A"
+        ]
+      },
+      {
+        "title": "Tickets and a plane",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Arkes and Blumer (1985) sold theater season tickets at random prices, so only the sunk cost differed. In the first half of the season, full-price buyers used 4.11 tickets, the discounted ones about 3.3.\n\nWith a project 90% done and a better rival, 41 of 48 would finish it. With nothing spent, 10 of 60 would fund it. A 2015 meta-analysis found a moderate effect, mostly in hypothetical scenarios.",
+        "focus": [
+          "spent",
+          "decide"
+        ],
+        "packets": [
+          {
+            "from": "spent",
+            "to": "decide",
+            "kind": "pull",
+            "label": "paid more, used more"
+          }
+        ],
+        "labels": [
+          {
+            "at": "decide",
+            "text": "41 of 48 vs 10 of 60",
+            "tone": "warn",
+            "icon": "alert"
+          }
+        ],
+        "metrics": {
+          "netB": "+$250k",
+          "choice": ""
+        }
+      },
+      {
+        "title": "The loss grows",
+        "short": "The loss grows",
+        "tag": "Escalation",
+        "body": "The team chose A. Six months on it has spent **$250k** more and still needs **$200k**. Spent is now $650k, and the pull is stronger.\n\nThis is **escalation of commitment**: persisting with a failing course of action. Staw found people put the most money into a failing choice they were responsible for. The sunk cost effect is one driver of it.",
+        "focus": [
+          "spent",
+          "decide",
+          "finish"
+        ],
+        "status": {
+          "finish": "error"
+        },
+        "packets": [
+          {
+            "from": "decide",
+            "to": "finish",
+            "kind": "loss",
+            "label": "$250k more"
+          },
+          {
+            "from": "finish",
+            "to": "decide",
+            "kind": "loss",
+            "label": "needs $200k more"
+          }
+        ],
+        "labels": [
+          {
+            "at": "finish",
+            "text": "over budget again",
+            "tone": "error",
+            "icon": "alert"
+          },
+          {
+            "at": "spent",
+            "text": "$400k + $250k",
+            "tone": "warn"
+          }
+        ],
+        "metrics": {
+          "spent": "$650k",
+          "netA": "re-estimate",
+          "choice": "A again"
+        },
+        "changed": [
+          "Spent: $650k",
+          "Still needs $200k"
+        ]
+      },
+      {
+        "title": "When to keep going",
+        "short": "Sound reasons",
+        "tag": "Sound reason",
+        "body": "Continuing is right when the future numbers favour it. A may be nearly done, so little cost is left. Leaving a signed contract may cost an exit penalty: a future cost of switching, so count it. Lost customer trust is a future cost too.\n\nThe test: does the reason name a cost or benefit still to come?",
+        "focus": "all",
+        "status": {
+          "finish": "ok"
+        },
+        "packets": [
+          {
+            "from": "finish",
+            "to": "decide",
+            "kind": "future",
+            "label": "small cost left"
+          },
+          {
+            "from": "buy",
+            "to": "decide",
+            "kind": "future",
+            "label": "+ exit penalty",
+            "together": true
+          }
+        ],
+        "labels": [
+          {
+            "at": "finish",
+            "text": "future cost: counts",
+            "tone": "ok",
+            "icon": "check"
+          },
+          {
+            "at": "spent",
+            "text": "past: never counts",
+            "tone": "info",
+            "icon": "x"
+          }
+        ],
+        "metrics": {
+          "netA": "",
+          "netB": "",
+          "choice": "depends"
+        },
+        "changed": [
+          "Penalty: future cost"
+        ]
+      },
+      {
+        "title": "Counter-moves",
+        "short": "Counter-moves",
+        "tag": "Counter-move",
+        "body": "Set **kill criteria** at the start: a spend, date or result that forces a fresh decision. Ask: **would I start this today?** Let someone who did not make the first call decide. Staw saw less escalation in people not responsible for the first choice, but a 2021 replication found no escalation at all.\n\nThe studies test the bias, not these fixes.",
+        "focus": "all",
+        "status": {
+          "buy": "ok"
+        },
+        "packets": [
+          {
+            "from": "decide",
+            "to": "buy",
+            "kind": "rule",
+            "label": "start it today?"
+          }
+        ],
+        "labels": [
+          {
+            "at": "decide",
+            "text": "kill criteria hit",
+            "tone": "warn",
+            "icon": "bell"
+          },
+          {
+            "at": "buy",
+            "text": "best future net",
+            "tone": "ok",
+            "icon": "check"
+          }
+        ],
+        "metrics": {
+          "choice": "re-decide"
+        },
+        "changed": [
+          "Kill criteria",
+          "Start it today?"
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why should the $400k already spent not decide between finishing and buying?",
+      "a": "It is spent under both options, so it cannot change which is better. Compare only future cost and value: +$100k against +$250k.",
+      "points": [
+        "It is spent under both options, so it cannot change which is better",
+        "Compare only future cost and value: +$100k against +$250k"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What goes wrong when someone says \"if we buy, the $400k was wasted\"?",
+      "a": "They charge the spent money to the switch option only. The better option then looks like a loss, and the choice flips to finishing.",
+      "points": [
+        "They charge the spent money to the switch option only",
+        "The better option then looks like a loss, and the choice flips to finishing"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "Why do people keep investing after a sunk cost, by these sources?",
+      "a": "Stopping would mean admitting the money was wasted, and it turns the spend into a certain loss, which hurts more than an equal gain pleases. People also justify their own earlier choice.",
+      "points": [
+        "Stopping would mean admitting the money was wasted",
+        "It makes the spend a certain loss, and losses hurt more than equal gains please",
+        "People justify their own earlier choice"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "Why did full-price theater subscribers use more tickets than discounted ones?",
+      "a": "Prices were random, so only the sunk cost differed. In the first half of the season, full-price buyers used 4.11 tickets against about 3.3.",
+      "points": [
+        "Prices were random, so only the sunk cost differed",
+        "In the first half of the season, full price used 4.11 tickets against about 3.3"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c5",
+      "q": "Keeping a vendor because leaving costs a contract exit penalty: is that the fallacy?",
+      "a": "No. The penalty is paid only if you leave, so it is a future cost of switching. Count it.",
+      "points": [
+        "No: the penalty is paid only if you leave",
+        "It is a future cost of switching, so count it"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "A half-done platform migration is over budget again. What do you do at the review?",
+      "a": "Ask whether you would start it today. Check it against kill criteria set at the start, and let someone who did not make the first call decide.",
+      "points": [
+        "Ask: would I start this today?",
+        "Check it against the kill criteria set at the start",
+        "Let someone who did not make the first call decide"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Money and time already spent are gone under every option. Choose by future cost and future value only.",
+    "points": [
+      "**Sunk cost**: spent and not recoverable, whichever option you pick. It cannot change which option is better.",
+      "**Rule**: pick the option with the highest `futureValue - futureCost`.",
+      "Why people keep going: not wanting to look wasteful, a certain loss feels worse, self-justification.",
+      "Arkes and Blumer 1985: full-price theater subscribers used more tickets in the first half of the season.",
+      "**Escalation of commitment**: persisting with a failing course. Sunk cost is one driver.",
+      "Counter-moves: kill criteria set in advance, \"would I start this today?\", a fresh decision maker."
+    ],
+    "pitfalls": [
+      "A contract exit penalty or lost customer trust is a future cost. Count it: that is not the fallacy.",
+      "Economics training did not reduce the effect in the studies. Use a process, not good intentions."
+    ]
+  },
+  "lab": {
+    "title": "Decide by the future, and check kill criteria",
+    "prompt": "Write two small functions: one that picks the best option by future net value, and one that checks pre-set kill criteria.\n\n**Contracts.** `decide(options)`: each option is `{ id, spent, futureCost, futureValue }`. Return the `id` of the option with the highest `futureValue - futureCost`. Ignore `spent`. On a tie, the option that comes first in the list wins. Throw a `RangeError` whose message contains `empty` when the list is empty.\n\n`killCheck(criteria, actuals)`: each criterion is `{ metric, max }` or `{ metric, min }`. `actuals` maps a metric name to its current value. A criterion is breached when the value is above `max` or below `min`. A value equal to the limit is not a breach. Return `{ stop, breached }`, where `breached` lists the breached metric names in criteria order and `stop` is true when any is breached. Throw an `Error` that names the metric when `actuals` has no value for it.\n\n**Example.** `decide([{ id: 'finish', spent: 400, futureCost: 300, futureValue: 400 }, { id: 'buy', spent: 0, futureCost: 150, futureValue: 400 }])` returns `'buy'`. `killCheck([{ metric: 'spendK', max: 500 }], { spendK: 650 })` returns `{ stop: true, breached: ['spendK'] }`.\n\n**Simplification.** Real future costs and values are uncertain estimates. Here they are exact numbers.",
+    "hints": [
+      "`spent` is the same whichever option you take. Your code never reads it.",
+      "Keep the best option so far, and replace it only when a later one is strictly better. Start from the first option, not from 0: every option may lose money.",
+      "For each criterion, use `'max' in c` to tell the two kinds apart, and `c.metric in actuals` to find a missing value."
+    ]
+  }
+}

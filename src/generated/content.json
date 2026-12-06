@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e0da7ef9869b8edfbdbd8dc262f08d84e59ec214af558755adf249c415bf319a",
-  "generatedHash": "fcccd66a1024c39cde712a8b7040241aaed75c9a1274aaccb6fe2417c62fd730",
+  "sourceHash": "b70dad6283abf40895871b73b3a35a42befec9b006c05ef5c495b10e775191cc",
+  "generatedHash": "3676e3178781fa89d87f4a505d8e172aa078944c717b8578aeb1ff670b966fd5",
   "courses": [
     {
       "id": "patterns",
@@ -385,11 +385,12 @@
           "title": "Value and loss",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "sunk-cost-fallacy"
+          ],
           "planned": [
             "Loss aversion",
             "Endowment effect",
-            "Sunk cost fallacy",
             "Status quo bias",
             "Hyperbolic discounting",
             "IKEA effect",
@@ -1640,6 +1641,27 @@
         "pitfalls": 2
       },
       "labTitle": "Write back a record without losing fields"
+    },
+    {
+      "id": "sunk-cost-fallacy",
+      "track": "mind",
+      "title": "Sunk cost fallacy",
+      "why": "When a half-built project, migration or tool is over budget and someone says we have come too far to stop.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "Money and time already spent are gone under every option. Choose by future cost and future value only.",
+        "points": 6,
+        "pitfalls": 2
+      },
+      "labTitle": "Decide by the future, and check kill criteria"
     },
     {
       "id": "tail-latency-percentiles",

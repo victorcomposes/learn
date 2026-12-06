@@ -383,11 +383,12 @@
           "title": "Value and loss",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "sunk-cost-fallacy"
+          ],
           "planned": [
             "Loss aversion",
             "Endowment effect",
-            "Sunk cost fallacy",
             "Status quo bias",
             "Hyperbolic discounting",
             "IKEA effect",
