@@ -1,6 +1,6 @@
 {
-  "sourceHash": "3291b2ac51ded3bbfe1651c8171b6dd5189b7083212354c3833e6fc2fa85bb66",
-  "generatedHash": "9684df04fa5f90a1fa7be504e28e1ae08fac5a217d78549cb9dfbba5b5db359c",
+  "sourceHash": "e0da7ef9869b8edfbdbd8dc262f08d84e59ec214af558755adf249c415bf319a",
+  "generatedHash": "fcccd66a1024c39cde712a8b7040241aaed75c9a1274aaccb6fe2417c62fd730",
   "courses": [
     {
       "id": "patterns",
@@ -233,15 +233,108 @@
       ]
     },
     {
-      "id": "biases",
-      "title": "Biases",
-      "note": "Cognitive, social and memory biases from psychology, plus the biases that distort studies and data.",
+      "id": "mind",
+      "title": "Thinking and behaviour",
+      "note": "How people think, reason, decide, behave and influence each other. A first table of contents, not yet checked against academic sources.",
       "modules": [
         {
-          "id": "bias-01",
+          "id": "tb-01",
+          "title": "Attention and perception",
+          "track": "mind",
+          "part": "Cognition",
+          "lessons": [],
+          "planned": [
+            "Selective attention",
+            "Inattentional blindness",
+            "Change blindness",
+            "Cocktail party effect",
+            "Stroop effect",
+            "Attentional blink",
+            "Gestalt principles",
+            "Top-down and bottom-up processing",
+            "Pareidolia",
+            "Signal detection theory"
+          ]
+        },
+        {
+          "id": "tb-02",
+          "title": "Memory systems",
+          "track": "mind",
+          "part": "Cognition",
+          "lessons": [],
+          "planned": [
+            "Sensory memory",
+            "Working memory",
+            "Long-term memory",
+            "Episodic and semantic memory",
+            "Procedural memory",
+            "Chunking",
+            "Levels of processing",
+            "Encoding specificity",
+            "Forgetting curve",
+            "Interference theory",
+            "Reconstructive memory"
+          ]
+        },
+        {
+          "id": "tb-03",
+          "title": "How thinking works",
+          "track": "mind",
+          "part": "Cognition",
+          "lessons": [],
+          "planned": [
+            "Dual process theory",
+            "Bounded rationality",
+            "Schemas",
+            "Priming",
+            "Mental set",
+            "Functional fixedness",
+            "Cognitive dissonance",
+            "Heuristics and biases programme",
+            "Ecological rationality"
+          ]
+        },
+        {
+          "id": "tb-04",
+          "title": "Executive function and metacognition",
+          "track": "mind",
+          "part": "Cognition",
+          "lessons": [],
+          "planned": [
+            "Inhibitory control",
+            "Cognitive flexibility",
+            "Task switching cost",
+            "Metacognition",
+            "Calibration",
+            "Feeling of knowing",
+            "Illusion of explanatory depth",
+            "Mind wandering",
+            "Ego depletion",
+            "Decision fatigue"
+          ]
+        },
+        {
+          "id": "tb-05",
+          "title": "Intelligence",
+          "track": "mind",
+          "part": "Cognition",
+          "lessons": [],
+          "planned": [
+            "General intelligence",
+            "Fluid and crystallised intelligence",
+            "Flynn effect",
+            "Multiple intelligences theory",
+            "Triarchic theory of intelligence",
+            "Emotional intelligence",
+            "Growth mindset",
+            "Expert performance"
+          ]
+        },
+        {
+          "id": "tb-06",
           "title": "Anchoring and framing",
           "track": "mind",
-          "part": "Judgement and decisions",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Anchoring",
@@ -253,10 +346,10 @@
           ]
         },
         {
-          "id": "bias-02",
+          "id": "tb-07",
           "title": "Belief and evidence",
           "track": "mind",
-          "part": "Judgement and decisions",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Confirmation bias",
@@ -271,10 +364,10 @@
           ]
         },
         {
-          "id": "bias-03",
+          "id": "tb-08",
           "title": "Probability and risk",
           "track": "mind",
-          "part": "Judgement and decisions",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Gambler's fallacy",
@@ -288,10 +381,10 @@
           ]
         },
         {
-          "id": "bias-04",
+          "id": "tb-09",
           "title": "Value and loss",
           "track": "mind",
-          "part": "Judgement and decisions",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Loss aversion",
@@ -304,10 +397,10 @@
           ]
         },
         {
-          "id": "bias-05",
+          "id": "tb-10",
           "title": "Judging yourself",
           "track": "mind",
-          "part": "Judgement and decisions",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Overconfidence effect",
@@ -321,10 +414,10 @@
           ]
         },
         {
-          "id": "bias-06",
+          "id": "tb-11",
           "title": "Judging other people",
           "track": "mind",
-          "part": "Social biases",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Fundamental attribution error",
@@ -338,10 +431,10 @@
           ]
         },
         {
-          "id": "bias-07",
+          "id": "tb-12",
           "title": "Groups and conformity",
           "track": "mind",
-          "part": "Social biases",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "In-group favouritism",
@@ -355,38 +448,900 @@
           ]
         },
         {
-          "id": "bias-08",
-          "title": "Memory",
+          "id": "tb-13",
+          "title": "Memory biases",
           "track": "mind",
-          "part": "Memory biases",
+          "part": "Biases and heuristics",
           "lessons": [],
           "planned": [
             "Misinformation effect",
+            "False memory",
+            "Source confusion",
+            "Cryptomnesia",
             "Peak-end rule",
             "Serial position effect",
             "Rosy retrospection",
-            "Source confusion",
-            "Zeigarnik effect",
-            "Spacing effect",
-            "Testing effect"
+            "Consistency bias",
+            "Egocentric bias",
+            "Zeigarnik effect"
           ]
         },
         {
-          "id": "bias-09",
-          "title": "Studies and data",
+          "id": "tb-14",
+          "title": "Cognitive distortions",
           "track": "mind",
-          "part": "Research biases",
+          "part": "Biases and heuristics",
+          "lessons": [],
+          "planned": [
+            "All-or-nothing thinking",
+            "Catastrophising",
+            "Overgeneralisation",
+            "Mental filtering",
+            "Disqualifying the positive",
+            "Mind reading",
+            "Fortune telling",
+            "Emotional reasoning",
+            "Should statements",
+            "Labelling",
+            "Personalisation"
+          ]
+        },
+        {
+          "id": "tb-15",
+          "title": "Rules of inference",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Validity and soundness",
+            "Modus ponens",
+            "Modus tollens",
+            "Hypothetical syllogism",
+            "Disjunctive syllogism",
+            "Contraposition",
+            "De Morgan's laws",
+            "Reductio ad absurdum",
+            "Law of non-contradiction",
+            "Law of excluded middle"
+          ]
+        },
+        {
+          "id": "tb-16",
+          "title": "Kinds of reasoning",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Deductive reasoning",
+            "Inductive reasoning",
+            "Abductive reasoning",
+            "Analogical reasoning",
+            "Bayesian reasoning",
+            "Counterfactual reasoning",
+            "Problem of induction",
+            "Inference to the best explanation"
+          ]
+        },
+        {
+          "id": "tb-17",
+          "title": "Formal fallacies",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Affirming the consequent",
+            "Denying the antecedent",
+            "Affirming a disjunct",
+            "Undistributed middle",
+            "Illicit major",
+            "Illicit minor",
+            "Existential fallacy",
+            "Masked-man fallacy"
+          ]
+        },
+        {
+          "id": "tb-18",
+          "title": "Fallacies of relevance",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Ad hominem",
+            "Tu quoque",
+            "Straw man",
+            "Red herring",
+            "Appeal to authority",
+            "Appeal to emotion",
+            "Appeal to popularity",
+            "Appeal to nature",
+            "Appeal to tradition",
+            "Appeal to ignorance",
+            "Genetic fallacy"
+          ]
+        },
+        {
+          "id": "tb-19",
+          "title": "Fallacies of presumption and ambiguity",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Begging the question",
+            "False dilemma",
+            "Slippery slope",
+            "Hasty generalisation",
+            "Equivocation",
+            "Composition and division",
+            "No true Scotsman",
+            "Moving the goalposts",
+            "Loaded question",
+            "Special pleading",
+            "Motte and bailey"
+          ]
+        },
+        {
+          "id": "tb-20",
+          "title": "Causal fallacies",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Post hoc ergo propter hoc",
+            "Correlation is not causation",
+            "Reverse causation",
+            "Single cause fallacy",
+            "Regression fallacy",
+            "Texas sharpshooter fallacy"
+          ]
+        },
+        {
+          "id": "tb-21",
+          "title": "Argumentation",
+          "track": "mind",
+          "part": "Logic and argument",
+          "lessons": [],
+          "planned": [
+            "Toulmin model",
+            "Burden of proof",
+            "Principle of charity",
+            "Steelmanning",
+            "Socratic method",
+            "Argument mapping",
+            "Dialectic",
+            "Pragma-dialectics"
+          ]
+        },
+        {
+          "id": "tb-22",
+          "title": "Conditioning and habits",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Classical conditioning",
+            "Operant conditioning",
+            "Reinforcement schedules",
+            "Extinction",
+            "Shaping",
+            "Learned helplessness",
+            "Observational learning",
+            "Habit loop"
+          ]
+        },
+        {
+          "id": "tb-23",
+          "title": "Motivation",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Maslow's hierarchy of needs",
+            "Self-determination theory",
+            "Expectancy theory",
+            "Goal-setting theory",
+            "Intrinsic and extrinsic motivation",
+            "Overjustification effect",
+            "Drive reduction theory",
+            "Yerkes-Dodson law",
+            "Flow"
+          ]
+        },
+        {
+          "id": "tb-24",
+          "title": "Emotion",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "James-Lange theory",
+            "Two-factor theory of emotion",
+            "Appraisal theory",
+            "Somatic marker hypothesis",
+            "Affect heuristic",
+            "Affective forecasting",
+            "Hedonic adaptation",
+            "Mood-congruent memory",
+            "Emotion regulation"
+          ]
+        },
+        {
+          "id": "tb-25",
+          "title": "Defence and coping",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Repression",
+            "Denial",
+            "Projection",
+            "Rationalisation",
+            "Displacement",
+            "Sublimation",
+            "Reaction formation",
+            "Problem-focused coping",
+            "Emotion-focused coping"
+          ]
+        },
+        {
+          "id": "tb-26",
+          "title": "Personality",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Big Five traits",
+            "Dark triad",
+            "Locus of control",
+            "Self-efficacy",
+            "Attachment theory",
+            "Traits and states",
+            "Person-situation debate",
+            "Barnum effect"
+          ]
+        },
+        {
+          "id": "tb-27",
+          "title": "Development",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Piaget's stages",
+            "Zone of proximal development",
+            "Erikson's psychosocial stages",
+            "Kohlberg's moral stages",
+            "Theory of mind",
+            "Critical periods"
+          ]
+        },
+        {
+          "id": "tb-28",
+          "title": "Social psychology",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Conformity",
+            "Obedience to authority",
+            "Social facilitation",
+            "Social loafing",
+            "Deindividuation",
+            "Group polarisation",
+            "Pluralistic ignorance",
+            "Social identity theory",
+            "Social comparison theory",
+            "Self-fulfilling prophecy",
+            "Pygmalion effect",
+            "Spotlight effect"
+          ]
+        },
+        {
+          "id": "tb-29",
+          "title": "Evolutionary psychology",
+          "track": "mind",
+          "part": "Psychology and behaviour",
+          "lessons": [],
+          "planned": [
+            "Kin selection",
+            "Reciprocal altruism",
+            "Parental investment theory",
+            "Costly signalling",
+            "Mismatch hypothesis",
+            "Negativity bias"
+          ]
+        },
+        {
+          "id": "tb-30",
+          "title": "Decision theory",
+          "track": "mind",
+          "part": "Decisions and economics",
+          "lessons": [],
+          "planned": [
+            "Expected value",
+            "Expected utility theory",
+            "Diminishing marginal utility",
+            "Opportunity cost",
+            "Risk aversion",
+            "Satisficing",
+            "Minimax regret",
+            "Decision trees",
+            "Value of information"
+          ]
+        },
+        {
+          "id": "tb-31",
+          "title": "Behavioural economics",
+          "track": "mind",
+          "part": "Decisions and economics",
+          "lessons": [],
+          "planned": [
+            "Prospect theory",
+            "Reference dependence",
+            "Probability weighting",
+            "Certainty effect",
+            "Mental accounting",
+            "Present bias",
+            "Choice architecture",
+            "Nudge theory",
+            "Choice overload",
+            "Money illusion"
+          ]
+        },
+        {
+          "id": "tb-32",
+          "title": "Decision paradoxes",
+          "track": "mind",
+          "part": "Decisions and economics",
+          "lessons": [],
+          "planned": [
+            "Allais paradox",
+            "Ellsberg paradox",
+            "St Petersburg paradox",
+            "Newcomb's problem",
+            "Monty Hall problem",
+            "Jevons paradox",
+            "Braess's paradox",
+            "Abilene paradox"
+          ]
+        },
+        {
+          "id": "tb-33",
+          "title": "Incentives",
+          "track": "mind",
+          "part": "Decisions and economics",
+          "lessons": [],
+          "planned": [
+            "Principal-agent problem",
+            "Moral hazard",
+            "Adverse selection",
+            "Goodhart's law",
+            "Campbell's law",
+            "Cobra effect",
+            "Perverse incentives",
+            "Crowding-out effect"
+          ]
+        },
+        {
+          "id": "tb-34",
+          "title": "Money and markets",
+          "track": "mind",
+          "part": "Decisions and economics",
+          "lessons": [],
+          "planned": [
+            "Disposition effect",
+            "Herd behaviour",
+            "Home bias",
+            "Recency bias",
+            "House money effect",
+            "Narrative fallacy"
+          ]
+        },
+        {
+          "id": "tb-35",
+          "title": "Epistemology",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Justified true belief",
+            "Gettier problem",
+            "Empiricism and rationalism",
+            "A priori and a posteriori",
+            "Foundationalism and coherentism",
+            "Reliabilism",
+            "Skepticism",
+            "Fallibilism",
+            "Epistemic humility"
+          ]
+        },
+        {
+          "id": "tb-36",
+          "title": "Philosophy of science",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Falsifiability",
+            "Demarcation problem",
+            "Paradigm shifts",
+            "Underdetermination",
+            "Duhem-Quine thesis",
+            "Theory-ladenness",
+            "Scientific realism"
+          ]
+        },
+        {
+          "id": "tb-37",
+          "title": "Razors",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Occam's razor",
+            "Hanlon's razor",
+            "Hitchens's razor",
+            "Hume's guillotine",
+            "Alder's razor",
+            "Sagan standard",
+            "Chesterton's fence"
+          ]
+        },
+        {
+          "id": "tb-38",
+          "title": "Thought experiments and paradoxes",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Trolley problem",
+            "Ship of Theseus",
+            "Chinese room",
+            "Mary's room",
+            "Brain in a vat",
+            "Plato's cave",
+            "Experience machine",
+            "Veil of ignorance",
+            "Sorites paradox",
+            "Liar paradox",
+            "Zeno's paradoxes"
+          ]
+        },
+        {
+          "id": "tb-39",
+          "title": "Ethics and moral psychology",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Consequentialism",
+            "Deontology",
+            "Virtue ethics",
+            "Contractualism",
+            "Moral relativism",
+            "Doctrine of double effect",
+            "Moral foundations theory",
+            "Moral licensing"
+          ]
+        },
+        {
+          "id": "tb-40",
+          "title": "Intellectual virtues and vices",
+          "track": "mind",
+          "part": "Philosophy and knowledge",
+          "lessons": [],
+          "planned": [
+            "Intellectual humility",
+            "Open-mindedness",
+            "Intellectual courage",
+            "Epistemic injustice",
+            "Dogmatism",
+            "Wilful ignorance"
+          ]
+        },
+        {
+          "id": "tb-41",
+          "title": "General mental models",
+          "track": "mind",
+          "part": "Mental models and problem solving",
+          "lessons": [],
+          "planned": [
+            "First-principles thinking",
+            "Second-order thinking",
+            "Inversion",
+            "Circle of competence",
+            "Map and territory",
+            "Margin of safety",
+            "Pareto principle",
+            "Probabilistic thinking",
+            "Via negativa",
+            "Leverage"
+          ]
+        },
+        {
+          "id": "tb-42",
+          "title": "Systems thinking",
+          "track": "mind",
+          "part": "Mental models and problem solving",
+          "lessons": [],
+          "planned": [
+            "Feedback loops",
+            "Stocks and flows",
+            "Emergence",
+            "Bottlenecks",
+            "Leverage points",
+            "Unintended consequences",
+            "Network effects",
+            "Tipping points",
+            "Path dependence",
+            "Sensitivity to initial conditions"
+          ]
+        },
+        {
+          "id": "tb-43",
+          "title": "Problem solving",
+          "track": "mind",
+          "part": "Mental models and problem solving",
+          "lessons": [],
+          "planned": [
+            "Scientific method",
+            "Root cause analysis",
+            "Five whys",
+            "Fishbone diagram",
+            "Means-ends analysis",
+            "Working backwards",
+            "Divide and conquer",
+            "Polya's method",
+            "OODA loop",
+            "Pre-mortem"
+          ]
+        },
+        {
+          "id": "tb-44",
+          "title": "Creative thinking",
+          "track": "mind",
+          "part": "Mental models and problem solving",
+          "lessons": [],
+          "planned": [
+            "Divergent and convergent thinking",
+            "Lateral thinking",
+            "Brainstorming",
+            "SCAMPER",
+            "Six thinking hats",
+            "Incubation effect",
+            "Analogical transfer",
+            "Design thinking"
+          ]
+        },
+        {
+          "id": "tb-45",
+          "title": "Computational thinking",
+          "track": "mind",
+          "part": "Mental models and problem solving",
+          "lessons": [],
+          "planned": [
+            "Decomposition",
+            "Abstraction",
+            "Pattern recognition",
+            "Algorithmic thinking",
+            "Recursion"
+          ]
+        },
+        {
+          "id": "tb-46",
+          "title": "Persuasion principles",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "Reciprocity principle",
+            "Commitment and consistency",
+            "Social proof",
+            "Liking principle",
+            "Authority principle",
+            "Scarcity principle",
+            "Unity principle",
+            "Elaboration likelihood model",
+            "Ethos, pathos and logos",
+            "Inoculation theory"
+          ]
+        },
+        {
+          "id": "tb-47",
+          "title": "Compliance and manipulation",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "Foot-in-the-door",
+            "Door-in-the-face",
+            "Low-ball technique",
+            "That's-not-all technique",
+            "Bait and switch",
+            "Fear appeals",
+            "Psychological reactance",
+            "Love bombing",
+            "Gaslighting"
+          ]
+        },
+        {
+          "id": "tb-48",
+          "title": "Propaganda and misinformation",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "Big lie",
+            "Glittering generalities",
+            "Name-calling",
+            "Card stacking",
+            "Whataboutism",
+            "Firehose of falsehood",
+            "Astroturfing",
+            "Illusory truth effect",
+            "Continued influence effect",
+            "Echo chambers",
+            "Filter bubbles"
+          ]
+        },
+        {
+          "id": "tb-49",
+          "title": "Social engineering",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "Pretexting",
+            "Phishing",
+            "Baiting",
+            "Tailgating",
+            "Quid pro quo attack",
+            "Authority impersonation",
+            "Urgency pressure"
+          ]
+        },
+        {
+          "id": "tb-50",
+          "title": "Negotiation and conflict",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "BATNA",
+            "ZOPA",
+            "Anchoring in negotiation",
+            "Principled negotiation",
+            "Integrative and distributive bargaining",
+            "Logrolling",
+            "Good cop, bad cop",
+            "Thomas-Kilmann conflict modes",
+            "Nonviolent communication"
+          ]
+        },
+        {
+          "id": "tb-51",
+          "title": "Rhetorical devices",
+          "track": "mind",
+          "part": "Influence and persuasion",
+          "lessons": [],
+          "planned": [
+            "Metaphor",
+            "Anaphora",
+            "Rhetorical question",
+            "Hyperbole",
+            "Euphemism",
+            "Loaded language",
+            "Dog whistle"
+          ]
+        },
+        {
+          "id": "tb-52",
+          "title": "Game theory",
+          "track": "mind",
+          "part": "Strategy and cooperation",
+          "lessons": [],
+          "planned": [
+            "Prisoner's dilemma",
+            "Nash equilibrium",
+            "Dominant strategy",
+            "Zero-sum games",
+            "Stag hunt",
+            "Chicken game",
+            "Ultimatum game",
+            "Tit for tat",
+            "Schelling point",
+            "Backward induction",
+            "Signalling and screening"
+          ]
+        },
+        {
+          "id": "tb-53",
+          "title": "Collective action",
+          "track": "mind",
+          "part": "Strategy and cooperation",
+          "lessons": [],
+          "planned": [
+            "Tragedy of the commons",
+            "Free-rider problem",
+            "Public goods",
+            "Coordination problems",
+            "Arrow's impossibility theorem",
+            "Condorcet paradox",
+            "Wisdom of crowds"
+          ]
+        },
+        {
+          "id": "tb-54",
+          "title": "Strategy and competition",
+          "track": "mind",
+          "part": "Strategy and cooperation",
+          "lessons": [],
+          "planned": [
+            "SWOT analysis",
+            "Porter's five forces",
+            "Comparative advantage",
+            "First-mover advantage",
+            "Red Queen effect",
+            "Commitment devices",
+            "Deterrence",
+            "Fog of war"
+          ]
+        },
+        {
+          "id": "tb-55",
+          "title": "Organisations and leadership",
+          "track": "mind",
+          "part": "Strategy and cooperation",
+          "lessons": [],
+          "planned": [
+            "Parkinson's law",
+            "Peter principle",
+            "Conway's law",
+            "Brooks's law",
+            "Psychological safety",
+            "Diffusion of responsibility",
+            "Transformational leadership",
+            "Situational leadership"
+          ]
+        },
+        {
+          "id": "tb-56",
+          "title": "Probability",
+          "track": "mind",
+          "part": "Statistics and scientific thinking",
+          "lessons": [],
+          "planned": [
+            "Conditional probability",
+            "Bayes' theorem",
+            "Independence",
+            "Law of large numbers",
+            "Central limit theorem",
+            "Regression to the mean",
+            "Fat tails",
+            "Black swan events"
+          ]
+        },
+        {
+          "id": "tb-57",
+          "title": "Statistical errors and paradoxes",
+          "track": "mind",
+          "part": "Statistics and scientific thinking",
+          "lessons": [],
+          "planned": [
+            "Simpson's paradox",
+            "Berkson's paradox",
+            "Prosecutor's fallacy",
+            "Ecological fallacy",
+            "Type I and type II errors",
+            "Multiple comparisons problem",
+            "p-hacking",
+            "Overfitting",
+            "Will Rogers phenomenon",
+            "Lindley's paradox"
+          ]
+        },
+        {
+          "id": "tb-58",
+          "title": "Biases in studies and data",
+          "track": "mind",
+          "part": "Statistics and scientific thinking",
           "lessons": [],
           "planned": [
             "Sampling bias",
             "Selection bias",
+            "Confounding",
             "Publication bias",
             "Observer-expectancy effect",
+            "Demand characteristics",
             "Hawthorne effect",
             "Placebo effect",
             "Response bias",
             "Attrition bias",
             "Automation bias"
+          ]
+        },
+        {
+          "id": "tb-59",
+          "title": "Causal inference",
+          "track": "mind",
+          "part": "Statistics and scientific thinking",
+          "lessons": [],
+          "planned": [
+            "Randomised controlled trials",
+            "Confounders and colliders",
+            "Potential outcomes",
+            "Natural experiments",
+            "Instrumental variables",
+            "Directed acyclic graphs",
+            "Bradford Hill criteria"
+          ]
+        },
+        {
+          "id": "tb-60",
+          "title": "Weighing evidence",
+          "track": "mind",
+          "part": "Statistics and scientific thinking",
+          "lessons": [],
+          "planned": [
+            "Hierarchy of evidence",
+            "Statistical significance",
+            "Effect size",
+            "Confidence intervals",
+            "Meta-analysis",
+            "Preregistration",
+            "Replication crisis"
+          ]
+        },
+        {
+          "id": "tb-61",
+          "title": "Learning science",
+          "track": "mind",
+          "part": "Learning",
+          "lessons": [],
+          "planned": [
+            "Spacing effect",
+            "Testing effect",
+            "Interleaving",
+            "Desirable difficulties",
+            "Elaboration",
+            "Dual coding",
+            "Generation effect",
+            "Cognitive load theory",
+            "Worked example effect",
+            "Illusion of competence"
+          ]
+        },
+        {
+          "id": "tb-62",
+          "title": "Skill and mastery",
+          "track": "mind",
+          "part": "Learning",
+          "lessons": [],
+          "planned": [
+            "Deliberate practice",
+            "Stages of competence",
+            "Power law of practice",
+            "Transfer of learning",
+            "Scaffolding",
+            "Bloom's taxonomy",
+            "Mastery learning",
+            "Self-regulated learning",
+            "Reflective practice"
+          ]
+        },
+        {
+          "id": "tb-63",
+          "title": "Memory techniques",
+          "track": "mind",
+          "part": "Learning",
+          "lessons": [],
+          "planned": [
+            "Active recall",
+            "Spaced repetition systems",
+            "Method of loci",
+            "Mnemonics",
+            "Feynman technique",
+            "Self-explanation",
+            "Mind mapping"
           ]
         }
       ]

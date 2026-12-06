@@ -6,7 +6,7 @@ export const TRACK_NAMES: Record<Track, string> = {
   security: 'Security',
   devops: 'DevOps',
   data: 'Data systems',
-  mind: 'Psychology',
+  mind: 'Mind and reasoning',
 };
 
 export interface Card {
