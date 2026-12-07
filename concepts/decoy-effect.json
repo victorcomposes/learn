@@ -1,0 +1,385 @@
+{
+  "id": "decoy-effect",
+  "track": "mind",
+  "title": "Decoy effect",
+  "why": "When a price list has three plans and one of them makes no sense. That plan is often there to push you to its neighbour.",
+  "sources": [
+    "https://doi.org/10.1086/208899",
+    "https://people.duke.edu/~jch8/bio/Papers/HuberPaynePutoJMR%202014.pdf"
+  ],
+  "lesson": {
+    "title": "Decoy effect",
+    "subtitle": "An option nobody wants can still change what you pick",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a decoy is",
+      "How a decoy changes your choice",
+      "How to cover the decoy",
+      "What the 1982 study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "options",
+        "label": "Options",
+        "icon": "gauge"
+      },
+      {
+        "id": "choice",
+        "label": "You pick",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two sizes",
+        "short": "Two sizes",
+        "tag": "Choice",
+        "body": "A made-up example. At the cinema, popcorn comes in two sizes.\n\n**Small: $3.** Large: $7.\n\nSay you pick the small. $7 feels like a lot for popcorn.",
+        "metrics": {
+          "options": "2",
+          "choice": "small, $3"
+        },
+        "changed": [
+          "Small $3, large $7"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "$",
+          "rows": [
+            {
+              "id": "small",
+              "label": "Small",
+              "right": {
+                "value": 3,
+                "text": "$3",
+                "tone": "ok"
+              },
+              "note": "you pick this"
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "right": {
+                "value": 7,
+                "text": "$7"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "title": "A third size appears",
+        "short": "The decoy",
+        "tag": "Decoy",
+        "body": "Now the cinema adds a medium at **$6.50**.\n\nThe large is only 50 cents more: $7 - $6.50 = $0.50. Suddenly the large looks like a deal. You pick the large.\n\nFew people buy the medium. Its job is to make the large look good. An option like this is called a **decoy**.",
+        "metrics": {
+          "options": "3",
+          "choice": "large, $7"
+        },
+        "changed": [
+          "Medium $6.50 added",
+          "Large is 50 cents more"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "$",
+          "rows": [
+            {
+              "id": "small",
+              "label": "Small",
+              "right": {
+                "value": 3,
+                "text": "$3"
+              }
+            },
+            {
+              "id": "medium",
+              "label": "Medium (decoy)",
+              "right": {
+                "value": 6.5,
+                "text": "$6.50",
+                "look": "hatched",
+                "tone": "muted"
+              }
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "right": {
+                "value": 7,
+                "text": "$7",
+                "tone": "ok"
+              },
+              "note": "only 50 cents more"
+            }
+          ]
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A voice in your head says: \"The large is only 50 cents more. I would be silly not to.\"\n\nThat is the **decoy effect**: a poor option you do not want changes which of the others you pick.\n\nBut look at what you weighed. You compared the large with the medium. You never bought the medium, so the 50 cents saved you nothing.",
+        "metrics": {
+          "options": "3",
+          "choice": "large (trap)"
+        },
+        "changed": [
+          "50 cents more than the decoy"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Small",
+            "weights": [
+              {
+                "text": "$3"
+              }
+            ]
+          },
+          "right": {
+            "label": "Large",
+            "weights": [
+              {
+                "text": "$7"
+              },
+              {
+                "id": "deal",
+                "text": "only 50c more",
+                "tone": "error"
+              }
+            ]
+          },
+          "tips": "right",
+          "caption": "The large is only 50 cents more. I would be silly not to."
+        }
+      },
+      {
+        "title": "Cover the decoy",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **cover the decoy, then choose.**\n\nPicture the menu with no medium. The real choice is back: small for $3 or large for $7. The large costs $7 - $3 = $4 more than the small.\n\nIf $4 more popcorn is worth it to you, buy the large. If not, the medium did its job on you.",
+        "metrics": {
+          "options": "2",
+          "choice": "your call"
+        },
+        "changed": [
+          "Medium covered",
+          "Large is $4 more than small"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "$",
+          "rows": [
+            {
+              "id": "small",
+              "label": "Small",
+              "right": {
+                "value": 3,
+                "text": "$3"
+              }
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "right": {
+                "value": 7,
+                "text": "$7"
+              },
+              "note": "$4 more than small"
+            }
+          ],
+          "caption": "Cover the decoy. Small for $3 or large for $7?"
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1982 Huber, Payne and Puto gave people choices between products. Then they added a decoy that was worse than one option in every way.\n\nAlmost nobody picked the decoy: about **2%** of choices. Yet the option the decoy was worse than got picked more often.\n\nAn option nobody wanted still changed the choice.",
+        "metrics": {
+          "options": "2 + decoy",
+          "choice": "the target"
+        },
+        "changed": [
+          "Decoy picked: about 2%"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "%",
+          "rows": [
+            {
+              "id": "decoy",
+              "label": "Picked the decoy",
+              "right": {
+                "value": 2,
+                "text": "about 2%",
+                "tone": "muted"
+              }
+            },
+            {
+              "id": "others",
+              "label": "Picked another option",
+              "right": {
+                "value": 98,
+                "text": "about 98%"
+              }
+            }
+          ],
+          "caption": "Almost nobody wants the decoy. It only changes how the others look."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. A software tool has two plans: Basic at **$10** a month and Pro at **$30** a month.\n\nThen it adds Plus at $28. Plus has fewer features than Pro. The sales page says: \"Pro is only $2 more than Plus.\"\n\nPlus is the medium popcorn. Cover it. Basic or Pro: is $30 - $10 = $20 a month worth it?",
+        "metrics": {
+          "options": "3",
+          "choice": "cover Plus"
+        },
+        "changed": [
+          "Plus is the decoy",
+          "Pro is $20 more than Basic"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Sales page",
+              "says": "Pro is only $2 more than Plus."
+            },
+            {
+              "who": "You",
+              "says": "Cover Plus. Basic or Pro: is $20 a month worth it?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Cover the decoy.** Picture the list without the option nobody wants.\n\n**Compare with your second choice, not the worst one.** The large is $4 more than the small, not 50 cents more than the medium.\n\n**Ask why the odd option is there.** A plan that makes no sense often has a job: to push you to its neighbour.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "options": "2",
+          "choice": "your call"
+        },
+        "changed": [
+          "Cover, compare, ask"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Cover",
+              "says": "Picture the list with no decoy."
+            },
+            {
+              "who": "Compare",
+              "says": "Large vs small, not vs medium."
+            },
+            {
+              "who": "Ask",
+              "says": "Why is the odd option there?"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is a decoy?",
+      "a": "An option few people pick. Its job is to make another option look good, like a $6.50 medium next to a $7 large.",
+      "points": [
+        "An option few people pick",
+        "Its job is to make another option look good, like a $6.50 medium next to a $7 large"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is the decoy effect?",
+      "a": "A poor option you do not want changes which of the others you pick. You compare with the decoy instead of with your real second choice.",
+      "points": [
+        "A poor option you do not want changes which of the others you pick",
+        "You compare with the decoy instead of with your real second choice"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against the decoy effect?",
+      "a": "Cover the decoy, then choose. Small $3 or large $7: the large is $4 more.",
+      "points": [
+        "Cover the decoy, then choose",
+        "Small $3 or large $7: the large is $4 more"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did the 1982 study by Huber, Payne and Puto find?",
+      "a": "They added a decoy that was worse than one option in every way. Almost nobody picked it, about 2% of choices. Yet the option it was worse than got picked more often.",
+      "points": [
+        "They added a decoy that was worse than one option in every way",
+        "Almost nobody picked it, about 2% of choices",
+        "Yet the option it was worse than got picked more often"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Basic is $10, Plus is $28 and Pro is $30. Pro has more than Plus. How do you choose?",
+      "a": "Plus is the decoy, so cover it. Compare Basic and Pro: is $20 a month more worth it?",
+      "points": [
+        "Plus is the decoy, so cover it",
+        "Compare Basic and Pro: is $20 a month more worth it?"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the decoy effect.",
+      "a": "Cover the decoy. Compare with your second choice, not the worst one. Ask why the odd option is there.",
+      "points": [
+        "Cover the decoy",
+        "Compare with your second choice, not the worst one",
+        "Ask why the odd option is there"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "An option nobody wants can make its neighbour look like a deal. Cover it, then choose between the options you would really buy.",
+    "points": [
+      "**Decoy**: an option few people pick. Its job is to make another option look good.",
+      "**Decoy effect**: a poor option you do not want changes which of the others you pick.",
+      "Rule: cover the decoy, then compare the options you would really buy.",
+      "Huber, Payne and Puto 1982: the decoy got about 2% of choices, yet the option it was worse than got picked more often.",
+      "Habits: cover the decoy, compare with your real second choice, ask why the odd option is there."
+    ],
+    "pitfalls": [
+      "\"Only 50 cents more\" compares with the decoy. Compare with the option you would buy instead.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Find and cover the decoy",
+    "prompt": "Write two small functions: one that finds decoys in a price list, and one that removes them.\n\nEach option is `{ id, price, size }`. A bigger `size` is better. A lower `price` is better.\n\n**Contracts.** `isDominated(a, b)`: return `true` when `b` is at least as good as `a` on both price and size, and strictly better on at least one. Otherwise return `false`.\n\n`coverDecoys(options)`: return the ids of the options that no other option dominates, in list order. Do not change the input. Throw a `RangeError` whose message contains `empty` when the list is empty.\n\n**Example.** For small `{ price: 3, size: 1 }`, medium `{ price: 7, size: 2 }` and large `{ price: 7, size: 3 }`, the large dominates the medium. `coverDecoys` returns `['small', 'large']`.\n\n**Simplification.** Real options differ on many features, and a decoy is not always strictly worse. Here each option has only a price and a size, and a decoy is an option that another option dominates.",
+    "hints": [
+      "Write \"at least as good\" as `b.price <= a.price && b.size >= a.size`.",
+      "\"Strictly better on at least one\" is `b.price < a.price || b.size > a.size`.",
+      "An option never dominates itself, so you can compare each option with every option in the list."
+    ]
+  }
+}

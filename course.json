@@ -335,10 +335,10 @@
           "part": "Biases and heuristics",
           "lessons": [
             "anchoring",
-            "framing-effect"
+            "framing-effect",
+            "decoy-effect"
           ],
           "planned": [
-            "Decoy effect",
             "Default effect",
             "Contrast effect",
             "Mere exposure effect"

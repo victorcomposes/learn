@@ -1,6 +1,6 @@
 {
-  "sourceHash": "6a651c9d8a8aaaa115807fcb4bd0a3f5b5c9ccd5ab6ea26a48a26c0648b9e00d",
-  "generatedHash": "9bef5b745016d112575b2eae85b0396e9ea5555edddced83c06addf964c3c8c4",
+  "sourceHash": "2357fdb2a96d0d9c8cc0ffb1aa00c4cd1246566fc5bf66d7d8325b7ae332f635",
+  "generatedHash": "918f25efe9d2fb78731ebec79ff5b109d79812b02df75dc878ab21d7af6705a5",
   "courses": [
     {
       "id": "patterns",
@@ -337,10 +337,10 @@
           "part": "Biases and heuristics",
           "lessons": [
             "anchoring",
-            "framing-effect"
+            "framing-effect",
+            "decoy-effect"
           ],
           "planned": [
-            "Decoy effect",
             "Default effect",
             "Contrast effect",
             "Mere exposure effect"
@@ -1452,6 +1452,27 @@
         "pitfalls": 2
       },
       "labTitle": "Encode columns and scan only what you need"
+    },
+    {
+      "id": "decoy-effect",
+      "track": "mind",
+      "title": "Decoy effect",
+      "why": "When a price list has three plans and one of them makes no sense. That plan is often there to push you to its neighbour.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "An option nobody wants can make its neighbour look like a deal. Cover it, then choose between the options you would really buy.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Find and cover the decoy"
     },
     {
       "id": "document-or-relational",
