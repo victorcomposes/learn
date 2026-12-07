@@ -1,6 +1,6 @@
 {
-  "sourceHash": "97b8390e31be9365f34e22d39a0cb642e17bbc068d6042af426d8b847a43a39f",
-  "generatedHash": "3676e3178781fa89d87f4a505d8e172aa078944c717b8578aeb1ff670b966fd5",
+  "sourceHash": "2a7f0be304f7790dbe65156da41cdc6e13ee40ee273ea873e81fee09226dbb0e",
+  "generatedHash": "17b5608115ea2c13f56337b7b3c5752aacc390372859b210e1d39516ebeffdbc",
   "courses": [
     {
       "id": "patterns",
@@ -1647,7 +1647,7 @@
       "track": "mind",
       "title": "Sunk cost fallacy",
       "why": "When a half-built project, migration or tool is over budget and someone says we have come too far to stop.",
-      "steps": 7,
+      "steps": 8,
       "cardIds": [
         "c1",
         "c2",

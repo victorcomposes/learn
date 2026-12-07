@@ -50,44 +50,112 @@
     ],
     "steps": [
       {
-        "title": "A half-built vault",
+        "title": "A bad film",
         "short": "What is sunk",
         "tag": "Sunk cost",
-        "body": "A made-up example. Your team is building its own secrets vault. After 8 months it has cost **$400k**, and it is half done.\n\nYou cannot get that $400k back. Finish the vault or drop it: the money is gone either way.\n\nMoney like this is called a **sunk cost**.",
+        "body": "A made-up example. You pay **$20** for a cinema ticket. Thirty minutes in, the film is bad.\n\nYou cannot get the $20 back. Stay or leave: it is gone either way.\n\nMoney like this is called a **sunk cost**.",
         "metrics": {
-          "spent": "$400k"
+          "spent": "$20"
         },
         "changed": [
-          "Spent: $400k",
+          "Spent: $20",
           "Gone either way"
         ],
         "stage": {
           "type": "path",
           "past": {
-            "label": "$400k, 8 months, gone either way",
+            "label": "$20 paid, gone either way",
             "marks": [
-              "start",
-              "month 8"
+              "ticket",
+              "30 min in"
             ]
           },
-          "now": "Today",
+          "now": "Now",
           "walker": "now"
         }
       },
       {
-        "title": "Judge only the future",
+        "title": "Look only forward",
         "short": "The rule",
         "tag": "Rule",
-        "body": "You have two ways to get a working vault. Both give you the same thing, worth **$400k**.\n\n**A: finish your own.** Pay **$300k** more. $400k - $300k = **$100k gain**.\n\n**B: buy one.** Pay **$150k**. $400k - $150k = **$250k gain**.\n\nB is better. In the picture, the dug part is money already spent. Only the part still to dig costs you anything now.",
-        "changed": [
-          "A: +$100k",
-          "B: +$250k"
-        ],
+        "body": "You have two choices for the next 90 minutes.\n\n**Stay.** You sit through a film you do not enjoy.\n\n**Leave.** You do something you like.\n\nYou lose the $20 in both. So the $20 cannot help you choose. Only the next 90 minutes differ, and leaving is better.\n\nThat is the rule: **compare only what is still to come.**",
         "metrics": {
+          "choice": "Leave"
+        },
+        "changed": [
+          "$20 lost in both",
+          "Leave is better"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Stay",
+              "says": "$20 gone. 90 minutes bored."
+            },
+            {
+              "who": "Leave",
+              "says": "$20 gone. 90 minutes you enjoy."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A voice in your head says: \"I paid $20, so I must stay.\"\n\nThat is the **sunk cost fallacy**. It counts the $20 as a cost of leaving only. But you lose the $20 if you stay too.\n\nStaying does not bring the $20 back. It adds 90 wasted minutes on top.\n\nWhy we fall for it. Leaving means we admit the money was wasted. A loss hurts more than an equal gain pleases. And we defend our own past choices. These reasons come from Arkes and Blumer, prospect theory and Staw.",
+        "metrics": {
+          "choice": "Stay (trap)"
+        },
+        "changed": [
+          "$20 charged to leaving"
+        ],
+        "stage": {
+          "type": "scales",
+          "unit": "$",
+          "left": {
+            "label": "Stay",
+            "weights": [
+              {
+                "text": "90 min bored"
+              }
+            ]
+          },
+          "right": {
+            "label": "Leave",
+            "weights": [
+              {
+                "text": "90 min you enjoy",
+                "tone": "ok"
+              },
+              {
+                "id": "spend",
+                "text": "-$20 wasted",
+                "tone": "error"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "I paid $20, so I must stay."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "Now a bigger case. Your team is building its own secrets vault. It has cost **$400k** and is half done. The $400k is the $20: gone either way.\n\n**A: finish your own.** Pay **$300k** more for a vault worth $400k. Gain: $100k.\n\n**B: buy one.** Pay **$150k** for the same vault. Gain: $250k.\n\nB is better. Then someone says: \"If we buy, the $400k was wasted.\" Same trap. The $400k is lost under A too.",
+        "metrics": {
+          "spent": "$400k",
           "netA": "+$100k",
           "netB": "+$250k",
           "choice": "B"
         },
+        "changed": [
+          "A: +$100k",
+          "B: +$250k"
+        ],
         "stage": {
           "type": "dig",
           "unit": "$k",
@@ -112,48 +180,6 @@
               "prize": "same value: $400k"
             }
           ]
-        }
-      },
-      {
-        "title": "The pull of the spend",
-        "short": "The pull",
-        "tag": "Trap",
-        "body": "Someone in the meeting says: \"If we buy, the $400k was wasted.\"\n\nThat feels true, and it is the trap. It takes the $400k away from B only: $250k - $400k = **-$150k**. Now A looks better.\n\nBut the $400k is gone under A too. Take it from A as well: $100k - $400k = -$300k. B still wins.\n\nWhy we fall for it. Stopping means we admit the money was wasted. A loss hurts more than an equal gain pleases. And we defend our own past choices. These reasons come from Arkes and Blumer, prospect theory and Staw.",
-        "changed": [
-          "Spend charged to B",
-          "Choice flips to A"
-        ],
-        "metrics": {
-          "netB": "-$150k wrong",
-          "choice": "A (trap)"
-        },
-        "stage": {
-          "type": "scales",
-          "unit": "$k",
-          "left": {
-            "label": "A: finish in-house",
-            "weights": [
-              {
-                "text": "+$100k"
-              }
-            ]
-          },
-          "right": {
-            "label": "B: buy a vault",
-            "weights": [
-              {
-                "text": "+$250k",
-                "tone": "ok"
-              },
-              {
-                "id": "spend",
-                "text": "-$400k wasted",
-                "tone": "error"
-              }
-            ]
-          },
-          "tips": "left",
-          "caption": "If we buy, the $400k was wasted."
         }
       },
       {
@@ -336,7 +362,7 @@
         "It is spent under both options, so it cannot change which is better",
         "Compare only future cost and value: +$100k against +$250k"
       ],
-      "step": 2
+      "step": 4
     },
     {
       "id": "c2",
@@ -346,7 +372,7 @@
         "They charge the spent money to the switch option only",
         "The better option then looks like a loss, and the choice flips to finishing"
       ],
-      "step": 3
+      "step": 4
     },
     {
       "id": "c3",
@@ -367,7 +393,7 @@
         "Prices were random, so only the sunk cost differed",
         "In the first half of the season, full price used 4.11 tickets against about 3.3"
       ],
-      "step": 4
+      "step": 5
     },
     {
       "id": "c5",
@@ -377,7 +403,7 @@
         "No: the penalty is paid only if you leave",
         "It is a future cost of switching, so count it"
       ],
-      "step": 6
+      "step": 7
     },
     {
       "id": "c6",
@@ -388,7 +414,7 @@
         "Check it against the kill criteria set at the start",
         "Let someone who did not make the first call decide"
       ],
-      "step": 7
+      "step": 8
     }
   ],
   "cheatsheet": {
