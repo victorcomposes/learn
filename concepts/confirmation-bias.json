@@ -1,0 +1,366 @@
+{
+  "id": "confirmation-bias",
+  "track": "mind",
+  "title": "Confirmation bias",
+  "why": "When you already have a theory: about a bug, a colleague or a plan. You notice what fits it and miss what does not.",
+  "sources": [
+    "https://doi.org/10.1080/17470216008416717"
+  ],
+  "lesson": {
+    "title": "Confirmation bias",
+    "subtitle": "You notice what fits your belief and skip what does not",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What confirming evidence is",
+      "Why you remember the facts that fit",
+      "How to look for what proves you wrong",
+      "What the 2, 4, 6 study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "belief",
+        "label": "Your belief",
+        "icon": "gauge"
+      },
+      {
+        "id": "facts",
+        "label": "The facts",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The late bus",
+        "short": "The late bus",
+        "tag": "Belief",
+        "body": "A made-up example. You believe the 8:10 bus is always late.\n\nOn Monday it is late. You think: \"Late again. Always late.\"\n\nOn Tuesday it is on time. You think: \"Lucky day.\" By Wednesday you have forgotten Tuesday.",
+        "metrics": {
+          "belief": "always late",
+          "facts": "not counted"
+        },
+        "changed": [
+          "Monday kept, Tuesday lost"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Monday: late",
+              "says": "Late again. Always late."
+            },
+            {
+              "who": "Tuesday: on time",
+              "says": "Lucky day."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Count every day",
+        "short": "Every day",
+        "tag": "Evidence",
+        "body": "Now write down every day for one week.\n\nLate on Monday and Thursday: 2 days. On time on Tuesday, Wednesday and Friday: 3 days. 2 + 3 = 5 days.\n\nThe late days fit your belief. Facts that fit a belief are called **confirming evidence**. Here only 2 of 5 days confirm it.",
+        "metrics": {
+          "belief": "always late",
+          "facts": "late 2 of 5"
+        },
+        "changed": [
+          "Late 2, on time 3"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "days",
+          "rows": [
+            {
+              "id": "late",
+              "label": "Late",
+              "right": {
+                "value": 2,
+                "text": "2 days",
+                "tone": "error"
+              },
+              "note": "fits your belief"
+            },
+            {
+              "id": "ontime",
+              "label": "On time",
+              "right": {
+                "value": 3,
+                "text": "3 days",
+                "tone": "ok"
+              },
+              "note": "does not fit"
+            }
+          ],
+          "caption": "Late 2 days + on time 3 days = 5 days."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "Without the list, your mind kept the 2 late days and dropped the 3 on-time days.\n\nThat is **confirmation bias**: you notice, look for and remember the facts that fit your belief. You skip the facts that do not.\n\nSo the belief feels proven, even when most days go against it.",
+        "metrics": {
+          "belief": "always late",
+          "facts": "2 kept, 3 lost"
+        },
+        "changed": [
+          "Fitting facts kept",
+          "Other facts dropped"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Always late",
+            "weights": [
+              {
+                "text": "Monday: late",
+                "tone": "error"
+              },
+              {
+                "text": "Thursday: late",
+                "tone": "error"
+              }
+            ]
+          },
+          "right": {
+            "label": "Often on time",
+            "weights": [
+              {
+                "text": "3 days: lost",
+                "tone": "muted",
+                "look": "outline"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "Late again. Always late."
+        }
+      },
+      {
+        "title": "Look for what proves you wrong",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **ask \"what would I see if I were wrong?\" Then look for it.**\n\nIf the bus were often on time, you would see on-time days. So count them as carefully as the late ones.\n\nA belief that survives this test is worth more. A belief that fails it was never true.",
+        "metrics": {
+          "belief": "testing it",
+          "facts": "all counted"
+        },
+        "changed": [
+          "Count the on-time days too"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "Late again. Always late."
+            },
+            {
+              "who": "You",
+              "says": "What would I see if I were wrong? On-time days."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1960 Peter Wason told 29 students that 2, 4, 6 fits a hidden rule. They tested sets of three numbers, then named the rule.\n\nMany guessed \"add 2 each time\" and tested 8, 10, 12. It fit, so they felt sure. The rule was \"three numbers going up\".\n\nOnly **6** of 29 named it first time. A set like 1, 2, 3 would have shown them wrong.",
+        "metrics": {
+          "belief": "add 2",
+          "facts": "any going up"
+        },
+        "changed": [
+          "6 of 29 right first time"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "students",
+          "rows": [
+            {
+              "id": "right",
+              "label": "Right first time",
+              "right": {
+                "value": 6,
+                "text": "6",
+                "tone": "ok"
+              }
+            },
+            {
+              "id": "wrong",
+              "label": "Wrong rule first",
+              "right": {
+                "value": 22,
+                "text": "22",
+                "tone": "error"
+              }
+            },
+            {
+              "id": "none",
+              "label": "No rule named",
+              "right": {
+                "value": 1,
+                "text": "1",
+                "tone": "muted"
+              }
+            }
+          ],
+          "caption": "6 + 22 + 1 = 29 students."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. You believe the cache makes your web pages slow. You open **4** slow pages. All 4 use the cache. \"Proven.\"\n\nThe 4 slow pages are the late Mondays. You only looked where your belief points.\n\nAsk what you would see if you were wrong: slow pages without the cache, or fast pages with it. Look for those.",
+        "metrics": {
+          "belief": "cache is slow",
+          "facts": "4 pages seen"
+        },
+        "changed": [
+          "Look for slow pages without the cache"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "All 4 slow pages use the cache. Proven."
+            },
+            {
+              "who": "You",
+              "says": "Are there slow pages without the cache?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Ask what would prove you wrong.** Then go and look for it first.\n\n**Count every case.** Write down all the days, not only the ones you notice.\n\n**Ask someone who disagrees.** They will look where you did not.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "belief": "testing it",
+          "facts": "all counted"
+        },
+        "changed": [
+          "Ask, count, invite doubt"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Ask",
+              "says": "What would I see if I were wrong?"
+            },
+            {
+              "who": "Count",
+              "says": "Write down every case."
+            },
+            {
+              "who": "Invite doubt",
+              "says": "Ask someone who disagrees."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is confirming evidence?",
+      "a": "Facts that fit a belief. If you believe the bus is always late, a late day is confirming evidence.",
+      "points": [
+        "Facts that fit a belief",
+        "If you believe the bus is always late, a late day is confirming evidence"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is confirmation bias?",
+      "a": "You notice, look for and remember the facts that fit your belief. You skip the facts that do not.",
+      "points": [
+        "You notice, look for and remember the facts that fit your belief",
+        "You skip the facts that do not"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against confirmation bias?",
+      "a": "Ask what you would see if you were wrong, then look for it. For the bus, count the on-time days too.",
+      "points": [
+        "Ask what you would see if you were wrong, then look for it",
+        "For the bus, count the on-time days too"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Wason find with 2, 4, 6 in 1960?",
+      "a": "Students tested sets that fit their guess, such as 8, 10, 12. Only 6 of 29 named the rule \"three numbers going up\" first time. A set like 1, 2, 3 would have shown them wrong.",
+      "points": [
+        "Students tested sets that fit their guess, such as 8, 10, 12",
+        "Only 6 of 29 named the rule \"three numbers going up\" first time",
+        "A set like 1, 2, 3 would have shown them wrong"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "All 4 slow pages you checked use the cache. Is the cache the cause?",
+      "a": "Not yet proven. You looked only where your belief points. Look for slow pages without the cache, and fast pages with it.",
+      "points": [
+        "Not yet proven: you looked only where your belief points",
+        "Look for slow pages without the cache, and fast pages with it"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against confirmation bias.",
+      "a": "Ask what would prove you wrong and look for it. Count every case. Ask someone who disagrees.",
+      "points": [
+        "Ask what would prove you wrong and look for it",
+        "Count every case",
+        "Ask someone who disagrees"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "You notice and remember the facts that fit your belief. Ask what you would see if you were wrong, and look for that first.",
+    "points": [
+      "**Confirming evidence**: facts that fit a belief.",
+      "**Confirmation bias**: you notice, look for and remember the facts that fit your belief, and skip the rest.",
+      "Rule: ask \"what would I see if I were wrong?\" Then look for it.",
+      "Wason 1960: only 6 of 29 students named the 2, 4, 6 rule first time. Most tested only sets that fit their guess.",
+      "Habits: look for what proves you wrong, count every case, ask someone who disagrees."
+    ],
+    "pitfalls": [
+      "Many cases that fit do not prove a belief. One case that does not fit can disprove it.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Find the tests that could prove you wrong",
+    "prompt": "Write two small functions: one that counts every case, and one that finds the tests able to tell a guess from the real rule.\n\n**Contracts.** `tally(cases, fits)`: `fits` is a function that returns `true` when a case fits the belief. Return `{ fit, against }`: how many cases fit and how many do not.\n\n`revealing(tests, guess, rule)`: `guess` and `rule` are functions that take a test and return `true` or `false`. Return the tests where `guess(test)` and `rule(test)` give different answers, in list order. Only these tests can show the guess is wrong.\n\n**Example.** With `guess = ([a, b, c]) => b === a + 2 && c === b + 2` and `rule = ([a, b, c]) => a < b && b < c`, `revealing([[8, 10, 12], [1, 2, 3]], guess, rule)` returns `[[1, 2, 3]]`. The test 8, 10, 12 fits both, so it tells you nothing.\n\n**Simplification.** Real beliefs are not neat functions. Here they are, so you can see which tests teach you something.",
+    "hints": [
+      "`tally`: loop once and count, or use `filter(fits).length` and subtract it from the total.",
+      "`revealing` is one `filter`: keep a test when `guess(t) !== rule(t)`.",
+      "Do not change the `tests` list."
+    ]
+  }
+}

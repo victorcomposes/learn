@@ -348,9 +348,10 @@
           "title": "Belief and evidence",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "confirmation-bias"
+          ],
           "planned": [
-            "Confirmation bias",
             "Belief perseverance",
             "Motivated reasoning",
             "Availability heuristic",

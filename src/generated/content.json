@@ -1,6 +1,6 @@
 {
-  "sourceHash": "d95f3f371d977c965ba3d71f5336fe7e7cb59d4cbc6cc309207ba89f36d6f1f4",
-  "generatedHash": "95880d0a769400700070c93c359924c4266aa0d689f1cf959bb6c51b9f8c2cf3",
+  "sourceHash": "aa7bc6c0114ea064b30dba1d2fb007d233d60b59f59dca497535057c95661a1d",
+  "generatedHash": "801436fa35dcbb7206115fc996384c31654c063c6c891fc39603bce37ca3237d",
   "courses": [
     {
       "id": "patterns",
@@ -350,9 +350,10 @@
           "title": "Belief and evidence",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "confirmation-bias"
+          ],
           "planned": [
-            "Confirmation bias",
             "Belief perseverance",
             "Motivated reasoning",
             "Availability heuristic",
@@ -1451,6 +1452,27 @@
         "pitfalls": 2
       },
       "labTitle": "Encode columns and scan only what you need"
+    },
+    {
+      "id": "confirmation-bias",
+      "track": "mind",
+      "title": "Confirmation bias",
+      "why": "When you already have a theory: about a bug, a colleague or a plan. You notice what fits it and miss what does not.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "You notice and remember the facts that fit your belief. Ask what you would see if you were wrong, and look for that first.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Find the tests that could prove you wrong"
     },
     {
       "id": "contrast-effect",
