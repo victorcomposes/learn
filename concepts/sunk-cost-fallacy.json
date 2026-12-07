@@ -29,18 +29,8 @@
     "metrics": [
       {
         "id": "spent",
-        "label": "Spent",
+        "label": "Gone either way",
         "icon": "hourglass"
-      },
-      {
-        "id": "netA",
-        "label": "Net of A",
-        "icon": "gauge"
-      },
-      {
-        "id": "netB",
-        "label": "Net of B",
-        "icon": "gauge"
       },
       {
         "id": "choice",
@@ -145,50 +135,87 @@
         "title": "The same trap at work",
         "short": "At work",
         "tag": "Work case",
-        "body": "Now a bigger case. Your team is building its own secrets vault. It has cost **$400k** and is half done. The $400k is the $20: gone either way.\n\n**A: finish your own.** Pay **$300k** more for a vault worth $400k. Gain: $100k.\n\n**B: buy one.** Pay **$150k** for the same vault. Gain: $250k.\n\nB is better. Then someone says: \"If we buy, the $400k was wasted.\" Same trap. The $400k is lost under A too.",
+        "body": "A made-up work case. Your team has spent **8 months** building its own tool. It needs **6 more months**.\n\nThen a ready-made tool appears. It does the same job, and it takes **1 month** to set up.\n\nThe 8 months are the $20: gone either way. So compare only 6 months with 1 month. Buy.\n\nThe trap sounds like this: \"We cannot throw away 8 months of work.\"",
         "metrics": {
-          "spent": "$400k",
-          "netA": "+$100k",
-          "netB": "+$250k",
-          "choice": "B"
+          "spent": "8 months",
+          "choice": "Buy"
         },
         "changed": [
-          "A: +$100k",
-          "B: +$250k"
+          "8 months: gone either way",
+          "6 months or 1 month"
         ],
         "stage": {
           "type": "dig",
-          "unit": "$k",
+          "unit": "months",
           "dugLabel": "spent so far",
           "spots": [
             {
               "id": "a",
-              "label": "A: finish in-house",
-              "dug": 400,
-              "dugText": "$400k",
-              "left": 300,
-              "leftText": "$300k more",
-              "prize": "value: $400k",
+              "label": "Finish your own",
+              "dug": 8,
+              "dugText": "8 months",
+              "left": 6,
+              "leftText": "6 months more",
+              "prize": "a working tool",
               "digger": true
             },
             {
               "id": "b",
-              "label": "B: buy a vault",
+              "label": "Buy one",
               "dug": 0,
-              "left": 150,
-              "leftText": "$150k",
-              "prize": "same value: $400k"
+              "left": 1,
+              "leftText": "1 month",
+              "prize": "the same tool"
             }
           ]
         }
       },
       {
-        "title": "Tickets and a plane",
+        "title": "The hole gets deeper",
+        "short": "Deeper hole",
+        "tag": "Escalation",
+        "body": "The team keeps building its own tool anyway. Six months later it is still not done. It needs **4 more months**.\n\nNow **14 months** are gone. Stopping feels even worse than before. It is the film again: you stayed, and now leaving feels harder.\n\nBut the choice is still simple: 4 months or 1 month.\n\nThis pattern is called **escalation of commitment**: you keep going on a path that is failing. Staw found that people put the most money into a failing choice when they had made that choice themselves.",
+        "metrics": {
+          "spent": "14 months",
+          "choice": "Finish (trap)"
+        },
+        "changed": [
+          "14 months gone",
+          "4 months or 1 month"
+        ],
+        "stage": {
+          "type": "dig",
+          "unit": "months",
+          "dugLabel": "spent so far",
+          "spots": [
+            {
+              "id": "a",
+              "label": "Finish your own",
+              "dug": 14,
+              "dugText": "14 months",
+              "left": 4,
+              "leftText": "4 months more",
+              "prize": "a working tool",
+              "digger": true
+            },
+            {
+              "id": "b",
+              "label": "Buy one",
+              "dug": 0,
+              "left": 1,
+              "leftText": "1 month",
+              "prize": "the same tool"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
         "short": "The evidence",
         "tag": "Evidence",
-        "body": "Does this happen with real money? In 1985 Arkes and Blumer sold theater season tickets. Some buyers paid full price. Others got a discount, picked at random.\n\nThe seats were the same. Yet full-price buyers went to more shows in the first half of the season: 4.11 against about 3.3.\n\nIn another test, people read about a project that was 90% done, while a rival had a better product. 41 of 48 chose to finish it. When nothing had been spent yet, only 10 of 60 chose to fund it.\n\nA 2015 review that pooled many studies found a moderate effect, mostly in made-up scenarios.",
+        "body": "Yes. In 1985 Arkes and Blumer tested it with real theater season tickets.\n\nSome people paid full price. Others got a discount, picked at random. Same seats, same shows.\n\nPeople who paid full price went to more shows: **4.11** against about **3.3**, in the first half of the season. The only difference was what they had paid.\n\nA 2015 review of many studies found a moderate effect, mostly in made-up scenarios.",
         "metrics": {
-          "netB": "+$250k",
+          "spent": "",
           "choice": ""
         },
         "stage": {
@@ -218,84 +245,15 @@
         }
       },
       {
-        "title": "The loss grows",
-        "short": "The loss grows",
-        "tag": "Escalation",
-        "body": "Back to the vault. The team chose A anyway. Six months later it has spent **$250k** more, and it still needs **$200k**.\n\nThe total spent is now **$650k**. The pull to choose A again is stronger.\n\nThis pattern is called **escalation of commitment**: you keep going on a path that is failing. Staw found that people put the most money into a failing choice when they had made that choice themselves. Sunk cost is one cause of it.",
-        "metrics": {
-          "spent": "$650k",
-          "netA": "re-estimate",
-          "choice": "A again"
-        },
-        "changed": [
-          "Spent: $650k",
-          "Still needs $200k"
-        ],
-        "stage": {
-          "type": "line",
-          "x": "months",
-          "marks": [
-            {
-              "at": 8,
-              "text": "month 8: decide"
-            },
-            {
-              "at": 14,
-              "text": "month 14: decide again"
-            }
-          ],
-          "series": [
-            {
-              "id": "spent",
-              "label": "Spent",
-              "points": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  8,
-                  400
-                ],
-                [
-                  14,
-                  650
-                ]
-              ],
-              "text": "$650k",
-              "tone": "muted"
-            },
-            {
-              "id": "left",
-              "label": "A: left to finish",
-              "points": [
-                [
-                  8,
-                  300
-                ],
-                [
-                  14,
-                  200
-                ]
-              ],
-              "text": "$200k",
-              "tone": "warn"
-            }
-          ]
-        }
-      },
-      {
         "title": "When to keep going",
         "short": "Sound reasons",
         "tag": "Sound reason",
-        "body": "Sometimes it is right to keep going. Three sound reasons:\n\nThe work is nearly done, so little cost is left. Leaving breaks a signed contract, and you must pay a penalty. Leaving loses the trust of customers.\n\nAll three are costs you have not paid yet. So test any reason to continue: **does it name a cost or a benefit that is still to come?**",
+        "body": "Staying is sometimes right. The test is the same: look only forward.\n\n**Nearly done.** The film has 5 minutes left. Little cost remains, so stay.\n\n**A penalty for leaving.** Breaking a contract may cost a fee. You pay it only if you leave, so count it.\n\n**Lost trust.** Customers may trust you less if you drop a product. That cost is still to come, so count it.\n\nAsk of any reason: **does it name something still to come?**",
         "metrics": {
-          "netA": "",
-          "netB": "",
           "choice": "depends"
         },
         "changed": [
-          "Penalty: future cost"
+          "A penalty is a future cost"
         ],
         "stage": {
           "type": "panels",
@@ -303,42 +261,41 @@
           "panels": [
             {
               "who": "Nearly done",
-              "says": "A may be nearly done, so little cost is left."
+              "says": "Little cost remains, so stay."
             },
             {
-              "who": "Exit penalty",
-              "says": "A future cost of switching, so count it."
+              "who": "Penalty for leaving",
+              "says": "You pay it only if you leave. Count it."
             },
             {
               "who": "Lost trust",
-              "says": "Lost customer trust is a future cost too."
+              "says": "A cost still to come. Count it."
             },
             {
               "who": "The test",
-              "says": "Does the reason name a cost or benefit still to come?"
+              "says": "Does it name something still to come?"
             }
           ]
         }
       },
       {
-        "title": "Counter-moves",
-        "short": "Counter-moves",
-        "tag": "Counter-move",
-        "body": "Three habits protect you.\n\n**Set kill criteria at the start.** Pick a spend, a date or a result. When you reach it, you must make a fresh decision.\n\n**Ask: would I start this today?**\n\n**Let someone else decide.** Pick a person who did not make the first call.\n\nA caution on the third habit. Staw saw less escalation in people who were not responsible for the first choice. A 2021 repeat of his study found no escalation at all. The studies test the bias, not these habits.",
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Set your exit before you start.** \"Not done by month 10? We decide again.\" Such a rule is called **kill criteria**.\n\n**Ask: would I start this today?** If you would not buy the ticket now, do not stay for it.\n\n**Ask someone who was not there.** Staw saw less escalation in people who did not make the first choice. A 2021 repeat found no escalation at all.\n\nA caution: the studies test the trap, not these habits.",
         "metrics": {
-          "choice": "re-decide"
+          "choice": "decide again"
         },
         "changed": [
-          "Kill criteria",
-          "Start it today?"
+          "Kill criteria"
         ],
         "stage": {
           "type": "panels",
           "unit": "moves",
           "panels": [
             {
-              "who": "Kill criteria",
-              "says": "At the start: a spend, date or result that forces a fresh decision."
+              "who": "Exit rule",
+              "says": "Not done by month 10? Decide again."
             },
             {
               "who": "Ask",
@@ -346,7 +303,7 @@
             },
             {
               "who": "Someone else",
-              "says": "Let someone who did not make the first call decide."
+              "says": "Ask a person who was not there."
             }
           ]
         }
@@ -356,21 +313,21 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why should the $400k already spent not decide between finishing and buying?",
-      "a": "It is spent under both options, so it cannot change which is better. Compare only future cost and value: +$100k against +$250k.",
+      "q": "Why should the 8 months already spent not decide between finishing and buying?",
+      "a": "They are gone under both options, so they cannot change which is better. Compare only what is still to come: 6 months against 1 month.",
       "points": [
-        "It is spent under both options, so it cannot change which is better",
-        "Compare only future cost and value: +$100k against +$250k"
+        "They are gone under both options, so they cannot change which is better",
+        "Compare only what is still to come: 6 months against 1 month"
       ],
       "step": 4
     },
     {
       "id": "c2",
-      "q": "What goes wrong when someone says \"if we buy, the $400k was wasted\"?",
-      "a": "They charge the spent money to the switch option only. The better option then looks like a loss, and the choice flips to finishing.",
+      "q": "What goes wrong when someone says \"we cannot throw away 8 months of work\"?",
+      "a": "They count the past work as a cost of buying only. The 8 months are gone under both options, so the slower option wins for no reason.",
       "points": [
-        "They charge the spent money to the switch option only",
-        "The better option then looks like a loss, and the choice flips to finishing"
+        "They count the past work as a cost of buying only",
+        "The 8 months are gone under both options, so the slower option wins for no reason"
       ],
       "step": 4
     },
@@ -393,7 +350,7 @@
         "Prices were random, so only the sunk cost differed",
         "In the first half of the season, full price used 4.11 tickets against about 3.3"
       ],
-      "step": 5
+      "step": 6
     },
     {
       "id": "c5",
