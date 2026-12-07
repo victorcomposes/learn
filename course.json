@@ -338,11 +338,10 @@
             "framing-effect",
             "decoy-effect",
             "default-effect",
-            "contrast-effect"
+            "contrast-effect",
+            "mere-exposure-effect"
           ],
-          "planned": [
-            "Mere exposure effect"
-          ]
+          "planned": []
         },
         {
           "id": "tb-07",

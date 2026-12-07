@@ -1,6 +1,6 @@
 {
-  "sourceHash": "3b433c8d1c1cd9021baccf1e651c59241fb5f5f9bdd40cd9946c6b352ce28132",
-  "generatedHash": "d0873136bfda26cf9440a4e10495d579062679a59b1b62ab88c2a74b32c8a58f",
+  "sourceHash": "d95f3f371d977c965ba3d71f5336fe7e7cb59d4cbc6cc309207ba89f36d6f1f4",
+  "generatedHash": "95880d0a769400700070c93c359924c4266aa0d689f1cf959bb6c51b9f8c2cf3",
   "courses": [
     {
       "id": "patterns",
@@ -340,11 +340,10 @@
             "framing-effect",
             "decoy-effect",
             "default-effect",
-            "contrast-effect"
+            "contrast-effect",
+            "mere-exposure-effect"
           ],
-          "planned": [
-            "Mere exposure effect"
-          ]
+          "planned": []
         },
         {
           "id": "tb-07",
@@ -1704,6 +1703,27 @@
         "pitfalls": 2
       },
       "labTitle": "Join suppliers in one batched call"
+    },
+    {
+      "id": "mere-exposure-effect",
+      "track": "mind",
+      "title": "Mere exposure effect",
+      "why": "When you prefer a tool, a brand or an idea and cannot say why. Often you have just seen it more often than the others.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "Seeing a thing often makes you like it more, even when nothing else changed. Ask whether you like it or only know it.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Separate liking from knowing"
     },
     {
       "id": "oauth-pkce",

@@ -1,0 +1,353 @@
+{
+  "id": "mere-exposure-effect",
+  "track": "mind",
+  "title": "Mere exposure effect",
+  "why": "When you prefer a tool, a brand or an idea and cannot say why. Often you have just seen it more often than the others.",
+  "sources": [
+    "https://web.archive.org/web/2022/https://cdn.isr.umich.edu/pubFiles/historicPublications/Theattitudinaleffects_2360_.PDF"
+  ],
+  "lesson": {
+    "title": "Mere exposure effect",
+    "subtitle": "You like a thing more just because you have met it more often",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What exposure is",
+      "Why seeing a thing often makes you like it",
+      "How to tell liking from knowing",
+      "What the 1968 Chinese character study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "times",
+        "label": "Times heard",
+        "icon": "hourglass"
+      },
+      {
+        "id": "feel",
+        "label": "You feel",
+        "icon": "gauge"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A new song",
+        "short": "A new song",
+        "tag": "Exposure",
+        "body": "A made-up example. A new song comes on the radio. You do not like it much.\n\nThat week the radio plays it again and again. By Sunday you have heard it **10** times.\n\nNow you hum it in the shower. You like it.",
+        "metrics": {
+          "times": "1, then 10",
+          "feel": "meh, then yes"
+        },
+        "changed": [
+          "Heard 10 times"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "First play",
+              "says": "Not for me."
+            },
+            {
+              "who": "Tenth play",
+              "says": "I like this one."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Only the count changed",
+        "short": "Exposure",
+        "tag": "Exposure",
+        "body": "The song did not change. Same words, same tune, same singer.\n\nOnly one thing changed: how often you heard it. Monday it was 1 time. By Sunday it was 10 times.\n\nHow often you meet a thing is called **exposure**.",
+        "metrics": {
+          "times": "10",
+          "feel": "likes it"
+        },
+        "changed": [
+          "Same song, more plays"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "plays",
+          "rows": [
+            {
+              "group": "Monday",
+              "id": "mon",
+              "label": "Times heard",
+              "right": {
+                "value": 1,
+                "text": "1"
+              },
+              "note": "not for me"
+            },
+            {
+              "group": "Sunday",
+              "id": "sun",
+              "label": "Times heard",
+              "right": {
+                "value": 10,
+                "text": "10",
+                "tone": "ok"
+              },
+              "note": "I like this one"
+            }
+          ],
+          "caption": "The song did not change. Only the count did."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A new song comes on next to the one you know. A voice in your head says: \"I like the one I know.\"\n\nThat is the **mere exposure effect**: you like a thing more only because you have met it more often. \"Mere\" means \"only\".\n\nYou did not compare the songs. You compared 10 plays with 1 play.",
+        "metrics": {
+          "times": "10 or 1",
+          "feel": "the known one"
+        },
+        "changed": [
+          "Liked for the count"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Song you know",
+            "weights": [
+              {
+                "text": "heard 10 times",
+                "tone": "error"
+              }
+            ]
+          },
+          "right": {
+            "label": "New song",
+            "weights": [
+              {
+                "text": "heard 1 time"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "I like the one I know."
+        }
+      },
+      {
+        "title": "Liking or knowing?",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **ask \"do I like it, or do I just know it?\"**\n\nFor a song, it does not matter much. Enjoy it.\n\nFor a choice that matters, judge the thing on what it does. Give the new option a fair hearing before you pick the one you know.",
+        "metrics": {
+          "times": "set aside",
+          "feel": "judge it"
+        },
+        "changed": [
+          "Like it, or know it?"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "I like the one I know."
+            },
+            {
+              "who": "You",
+              "says": "Do I like it, or do I just know it?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1968 Robert Zajonc showed students Chinese characters they could not read. Each character came up 0, 1, 2, 5, 10 or 25 times, for about 2 seconds each.\n\nThen the students guessed whether each character meant something good or bad.\n\nThe more often they had seen a character, the more good they guessed it meant. This held for all the characters but one.",
+        "metrics": {
+          "times": "0 to 25",
+          "feel": "more is better"
+        },
+        "changed": [
+          "Seen more, rated better"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "times",
+          "rows": [
+            {
+              "id": "z1",
+              "label": "Shown 1 time",
+              "right": {
+                "value": 1,
+                "text": "1"
+              },
+              "note": "guessed less good"
+            },
+            {
+              "id": "z25",
+              "label": "Shown 25 times",
+              "right": {
+                "value": 25,
+                "text": "25",
+                "tone": "ok"
+              },
+              "note": "guessed more good"
+            }
+          ],
+          "caption": "Nobody could read the characters. Only the count differed."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. Your team picks between two databases. You have seen the first one in talks and blogs for **5 years**. You read about the second one last week.\n\nThe first one feels safer. But 5 years of seeing a name are the 10 plays of the song.\n\nCompare both on the same list: cost, speed, and the jobs you need done.",
+        "metrics": {
+          "times": "5 years or 1",
+          "feel": "first (trap)"
+        },
+        "changed": [
+          "Familiar is not better"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "I have heard of this one for years."
+            },
+            {
+              "who": "You",
+              "says": "Compare both on cost, speed and the jobs."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Ask: like it, or know it?** Notice when a choice feels right only because it is familiar.\n\n**Use the same list for every option.** Judge each one on what it does.\n\n**Give the new option a real try.** Use it for a day before you judge. Then it is no longer a stranger.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "times": "set aside",
+          "feel": "by the list"
+        },
+        "changed": [
+          "Ask, list, try"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Ask",
+              "says": "Do I like it, or do I just know it?"
+            },
+            {
+              "who": "List",
+              "says": "Same list for every option."
+            },
+            {
+              "who": "Try",
+              "says": "Use the new one for a day first."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is exposure?",
+      "a": "How often you meet a thing. A song heard 10 times has more exposure than a song heard once.",
+      "points": [
+        "How often you meet a thing",
+        "A song heard 10 times has more exposure than a song heard once"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is the mere exposure effect?",
+      "a": "You like a thing more only because you have met it more often. \"Mere\" means \"only\".",
+      "points": [
+        "You like a thing more only because you have met it more often",
+        "\"Mere\" means \"only\""
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against the mere exposure effect?",
+      "a": "Ask: do I like it, or do I just know it? For a choice that matters, judge the thing on what it does.",
+      "points": [
+        "Ask: do I like it, or do I just know it?",
+        "For a choice that matters, judge the thing on what it does"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Zajonc find in 1968 with Chinese characters?",
+      "a": "Students who could not read Chinese saw each character 0 to 25 times. The more often they had seen one, the more good they guessed it meant. This held for all the characters but one.",
+      "points": [
+        "Students who could not read Chinese saw each character 0 to 25 times",
+        "The more often they had seen one, the more good they guessed it meant",
+        "This held for all the characters but one"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "You have read about one database for 5 years and another for a week. The first feels safer. What do you do?",
+      "a": "Notice that the 5 years are exposure, not proof. Compare both on the same list: cost, speed and the jobs you need done.",
+      "points": [
+        "Notice that the 5 years are exposure, not proof",
+        "Compare both on the same list: cost, speed and the jobs you need done"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the mere exposure effect.",
+      "a": "Ask if you like it or only know it. Use the same list for every option. Give the new option a real try first.",
+      "points": [
+        "Ask if you like it or only know it",
+        "Use the same list for every option",
+        "Give the new option a real try first"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Seeing a thing often makes you like it more, even when nothing else changed. Ask whether you like it or only know it.",
+    "points": [
+      "**Exposure**: how often you meet a thing.",
+      "**Mere exposure effect**: you like a thing more only because you have met it more often.",
+      "Rule: ask \"do I like it, or do I just know it?\" Judge a choice that matters on what it does.",
+      "Zajonc 1968: Chinese characters seen more often were guessed to mean something more good.",
+      "Habits: ask like or know, use one list for every option, give the new option a real try."
+    ],
+    "pitfalls": [
+      "Familiar feels safe, but years of seeing a name are not proof that it works for you.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Separate liking from knowing",
+    "prompt": "Write two small functions that check whether a choice rests on familiarity or on the facts.\n\nEach option is `{ id, timesSeen, score }`. `score` is how well the option does on your list. `timesSeen` is how often you have met it.\n\n**Contracts.** `pickByScore(options)`: return the `id` of the option with the highest `score`. Ignore `timesSeen`. On a tie, the option that comes first wins. Throw a `RangeError` whose message contains `empty` when the list is empty.\n\n`familiarityPick(options)`: return the `id` of the option with the highest `timesSeen`, with the same tie rule and the same error. Then you can check whether `familiarityPick(options) === pickByScore(options)`.\n\n**Example.** For `[{ id: 'old', timesSeen: 60, score: 6 }, { id: 'new', timesSeen: 1, score: 8 }]`, `pickByScore` returns `'new'` and `familiarityPick` returns `'old'`.\n\n**Simplification.** Real scores are rough estimates. Here they are exact numbers.",
+    "hints": [
+      "Both functions are the same loop with a different field. Write one helper that takes the field name.",
+      "Start from the first option and replace it only when a later one is strictly higher. That keeps the first on a tie.",
+      "Check for an empty list before you read `options[0]`."
+    ]
+  }
+}
