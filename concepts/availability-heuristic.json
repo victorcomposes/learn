@@ -1,0 +1,372 @@
+{
+  "id": "availability-heuristic",
+  "track": "mind",
+  "title": "Availability heuristic",
+  "why": "When you judge how common or risky something is: outages, bugs, crime, plane crashes. What you remember easily is not always what happens most.",
+  "sources": [
+    "https://doi.org/10.1016/0010-0285(73)90033-9"
+  ],
+  "lesson": {
+    "title": "Availability heuristic",
+    "subtitle": "What comes to mind easily feels more common than it is",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What availability means",
+      "Why loud examples feel common",
+      "How to count instead of recall",
+      "What the letter K study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "mind",
+        "label": "Comes to mind",
+        "icon": "gauge"
+      },
+      {
+        "id": "count",
+        "label": "The count",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Lottery winners on TV",
+        "short": "The winners",
+        "tag": "Availability",
+        "body": "A made-up example. This month the news shows **3** lottery winners. They smile and hold big cheques.\n\nWinning starts to feel normal. You buy a ticket and think: \"It happens all the time. Why not me?\"",
+        "metrics": {
+          "mind": "3 winners",
+          "count": "not checked"
+        },
+        "changed": [
+          "3 winners on TV"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "The news",
+              "says": "Another lucky winner!"
+            },
+            {
+              "who": "You",
+              "says": "It happens all the time. Why not me?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nobody films the losers",
+        "short": "Availability",
+        "tag": "Availability",
+        "body": "Say 1 million people bought a ticket for one draw, and 1 won.\n\n1,000,000 - 1 = 999,999 people lost. No news shows them.\n\nSo the winner comes to mind and the losers do not. How easily examples come to mind is called **availability**.",
+        "metrics": {
+          "mind": "the winner",
+          "count": "1 in 1,000,000"
+        },
+        "changed": [
+          "999,999 losers, not on TV"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "tickets",
+          "rows": [
+            {
+              "id": "won",
+              "label": "Won",
+              "right": {
+                "value": 1,
+                "text": "1",
+                "tone": "ok"
+              },
+              "note": "on the news"
+            },
+            {
+              "id": "lost",
+              "label": "Lost",
+              "right": {
+                "value": 999999,
+                "text": "999,999",
+                "tone": "muted"
+              },
+              "note": "not on the news"
+            }
+          ],
+          "caption": "1 + 999,999 = 1,000,000 tickets. Only 1 was on the news."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "Your mind uses a shortcut: if examples come easily, the thing must be common.\n\nThat shortcut is the **availability heuristic**. A heuristic is a rule of thumb. It often works, because common things are easy to recall.\n\nIt fails when a thing is easy to recall for another reason: it is on the news, it is dramatic, or it just happened.",
+        "metrics": {
+          "mind": "3 winners",
+          "count": "ignored"
+        },
+        "changed": [
+          "Easy to recall felt common"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Winning is common",
+            "weights": [
+              {
+                "text": "3 winners on TV",
+                "tone": "error"
+              }
+            ]
+          },
+          "right": {
+            "label": "Winning is rare",
+            "weights": [
+              {
+                "text": "999,999 losers",
+                "tone": "muted",
+                "look": "outline"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "It happens all the time. Why not me?"
+        }
+      },
+      {
+        "title": "Count, do not recall",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **when you judge how common something is, find a count.**\n\nAsk: \"Is this easy to remember because it is common, or because it is loud?\"\n\nFor the lottery, the count is the odds printed on the ticket: 1 in 1,000,000 in this example. The 3 smiling winners do not change it.",
+        "metrics": {
+          "mind": "set aside",
+          "count": "1 in 1,000,000"
+        },
+        "changed": [
+          "Common, or loud?"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "It happens all the time."
+            },
+            {
+              "who": "You",
+              "says": "Is it common, or just loud? Find the count."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1973 Tversky and Kahneman asked: are more English words like \"kitchen\", with K first, or like \"lake\", with K third?\n\nWords that start with K come to mind easily. Words with K third do not. **105** of 152 people said K first was more common.\n\nIn fact a typical text has about twice as many words with K third.",
+        "metrics": {
+          "mind": "K first",
+          "count": "K third, x2"
+        },
+        "changed": [
+          "105 of 152 said K first"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "people",
+          "rows": [
+            {
+              "id": "first",
+              "label": "Said: K first",
+              "right": {
+                "value": 105,
+                "text": "105",
+                "tone": "error"
+              }
+            },
+            {
+              "id": "third",
+              "label": "Said: K third",
+              "right": {
+                "value": 47,
+                "text": "47",
+                "tone": "ok"
+              }
+            }
+          ],
+          "caption": "105 + 47 = 152 people. K third is about twice as common."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. Two weeks ago the database went down, and you worked all night. Now you want this year's budget spent on the database.\n\nThe long night is the lottery winner on TV. Count instead. The incident log has **10** outages this year: 6 network, 1 database, 3 other. 6 + 1 + 3 = 10.\n\nThe network is the bigger problem.",
+        "metrics": {
+          "mind": "database",
+          "count": "network: 6"
+        },
+        "changed": [
+          "The log says network"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "outages",
+          "rows": [
+            {
+              "id": "net",
+              "label": "Network",
+              "right": {
+                "value": 6,
+                "text": "6",
+                "tone": "warn"
+              }
+            },
+            {
+              "id": "db",
+              "label": "Database",
+              "right": {
+                "value": 1,
+                "text": "1"
+              },
+              "note": "the one you remember"
+            },
+            {
+              "id": "other",
+              "label": "Other",
+              "right": {
+                "value": 3,
+                "text": "3",
+                "tone": "muted"
+              }
+            }
+          ],
+          "caption": "6 + 1 + 3 = 10 outages this year."
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Find a count.** A log, a table or the odds beat what you remember.\n\n**Ask why it is easy to recall.** Is it common, or was it loud, recent or personal?\n\n**Look for the silent cases.** For each winner, ask how many lost.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "mind": "set aside",
+          "count": "checked"
+        },
+        "changed": [
+          "Count, ask, look"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Count",
+              "says": "A log beats a memory."
+            },
+            {
+              "who": "Ask why",
+              "says": "Common, or loud, recent or personal?"
+            },
+            {
+              "who": "Silent cases",
+              "says": "For each winner, how many lost?"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is availability?",
+      "a": "How easily examples come to mind. A lottery winner on the news is available. The 999,999 losers are not.",
+      "points": [
+        "How easily examples come to mind",
+        "A lottery winner on the news is available, the 999,999 losers are not"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is the availability heuristic, and when does it fail?",
+      "a": "You judge how common a thing is by how easily examples come to mind. It fails when a thing is easy to recall because it is on the news, dramatic or recent.",
+      "points": [
+        "You judge how common a thing is by how easily examples come to mind",
+        "It fails when a thing is easy to recall because it is on the news, dramatic or recent"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against the availability heuristic?",
+      "a": "Find a count. Ask whether a thing is easy to remember because it is common or because it is loud.",
+      "points": [
+        "Find a count",
+        "Ask whether a thing is easy to remember because it is common or because it is loud"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Tversky and Kahneman find with the letter K in 1973?",
+      "a": "105 of 152 people said more words start with K than have K third. In fact a typical text has about twice as many words with K third.",
+      "points": [
+        "105 of 152 people said more words start with K than have K third",
+        "In fact a typical text has about twice as many words with K third"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "After one long database outage you want the budget spent on the database. What do you check?",
+      "a": "The incident log. In the example it shows 6 network outages and 1 database outage out of 10, so the network is the bigger problem.",
+      "points": [
+        "Check the incident log",
+        "In the example: 6 network, 1 database, out of 10"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the availability heuristic.",
+      "a": "Find a count. Ask why a thing is easy to recall. Look for the silent cases.",
+      "points": [
+        "Find a count",
+        "Ask why a thing is easy to recall",
+        "Look for the silent cases"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "You judge how common something is by how easily examples come to mind. Find a count instead.",
+    "points": [
+      "**Availability**: how easily examples come to mind.",
+      "**Heuristic**: a rule of thumb that often works.",
+      "**Availability heuristic**: judging how common a thing is by how easily examples come to mind.",
+      "It fails for things that are loud, dramatic, recent or personal.",
+      "Tversky and Kahneman 1973: 105 of 152 people said more words start with K. K third is about twice as common."
+    ],
+    "pitfalls": [
+      "The last incident you remember is not the most common one. Check the log.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Count instead of recall",
+    "prompt": "Write two small functions that count an incident log, so you can compare it with what you remember.\n\nThe log is a list of kind names, such as `['network', 'db', 'network']`.\n\n**Contracts.** `counts(log)`: return an object that maps each kind to how often it appears. Keys appear in the order each kind first shows up.\n\n`mostCommon(log)`: return the kind that appears most often. On a tie, the kind that showed up first wins. Throw a `RangeError` whose message contains `empty` when the log is empty.\n\n**Example.** For the lesson log of 6 `'network'`, 1 `'db'` and 3 `'other'`, `counts` returns `{ network: 6, db: 1, other: 3 }` and `mostCommon` returns `'network'`.\n\n**Simplification.** A real log has times and sizes. Here each entry is only a kind.",
+    "hints": [
+      "Start from `{}` and add 1 to `result[kind]`, using `(result[kind] || 0) + 1`.",
+      "Object keys keep the order they were added, for keys that are not numbers.",
+      "Loop over `Object.entries(counts(log))` and keep a kind only when its count is strictly higher."
+    ]
+  }
+}

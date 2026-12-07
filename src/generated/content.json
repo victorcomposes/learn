@@ -1,6 +1,6 @@
 {
-  "sourceHash": "7eab229b496ea28b010df8803e9d1fce4a16c3d92e6165f1d1a4c054eef1740d",
-  "generatedHash": "8d113a0df157565e0c132dc4b3b6616dba7a729d4d3683a8284d99ab9c85f526",
+  "sourceHash": "e73c25830629d09f8d11ce76182af26056fd9179d170c29828ebd8496cae331f",
+  "generatedHash": "0439d546ece48a9cc37a0a19925889d8140d454d0d03d5c31f468029f37d7b1c",
   "courses": [
     {
       "id": "patterns",
@@ -353,10 +353,10 @@
           "lessons": [
             "confirmation-bias",
             "belief-perseverance",
-            "motivated-reasoning"
+            "motivated-reasoning",
+            "availability-heuristic"
           ],
           "planned": [
-            "Availability heuristic",
             "Representativeness heuristic",
             "Base rate neglect",
             "Conjunction fallacy",
@@ -1369,6 +1369,27 @@
         "pitfalls": 2
       },
       "labTitle": "Measure the pull of an anchor"
+    },
+    {
+      "id": "availability-heuristic",
+      "track": "mind",
+      "title": "Availability heuristic",
+      "why": "When you judge how common or risky something is: outages, bugs, crime, plane crashes. What you remember easily is not always what happens most.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "You judge how common something is by how easily examples come to mind. Find a count instead.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Count instead of recall"
     },
     {
       "id": "b-tree-wal",
