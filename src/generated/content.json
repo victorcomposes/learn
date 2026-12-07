@@ -1,6 +1,6 @@
 {
-  "sourceHash": "53048ef79194e0943d38313574e2dd87860a48c5f1c91de22f82b275781e6527",
-  "generatedHash": "397d7892d6b3dba45da54bda3444036632f2fad610b2cd9216e7bf1886fba33b",
+  "sourceHash": "cfa1d87a4661566cb227f559b166bcbb0002abe64bbbc47f1a27232a41462a5e",
+  "generatedHash": "992c82b5c7260c35277a3243852a252638bf84255333ac273d1569c930444d1c",
   "courses": [
     {
       "id": "patterns",
@@ -335,9 +335,10 @@
           "title": "Anchoring and framing",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "anchoring"
+          ],
           "planned": [
-            "Anchoring",
             "Framing effect",
             "Decoy effect",
             "Default effect",
@@ -1349,6 +1350,26 @@
     }
   ],
   "concepts": [
+    {
+      "id": "anchoring",
+      "track": "mind",
+      "title": "Anchoring",
+      "why": "When someone names a number first: a price, a salary, an estimate. Your own number then lands close to it.",
+      "steps": 5,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "The first number you see pulls your own number toward it, even when it has nothing to do with the question.",
+        "points": 4,
+        "pitfalls": 2
+      },
+      "labTitle": "Measure the pull of an anchor"
+    },
     {
       "id": "b-tree-wal",
       "track": "data",

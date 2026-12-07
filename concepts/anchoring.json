@@ -1,0 +1,269 @@
+{
+  "id": "anchoring",
+  "track": "mind",
+  "title": "Anchoring",
+  "why": "When someone names a number first: a price, a salary, an estimate. Your own number then lands close to it.",
+  "sources": [
+    "https://doi.org/10.1126/science.185.4157.1124"
+  ],
+  "lesson": {
+    "title": "Anchoring",
+    "subtitle": "The first number you see pulls your own number toward it",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "5 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What an anchor is",
+      "Why your guess lands near it",
+      "What the wheel experiment found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "anchor",
+        "label": "Anchor",
+        "icon": "gauge"
+      },
+      {
+        "id": "guess",
+        "label": "Your number",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A jacket on sale",
+        "short": "The price tag",
+        "tag": "Anchor",
+        "body": "A made-up example. You see a jacket. The tag says: \"Was $200, now **$100**.\" It feels like a bargain.\n\nNow picture the same jacket with a plain tag: \"$100\". It feels expensive.\n\nSame jacket, same price. Only the $200 changed how you feel.",
+        "metrics": {
+          "anchor": "$200",
+          "guess": "feels cheap"
+        },
+        "changed": [
+          "Same jacket, same price"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Tag: was $200",
+              "says": "$100? A bargain."
+            },
+            {
+              "who": "Tag: $100",
+              "says": "$100? Too much."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The first number sticks",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The $200 is called an **anchor**: the first number you see.\n\nYour mind starts at the anchor. Then it moves away, toward what seems right. But it stops too soon.\n\nSo your number lands near the anchor. This is **anchoring**. It works even when the anchor has nothing to do with the question.",
+        "metrics": {
+          "anchor": "first number",
+          "guess": "lands near it"
+        },
+        "changed": [
+          "Start at the anchor",
+          "Stop too soon"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 3,
+          "panels": [
+            {
+              "who": "1. Anchor",
+              "says": "You see a number first."
+            },
+            {
+              "who": "2. Adjust",
+              "says": "You move away from it."
+            },
+            {
+              "who": "3. Stop too soon",
+              "says": "You land near it."
+            }
+          ]
+        }
+      },
+      {
+        "title": "A wheel proves it",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "In 1974 Tversky and Kahneman spun a wheel of numbers in front of people. The wheel was rigged. It stopped at **10** for some people and at **65** for others.\n\nThen everyone got the same question: what percent of United Nations countries are in Africa?\n\nPeople who saw 10 guessed **25**. People who saw 65 guessed **45**. Those are the middle guesses of each group.\n\nA wheel knows nothing about Africa. It still moved the answer by 20 points.",
+        "metrics": {
+          "anchor": "10 or 65",
+          "guess": "25 or 45"
+        },
+        "changed": [
+          "Wheel at 10: guess 25",
+          "Wheel at 65: guess 45"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "%",
+          "rows": [
+            {
+              "group": "Wheel stopped at 10",
+              "id": "low",
+              "label": "Middle guess",
+              "right": {
+                "value": 25,
+                "text": "25"
+              }
+            },
+            {
+              "group": "Wheel stopped at 65",
+              "id": "high",
+              "label": "Middle guess",
+              "right": {
+                "value": 45,
+                "text": "45"
+              }
+            }
+          ],
+          "caption": "Same question for both groups. Only the wheel differed."
+        }
+      },
+      {
+        "title": "The same pull at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. Your manager asks: \"This is a **2 day** job, right?\"\n\nYou had no number yet. Now you do. You think it over and say: \"Maybe 3 days.\"\n\nAsked with no number, you might have said a week. The 2 days is the $200 tag: it came first, so your answer stayed close to it.",
+        "metrics": {
+          "anchor": "2 days",
+          "guess": "3 days"
+        },
+        "changed": [
+          "Their number came first"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Manager",
+              "says": "This is a 2 day job, right?"
+            },
+            {
+              "who": "You",
+              "says": "Maybe 3 days."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Write your number first.** Decide your estimate or your price before you see any other number.\n\n**Ask: what would I say with no number?** Picture the jacket with a plain tag.\n\n**Collect numbers apart.** In a team, each person writes an estimate before anyone speaks.\n\nA caution: the wheel study tests the pull, not these habits.",
+        "metrics": {
+          "anchor": "",
+          "guess": "yours, first"
+        },
+        "changed": [
+          "Your number first"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "First",
+              "says": "Write your number before you see theirs."
+            },
+            {
+              "who": "Ask",
+              "says": "What would I say with no number?"
+            },
+            {
+              "who": "Team",
+              "says": "Each person writes an estimate alone."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is an anchor?",
+      "a": "The first number you see. Your own number starts there and lands near it.",
+      "points": [
+        "The first number you see",
+        "Your own number starts there and lands near it"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "Why does a guess land near the anchor?",
+      "a": "Your mind starts at the anchor and moves away. It stops too soon.",
+      "points": [
+        "Your mind starts at the anchor and moves away",
+        "It stops too soon"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "What did the 1974 wheel experiment by Tversky and Kahneman find?",
+      "a": "A rigged wheel stopped at 10 or at 65. The middle guesses were 25 and 45 for the same question. A number with no link to the question still moved the answer.",
+      "points": [
+        "A rigged wheel stopped at 10 or at 65",
+        "The middle guesses were 25 and 45 for the same question",
+        "A number with no link to the question still moved the answer"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "Your manager asks \"this is a 2 day job, right?\" before you estimate. What is the risk?",
+      "a": "The 2 days is an anchor because it came first. Your estimate stays close to it.",
+      "points": [
+        "The 2 days is an anchor because it came first",
+        "Your estimate stays close to it"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c5",
+      "q": "Name three habits against anchoring.",
+      "a": "Write your own number before you see another. Ask what you would say with no number. In a team, each person writes an estimate alone first.",
+      "points": [
+        "Write your own number before you see another",
+        "Ask what you would say with no number",
+        "In a team, each person writes an estimate alone first"
+      ],
+      "step": 5
+    }
+  ],
+  "cheatsheet": {
+    "summary": "The first number you see pulls your own number toward it, even when it has nothing to do with the question.",
+    "points": [
+      "**Anchor**: the first number you see. A price tag, a first offer, a guess from your manager.",
+      "**Anchoring**: you start at the anchor, move away, and stop too soon.",
+      "Tversky and Kahneman 1974: a rigged wheel at 10 or 65 gave middle guesses of 25 and 45.",
+      "Habits: write your number first, picture the question with no number, collect team estimates apart."
+    ],
+    "pitfalls": [
+      "An anchor does not need to be relevant. A random wheel was enough.",
+      "The wheel study tests the pull, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Measure the pull of an anchor",
+    "prompt": "Write two small functions that measure how far an anchor moved two groups of guesses.\n\n**Contracts.** `median(values)`: return the median of a list of numbers. Sort a copy, and do not change the input. For an even count, return the mean of the two middle values. Throw a `RangeError` whose message contains `empty` when the list is empty.\n\n`anchorGap(lowGroup, highGroup)`: return `median(highGroup) - median(lowGroup)`. A result of 0 means the anchor moved nothing.\n\n**Example.** `median([40, 50, 10, 60])` returns `45`. `anchorGap([20, 25, 30], [40, 45, 50])` returns `20`, the gap from the lesson.\n\n**Simplification.** The lists here are tiny and invented. They are not the data of the 1974 study.",
+    "hints": [
+      "The default `sort()` compares as text, so 100 comes before 9. Pass `(a, b) => a - b`.",
+      "Copy the list with `[...values]` before you sort it.",
+      "`anchorGap` is one line once `median` works."
+    ]
+  }
+}

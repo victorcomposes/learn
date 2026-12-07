@@ -333,9 +333,10 @@
           "title": "Anchoring and framing",
           "track": "mind",
           "part": "Biases and heuristics",
-          "lessons": [],
+          "lessons": [
+            "anchoring"
+          ],
           "planned": [
-            "Anchoring",
             "Framing effect",
             "Decoy effect",
             "Default effect",
