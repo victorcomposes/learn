@@ -349,10 +349,10 @@
           "track": "mind",
           "part": "Biases and heuristics",
           "lessons": [
-            "confirmation-bias"
+            "confirmation-bias",
+            "belief-perseverance"
           ],
           "planned": [
-            "Belief perseverance",
             "Motivated reasoning",
             "Availability heuristic",
             "Representativeness heuristic",

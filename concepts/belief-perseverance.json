@@ -1,0 +1,353 @@
+{
+  "id": "belief-perseverance",
+  "track": "mind",
+  "title": "Belief perseverance",
+  "why": "When the reason for a view turns out to be false, but the view stays: about a person, a tool or a supplier.",
+  "sources": [
+    "https://doi.org/10.1037/0022-3514.32.5.880",
+    "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner,Coulton,&Wenzlaff%201985.pdf"
+  ],
+  "lesson": {
+    "title": "Belief perseverance",
+    "subtitle": "A belief can stay after the reason for it is gone",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What happens when a reason falls away",
+      "Why the belief stays anyway",
+      "How to decide again from zero",
+      "What the 1975 fake score study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "reason",
+        "label": "The reason",
+        "icon": "check"
+      },
+      {
+        "id": "belief",
+        "label": "Your belief",
+        "icon": "gauge"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A bad café",
+        "short": "A bad café",
+        "tag": "Belief",
+        "body": "A made-up example. A friend tells you: \"That new café made me sick.\"\n\nYou stop going there. For **3 months** you walk past it every morning.",
+        "metrics": {
+          "reason": "she is ill",
+          "belief": "café is bad"
+        },
+        "changed": [
+          "You avoid the café"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Friend",
+              "says": "That new café made me sick."
+            },
+            {
+              "who": "You",
+              "says": "I will not go there."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The reason is gone",
+        "short": "Reason gone",
+        "tag": "Belief",
+        "body": "Then your friend learns the truth. Her son had a stomach bug, and she caught it from him. The café had nothing to do with it.\n\nYour only reason to avoid the café is gone.\n\nSo you should feel the same as before you heard the story. But you still do not want to go in.",
+        "metrics": {
+          "reason": "gone",
+          "belief": "café is bad"
+        },
+        "changed": [
+          "It was a stomach bug"
+        ],
+        "stage": {
+          "type": "path",
+          "past": {
+            "label": "The reason fell away",
+            "marks": [
+              "she is ill",
+              "just a bug"
+            ]
+          },
+          "now": "Now",
+          "ahead": [
+            {
+              "id": "back",
+              "label": "Go back in",
+              "tone": "ok"
+            },
+            {
+              "id": "avoid",
+              "label": "Still avoid it",
+              "tone": "error"
+            }
+          ],
+          "pull": {
+            "to": "avoid",
+            "text": "Still feels risky."
+          },
+          "walker": "now"
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A voice in your head says: \"Still feels risky.\"\n\nThat is **belief perseverance**: a belief stays after the reason for it is gone.\n\nWhile you believed it, you found more reasons. \"The tables looked dirty.\" \"It was empty last week.\" The first reason fell away. The extra reasons stayed.",
+        "metrics": {
+          "reason": "gone",
+          "belief": "still bad"
+        },
+        "changed": [
+          "Extra reasons stayed"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Avoid it",
+            "weights": [
+              {
+                "text": "made her sick",
+                "tone": "muted",
+                "look": "outline"
+              },
+              {
+                "text": "tables dirty?",
+                "tone": "error"
+              },
+              {
+                "text": "empty last week",
+                "tone": "error"
+              }
+            ]
+          },
+          "right": {
+            "label": "Go back in",
+            "weights": [
+              {
+                "text": "good coffee",
+                "tone": "ok"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "Still feels risky."
+        }
+      },
+      {
+        "title": "Decide again from zero",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **when a reason falls, decide again from zero.**\n\nAsk: \"If I had never heard the story, what would I think?\"\n\nYou would see a café with good coffee. The dirty tables and the empty room were things you looked for after the story. Check them fresh, or drop them.",
+        "metrics": {
+          "reason": "gone",
+          "belief": "from zero"
+        },
+        "changed": [
+          "Never heard the story?"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "Still feels risky."
+            },
+            {
+              "who": "You",
+              "says": "If I had never heard the story, what would I think?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1975 Ross, Lepper and Hubbard asked students to tell real suicide notes from fake ones. Each student got a fake score: did well or did badly.\n\nThen the researchers told them the score was fake. Students still judged their skill by the fake score.\n\nIt went away only when the researchers also explained how beliefs outlast their reasons.",
+        "metrics": {
+          "reason": "score was fake",
+          "belief": "still held"
+        },
+        "changed": [
+          "Told it was fake",
+          "View stayed"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Researcher",
+              "says": "Your score was fake."
+            },
+            {
+              "who": "Student told: well",
+              "says": "I am still good at this."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. A new colleague's first change breaks the build **twice**. You decide they are careless.\n\nLater you learn a broken tool caused both failures. Their code was fine.\n\nThe broken tool is the stomach bug. Ask: if I had never seen those 2 failures, how would I judge their work? Then judge their next change on its own.",
+        "metrics": {
+          "reason": "a broken tool",
+          "belief": "seems careless"
+        },
+        "changed": [
+          "Judge the next change fresh"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Voice in your head",
+              "says": "Still, they seem careless."
+            },
+            {
+              "who": "You",
+              "says": "Without those 2 failures, what would I think?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Name the reason.** Write down why you hold a view. Then you notice when the reason falls.\n\n**Decide again from zero.** Ask what you would think if you had never heard the story.\n\n**Know how the trap works.** In the 1975 study, explaining it removed most of the effect.\n\nA caution: only the last habit was tested in the study.",
+        "metrics": {
+          "reason": "written down",
+          "belief": "from zero"
+        },
+        "changed": [
+          "Name, reset, explain"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Name",
+              "says": "Write down why you think it."
+            },
+            {
+              "who": "Reset",
+              "says": "Never heard the story? Decide again."
+            },
+            {
+              "who": "Know the trap",
+              "says": "Beliefs outlast their reasons."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Your only reason to avoid a café turns out false. What should change?",
+      "a": "You should feel the same as before you heard the story. The reason is gone, so the belief has nothing left to stand on.",
+      "points": [
+        "You should feel the same as before you heard the story",
+        "The reason is gone, so the belief has nothing left to stand on"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is belief perseverance?",
+      "a": "A belief stays after the reason for it is gone. Extra reasons you found while you believed it stay behind.",
+      "points": [
+        "A belief stays after the reason for it is gone",
+        "Extra reasons you found while you believed it stay behind"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against belief perseverance?",
+      "a": "When a reason falls, decide again from zero. Ask what you would think if you had never heard the story.",
+      "points": [
+        "When a reason falls, decide again from zero",
+        "Ask what you would think if you had never heard the story"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Ross, Lepper and Hubbard find in 1975?",
+      "a": "Students got a fake score on a task. After they learned it was fake, they still judged their skill by it. Explaining how beliefs outlast their reasons removed most of the effect.",
+      "points": [
+        "Students got a fake score on a task",
+        "After they learned it was fake, they still judged their skill by it",
+        "Explaining how beliefs outlast their reasons removed most of the effect"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "A colleague's two build failures turn out to be a broken tool. You still think they are careless. What do you do?",
+      "a": "Ask how you would judge them without those 2 failures. Judge their next change on its own.",
+      "points": [
+        "Ask how you would judge them without those 2 failures",
+        "Judge their next change on its own"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against belief perseverance.",
+      "a": "Write down the reason for a view. Decide again from zero when it falls. Know that beliefs outlast their reasons.",
+      "points": [
+        "Write down the reason for a view",
+        "Decide again from zero when it falls",
+        "Know that beliefs outlast their reasons"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A belief can stay after the reason for it is gone. When a reason falls, decide again from zero.",
+    "points": [
+      "**Belief perseverance**: a belief stays after the reason for it is gone.",
+      "While you hold a belief, you collect extra reasons. They stay when the first reason falls.",
+      "Rule: ask \"if I had never heard the story, what would I think?\"",
+      "Ross, Lepper and Hubbard 1975: students kept judging their skill by a score they knew was fake.",
+      "In that study, explaining how beliefs outlast their reasons removed most of the effect."
+    ],
+    "pitfalls": [
+      "Being told a fact is false is not enough. Decide again on purpose.",
+      "Of the habits, only explaining the trap was tested in the 1975 study."
+    ]
+  },
+  "lab": {
+    "title": "Drop the beliefs whose reasons fell",
+    "prompt": "Write two small functions that track beliefs and the reasons behind them.\n\nEach belief is `{ id, reasons }`, where `reasons` is a list of reason ids. `debunked` is a list of reason ids found to be false.\n\n**Contracts.** `standing(belief, debunked)`: return the reasons of `belief` that are not in `debunked`, in their order.\n\n`toRecheck(beliefs, debunked)`: return the ids of the beliefs that lost at least one reason, in list order. A belief whose reasons are all gone must be on the list too. Do not change the inputs.\n\n**Example.** For `{ id: 'avoid-cafe', reasons: ['friend-sick'] }` and `debunked = ['friend-sick']`, `standing` returns `[]` and `toRecheck` returns `['avoid-cafe']`.\n\n**Simplification.** Real reasons are rarely all-or-nothing. Here a reason is either standing or debunked.",
+    "hints": [
+      "`standing` is one `filter` with `debunked.includes(r)`.",
+      "A belief lost a reason when `standing(b, debunked).length < b.reasons.length`.",
+      "For a long `debunked` list, a `Set` makes each check fast."
+    ]
+  }
+}

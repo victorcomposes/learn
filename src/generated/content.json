@@ -1,6 +1,6 @@
 {
-  "sourceHash": "aa7bc6c0114ea064b30dba1d2fb007d233d60b59f59dca497535057c95661a1d",
-  "generatedHash": "801436fa35dcbb7206115fc996384c31654c063c6c891fc39603bce37ca3237d",
+  "sourceHash": "101a8932fade79ce588c51867b92c08c52afac1c0a32da5ca3026fdd1da3ffcb",
+  "generatedHash": "81148742d4d16ab171886b0296fa00afd40a81299d904965c8c0f45159b5fd9b",
   "courses": [
     {
       "id": "patterns",
@@ -351,10 +351,10 @@
           "track": "mind",
           "part": "Biases and heuristics",
           "lessons": [
-            "confirmation-bias"
+            "confirmation-bias",
+            "belief-perseverance"
           ],
           "planned": [
-            "Belief perseverance",
             "Motivated reasoning",
             "Availability heuristic",
             "Representativeness heuristic",
@@ -1390,6 +1390,27 @@
         "pitfalls": 2
       },
       "labTitle": "Split a B-tree leaf and update its parent"
+    },
+    {
+      "id": "belief-perseverance",
+      "track": "mind",
+      "title": "Belief perseverance",
+      "why": "When the reason for a view turns out to be false, but the view stays: about a person, a tool or a supplier.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "A belief can stay after the reason for it is gone. When a reason falls, decide again from zero.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Drop the beliefs whose reasons fell"
     },
     {
       "id": "blue-green-deploy",
