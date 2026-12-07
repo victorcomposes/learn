@@ -89,41 +89,27 @@
           "choice": "B"
         },
         "stage": {
-          "type": "bars",
+          "type": "dig",
           "unit": "$k",
-          "left": "past",
-          "right": "future",
-          "zero": "Today",
-          "rows": [
-            {
-              "id": "sunk",
-              "label": "Already spent",
-              "left": {
-                "value": 400,
-                "text": "$400k",
-                "id": "spend",
-                "look": "hatched"
-              },
-              "note": "the same under A and under B"
-            },
+          "dugLabel": "spent so far",
+          "spots": [
             {
               "id": "a",
               "label": "A: finish in-house",
-              "right": {
-                "value": 100,
-                "text": "+$100k"
-              },
-              "note": "$400k value - $300k more"
+              "dug": 400,
+              "dugText": "$400k",
+              "left": 300,
+              "leftText": "$300k more",
+              "prize": "value: $400k",
+              "digger": true
             },
             {
               "id": "b",
               "label": "B: buy a vault",
-              "right": {
-                "value": 250,
-                "text": "+$250k",
-                "tone": "ok"
-              },
-              "note": "$400k - $150k"
+              "dug": 0,
+              "left": 150,
+              "leftText": "$150k",
+              "prize": "same value: $400k"
             }
           ]
         }
@@ -142,82 +128,32 @@
           "choice": "A (trap)"
         },
         "stage": {
-          "type": "bars",
+          "type": "scales",
           "unit": "$k",
-          "left": "past",
-          "right": "future",
-          "zero": "Today",
-          "readings": [
-            {
-              "name": "How it is",
-              "rows": [
-                {
-                  "id": "sunk",
-                  "label": "Already spent",
-                  "left": {
-                    "value": 400,
-                    "text": "$400k",
-                    "id": "spend",
-                    "look": "hatched"
-                  },
-                  "note": "the same under A and under B"
-                },
-                {
-                  "id": "a",
-                  "label": "A: finish in-house",
-                  "right": {
-                    "value": 100,
-                    "text": "+$100k"
-                  },
-                  "note": "$400k value - $300k more"
-                },
-                {
-                  "id": "b",
-                  "label": "B: buy a vault",
-                  "right": {
-                    "value": 250,
-                    "text": "+$250k",
-                    "tone": "ok"
-                  },
-                  "note": "$400k - $150k"
-                }
-              ]
-            },
-            {
-              "name": "How it feels",
-              "rows": [
-                {
-                  "id": "sunk",
-                  "label": "Already spent"
-                },
-                {
-                  "id": "a",
-                  "label": "A: finish in-house",
-                  "right": {
-                    "value": 100,
-                    "text": "+$100k"
-                  },
-                  "note": "$400k value - $300k more"
-                },
-                {
-                  "id": "b",
-                  "label": "B, as the trap sees it",
-                  "right": {
-                    "value": 250,
-                    "text": "+$250k",
-                    "tone": "ok"
-                  },
-                  "note": "$400k - $150k",
-                  "left": {
-                    "value": 400,
-                    "text": "-$400k wasted",
-                    "id": "spend",
-                    "tone": "error"
-                  }
-                }
-              ]
-            }
-          ]
+          "left": {
+            "label": "A: finish in-house",
+            "weights": [
+              {
+                "text": "+$100k"
+              }
+            ]
+          },
+          "right": {
+            "label": "B: buy a vault",
+            "weights": [
+              {
+                "text": "+$250k",
+                "tone": "ok"
+              },
+              {
+                "id": "spend",
+                "text": "-$400k wasted",
+                "tone": "error"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "If we buy, the $400k was wasted."
         }
       },
       {

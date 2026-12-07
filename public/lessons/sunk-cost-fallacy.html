@@ -630,6 +630,55 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
 [data-style="paper"] .pl-head { fill: color-mix(in srgb, var(--warn) 55%, var(--stroke)); stroke: color-mix(in srgb, var(--warn) 55%, var(--stroke)); }
 [data-style="paper"] .pp.k-pull .pp-r { stroke: color-mix(in srgb, var(--warn) 55%, var(--stroke)); }
 /* end stage path */
+/* stage dig */
+.fd-earth { fill: var(--panel-2); }
+.fd-gl { stroke: var(--text); stroke-width: 2; }
+[data-style="paper"] .fd-gl { stroke: var(--ink); stroke-width: 2.4; }
+[data-style="blueprint"] .fd-gl { stroke: var(--line); stroke-width: 1.6; }
+.fd-pit { fill: var(--stage); }
+.fd-cv { stroke: var(--stage); stroke-width: 5; }
+.fd-pw, .fd-x { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+[data-style="paper"] .fd-pw, [data-style="paper"] .fd-x { stroke: var(--ink); stroke-width: 2.4; }
+[data-style="blueprint"] .fd-pw, [data-style="blueprint"] .fd-x { stroke: var(--line); stroke-width: 1.8; }
+.fd-x { stroke-width: 3; }
+.fd-rl { fill: none; stroke: var(--muted); stroke-width: 2; }
+.fd-ds { fill: none; stroke: var(--ok); stroke-width: 2.6; stroke-dasharray: 6 5; } /* the part still to dig */
+[data-style="paper"] .fd-ds { stroke: color-mix(in srgb, var(--ok) 55%, var(--stroke)); } /* mixed with --stroke so it keeps 3:1 on the light paper stage */
+.fd-cr { rx: 4px; }
+[data-style="paper"] .fd-cr { fill: color-mix(in srgb, var(--warn) 62%, var(--pill-bg)); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="blueprint"] .fd-cr { fill: color-mix(in srgb, var(--warn) 30%, transparent); stroke: var(--warn); stroke-width: 1.6; }
+.fd-cl { fill: none; stroke-width: 2; }
+[data-style="paper"] .fd-cl { stroke: var(--ink); } [data-style="blueprint"] .fd-cl { stroke: var(--warn); }
+.fd-bp, .fd-bd { fill: var(--pill-bg); stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
+.ft-dl, .ft-dp { fill: var(--text); } /* the words beside the ruler and the prize sit on the ground: plain text, not muted */
+.ft-dt { fill: var(--head); font-weight: 700; } /* what the digger thinks */
+/* end stage dig */
+/* stage scales */
+.f-scales { pointer-events: none; }
+.sc { --tc: var(--accent); }
+[data-style="paper"] .sc.t-info { --tc: var(--ac); }
+.sc.t-ok { --tc: var(--ok); } .sc.t-error { --tc: var(--err); } .sc.t-warn { --tc: var(--warn); } .sc.t-muted { --tc: var(--muted); }
+.sc-base { fill: var(--text); rx: 3px; }
+.sc-post, .sc-bm { stroke: var(--text); stroke-linecap: round; }
+.sc-post { stroke-width: 5; }
+.sc-bm { stroke-width: 5; }
+.sc-pv { fill: var(--text); }
+.sc-st { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; opacity: .8; }
+.sc-pr { rx: 3px; }
+.sc-ps { rx: 3px; fill: var(--ink); }
+[data-style="paper"] .sc-pr { fill: var(--pill-bg); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="blueprint"] .sc-pr { fill: var(--panel-2); stroke: var(--text); stroke-width: 1.6; }
+[data-style="blueprint"] .sc-ps, [data-style="blueprint"] .sc-ws { display: none; }
+.sc-wr { rx: 5px; }
+.sc-ws { rx: 5px; fill: var(--ink); }
+[data-style="paper"] .sc-wr { fill: color-mix(in srgb, var(--tc) 22%, var(--pill-bg)); stroke: var(--stroke); stroke-width: 2.2; }
+[data-style="blueprint"] .sc-wr { rx: 2px; fill: color-mix(in srgb, var(--tc) 14%, var(--panel-2)); stroke: var(--tc); stroke-width: 1.4; }
+.sc-wh { fill: url(#f-hatch); display: none; }
+.sc.l-hatched .sc-wh { display: block; }
+.sc.l-hatched .sc-wr, .sc.l-outline .sc-wr { fill: var(--panel-2); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.sc.l-outline .sc-wr { fill: var(--stage); }
+.sc.l-hatched .sc-ws, .sc.l-outline .sc-ws { display: none; }
+/* end stage scales */
 
 html[data-style="blueprint"][data-theme="dark"] body { background: #070d22; }
 html[data-style="blueprint"][data-theme="light"] body { background: #e6edfb; }
@@ -639,7 +688,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 </head>
 <body>
 <div id="app"></div>
-<script>window.__AD_DATA__ = {"title":"Sunk cost fallacy","subtitle":"Decide on future costs and benefits, not on what is already spent","layout":"lesson","style":"paper","meta":["7 min","Beginner"],"outcomes":["What a sunk cost is and why it should not count","Why people keep investing anyway","What the experiments found, and how strong it is","When continuing is a sound choice","Three counter-moves for your next project review"],"metrics":[{"id":"spent","label":"Spent","icon":"hourglass"},{"id":"netA","label":"Net of A","icon":"gauge"},{"id":"netB","label":"Net of B","icon":"gauge"},{"id":"choice","label":"Choice","icon":"check"}],"steps":[{"title":"A half-built vault","short":"What is sunk","tag":"Sunk cost","body":"An invented example. Your team has spent 8 months and **$400k** on an in-house secrets vault. It is half done.\n\nThat spend is a **sunk cost**: gone whichever option you pick. Arkes and Blumer define the sunk cost effect as a greater tendency to continue once money, effort or time is invested.","metrics":{"spent":"$400k"},"changed":["Spent: $400k","Gone either way"],"stage":{"type":"path","past":{"label":"$400k, 8 months, gone either way","marks":["start","month 8"]},"now":"Today","walker":"now"}},{"title":"Judge only the future","short":"The rule","tag":"Rule","body":"**A**: finish in-house. It needs **$300k** more for **$400k** of value. **B**: buy a managed vault for **$150k** and get the same **$400k**.\n\nCompare only future cost and value. A nets +$100k and B nets +$250k. The $400k is spent under both, so it cannot change which is better.","changed":["A: +$100k","B: +$250k"],"metrics":{"netA":"+$100k","netB":"+$250k","choice":"B"},"stage":{"type":"bars","unit":"$k","left":"past","right":"future","zero":"Today","rows":[{"id":"sunk","label":"Already spent","left":{"value":400,"text":"$400k","id":"spend","look":"hatched"},"note":"the same under A and under B"},{"id":"a","label":"A: finish in-house","right":{"value":100,"text":"+$100k"},"note":"$400k value - $300k more"},{"id":"b","label":"B: buy a vault","right":{"value":250,"text":"+$250k","tone":"ok"},"note":"$400k - $150k"}]}},{"title":"The pull of the spend","short":"The pull","tag":"Trap","body":"\"If we buy, the $400k was wasted.\" That charges the spend to B only. B looks like -$150k, and A wins.\n\nWhy: stopping admits the money was wasted (Arkes and Blumer). It makes the spend a certain loss, and losses hurt more than equal gains please (prospect theory). People also justify their own earlier choice (Staw).","changed":["Spend charged to B","Choice flips to A"],"metrics":{"netB":"-$150k wrong","choice":"A (trap)"},"stage":{"type":"bars","unit":"$k","left":"past","right":"future","zero":"Today","readings":[{"name":"How it is","rows":[{"id":"sunk","label":"Already spent","left":{"value":400,"text":"$400k","id":"spend","look":"hatched"},"note":"the same under A and under B"},{"id":"a","label":"A: finish in-house","right":{"value":100,"text":"+$100k"},"note":"$400k value - $300k more"},{"id":"b","label":"B: buy a vault","right":{"value":250,"text":"+$250k","tone":"ok"},"note":"$400k - $150k"}]},{"name":"How it feels","rows":[{"id":"sunk","label":"Already spent"},{"id":"a","label":"A: finish in-house","right":{"value":100,"text":"+$100k"},"note":"$400k value - $300k more"},{"id":"b","label":"B, as the trap sees it","right":{"value":250,"text":"+$250k","tone":"ok"},"note":"$400k - $150k","left":{"value":400,"text":"-$400k wasted","id":"spend","tone":"error"}}]}]}},{"title":"Tickets and a plane","short":"The evidence","tag":"Evidence","body":"Arkes and Blumer (1985) sold theater season tickets at random prices, so only the sunk cost differed. In the first half of the season, full-price buyers used 4.11 tickets, the discounted ones about 3.3.\n\nWith a project 90% done and a better rival, 41 of 48 would finish it. With nothing spent, 10 of 60 would fund it. A 2015 meta-analysis found a moderate effect, mostly in hypothetical scenarios.","metrics":{"netB":"+$250k","choice":""},"stage":{"type":"bars","unit":"tickets","rows":[{"group":"Paid full price","id":"full","label":"Tickets used","right":{"value":4.11,"text":"4.11"}},{"group":"Paid less","id":"less","label":"Tickets used","right":{"value":3.3,"text":"about 3.3"}}],"caption":"Prices were random, so only the sunk cost differed. First half of the season."}},{"title":"The loss grows","short":"The loss grows","tag":"Escalation","body":"The team chose A. Six months on it has spent **$250k** more and still needs **$200k**. Spent is now $650k, and the pull is stronger.\n\nThis is **escalation of commitment**: persisting with a failing course of action. Staw found people put the most money into a failing choice they were responsible for. The sunk cost effect is one driver of it.","metrics":{"spent":"$650k","netA":"re-estimate","choice":"A again"},"changed":["Spent: $650k","Still needs $200k"],"stage":{"type":"line","x":"months","marks":[{"at":8,"text":"month 8: decide"},{"at":14,"text":"month 14: decide again"}],"series":[{"id":"spent","label":"Spent","points":[[0,0],[8,400],[14,650]],"text":"$650k","tone":"muted"},{"id":"left","label":"A: left to finish","points":[[8,300],[14,200]],"text":"$200k","tone":"warn"}]}},{"title":"When to keep going","short":"Sound reasons","tag":"Sound reason","body":"Continuing is right when the future numbers favour it. A may be nearly done, so little cost is left. Leaving a signed contract may cost an exit penalty: a future cost of switching, so count it. Lost customer trust is a future cost too.\n\nThe test: does the reason name a cost or benefit still to come?","metrics":{"netA":"","netB":"","choice":"depends"},"changed":["Penalty: future cost"],"stage":{"type":"panels","lit":4,"panels":[{"who":"Nearly done","says":"A may be nearly done, so little cost is left."},{"who":"Exit penalty","says":"A future cost of switching, so count it."},{"who":"Lost trust","says":"Lost customer trust is a future cost too."},{"who":"The test","says":"Does the reason name a cost or benefit still to come?"}]}},{"title":"Counter-moves","short":"Counter-moves","tag":"Counter-move","body":"Set **kill criteria** at the start: a spend, date or result that forces a fresh decision. Ask: **would I start this today?** Let someone who did not make the first call decide. Staw saw less escalation in people not responsible for the first choice, but a 2021 replication found no escalation at all.\n\nThe studies test the bias, not these fixes.","metrics":{"choice":"re-decide"},"changed":["Kill criteria","Start it today?"],"stage":{"type":"panels","unit":"moves","panels":[{"who":"Kill criteria","says":"At the start: a spend, date or result that forces a fresh decision."},{"who":"Ask","says":"Would I start this today?"},{"who":"Someone else","says":"Let someone who did not make the first call decide."}]}}]};</script>
+<script>window.__AD_DATA__ = {"title":"Sunk cost fallacy","subtitle":"Decide on future costs and benefits, not on what is already spent","layout":"lesson","style":"paper","meta":["7 min","Beginner"],"outcomes":["What a sunk cost is and why it should not count","Why people keep investing anyway","What the experiments found, and how strong it is","When continuing is a sound choice","Three counter-moves for your next project review"],"metrics":[{"id":"spent","label":"Spent","icon":"hourglass"},{"id":"netA","label":"Net of A","icon":"gauge"},{"id":"netB","label":"Net of B","icon":"gauge"},{"id":"choice","label":"Choice","icon":"check"}],"steps":[{"title":"A half-built vault","short":"What is sunk","tag":"Sunk cost","body":"An invented example. Your team has spent 8 months and **$400k** on an in-house secrets vault. It is half done.\n\nThat spend is a **sunk cost**: gone whichever option you pick. Arkes and Blumer define the sunk cost effect as a greater tendency to continue once money, effort or time is invested.","metrics":{"spent":"$400k"},"changed":["Spent: $400k","Gone either way"],"stage":{"type":"path","past":{"label":"$400k, 8 months, gone either way","marks":["start","month 8"]},"now":"Today","walker":"now"}},{"title":"Judge only the future","short":"The rule","tag":"Rule","body":"**A**: finish in-house. It needs **$300k** more for **$400k** of value. **B**: buy a managed vault for **$150k** and get the same **$400k**.\n\nCompare only future cost and value. A nets +$100k and B nets +$250k. The $400k is spent under both, so it cannot change which is better.","changed":["A: +$100k","B: +$250k"],"metrics":{"netA":"+$100k","netB":"+$250k","choice":"B"},"stage":{"type":"dig","unit":"$k","dugLabel":"spent so far","spots":[{"id":"a","label":"A: finish in-house","dug":400,"dugText":"$400k","left":300,"leftText":"$300k more","prize":"value: $400k","digger":true},{"id":"b","label":"B: buy a vault","dug":0,"left":150,"leftText":"$150k","prize":"same value: $400k"}]}},{"title":"The pull of the spend","short":"The pull","tag":"Trap","body":"\"If we buy, the $400k was wasted.\" That charges the spend to B only. B looks like -$150k, and A wins.\n\nWhy: stopping admits the money was wasted (Arkes and Blumer). It makes the spend a certain loss, and losses hurt more than equal gains please (prospect theory). People also justify their own earlier choice (Staw).","changed":["Spend charged to B","Choice flips to A"],"metrics":{"netB":"-$150k wrong","choice":"A (trap)"},"stage":{"type":"scales","unit":"$k","left":{"label":"A: finish in-house","weights":[{"text":"+$100k"}]},"right":{"label":"B: buy a vault","weights":[{"text":"+$250k","tone":"ok"},{"id":"spend","text":"-$400k wasted","tone":"error"}]},"tips":"left","caption":"If we buy, the $400k was wasted."}},{"title":"Tickets and a plane","short":"The evidence","tag":"Evidence","body":"Arkes and Blumer (1985) sold theater season tickets at random prices, so only the sunk cost differed. In the first half of the season, full-price buyers used 4.11 tickets, the discounted ones about 3.3.\n\nWith a project 90% done and a better rival, 41 of 48 would finish it. With nothing spent, 10 of 60 would fund it. A 2015 meta-analysis found a moderate effect, mostly in hypothetical scenarios.","metrics":{"netB":"+$250k","choice":""},"stage":{"type":"bars","unit":"tickets","rows":[{"group":"Paid full price","id":"full","label":"Tickets used","right":{"value":4.11,"text":"4.11"}},{"group":"Paid less","id":"less","label":"Tickets used","right":{"value":3.3,"text":"about 3.3"}}],"caption":"Prices were random, so only the sunk cost differed. First half of the season."}},{"title":"The loss grows","short":"The loss grows","tag":"Escalation","body":"The team chose A. Six months on it has spent **$250k** more and still needs **$200k**. Spent is now $650k, and the pull is stronger.\n\nThis is **escalation of commitment**: persisting with a failing course of action. Staw found people put the most money into a failing choice they were responsible for. The sunk cost effect is one driver of it.","metrics":{"spent":"$650k","netA":"re-estimate","choice":"A again"},"changed":["Spent: $650k","Still needs $200k"],"stage":{"type":"line","x":"months","marks":[{"at":8,"text":"month 8: decide"},{"at":14,"text":"month 14: decide again"}],"series":[{"id":"spent","label":"Spent","points":[[0,0],[8,400],[14,650]],"text":"$650k","tone":"muted"},{"id":"left","label":"A: left to finish","points":[[8,300],[14,200]],"text":"$200k","tone":"warn"}]}},{"title":"When to keep going","short":"Sound reasons","tag":"Sound reason","body":"Continuing is right when the future numbers favour it. A may be nearly done, so little cost is left. Leaving a signed contract may cost an exit penalty: a future cost of switching, so count it. Lost customer trust is a future cost too.\n\nThe test: does the reason name a cost or benefit still to come?","metrics":{"netA":"","netB":"","choice":"depends"},"changed":["Penalty: future cost"],"stage":{"type":"panels","lit":4,"panels":[{"who":"Nearly done","says":"A may be nearly done, so little cost is left."},{"who":"Exit penalty","says":"A future cost of switching, so count it."},{"who":"Lost trust","says":"Lost customer trust is a future cost too."},{"who":"The test","says":"Does the reason name a cost or benefit still to come?"}]}},{"title":"Counter-moves","short":"Counter-moves","tag":"Counter-move","body":"Set **kill criteria** at the start: a spend, date or result that forces a fresh decision. Ask: **would I start this today?** Let someone who did not make the first call decide. Staw saw less escalation in people not responsible for the first choice, but a 2021 replication found no escalation at all.\n\nThe studies test the bias, not these fixes.","metrics":{"choice":"re-decide"},"changed":["Kill criteria","Start it today?"],"stage":{"type":"panels","unit":"moves","panels":[{"who":"Kill criteria","says":"At the start: a spend, date or result that forces a fresh decision."},{"who":"Ask","says":"Would I start this today?"},{"who":"Someone else","says":"Let someone who did not make the first call decide."}]}}]};</script>
 <script>
 /* animated-diagram icon library: original isometric (30 degree) drawings.
  * One shape set. Every shape is plain SVG with CSS classes, so the same drawing renders as
@@ -1117,6 +1166,9 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // The page loads it after core and never validates, so it finds the module when it builds the model (pathM).
   var PATHM = typeof module === 'object' && module.exports ? require('./stage-path.js') : null;
   function pathM() { return PATHM || self.AD_STAGE_PATH; }
+  // shared-change scales: the scales stage keeps its keys, aliases, limits and checks in stage-scales.js, loaded the same way as the path stage
+  var SCALESM = typeof module === 'object' && module.exports ? require('./stage-scales.js') : null;
+  function scalesM() { return SCALESM || self.AD_STAGE_SCALES; }
   // Text sizes in screen pixels. Text never scales with the camera, so it stays readable on every screen.
   var SCREENS = {
     desk: { name: 14, nameWrap: 190, textWrap: 230, sub: 11.5, pill: 12.5, tag: 12, tagSub: 11, sMax: 2.2, sMin: 0.42, sComfort: 0.42, pad: 18, gap: 6, sRef: 0.85, tMax: 1.6, fill: 0.92, sNice: 0.7, sWhole: 0.5 },
@@ -1258,6 +1310,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     Object.keys(PATHM.KEYS).forEach(function (k) { KEYS[k] = PATHM.KEYS[k]; });
     Object.keys(PATHM.ALIAS).forEach(function (k) { ALIAS[k] = PATHM.ALIAS[k]; });
     Object.keys(PATHM.VALUE_ALIAS.stage).forEach(function (k) { VALUE_ALIAS.stage[k] = PATHM.VALUE_ALIAS.stage[k]; });
+  }
+  // hook dig: the dig stage keeps its keys, aliases and checks in stage-dig.js. Node loads it here (it reaches core only when called). The page loads it after core and never validates (digM finds it when the model is built).
+  var DIGM = typeof module === 'object' && module.exports ? require('./stage-dig.js') : null;
+  function digM() { return DIGM || self.AD_STAGE_DIG; }
+  if (DIGM) { STAGE_TYPES.push('dig'); [KEYS, ALIAS].forEach(function (t, i) { var m = i ? DIGM.ALIAS : DIGM.KEYS; Object.keys(m).forEach(function (k) { t[k] = m[k]; }); }); Object.keys(DIGM.VALUE_ALIAS.stage).forEach(function (k) { VALUE_ALIAS.stage[k] = DIGM.VALUE_ALIAS.stage[k]; }); }
+
+  if (SCALESM) { // hook scales: add the scales stage to the tables above
+    STAGE_TYPES.push('scales');
+    Object.keys(SCALESM.KEYS).forEach(function (k) { KEYS[k] = SCALESM.KEYS[k]; });
+    Object.keys(SCALESM.ALIAS).forEach(function (k) { ALIAS[k] = SCALESM.ALIAS[k]; });
+    Object.keys(SCALESM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(SCALESM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = SCALESM.VALUE_ALIAS[k][v]; }); });
   }
 
   function aliasFor(obj, kind, field) {
@@ -1537,8 +1600,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       oneOf(st, 'type', STAGE_TYPES, sw, 'stage', true);
       if (STAGE_TYPES.indexOf(st.type) < 0) return ids;
       if (st.type === 'panels') return PANELS().check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName });
+      if (st.type === 'dig') return DIGM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName }); // hook dig
       if (st.type === 'line') { stageLine().check(st, sw, { err: err, str: str, oneOf: oneOf, suggest: suggest, typeName: typeName, isObj: isObj, tones: BTONES }); return ids; }
       if (st.type === 'path') return PATHM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, valueHint: valueHint, tones: BTONES }); // shared-change path: its checks live in stage-path.js
+      if (st.type === 'scales') return SCALESM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, tones: BTONES }); // hook scales: its checks live in stage-scales.js
       checkKeys(st, 'bars', sw);
       ['left', 'right', 'zero'].forEach(function (k) { str(st, k, sw, { max: BARS.side }); });
       str(st, 'unit', sw, { max: BARS.unit });
@@ -1748,6 +1813,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // the stage-panels.js module: in Node a require, in the page a global that build.mjs loads only for a lesson with a panels step. Looked up at the call, so core.js loads without it.
   function PANELS() { return typeof module === 'object' && module.exports ? require('./stage-panels.js') : self.AD_STAGE_PANELS; }
   NORM_STAGE.path = function (stage) { return pathM().norm(stage); };
+  NORM_STAGE.dig = function (stage) { return digM().norm(stage); }; // hook dig
+  NORM_STAGE.scales = function (stage) { return scalesM().norm(stage); }; // hook scales
   function normStage(stage) {
     var n = NORM_STAGE[stage.type](stage);
     n.type = stage.type; n.unit = stage.unit || '';
@@ -4132,6 +4199,820 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
 </script>
 <script>
+/* animated-diagram stage "dig": the hole scene. A side view of the ground with one or two spots. A spot has a pit (how deep is dug), a dashed line down to a treasure chest (how much is still to dig), a ruler beside the pit
+ * and a label above the ground. One spot may have the digger, a figure that stands at the bottom of the pit, with a thought bubble beside it. The scene is one picture for the idea of a sunk cost: how deep you dug does not move the treasure.
+ * Pure logic (no DOM) shared by build.mjs, selftest.mjs and the browser: validation, layout, motion, text alternative. stages.js calls into this file at one hook line per function. The drawing is in stageview-dig.js.
+ * Depths of a run share one scale, so the chest of a spot keeps its place from step to step and the pit deepens toward it. Text is in screen pixels and never scales. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(function () { return require('./core.js'); });
+  else root.AD_STAGE_DIG = factory(function () { return root.AD_CORE; });
+})(typeof self !== 'undefined' ? self : this, function (core) {
+  'use strict';
+  var LIM = { spots: 2, label: 24, text: 16, prize: 24, dugLabel: 16, thought: 60, word: 16, id: 24, unit: 12, max: 1e12 };
+  var KEYS = {
+    dig: ['type', 'unit', 'dugLabel', 'spots', 'thought'],
+    digspot: ['id', 'label', 'dug', 'dugText', 'left', 'leftText', 'prize', 'digger']
+  };
+  var ALIAS = {
+    dig: { kind: 'type', units: 'unit', holes: 'spots', pits: 'spots', places: 'spots', options: 'spots', items: 'spots', ruler: 'dugLabel', dug: 'dugLabel', bubble: 'thought', thinks: 'thought', thinking: 'thought', quote: 'thought' },
+    digspot: { name: 'label', title: 'label', text: 'label', depth: 'dug', spent: 'dug', remaining: 'left', rest: 'left', more: 'left', value: 'prize', treasure: 'prize', reward: 'prize', person: 'digger', worker: 'digger', key: 'id', dugtext: 'dugText', lefttext: 'leftText' }
+  };
+  var VALUE_ALIAS = { stage: { hole: 'dig', pit: 'dig', digging: 'dig', shovel: 'dig' } };
+  var ID_RE = /^[A-Za-z][A-Za-z0-9_-]*$/;
+  var EMPTY = { bars: [], texts: [], lines: [], dig: { grounds: [], spots: [] } };
+  var PIT_MIN = 10, GAP_MIN = 18, SLACK = 30, MIN_ROOM = 50, ROOM = 2.4, BLOCK_GAP = 16; // the least pit and the least dashed line that show, the depth the two minimums may add, the least depth range (and its share of the figure height)
+
+  /* ---------- validation ---------- */
+  // h: the checking helpers of CORE.validate (err, str, oneOf, checkKeys, aliasFor, isObj, typeName). Returns the spot ids.
+  function check(st, sw, h) {
+    var err = h.err, ids = [], n = -1, diggers = [], nonzero = false;
+    h.checkKeys(st, 'dig', sw);
+    h.str(st, 'unit', sw, { max: LIM.unit });
+    if (typeof st.unit === 'string' && !st.unit.trim()) err(sw + ': "unit" is blank. Name the unit, for example "$k", or remove the field.');
+    h.str(st, 'dugLabel', sw, { max: LIM.dugLabel });
+    if (typeof st.dugLabel === 'string' && st.dugLabel !== '' && !st.dugLabel.trim()) err(sw + ': "dugLabel" is blank. Write the words beside the ruler, for example "dug so far", or remove the field.');
+    h.str(st, 'thought', sw, { max: LIM.thought });
+    if (typeof st.thought === 'string' && st.thought !== '') {
+      if (!st.thought.trim()) err(sw + ': "thought" is blank. Write what the digger thinks, or remove the field.');
+      st.thought.split(/\s+/).forEach(function (wd) { if (wd.length > LIM.word) err(sw + ': "thought" has the word "' + wd.slice(0, 40) + '" (' + wd.length + ' characters). Words wrap at spaces only, so the limit is ' + LIM.word + ' per word.'); });
+    }
+    var sp = st.spots, example = '"spots": [{"label": "A: this hole", "dug": 400, "dugText": "$400k", "left": 300, "leftText": "$300k more", "prize": "value: $400k", "digger": true}]';
+    if (sp === undefined) { if (h.aliasFor(st, 'dig', 'spots') === undefined) err(sw + ': missing required field "spots" (1 to ' + LIM.spots + ' spots), for example ' + example + '.'); }
+    else if (!Array.isArray(sp) || !sp.length) err(sw + ': "spots" must be an array of 1 to ' + LIM.spots + ' spots, for example ' + example + '.');
+    else {
+      n = sp.length;
+      if (n > LIM.spots) err(sw + ': "spots" has ' + n + ' spots. The limit is ' + LIM.spots + '. Remove ' + (n - LIM.spots) + ' or split the step.');
+      sp.forEach(function (s, i) {
+        var pw = sw + ', spot ' + (i + 1);
+        if (!h.isObj(s)) { err(pw + ' must be an object like {"label": "A: this hole", "dug": 400, "left": 300}.'); return; }
+        h.checkKeys(s, 'digspot', pw);
+        h.str(s, 'label', pw, { req: true, max: LIM.label, kind: 'digspot', what: 'the name above the spot' });
+        if (typeof s.label === 'string' && s.label !== '' && !s.label.trim()) err(pw + ': "label" is blank. Name the spot, for example "A: this hole".');
+        h.str(s, 'dugText', pw, { max: LIM.text }); h.str(s, 'leftText', pw, { max: LIM.text }); h.str(s, 'prize', pw, { max: LIM.prize });
+        [['dug', 'dugText', 400, '$400k'], ['left', 'leftText', 300, '$300k more']].forEach(function (f) {
+          var v = s[f[0]];
+          if (v === undefined) return;
+          if (typeof v !== 'number') err(pw + ': "' + f[0] + '" must be a number, got ' + h.typeName(v) + '. Put the number in "' + f[0] + '" and the text in "' + f[1] + '", for example "' + f[0] + '": ' + f[2] + ', "' + f[1] + '": "' + f[3] + '".');
+          else if (!isFinite(v)) err(pw + ': "' + f[0] + '" must be a finite number, got ' + v + '. Use a number from 0 to 1e12.');
+          else if (v < 0) err(pw + ': "' + f[0] + '" is ' + v + '. Use 0 or more.');
+          else if (v > LIM.max) err(pw + ': "' + f[0] + '" is ' + v + '. The limit is 1e12.');
+          else if (v > 0) nonzero = true;
+        });
+        if (s.digger !== undefined && typeof s.digger !== 'boolean') err(pw + ': "digger" must be true or false, got ' + h.typeName(s.digger) + '.');
+        else if (s.digger === true) { if (diggers.length) err(pw + ' has "digger": true, but spot ' + diggers[0] + ' already has the digger. Only one spot has the digger.'); diggers.push(i + 1); }
+        if (s.id !== undefined && (typeof s.id !== 'string' || !ID_RE.test(s.id) || s.id.length > LIM.id)) err(pw + ': "id" must be a short word of letters, digits, "-" or "_" that starts with a letter (' + LIM.id + ' characters or fewer), got ' + JSON.stringify(s.id) + '.');
+        var id = typeof s.id === 'string' ? s.id : s.label;
+        if (typeof id === 'string' && id) { if (ids.indexOf(id) >= 0) err(pw + ': duplicate id "' + id + '". A spot is known by its "id", or by its "label" when it has no "id". Give each spot its own "id".'); ids.push(id); }
+      });
+      if (!nonzero && sp.every(function (s) { return h.isObj(s) && (s.dug === undefined || typeof s.dug === 'number') && (s.left === undefined || typeof s.left === 'number'); })) err(sw + ': every spot has "dug" 0 and "left" 0, so nothing can be drawn. Give at least one spot a depth above 0, for example "left": 300.');
+    }
+    if (typeof st.thought === 'string' && st.thought.trim() && !diggers.length && n > 0) err(sw + ': "thought" needs a spot with "digger": true. Add "digger": true to the spot whose digger thinks it, or remove "thought".');
+    return ids;
+  }
+  function numText(v) { return v > 0 ? String(+Number(v).toPrecision(8)) : ''; }
+  // Every default filled in. A spot is known by its id, or its label.
+  function norm(st) {
+    return {
+      dugLabel: st.dugLabel || '', thought: st.thought || '',
+      spots: (st.spots || []).map(function (s) {
+        var dug = s.dug || 0, left = s.left || 0;
+        return { id: s.id || s.label, label: s.label, dug: dug, dugText: s.dugText !== undefined ? s.dugText : numText(dug), left: left, leftText: s.leftText !== undefined ? s.leftText : numText(left), prize: s.prize || '', digger: !!s.digger };
+      })
+    };
+  }
+
+  /* ---------- layout ---------- */
+  function C() { return core(); }
+  function esize(o) { return C().scaleScreen(C().SCREENS[o.screen] || C().SCREENS.desk, 1); }
+  function measureOf(o) { return o.measure || function (t, px, f) { return C().estW(t, px, f, o.style || 'paper'); }; }
+  function T(ms, key, text, cls, px, font, x, cy, anchor, own) {
+    var w = ms(text, px, font), h = Math.round(px * 1.3), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return { key: key, text: text, cls: cls, px: px, font: font, x: x, cy: cy, anchor: anchor, own: own || '', box: { x0: x0, x1: x0 + w, y0: cy - h / 2, y1: cy + h / 2 } };
+  }
+  function hit(a, b) { return a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1; }
+  function union(ts) { var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; ts.forEach(function (t) { b.x0 = Math.min(b.x0, t.box.x0); b.x1 = Math.max(b.x1, t.box.x1); b.y0 = Math.min(b.y0, t.box.y0); b.y1 = Math.max(b.y1, t.box.y1); }); return b; }
+  // Wraps at spaces. Returns null when the text needs more than maxLines lines or a word is wider than maxW.
+  function wrap(ms, text, maxW, px, font, maxLines) {
+    var ls = C().wrapWords(text, maxW, px, font, 0, ms);
+    if (!ls.length || ls.length > maxLines) return null;
+    for (var i = 0; i < ls.length; i++) if (ms(ls[i], px, font) > maxW + 0.5) return null;
+    return ls;
+  }
+  // The variants, the most generous first: the first that fits the stage wins, one for the whole run. fh: height of the figure, ts: text scale, pref: the depth range that is enough on a stage with room to spare.
+  function variants(phone) {
+    return phone ? [{ size: 'roomy', fh: 56, ts: 1, pref: 210 }, { size: 'compact', fh: 44, ts: 1, pref: 140 }]
+      : [{ size: 'huge', fh: 150, ts: 1.45, pref: 600 }, { size: 'big', fh: 125, ts: 1.4, pref: 520 }, { size: 'grand', fh: 100, ts: 1.3, pref: 440 }, { size: 'large', fh: 80, ts: 1.15, pref: 350 }, { size: 'roomy', fh: 62, ts: 1, pref: 260 }, { size: 'compact', fh: 44, ts: 1, pref: 150 }];
+  }
+  // The slot (column or row) of each spot of a step, kept from step to step: a spot keeps its place and a new one takes the first free place.
+  function slotsOf(M, run) {
+    var out = [], prior = Object.create(null), n = 1;
+    for (var si = run.from; si <= run.to; si++) {
+      var ps = M.steps[si].sn.spots, taken = [], now = Object.create(null);
+      ps.forEach(function (p) { if (prior[p.id] !== undefined && taken.indexOf(prior[p.id]) < 0) { now[p.id] = prior[p.id]; taken.push(prior[p.id]); } });
+      ps.forEach(function (p) { if (now[p.id] === undefined) { var k = 0; while (taken.indexOf(k) >= 0) k++; now[p.id] = k; taken.push(k); n = Math.max(n, k + 1); } });
+      ps.forEach(function (p) { prior[p.id] = now[p.id]; });
+      out.push(now);
+    }
+    return { of: out, n: n };
+  }
+  // What the run needs from each slot (the widest texts, the deepest total, whether a digger or a ruler ever shows), and the one scale of the run.
+  // mode 'wide': the slots are columns on one ground. Mode 'tall': the slots are rows, one ground each. Returns null when the variant cannot hold the run (unless force).
+  function geo(M, run, o, scr, area, v, mode, force) {
+    var ms = measureOf(o), sl = slotsOf(M, run), n = sl.n, W = area.x1 - area.x0, finite = isFinite(area.y1) && area.y1 < 1e5, si, i, S = [], maxT = 0;
+    var g = { v: v, mode: mode, n: n, slots: sl.of, S: S, px: { lb: Math.round(scr.name * v.ts), val: Math.round(scr.pill * v.ts), sec: Math.round(scr.sub * v.ts) } };
+    g.fw = Math.round(v.fh * 0.5); g.pw = g.fw + 22; g.ch = Math.max(20, Math.min(60, Math.round(v.fh * 0.42))); g.cw = Math.round(g.ch * 1.8);
+    g.lh = Math.round(g.px.lb * 1.3); g.th = Math.round(g.px.sec * 1.4);
+    for (i = 0; i < n; i++) S.push({ head: false, dmin: Infinity, ruler: false, th: false, rtw: 0, lfW: 0, pzW: 0, lbW: 0, bw: 0, tot: 0 });
+    for (si = run.from; si <= run.to; si++) {
+      var sn = M.steps[si].sn;
+      sn.spots.forEach(function (sp) {
+        var s = S[sl.of[si - run.from][sp.id]];
+        s.tot = Math.max(s.tot, sp.dug + sp.left); maxT = Math.max(maxT, sp.dug + sp.left);
+        s.lbW = Math.max(s.lbW, ms(sp.label, g.px.lb, 'name'));
+        if (sp.digger) { s.dmin = Math.min(s.dmin, sp.dug); if (sn.thought) { s.th = true; var tl = C().wrapWords(sn.thought, 200 * v.ts - 20, g.px.sec, 'monoB', 0, ms); tl.forEach(function (ln) { s.bw = Math.max(s.bw, ms(ln, g.px.sec, 'monoB') + 20); }); } }
+        if (sp.dug > 0) { s.ruler = true; s.rtw = Math.max(s.rtw, ms(sn.dugLabel, g.px.sec, 'mono'), ms(sp.dugText, g.px.val, 'monoB')); }
+        s.lfW = Math.max(s.lfW, ms(sp.leftText, g.px.val, 'monoB')); s.pzW = Math.max(s.pzW, ms(sp.prize, g.px.sec, 'mono'));
+      });
+    }
+    // horizontal: the content of a slot (ruler text, ruler, pit, then the texts and the bubble on the right) centred in its column, or flush left when it is wider
+    var colW = mode === 'wide' ? (W - (n - 1) * BLOCK_GAP) / n : W;
+    S.forEach(function (s, k) {
+      var lw = Math.min(s.lbW, colW);
+      s.le = Math.max(s.ruler ? g.pw / 2 + 22 + s.rtw : g.pw / 2, lw / 2, g.cw / 2);
+      s.re = Math.max(g.pw / 2, lw / 2, s.lfW + 12, g.cw / 2 + 10 + s.pzW, s.th ? g.pw / 2 + 26 + s.bw : 0);
+      var cwid = s.le + s.re;
+      if (cwid > colW + 0.5 && mode === 'wide' && !force) g.bad = 'a column is too narrow';
+      s.col = mode === 'wide' ? { x0: area.x0 + k * (colW + BLOCK_GAP), x1: area.x0 + k * (colW + BLOCK_GAP) + colW } : { x0: area.x0, x1: area.x1 };
+      s.pc = Math.round(cwid <= colW ? s.col.x0 + (colW - cwid) / 2 + s.le : s.col.x0 + Math.min(s.le, colW * 0.55));
+      s.lbLines = Math.ceil(s.lbW / Math.max(1, colW - 4)) > 1 ? 2 : 1;
+      s.head = s.dmin < 0.42 * maxT; // the digger stands above the ground in some step (its pit is shallower than the figure), so the room above the ground holds the figure
+      s.hd = s.lbLines * g.lh + 8 + (s.head ? v.fh : 18) + 4; // the label, a gap, the figure standing on the ground
+    });
+    g.maxT = maxT;
+    // vertical: wide - one ground for every column, the depth range fills what is left. tall - a block per slot, the blocks stack on one scale
+    var tail = g.ch + 8, avail = area.y1 - area.y0, Dd, k;
+    if (mode === 'wide') {
+      var hd = Math.max.apply(null, S.map(function (s) { return s.hd; }));
+      Dd = finite ? Math.min(v.pref, avail - hd - tail) : v.pref;
+      k = maxT > 0 ? (Dd - SLACK) / maxT : 0; g.used = hd + Dd + tail; g.hd = hd;
+    } else {
+      var fixed = 0, sum = 0; S.forEach(function (s) { fixed += s.hd + tail + SLACK; sum += s.tot; }); fixed += (n - 1) * BLOCK_GAP;
+      var kPref = maxT > 0 ? (v.pref - SLACK) / maxT : 0, kFit = sum > 0 ? (avail - fixed) / sum : 0;
+      k = finite ? Math.min(kPref, kFit) : kPref; g.used = fixed + sum * Math.max(0, k);
+    }
+    g.k = Math.max(0, k);
+    var room = Math.max(MIN_ROOM, ROOM * v.fh); // a pit of 57% of the range must still hold the figure
+    if (!force && (g.bad || k * maxT < room || (mode === 'wide' && Dd < SLACK + room))) return null;
+    // the ground of each block: wide - one at the top, tall - one under the other
+    var dy = o.screen === 'phone' || !finite ? 0 : Math.max(0, Math.floor((avail - g.used) * 0.4)), y = area.y0 + dy;
+    g.grounds = [];
+    if (mode === 'wide') { g.grounds.push({ x0: area.x0, x1: area.x1, y: y + g.hd, y1: y + g.used }); S.forEach(function (s) { s.gy = y + g.hd; }); }
+    else S.forEach(function (s) { var h = s.hd + s.tot * g.k + SLACK + tail; s.gy = y + s.hd; g.grounds.push({ x0: area.x0, x1: area.x1, y: s.gy, y1: y + h }); y += h + BLOCK_GAP; });
+    return g;
+  }
+
+  // One step on the geometry of the run. Spots and texts are placed, then the texts that collide with a shape or a stronger text are dropped.
+  function buildStep(sn, g, ms, slot, area) {
+    var v = g.v, px = g.px, texts = [], spots = [], dropped = [], solids = [], tl = [];
+    function place(group, pri, sp) { // a group of lines that must stay together; false when it hits a shape or an accepted group
+      var b = union(group), ok = group.every(function (t) { return t.box.x0 >= area.x0 - 0.5 && t.box.x1 <= area.x1 + 0.5 && t.box.y0 >= area.y0 - 0.5 && t.box.y1 <= area.y1 + 0.5; });
+      ok = ok && !solids.some(function (s) { return hit(b, s.box); }) && !tl.some(function (q) { return hit(b, q.box); });
+      if (ok || pri >= 9) { group.forEach(function (t) { texts.push(t); }); tl.push({ box: b }); return true; }
+      dropped.push({ kind: 'note', row: sp.label, text: group.map(function (t) { return t.text; }).join(' ') }); return false;
+    }
+    sn.spots.forEach(function (sp) {
+      var S = g.S[slot[sp.id]], pc = S.pc, gy = S.gy, xr = pc - g.pw / 2 - 12;
+      // the chest sits at the total depth, so it stays still while dug + left stays equal; the minimum pit and gap only move the floor
+      var cTop = gy + Math.max((sp.dug + sp.left) * g.k, (sp.dug > 0 ? PIT_MIN : 0) + (sp.left > 0 ? GAP_MIN : 0));
+      var floor = sp.left > 0 ? Math.min(gy + (sp.dug > 0 ? Math.max(PIT_MIN, sp.dug * g.k) : 0), cTop - GAP_MIN) : cTop, pit = floor - gy, gap = cTop - floor;
+      var s = { id: sp.id, slot: slot[sp.id], pc: pc, pw: g.pw, gy: gy, fw: g.fw, fh: v.fh, cw: g.cw, ch: g.ch, floor: floor, cTop: cTop, d0: floor + 4, d1: gap > 0 ? cTop : floor + 4, fig: sp.digger ? 1 : 0, mark: sp.dug <= 0 && !sp.digger ? 1 : 0, xr: xr, th: 0, bx: 0, by: 0, bw: 0, bh: 0, hx: 0, hy: 0, bl: [] };
+      spots.push(s);
+      if (pit > 0) { solids.push({ k: 'pit', id: sp.id, box: { x0: pc - g.pw / 2, x1: pc + g.pw / 2, y0: gy, y1: floor } }); solids.push({ k: 'ruler', id: sp.id, box: { x0: xr - 6, x1: xr + 6, y0: gy, y1: floor } }); }
+      if (sp.digger) solids.push({ k: 'fig', id: sp.id, box: { x0: pc - g.fw / 2, x1: pc + g.fw / 2, y0: floor - v.fh, y1: floor } });
+      if (s.mark) solids.push({ k: 'mark', id: sp.id, box: { x0: pc - 8, x1: pc + 8, y0: gy - 16, y1: gy } });
+      if (gap > 0) solids.push({ k: 'dash', id: sp.id, box: { x0: pc - 2, x1: pc + 2, y0: floor + 4, y1: cTop } });
+      solids.push({ k: 'chest', id: sp.id, box: { x0: pc - g.cw / 2, x1: pc + g.cw / 2, y0: cTop, y1: cTop + g.ch } });
+    });
+    // the label above each spot, the ruler words, the value still to dig, the prize
+    sn.spots.forEach(function (sp, i) {
+      var S = g.S[slot[sp.id]], s = spots[i], cw = S.col.x1 - S.col.x0, lines = wrap(ms, sp.label, cw - 4, px.lb, 'name', 2) || [sp.label], w = 0;
+      lines.forEach(function (l) { w = Math.max(w, ms(l, px.lb, 'name')); });
+      var cx = Math.max(S.col.x0 + w / 2, Math.min(S.col.x1 - w / 2, s.pc)), bot = S.gy - (S.head ? v.fh : 18) - 8, top = bot - lines.length * g.lh, tt = [];
+      lines.forEach(function (l, k) { tt.push(T(ms, 'd:' + sp.id + ':lb' + k, l, 'l', px.lb, 'name', cx, top + g.lh * (k + 0.5), 'middle', sp.id)); });
+      place(tt, 9, sp);
+    });
+    sn.spots.forEach(function (sp, i) {
+      var S = g.S[slot[sp.id]], s = spots[i], tt = [], lh = Math.round(px.sec * 1.3), vh = Math.round(px.val * 1.3), rows = [];
+      if (sp.dug > 0) {
+        if (sn.dugLabel) rows.push([sn.dugLabel, 'dl', px.sec, 'mono', lh]);
+        if (sp.dugText) rows.push([sp.dugText, 'v', px.val, 'monoB', vh]);
+        var tot = rows.reduce(function (a, r) { return a + r[4]; }, 0), cy = Math.max((s.gy + s.floor) / 2, s.gy + tot / 2 + 6), yy = cy - tot / 2;
+        rows.forEach(function (r, k) { tt.push(T(ms, 'd:' + sp.id + ':' + (k === 0 && sn.dugLabel ? 'dl' : 'dv'), r[0], r[1], r[2], r[3], s.xr - 10, yy + r[4] / 2, 'end', sp.id)); yy += r[4]; });
+        if (tt.length) place(tt, 5, sp);
+      }
+      if (sp.leftText && sp.left > 0) {
+        // beside the dashed line; when that line is shorter than the text, right of the chest and just above it (the prize is level with the chest)
+        var short = s.d1 - s.d0 < 2 * vh, lx = short ? s.pc + g.cw / 2 + 10 : s.pc + 12, lf = wrap(ms, sp.leftText, S.col.x1 - lx, px.val, 'monoB', 2);
+        if (lf) { var mid = short ? s.cTop - 1 - lf.length * vh / 2 : (s.d0 + s.d1) / 2; place(lf.map(function (l, k) { return T(ms, 'd:' + sp.id + ':lf' + k, l, 'v', px.val, 'monoB', lx, mid + (k - (lf.length - 1) / 2) * vh, 'start', sp.id); }), 4, sp); }
+        else dropped.push({ kind: 'note', row: sp.label, text: sp.leftText });
+      }
+      if (sp.prize) {
+        var px0 = s.pc + g.cw / 2 + 10, pz = wrap(ms, sp.prize, S.col.x1 - px0, px.sec, 'mono', 2);
+        if (pz) place(pz.map(function (l, k) { return T(ms, 'd:' + sp.id + ':pz' + k, l, 'dp', px.sec, 'mono', px0, s.cTop + g.ch / 2 + (k - (pz.length - 1) / 2) * lh, 'start', sp.id); }), 3, sp);
+        else dropped.push({ kind: 'note', row: sp.label, text: sp.prize });
+      }
+    });
+    // the thought bubble beside the pit of the digger, just under the ground so it stays still when the pit deepens (its dots lead to the head), else the nearest free place below
+    var di = -1; sn.spots.forEach(function (sp, i) { if (sp.digger) di = i; });
+    if (sn.thought && di >= 0) {
+      var sp = sn.spots[di], S = g.S[slot[sp.id]], s = spots[di], tp = px.sec, tlh = g.th, bx = s.pc + g.pw / 2 + 26, maxW = Math.min(200 * v.ts, S.col.x1 - bx), lines = maxW > 70 ? wrap(ms, sn.thought, maxW - 20, tp, 'monoB', 5) : null;
+      if (!lines) dropped.push({ kind: 'note', row: sp.label, text: sn.thought });
+      else {
+        var bw = 0; lines.forEach(function (l) { bw = Math.max(bw, ms(l, tp, 'monoB') + 20); });
+        var bh = lines.length * tlh + 14, hy = s.floor - v.fh + 0.17 * v.fh, lo = S.gy + 8 + bh / 2, found = false, cands = [lo], y;
+        for (y = lo; y <= Math.max(lo, s.floor - bh / 2 + 6); y += 8) cands.push(y);
+        for (var c = 0; c < cands.length && !found; c++) {
+          var bb = { x0: bx, x1: bx + bw, y0: cands[c] - bh / 2, y1: cands[c] + bh / 2 };
+          if (bb.x1 > area.x1 + 0.5 || bb.y1 > area.y1 + 0.5) continue;
+          if (solids.some(function (q) { return hit(bb, q.box); }) || tl.some(function (q) { return hit(bb, q.box); })) continue;
+          found = true; s.th = 1; s.bx = bx; s.by = bb.y0; s.bw = bw; s.bh = bh; s.hx = s.pc + 0.1 * v.fh; s.hy = hy;
+          solids.push({ k: 'bub', id: sp.id, box: bb });
+          lines.forEach(function (l, k) { texts.push(T(ms, 'd:' + sp.id + ':th' + k, l, 'dt', tp, 'monoB', bx + 10, bb.y0 + 7 + tlh * (k + 0.5), 'start', sp.id)); });
+        }
+        if (!found) dropped.push({ kind: 'note', row: sp.label, text: sn.thought });
+      }
+    }
+    return { texts: texts, spots: spots, solids: solids, dropped: dropped };
+  }
+
+  // Lays out every step of a run. o = { W, H, top, bottom, screen, measure, style, from }. H may be Infinity. o.from names the size to start at ('roomy' or 'compact'), for need().
+  // A desktop stage tries side-by-side columns first, then rows. A phone has rows. The most generous size that fits every step wins, one size for the whole run.
+  function layoutRun(M, run, o) {
+    var scr = esize(o), phone = o.screen === 'phone', area = { x0: scr.pad, x1: o.W - scr.pad, y0: o.top, y1: o.H - o.bottom }, vs = variants(phone), ms = measureOf(o), from = 0, modes = phone ? ['tall'] : ['wide', 'tall'], res, last, fallback;
+    vs.forEach(function (x, k) { if (x.size === o.from) from = k; });
+    for (var i = from; i < vs.length; i++) for (var m = 0; m < modes.length; m++) {
+      var force = i === vs.length - 1 && m === modes.length - 1, g = geo(M, run, o, scr, area, vs[i], modes[m], force);
+      if (!g) continue;
+      res = { mode: g.mode, layouts: {}, geo: g }; var ok = true, kept = true;
+      for (var si = run.from; si <= run.to; si++) {
+        var b = buildStep(M.steps[si].sn, g, ms, g.slots[si - run.from], area);
+        var L = { type: run.type, step: si, run: run.from, mode: g.mode, size: g.v.size, bars: [], texts: b.texts, lines: [], dig: { grounds: g.mode === 'wide' ? g.grounds : g.grounds.filter(function (q, k) { return b.spots.some(function (sp) { return sp.slot === k; }); }), spots: b.spots }, solids: b.solids, dropped: b.dropped, minBar: 0, area: area, W: o.W, H: o.H, scr: o.screen, used: g.used, need: o.top + g.used + o.bottom, first: null };
+        L.problems = problems(L, area); L.fits = !L.problems.length; ok = ok && L.fits; kept = kept && !b.dropped.length; res.layouts[si] = L;
+      }
+      last = res; if (ok && kept) return res;
+      if (ok && !fallback) fallback = res; // a smaller size that keeps every text beats a bigger one that moves text to the step panel
+    }
+    return fallback || last;
+  }
+  function need(M, run, o, cap) {
+    function worst(from) { var r = layoutRun(M, run, Object.assign({}, o, { H: 1e6, from: from })), h = 0; for (var s in r.layouts) h = Math.max(h, r.layouts[s].need); return Math.ceil(h); }
+    var full = worst('roomy');
+    return full <= cap ? full : worst('compact');
+  }
+  // The layout's own proof, which the selftest repeats from outside: every shape and text inside the stage, no text over a shape or another text,
+  // no shape over another (a figure stands inside its own pit), the bubble apart from the other shapes, each line of thought inside its bubble.
+  function problems(L, area) {
+    var out = [], eps = 0.5, i, j, sd = L.solids || [];
+    function inside(b, what) { if (b.x0 < area.x0 - eps || b.x1 > area.x1 + eps || b.y0 < area.y0 - eps || b.y1 > area.y1 + eps) out.push(what + ' is outside the stage'); }
+    sd.forEach(function (s) { inside(s.box, s.k + ' of "' + s.id + '"'); });
+    L.texts.forEach(function (t) {
+      inside(t.box, '"' + t.text + '"');
+      sd.forEach(function (s) { if (hit(t.box, s.box)) { if (t.cls === 'dt' && s.k === 'bub' && s.id === t.own) { if (t.box.x0 < s.box.x0 || t.box.x1 > s.box.x1 || t.box.y0 < s.box.y0 || t.box.y1 > s.box.y1) out.push('"' + t.text + '" leaves its bubble'); } else out.push('"' + t.text + '" overlaps the ' + s.k + ' of "' + s.id + '"'); } });
+    });
+    for (i = 0; i < L.texts.length; i++) for (j = i + 1; j < L.texts.length; j++) if (hit(L.texts[i].box, L.texts[j].box)) out.push('"' + L.texts[i].text + '" overlaps "' + L.texts[j].text + '"');
+    for (i = 0; i < sd.length; i++) for (j = i + 1; j < sd.length; j++) {
+      var a = sd[i], b = sd[j], same = a.id === b.id, pair = same && ((a.k === 'fig' && b.k === 'pit') || (a.k === 'pit' && b.k === 'fig'));
+      if (!pair && hit(a.box, b.box)) out.push('the ' + a.k + ' of "' + a.id + '" overlaps the ' + b.k + ' of "' + b.id + '"');
+    }
+    return out;
+  }
+
+  /* ---------- motion ---------- */
+  var NUM = ['floor', 'cTop', 'd0', 'd1', 'bx', 'by', 'bw', 'bh', 'hx', 'hy'], FLAG = ['fig', 'mark', 'th'];
+  function frameOf(L) {
+    if (!L) return EMPTY;
+    return {
+      bars: [], lines: [],
+      texts: L.texts.map(function (t) { return { key: t.key, text: t.text, cls: t.cls, px: t.px, x: t.x, cy: t.cy, anchor: t.anchor, own: t.own, op: 1 }; }),
+      dig: { grounds: L.dig.grounds, spots: L.dig.spots.map(function (s) { return Object.assign({ pop: 1 }, s); }) }
+    };
+  }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function byKey(list, k) { var m = Object.create(null); list.forEach(function (x) { m[x[k]] = x; }); return m; }
+  // A layout of another run shares no scale: its spots shrink away and the new ones pop in.
+  function apart(L) {
+    function mark(list, k) { return list.map(function (x) { var c = Object.assign({}, x); c[k] = '~' + x[k]; return c; }); }
+    var t = mark(L.texts, 'key'); t.forEach(function (x) { x.own = '~' + x.own; });
+    return { type: 'dig', texts: t, dig: { grounds: L.dig.grounds, spots: mark(L.dig.spots, 'id') } };
+  }
+  // The frame between layout a (or nothing) and layout b. A spot in both steps keeps its column or row: its pit deepens, the digger goes down with it and the dashed line follows.
+  // Things that appear (the digger on another spot, the cross of a spot that is not dug, the bubble) pop in after the pit has moved. A new spot pops in, a spot that is gone shrinks away.
+  // Text timing is as in bars: out over the first 20%, in over the last 30%. No text moves.
+  function interp(a, b, p, raw) {
+    if (a && a.type !== 'dig') a = null; // nothing of another type moves into place
+    else if (a && b && a.run !== b.run) a = apart(a);
+    var A = a ? frameOf(a) : EMPTY, B = frameOf(b), out = { bars: [], lines: [], texts: [], dig: { grounds: B.dig.grounds, spots: [] } };
+    var sa = byKey(A.dig.spots, 'id'), k = 0, gone = Object.create(null), stay = Object.create(null), enter = Object.create(null);
+    B.dig.spots.forEach(function (n) {
+      var o = sa[n.id], r = Object.assign({}, n);
+      if (o) {
+        stay[n.id] = 1;
+        NUM.forEach(function (f) { r[f] = lerp(o[f], n[f], p); });
+        if (!o.th) { r.bx = n.bx; r.by = n.by; r.bw = n.bw; r.bh = n.bh; r.hx = n.hx; r.hy = n.hy; } else if (!n.th) { r.bx = o.bx; r.by = o.by; r.bw = o.bw; r.bh = o.bh; r.hx = o.hx; r.hy = lerp(o.hy, o.hy + n.floor - o.floor, p); }
+        if (o.fig !== n.fig) r.fig = n.fig > o.fig ? ease(clamp01((raw - 0.4) / 0.4)) : 1 - clamp01(raw / 0.4); // the digger stays with the pit and goes down with it, or pops in or away when it changes spot
+        r.mark = o.mark === n.mark ? n.mark : n.mark ? ease(clamp01((raw - 0.7) / 0.3)) : 1 - clamp01(raw / 0.3);
+        r.th = o.th === n.th ? n.th : n.th ? ease(clamp01((raw - 0.55) / 0.35)) : 1 - clamp01(raw / 0.3);
+      } else { enter[n.id] = clamp01((raw - k * 0.12) / 0.5); k++; r.pop = ease(enter[n.id]); }
+      out.dig.spots.push(r);
+    });
+    A.dig.spots.forEach(function (o) { if (stay[o.id]) return; var t = 1 - clamp01(raw / 0.4); gone[o.id] = t; out.dig.spots.push(Object.assign({}, o, { pop: t * t * (3 - 2 * t) })); });
+    var ta = byKey(A.texts, 'key'), tb = byKey(B.texts, 'key'), fo = 1 - clamp01(raw / 0.2), fi = clamp01((raw - 0.7) / 0.3);
+    B.texts.forEach(function (n) {
+      if (!stay[n.own]) { out.texts.push(Object.assign({}, n, { op: clamp01((enter[n.own] === undefined ? 1 : ease(enter[n.own]) - 0.35) / 0.65) })); return; }
+      var o = ta[n.key];
+      if (!o) { out.texts.push(Object.assign({}, n, { op: fi })); return; }
+      if (o.text === n.text && Math.abs(o.cy - n.cy) < 0.5 && Math.abs(o.x - n.x) < 0.5) { out.texts.push(n); return; }
+      out.texts.push(Object.assign({}, o, { key: o.key + '#old', op: fo }));
+      out.texts.push(Object.assign({}, n, { op: fi }));
+    });
+    A.texts.forEach(function (o) {
+      if (!stay[o.own]) out.texts.push(Object.assign({}, o, { op: clamp01((gone[o.own] === undefined ? 0 : gone[o.own]) * 2 - 0.6) }));
+      else if (!tb[o.key]) out.texts.push(Object.assign({}, o, { op: fo }));
+    });
+    out.texts = out.texts.filter(function (x) { return x.op > 0.01; });
+    return out;
+  }
+
+  /* ---------- text alternative and build notes ---------- */
+  function describe(sn) {
+    var out = ['A hole in the ground, seen from the side. ' + sn.spots.length + (sn.spots.length === 1 ? ' spot.' : ' spots.')];
+    sn.spots.forEach(function (s) {
+      var p = [s.label + (s.digger ? ', with a digger' + (s.dug > 0 ? ' in the pit' : '') : '') + '.'];
+      if (s.dug > 0) p.push((sn.dugLabel ? sn.dugLabel.charAt(0).toUpperCase() + sn.dugLabel.slice(1) : 'Dug') + ': ' + (s.dugText || numText(s.dug)) + '.'); else p.push('Nothing dug yet.');
+      if (s.left > 0) p.push('Still to dig: ' + (s.leftText || numText(s.left)) + '.'); else if (s.dug > 0) p.push('The treasure is reached.');
+      if (s.prize) p.push('Treasure: ' + s.prize + '.');
+      out.push(p.join(' '));
+    });
+    if (sn.thought) out.push('The digger thinks: "' + sn.thought.replace(/[.!?]+$/, '') + '".');
+    return out.join(' ').replace(/\.\./g, '.');
+  }
+  // build notes for one run at one size. out collects the messages, seen stops a repeat.
+  function notes(M, run, g, out, seen) {
+    var o = Object.assign({}, g.o), on = 'on a ' + (g.o.screen === 'phone' ? 'phone' : 'desktop') + ', ';
+    if (g.grow) o.H = need(M, run, o, g.cap || 640);
+    var r = layoutRun(M, run, o);
+    for (var s = run.from; s <= run.to; s++) {
+      var L = r.layouts[s], msgs = [];
+      if (L.dropped.length) msgs.push('note (no action needed, estimated): ' + on + 'step ' + (s + 1) + ' lists ' + L.dropped.map(function (d) { return '"' + d.text + '"'; }).join(', ') + ' in the step panel, because the scene has no room for it. To show it on the scene, shorten it.');
+      if (!L.fits) msgs.push('note (action suggested, estimated): ' + on + 'step ' + (s + 1) + ' does not fit its stage. Shorten the texts.');
+      msgs.forEach(function (m) { if (!seen[m]) { seen[m] = 1; out.push(m); } });
+    }
+  }
+
+  return { check: check, norm: norm, KEYS: KEYS, ALIAS: ALIAS, VALUE_ALIAS: VALUE_ALIAS, layoutRun: layoutRun, need: need, problems: problems, frameOf: frameOf, interp: interp, describe: describe, notes: notes, EMPTY: EMPTY, LIM: LIM };
+});
+
+</script>
+<script>
+/* animated-diagram stage view for "dig": draws the ground, the pits, the dashed lines, the chests, the diggers and the thought bubbles on the flat layer.
+ * The texts go through the shared text layer of stageview.js, which lies above these shapes. One element group per spot id; a frame can be drawn at any time.
+ * Colours come from the page's CSS tokens (the dig block at the end of style.css). */
+(function (root) {
+  'use strict';
+  root.AD_STAGEVIEW_DIG = function (env) {
+    var SV = env.SV, f2 = env.f2, layer = SV('g', { class: 'f-dig' }, env.svg), earth = SV('g', null, layer), spotsG = SV('g', null, layer);
+    env.svg.insertBefore(layer, env.before); // under the texts
+    var els = Object.create(null), ground = []; // no prototype: an author's spot id may be "constructor"
+    function make() {
+      var g = SV('g', { class: 'fd tone-orange' }, spotsG), e = { g: g };
+      e.cv = SV('line', { class: 'fd-cv' }, g); e.pit = SV('rect', { class: 'fd-pit' }, g); e.pw = SV('path', { class: 'fd-pw' }, g);
+      e.rl = SV('path', { class: 'fd-rl' }, g); e.ds = SV('path', { class: 'fd-ds' }, g);
+      e.cr = SV('rect', { class: 'fd-cr' }, g); e.cl = SV('path', { class: 'fd-cl' }, g);
+      e.fg = SV('g', { class: 'fd-fg' }, g); e.body = SV('path', { class: 'fg fg-body' }, e.fg); e.head = SV('circle', { class: 'fg fg-head' }, e.fg);
+      e.x = SV('path', { class: 'fd-x' }, g);
+      e.bb = SV('g', { class: 'fd-bb' }, g); e.bp = SV('path', { class: 'fd-bp' }, e.bb); e.d = [0, 1, 2].map(function () { return SV('circle', { class: 'fd-bd' }, e.bb); });
+      return e;
+    }
+    function bubble(x, y, w, h) {
+      var r = Math.min(10, h / 2);
+      return 'M' + f2(x + r) + ' ' + f2(y) + 'H' + f2(x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f2(x + w) + ' ' + f2(y + r) + 'V' + f2(y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f2(x + w - r) + ' ' + f2(y + h) +
+        'H' + f2(x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f2(x) + ' ' + f2(y + h - r) + 'V' + f2(y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f2(x + r) + ' ' + f2(y) + 'Z';
+    }
+    // a shape that pops in or away: it grows from a point and fades
+    function pop(el, v, cx, cy) {
+      if (v < 1) { var k = 0.82 + 0.18 * v; el.setAttribute('transform', 'translate(' + f2(cx) + ' ' + f2(cy) + ') scale(' + f2(k) + ') translate(' + f2(-cx) + ' ' + f2(-cy) + ')'); el.style.opacity = Math.min(1, v * 1.6); }
+      else { el.removeAttribute('transform'); el.style.opacity = 1; }
+      el.style.display = v > 0.01 ? '' : 'none';
+    }
+    function render(dig) {
+      var used = Object.create(null), fig = root.AD_STAGES.figure, gs = dig ? dig.grounds : [];
+      while (ground.length < gs.length) { var ge = SV('g', null, earth); ground.push({ g: ge, r: SV('rect', { class: 'fd-earth' }, ge), l: SV('line', { class: 'fd-gl' }, ge) }); }
+      while (ground.length > gs.length) ground.pop().g.remove();
+      gs.forEach(function (q, i) { var e = ground[i]; e.r.setAttribute('x', f2(q.x0)); e.r.setAttribute('y', f2(q.y)); e.r.setAttribute('width', f2(q.x1 - q.x0)); e.r.setAttribute('height', f2(Math.max(0, q.y1 - q.y))); e.l.setAttribute('x1', f2(q.x0)); e.l.setAttribute('x2', f2(q.x1)); e.l.setAttribute('y1', f2(q.y)); e.l.setAttribute('y2', f2(q.y)); });
+      (dig ? dig.spots : []).forEach(function (s) {
+        var e = els[s.id] || (els[s.id] = make()), x0 = s.pc - s.pw / 2, x1 = s.pc + s.pw / 2, h = Math.max(0, s.floor - s.gy);
+        used[s.id] = 1; e.g.setAttribute('data-id', s.id);
+        e.cv.setAttribute('x1', f2(x0 + 1)); e.cv.setAttribute('x2', f2(x1 - 1)); e.cv.setAttribute('y1', f2(s.gy)); e.cv.setAttribute('y2', f2(s.gy)); e.cv.style.display = h > 0.5 ? '' : 'none';
+        e.pit.setAttribute('x', f2(x0)); e.pit.setAttribute('y', f2(s.gy)); e.pit.setAttribute('width', f2(s.pw)); e.pit.setAttribute('height', f2(h)); e.pit.setAttribute('data-id', s.id); e.pit.style.display = h > 0.5 ? '' : 'none';
+        e.pw.setAttribute('d', h > 0.5 ? 'M' + f2(x0) + ' ' + f2(s.gy) + 'V' + f2(s.floor) + 'H' + f2(x1) + 'V' + f2(s.gy) : '');
+        e.rl.setAttribute('d', h > 0.5 ? 'M' + f2(s.xr) + ' ' + f2(s.gy) + 'V' + f2(s.floor) + 'M' + f2(s.xr - 6) + ' ' + f2(s.gy) + 'h12M' + f2(s.xr - 6) + ' ' + f2(s.floor) + 'h12' : '');
+        e.ds.setAttribute('d', s.d1 - s.d0 > 0.5 ? 'M' + f2(s.pc) + ' ' + f2(s.d0) + 'V' + f2(s.d1) : '');
+        e.cr.setAttribute('x', f2(s.pc - s.cw / 2)); e.cr.setAttribute('y', f2(s.cTop)); e.cr.setAttribute('width', f2(s.cw)); e.cr.setAttribute('height', f2(s.ch));
+        e.cl.setAttribute('d', 'M' + f2(s.pc - s.cw / 2) + ' ' + f2(s.cTop + s.ch * 0.38) + 'H' + f2(s.pc + s.cw / 2));
+        var sh = fig(s.pc, s.floor, s.fh, 'orange');
+        e.body.setAttribute('d', sh[0].d); e.head.setAttribute('cx', f2(sh[1].cx)); e.head.setAttribute('cy', f2(sh[1].cy)); e.head.setAttribute('r', f2(sh[1].r));
+        pop(e.fg, s.fig, s.pc, s.floor);
+        e.x.setAttribute('d', 'M' + f2(s.pc - 7) + ' ' + f2(s.gy - 15) + 'L' + f2(s.pc + 7) + ' ' + f2(s.gy - 1) + 'M' + f2(s.pc + 7) + ' ' + f2(s.gy - 15) + 'L' + f2(s.pc - 7) + ' ' + f2(s.gy - 1)); pop(e.x, s.mark, s.pc, s.gy - 8);
+        if (s.th > 0.01) { // the bubble, and three dots from it toward the head of the digger, smaller as they near it
+          e.bp.setAttribute('d', bubble(s.bx, s.by, s.bw, s.bh));
+          var sx = s.bx - 5, sy = s.by + s.bh / 2, dx = s.hx - sx, dy = s.hy - sy, len = Math.sqrt(dx * dx + dy * dy) || 1, hr = 0.17 * s.fh, ex = s.hx - dx / len * (hr + 6), ey = s.hy - dy / len * (hr + 6);
+          [[0.12, 5], [0.5, 3.6], [0.86, 2.6]].forEach(function (q, i) { e.d[i].setAttribute('cx', f2(sx + (ex - sx) * q[0])); e.d[i].setAttribute('cy', f2(sy + (ey - sy) * q[0])); e.d[i].setAttribute('r', q[1]); });
+        }
+        pop(e.bb, s.th, s.bx, s.by + s.bh);
+        if (s.pop < 1) pop(e.g, s.pop, s.pc, s.gy); else { e.g.removeAttribute('transform'); e.g.style.opacity = 1; e.g.style.display = ''; }
+      });
+      Object.keys(els).forEach(function (k) { if (!used[k]) { els[k].g.remove(); delete els[k]; } });
+    }
+    return { render: render };
+  };
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+/* animated-diagram stage "scales": a balance. Pure (no DOM), shared by build.mjs, selftest.mjs and the browser.
+ * Weights (blocks of text) sit on two pans and the beam tips toward the heavier side. The author sets the tilt in "tips": the engine never
+ * weighs anything. The pans hang straight from the beam ends. Text is in screen pixels and never scales.
+ * One composition for every width: a phone only makes the pans narrower (a weight wraps into two lines), the stage grows taller.
+ * The geometry of a run is fixed (the biggest pan, the most weights), so only the beam angle and the weights change between its steps. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(function () { return require('./core.js'); });
+  else root.AD_STAGE_SCALES = factory(function () { return root.AD_CORE; });
+})(typeof self !== 'undefined' ? self : this, function (core) {
+  'use strict';
+  var LIM = { label: 24, lword: 9, weights: 3, text: 16, tword: 11, caption: 90, cword: 30, unit: 12, id: 24 };
+  var TIPS = ['left', 'right', 'level'], LOOKS = ['solid', 'hatched', 'outline'];
+  var KEYS = {
+    scales: ['type', 'unit', 'left', 'right', 'tips', 'caption'],
+    scalespan: ['label', 'weights'],
+    scalesweight: ['id', 'text', 'tone', 'look']
+  };
+  var ALIAS = {
+    scales: { kind: 'type', units: 'unit', leftpan: 'left', lefthand: 'left', rightpan: 'right', righthand: 'right', heavier: 'tips', heavy: 'tips', tilt: 'tips', tilts: 'tips', lean: 'tips', leans: 'tips', down: 'tips', note: 'caption', footnote: 'caption', title: 'caption', text: 'caption' },
+    scalespan: { name: 'label', title: 'label', text: 'label', heading: 'label', items: 'weights', things: 'weights', blocks: 'weights', loads: 'weights', stack: 'weights', weight: 'weights' },
+    scalesweight: { label: 'text', name: 'text', value: 'text', amount: 'text', shown: 'text', key: 'id', color: 'tone', colour: 'tone', style: 'look', fill: 'look', pattern: 'look' }
+  };
+  var VALUE_ALIAS = { stage: { scale: 'scales', balance: 'scales', weighing: 'scales', seesaw: 'scales' }, scalestips: { balanced: 'level', even: 'level', equal: 'level', flat: 'level', none: 'level', middle: 'level', centre: 'level', center: 'level', l: 'left', r: 'right' } };
+  var ID_RE = /^[A-Za-z][A-Za-z0-9_-]*$/;
+
+  /* ---------- validation ---------- */
+  // h: the checking helpers of CORE.validate. Returns the weight ids the author gave.
+  function check(st, sw, h) {
+    var err = h.err, ids = [];
+    function words(text, where, field, max) {
+      if (typeof text !== 'string') return;
+      text.split(/\s+/).forEach(function (wd) { if (wd.length > max) err(where + ': "' + field + '" has the word "' + wd.slice(0, 40) + '" (' + wd.length + ' characters). It wraps at spaces only, so the limit is ' + max + ' per word.'); });
+    }
+    function blank(o, k, where, what) { if (typeof o[k] === 'string' && o[k] !== '' && !o[k].trim()) err(where + ': "' + k + '" is blank. ' + what); }
+    h.checkKeys(st, 'scales', sw);
+    h.str(st, 'unit', sw, { max: LIM.unit });
+    blank(st, 'unit', sw, 'Name the unit, for example "$k", or remove the field.');
+    ['left', 'right'].forEach(function (side) {
+      var pan = st[side], pw = sw + ', ' + side;
+      if (pan === undefined) { if (h.aliasFor(st, 'scales', side) === undefined) err(sw + ': missing required field "' + side + '" (the ' + side + ' pan), for example "' + side + '": {"label": "A: finish in-house", "weights": [{"text": "+$100k"}]}.'); return; }
+      if (!h.isObj(pan)) { err(sw + ': "' + side + '" must be an object like {"label": "A: finish in-house", "weights": [{"text": "+$100k"}]}, got ' + h.typeName(pan) + '.'); return; }
+      h.checkKeys(pan, 'scalespan', pw);
+      h.str(pan, 'label', pw, { req: true, max: LIM.label, kind: 'scalespan', what: 'the name above the pan' });
+      blank(pan, 'label', pw, 'Name the pan, for example "A: finish in-house".');
+      words(pan.label, pw, 'label', LIM.lword);
+      if (pan.weights === undefined) return;
+      if (!Array.isArray(pan.weights)) { err(pw + ': "weights" must be an array of 0 to ' + LIM.weights + ' weights like {"text": "+$100k"}, got ' + h.typeName(pan.weights) + '.'); return; }
+      if (pan.weights.length > LIM.weights) err(pw + ': "weights" has ' + pan.weights.length + ' items. The limit is ' + LIM.weights + '. Remove ' + (pan.weights.length - LIM.weights) + ' or split the step.');
+      pan.weights.forEach(function (w, k) {
+        var ww = pw + ', weight ' + (k + 1);
+        if (!h.isObj(w)) { err(ww + ' must be an object like {"text": "+$100k"}, got ' + h.typeName(w) + '.'); return; }
+        h.checkKeys(w, 'scalesweight', ww);
+        h.str(w, 'text', ww, { req: true, max: LIM.text, kind: 'scalesweight', what: 'the text on the weight, for example "+$100k"' });
+        blank(w, 'text', ww, 'Write the text for the weight.');
+        words(w.text, ww, 'text', LIM.tword);
+        if (w.id !== undefined) {
+          if (typeof w.id !== 'string' || !ID_RE.test(w.id) || w.id.length > LIM.id) err(ww + ': "id" must be a short word of letters, digits, "-" or "_" that starts with a letter (' + LIM.id + ' characters or fewer), got ' + JSON.stringify(w.id) + '.');
+          else if (ids.indexOf(w.id) >= 0) err(ww + ': duplicate id "' + w.id + '". Give each weight its own "id".');
+          else ids.push(w.id);
+        }
+        h.oneOf(w, 'tone', h.tones, ww, 'btone');
+        h.oneOf(w, 'look', LOOKS, ww, 'look');
+      });
+    });
+    if (st.tips === undefined) { if (h.aliasFor(st, 'scales', 'tips') === undefined) err(sw + ': missing required field "tips" (the heavier side). Use one of "left", "right", "level".'); }
+    else h.oneOf(st, 'tips', TIPS, sw, 'scalestips');
+    h.str(st, 'caption', sw, { max: LIM.caption });
+    words(st.caption, sw, 'caption', LIM.cword);
+    return ids;
+  }
+  // The stage with every default filled in (the caller adds type and unit).
+  function norm(st) {
+    function pan(p) { p = p || {}; return { label: p.label || '', weights: (Array.isArray(p.weights) ? p.weights : []).map(function (w) { return { id: w.id || '', text: w.text, tone: w.tone || 'info', look: w.look || 'solid' }; }) }; }
+    return { left: pan(st.left), right: pan(st.right), tips: st.tips || 'level', caption: st.caption || '' };
+  }
+
+  /* ---------- small helpers ---------- */
+  function esize(o) { var C = core(); return C.scaleScreen(C.SCREENS[o.screen] || C.SCREENS.desk, 1); }
+  function measureOf(o) { var C = core(); return o.measure || function (t, px, f) { return C.estW(t, px, f, o.style || 'paper'); }; }
+  function lhOf(px) { return Math.round(px * 1.4); } // the browser box of a monospace line is about 1.32 times its size
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function clamp01(v) { return clamp(v, 0, 1); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function byKey(list, k) { var m = Object.create(null); list.forEach(function (x) { m[x[k]] = x; }); return m; }
+  function hit(a, b, g) { g = g || 0; return a.x0 < b.x1 + g && b.x0 < a.x1 + g && a.y0 < b.y1 + g && b.y0 < a.y1 + g; }
+  // shortcut: duplicate of wrap in stage-path.js, merge when a third type needs it
+  // Splits text at spaces only. Returns the lines, or null when a word is wider than maxW or more than maxLines are needed.
+  function wrap(text, maxW, maxLines, w) {
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '', i, t;
+    for (i = 0; i < words.length; i++) {
+      t = cur ? cur + ' ' + words[i] : words[i];
+      if (cur && w(t) > maxW) { lines.push(cur); cur = words[i]; } else cur = t;
+      if (w(cur) > maxW) return null;
+    }
+    if (cur) lines.push(cur);
+    return lines.length && lines.length <= maxLines ? lines : null;
+  }
+  function pt(ms, key, text, cls, px, font, x, cy, anchor, own) {
+    var w = ms(text, px, font), h = lhOf(px), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return { key: key, text: text, cls: cls, px: px, font: font, x: x, cy: cy, anchor: anchor, own: own || '', box: { x0: x0, x1: x0 + w, y0: cy - h / 2, y1: cy + h / 2 } };
+  }
+
+  /* ---------- geometry of the run ---------- */
+  var LIP = 6, MID = 34, HB = 12, CAP_LINES = 3;
+  function scaleK(scr, k) { var o = {}; Object.keys(scr).forEach(function (q) { o[q] = scr[q]; }); ['name', 'sub', 'pill'].forEach(function (q) { o[q] = Math.round(scr[q] * k * 10) / 10; }); o.k = k; return o; }
+  function kk(scr, v) { return Math.round(v * (scr.k || 1)); }
+  // The weights of a step on a pan: pan 'l' or 'r', index j from the bottom.
+  function sides(sn) { return [['l', sn.left], ['r', sn.right]]; }
+  // ang is the tilt from -1 (right end down) to 1 (left end down). The ends keep their x and move straight up and down, so a pan and its weights move in a straight line too.
+  function endsAt(G, ang) { return { l: [G.cx - G.Lb, G.py + ang * G.s], r: [G.cx + G.Lb, G.py - ang * G.s] }; }
+  function panAt(G, side, ang) { var e = endsAt(G, ang)[side]; return { ex: e[0], ey: e[1], x0: e[0] - G.pw / 2, x1: e[0] + G.pw / 2, y0: e[1] + G.D, y1: e[1] + G.D + G.PT }; }
+  function angOf(G, tips) { return tips === 'left' ? 1 : tips === 'right' ? -1 : 0; }
+  function weightBox(G, pan, dy) { return { x0: pan.ex - G.blk / 2, x1: pan.ex + G.blk / 2, y0: pan.y0 + dy, y1: pan.y0 + dy + G.wh }; }
+
+  // The widest weight, most weights, tallest label and caption of the run, laid out for one size tier. Returns the geometry, or a list of problems.
+  function runGeom(M, run, o, scr, ms, area, W) {
+    var G = { k: scr.k || 1, bad: [] }, pxW = scr.pill, pxN = scr.name, lhW = lhOf(pxW), padx = kk(scr, 9), padv = kk(scr, 6), si, n = 1, maxLine = 0, lines = 1, labLines = 1;
+    var capBlk = Math.min(kk(scr, 220), Math.floor((W - MID) / 2) - 2 * LIP);
+    function wl(t) { return ms(t, pxW, 'monoB'); }
+    for (si = run.from; si <= run.to; si++) sides(M.steps[si].sn).forEach(function (sd) { n = Math.max(n, sd[1].weights.length); });
+    // the text room in a block: the capped width less the padding and, in a run with a hatched weight, the hatch band of that weight
+    for (si = run.from; si <= run.to; si++) {
+      sides(M.steps[si].sn).forEach(function (sd) {
+        sd[1].weights.forEach(function (w) {
+          var room = capBlk - 2 * padx - (w.look === 'hatched' ? HB : 0), ln = wrap(w.text, room, 2, wl);
+          if (!ln) { G.bad.push('the weight "' + w.text + '" is wider than a pan'); ln = [w.text]; }
+          lines = Math.max(lines, ln.length);
+          ln.forEach(function (t) { maxLine = Math.max(maxLine, wl(t) + 2 * padx + (w.look === 'hatched' ? HB : 0)); });
+        });
+      });
+    }
+    G.blk = Math.max(Math.ceil(maxLine), kk(scr, 56)); G.wh = lines * lhW + 2 * padv; G.padx = padx;
+    G.g = kk(scr, 4); G.pw = G.blk + 2 * LIP; G.n = n; G.D = n * (G.wh + G.g) + kk(scr, 12); G.PT = kk(scr, 7);
+    // the beam: long enough that the pans clear each other and the post, short enough that the pans stay in the stage
+    var Lmin = Math.ceil((G.pw + 28) / 2), Lmax = Math.floor(W / 2 - G.pw / 2), pref = Math.round(G.pw * 1.9 + kk(scr, 20));
+    G.Lb = clamp(pref, Lmin, Math.max(Lmin, Math.min(Lmax, kk(scr, 300))));
+    if (Lmax < Lmin) G.bad.push('the pans are wider than the stage');
+    G.s = clamp(Math.round(G.Lb * 0.09), 12, kk(scr, 30));
+    G.cx = area.x0 + W / 2;
+    // the labels above the pans: up to three lines, each within its own half of the stage
+    G.labW = Math.floor(Math.min(2 * (G.Lb - 6), W / 2 - 8));
+    G.lhN = lhOf(pxN); G.lhP = lhOf(pxW);
+    for (si = run.from; si <= run.to; si++) sides(M.steps[si].sn).forEach(function (sd) {
+      var ln = wrap(sd[1].label, G.labW, 3, function (t) { return ms(t, pxN, 'name'); });
+      if (!ln) { G.bad.push('the label "' + sd[1].label + '" does not fit above its pan'); ln = [sd[1].label]; }
+      labLines = Math.max(labLines, ln.length);
+    });
+    G.labLines = labLines; G.labH = labLines * G.lhN;
+    // y, from the top of the drawing (0)
+    G.py = G.labH + kk(scr, 10) + G.s + 4; G.lowest = G.py + G.s + G.D + G.PT;
+    G.baseY = G.lowest + kk(scr, 10); G.BH = kk(scr, 7); G.BW = clamp(Math.round(G.Lb * 0.45), 70, kk(scr, 130)); G.bottom = G.baseY + G.BH;
+    G.capTop = G.bottom + kk(scr, 12); G.labBottom = G.labH;
+    return G;
+  }
+
+  /* ---------- one step on the geometry ---------- */
+  function shiftG(G, oy) { var H = Object.create(null); Object.keys(G).forEach(function (q) { H[q] = G[q]; }); ['py', 'lowest', 'baseY', 'bottom', 'capTop', 'labBottom'].forEach(function (q) { H[q] = G[q] + oy; }); H.oy = oy; return H; }
+  function buildStep(sn, si, G, scr, ms, area, W, capOn) {
+    var ang = angOf(G, sn.tips), texts = [], dropped = [], weights = [], pxW = scr.pill, pxN = scr.name, lhW = lhOf(pxW), cnt = Object.create(null);
+    // labels: fixed above the pan ends, the last line close to the beam, kept inside the stage
+    [['l', sn.left, G.cx - G.Lb], ['r', sn.right, G.cx + G.Lb]].forEach(function (sd) {
+      var ln = wrap(sd[1].label, G.labW, 3, function (t) { return ms(t, pxN, 'name'); }) || [sd[1].label], top = G.labBottom - ln.length * G.lhN; // the last line sits just above the highest beam end
+      ln.forEach(function (t, i) {
+        var cy = top + (i + 0.5) * G.lhN, w = ms(t, pxN, 'name'), x = clamp(sd[2], area.x0 + w / 2, area.x1 - w / 2);
+        texts.push(pt(ms, 'lab:' + sd[0] + (ln.length > 1 ? '#' + i : ''), t, 'l', pxN, 'name', x, cy, 'middle', ''));
+      });
+    });
+    // weights, from the bottom of each pan
+    sides(sn).forEach(function (sd) {
+      var pan = panAt(G, sd[0], ang);
+      sd[1].weights.forEach(function (w, j) {
+        var base = w.id ? 'w:' + w.id : 'w:' + sd[0] + ':' + w.text, key;
+        cnt[base] = (cnt[base] || 0) + 1; key = w.id ? base : base + '#' + cnt[base];
+        var dy = -2 - j * (G.wh + G.g) - G.wh, box = weightBox(G, pan, dy), room = G.blk - 2 * G.padx - (w.look === 'hatched' ? HB : 0);
+        var ln = wrap(w.text, room, 2, function (t) { return ms(t, pxW, 'monoB'); }) || [w.text], cx = w.look === 'hatched' ? box.x0 + HB + (G.blk - HB) / 2 : box.x0 + G.blk / 2;
+        weights.push({ key: key, side: sd[0], j: j, dy: dy, tone: w.tone, look: w.look, box: box });
+        ln.forEach(function (t, i) { texts.push(pt(ms, 't:' + key + (ln.length > 1 ? '#' + i : ''), t, 'v', pxW, 'monoB', cx, box.y0 + G.wh / 2 + (i - (ln.length - 1) / 2) * lhW, 'middle', key)); });
+      });
+    });
+    // the caption under the base
+    if (sn.caption) {
+      var cl = capOn ? wrap(sn.caption, W, CAP_LINES, function (t) { return ms(t, pxW, 'monoB'); }) : null;
+      if (!cl) dropped.push({ kind: 'caption', row: 'Caption', text: sn.caption });
+      else cl.forEach(function (t, i) { texts.push(pt(ms, 'cap' + (cl.length > 1 ? '#' + i : ''), t, 'g', pxW, 'monoB', G.cx, G.capTop + (i + 0.5) * lhW, 'middle', '')); });
+    }
+    return { texts: texts, dropped: dropped, weights: weights, ang: ang };
+  }
+
+  /* ---------- the problems of a layout: the layout's own proof ---------- */
+  function problems(L, area) {
+    var out = [], eps = 0.5, G = L.G, i, j;
+    function inside(b, what) { if (b.x0 < area.x0 - eps || b.x1 > area.x1 + eps || b.y0 < area.y0 - eps || b.y1 > area.y1 + eps) out.push(what + ' is outside the stage'); }
+    G.bad.forEach(function (m) { out.push(m); });
+    L.texts.forEach(function (t) { inside(t.box, '"' + t.text + '"'); });
+    ['l', 'r'].forEach(function (s) { var pn = panAt(G, s, L.ang); inside({ x0: pn.x0, x1: pn.x1, y0: pn.ey - 4, y1: pn.y1 }, 'the ' + (s === 'l' ? 'left' : 'right') + ' pan'); });
+    inside({ x0: G.cx - G.BW / 2, x1: G.cx + G.BW / 2, y0: G.py, y1: G.bottom }, 'the stand');
+    for (i = 0; i < L.texts.length; i++) {
+      for (j = i + 1; j < L.texts.length; j++) if (hit(L.texts[i].box, L.texts[j].box, 0)) out.push('"' + L.texts[i].text + '" overlaps "' + L.texts[j].text + '"');
+      L.weights.forEach(function (w) { var t = L.texts[i]; if (t.own === w.key) { if (t.box.x0 < w.box.x0 + 1 || t.box.x1 > w.box.x1 - 1 || t.box.y0 < w.box.y0 || t.box.y1 > w.box.y1) out.push('"' + t.text + '" does not fit its weight'); } else if (hit(t.box, w.box, 0)) out.push('"' + t.text + '" overlaps a weight'); });
+      // a label sits above the highest beam end, the caption below the stand
+      if (L.texts[i].cls === 'l' && L.texts[i].box.y1 > G.py - G.s - 3) out.push('"' + L.texts[i].text + '" touches the beam');
+      if (L.texts[i].cls === 'g' && L.texts[i].box.y0 < G.bottom + 2) out.push('"' + L.texts[i].text + '" touches the stand');
+    }
+    // the pans clear each other and the post
+    if (2 * G.Lb - G.pw < 24) out.push('the pans are too close to each other');
+    var seen = Object.create(null); return out.filter(function (m) { if (seen[m]) return false; seen[m] = 1; return true; });
+  }
+
+  /* ---------- the run ---------- */
+  var TIERS = [2.25, 2, 1.75, 1.5, 1.25, 1];
+  // Lays out every step of a run. o = { W, H, top, bottom, screen, measure, style, tier }. tier is the index of the first size to try, for need(). H may be huge: the layout is then as tall as it needs.
+  function layoutRun(M, run, o) {
+    var scr0 = esize(o), ms = measureOf(o), narrow = o.screen === 'phone' || o.W < 600, pad = scr0.pad;
+    var area = { x0: pad, x1: o.W - pad, y0: o.top, y1: o.H - o.bottom }, W = area.x1 - area.x0, ti, res, tiers = narrow ? [1] : TIERS;
+    // the first tier whose every step fits wins: the biggest on a large stage, one size per run
+    for (ti = Math.min(o.tier || 0, tiers.length - 1); ti < tiers.length; ti++) {
+      res = place(M, run, o, tiers[ti] === 1 ? scr0 : scaleK(scr0, tiers[ti]), ms, area, W, narrow, tiers[ti]);
+      if (allFit(res) && !anyDropped(res) || ti === tiers.length - 1) break; // a smaller tier that keeps the caption beats a bigger one that moves it to the panel
+    }
+    return res;
+  }
+  function allFit(res) { for (var s in res.layouts) if (!res.layouts[s].fits) return false; return true; }
+  function anyDropped(res) { for (var s in res.layouts) if (res.layouts[s].dropped.length) return true; return false; }
+  function place(M, run, o, scr, ms, area, W, narrow, tk) {
+    var G0 = runGeom(M, run, o, scr, ms, area, W), res = { mode: narrow ? 'tall' : 'wide', layouts: {} }, avail = area.y1 - area.y0, hasCap = false, si, capOn, used, dy, oy, G;
+    for (si = run.from; si <= run.to; si++) if (M.steps[si].sn.caption) hasCap = true;
+    // the caption of every step takes the tallest room; when the whole drawing and a caption do not fit the stage, the captions go to the step panel
+    function build(G1, on) { var out = []; for (var k = run.from; k <= run.to; k++) out.push({ si: k, sn: M.steps[k].sn, B: buildStep(M.steps[k].sn, k, G1, scr, ms, area, W, on) }); return out; }
+    var capH = 0, probe = build(G0, true);
+    probe.forEach(function (b) { b.B.texts.forEach(function (t) { if (t.cls === 'g') capH = Math.max(capH, t.box.y1 - G0.capTop); }); });
+    capOn = hasCap && G0.bottom + (capH ? G0.capTop - G0.bottom + capH : 0) + 4 <= avail;
+    used = Math.ceil((capOn ? G0.capTop + capH : G0.bottom) + 4);
+    dy = o.screen === 'phone' ? 0 : Math.max(0, Math.floor((avail - used) * 0.4)); if (!isFinite(dy)) dy = 0;
+    oy = area.y0 + dy; G = shiftG(G0, oy);
+    build(G, capOn).forEach(function (b) {
+      var B = b.B, L = {
+        type: 'scales', step: b.si, run: run.from, mode: res.mode, size: 'k' + tk, bars: [], lines: [], texts: B.texts, dropped: B.dropped, minBar: 0, area: area, W: o.W, H: o.H, scr: o.screen, used: used, need: o.top + used + o.bottom, first: null,
+        G: G, ang: B.ang, tips: b.sn.tips, weights: B.weights
+      };
+      L.problems = problems(L, area); L.fits = !L.problems.length;
+      res.layouts[b.si] = L;
+    });
+    return res;
+  }
+  // The stage height a run needs: the largest tier whose height stays within cap, else the smallest tier.
+  function need(M, run, o, cap) {
+    var last = o.screen === 'phone' || o.W < 600 ? 0 : TIERS.length - 1, t, h, s, r;
+    for (t = 0; t <= last; t++) {
+      r = layoutRun(M, run, Object.assign({}, o, { H: 1e6, tier: t })); h = 0;
+      for (s in r.layouts) h = Math.max(h, r.layouts[s].need);
+      h = Math.ceil(h); if (h <= (cap === undefined ? Infinity : cap) || t === last) return h;
+    }
+  }
+
+  /* ---------- motion ---------- */
+  var EMPTYF = { kind: 'scales', bars: [], texts: [], lines: [], g: null };
+  // The drawing at a beam angle: the stand, the beam, the strings, the pans, and the weights given (boxes with an opacity).
+  function drawAt(G, ang, weights, op) {
+    var e = endsAt(G, ang), pans = ['l', 'r'].map(function (s) { var pn = panAt(G, s, ang); return { key: s, ex: pn.ex, ey: pn.ey, x0: pn.x0, y0: pn.y0, x1: pn.x1, y1: pn.y1 }; });
+    return { beam: { x0: e.l[0], y0: e.l[1], x1: e.r[0], y1: e.r[1] }, pivot: { x: G.cx, y: G.py }, post: { x: G.cx, y0: G.py, y1: G.baseY }, base: { x0: G.cx - G.BW / 2, x1: G.cx + G.BW / 2, y0: G.baseY, y1: G.baseY + G.BH }, pans: pans, weights: weights, op: op === undefined ? 1 : op, hw: 0 };
+  }
+  function frameOf(L) {
+    if (!L) return EMPTYF;
+    var ws = L.weights.map(function (w) { return { key: w.key, x0: w.box.x0, y0: w.box.y0, x1: w.box.x1, y1: w.box.y1, tone: w.tone, look: w.look, op: 1 }; });
+    var f = { kind: 'scales', bars: [], lines: [], texts: L.texts.map(function (t) { return { key: t.key, text: t.text, cls: t.cls, px: t.px, x: t.x, cy: t.cy, anchor: t.anchor, own: t.own, op: 1, font: t.font }; }), g: drawAt(L.G, L.ang, ws, 1) };
+    return f;
+  }
+  function scaleOp(f, k) { // the whole drawing at opacity k (the group's opacity multiplies the weights' own)
+    return { kind: 'scales', bars: [], lines: [], texts: f.texts.map(function (t) { return Object.assign({}, t, { op: (t.op === undefined ? 1 : t.op) * k }); }), g: f.g && Object.assign({}, f.g, { op: k }) };
+  }
+  // The frame between layout a and layout b of one run. p moves things (eased), raw is the plain progress that times the text.
+  // The beam eases to its new angle with the pans hanging straight under its ends. A weight that stays rides its pan. A new weight drops
+  // onto its pan, a weight that goes falls away and fades. Text fades out in the first 20% and in over the last 30%.
+  // a is null on entry: the beam tips from level and every weight drops in.
+  function interp(a, b, p, raw) {
+    if (!b) return EMPTYF;
+    if (a && a.run !== b.run) { // another run shares no scale: the old drawing fades away, the new one fades in
+      return raw < 0.4 ? scaleOp(frameOf(a), 1 - raw / 0.4) : scaleOp(frameOf(b), clamp01((raw - 0.4) / 0.6));
+    }
+    var G = b.G, ang = lerp(a ? a.ang : 0, b.ang, p), fo = 1 - clamp01(raw / 0.2), fi = clamp01((raw - 0.7) / 0.3), drop = Math.round(1.5 * (G.wh + G.g));
+    var pans = { l: panAt(G, 'l', ang), r: panAt(G, 'r', ang) }, wa = a ? byKey(a.weights, 'key') : Object.create(null), wb = byKey(b.weights, 'key'), ws = [];
+    function rideBox(side, dy) { return weightBox(G, pans[side], dy); }
+    // a weight drops in from a little above its place and never rises past the beam end, so the beam never cuts through it. The same lift for every weight keeps the gaps of a stack.
+    var room = Math.max(0, G.D - b.weights.reduce(function (m, w) { return Math.max(m, w.j + 1); }, 0) * (G.wh + G.g) + G.g - 6);
+    function lift(side, dy, off) { return dy - Math.min(off, room); }
+    b.weights.forEach(function (w) {
+      var o = wa[w.key], box, op = 1;
+      if (o && o.side === w.side) box = rideBox(w.side, lerp(o.dy, w.dy, p));
+      else if (o) box = { x0: lerp(o.box.x0, w.box.x0, p), x1: lerp(o.box.x1, w.box.x1, p), y0: lerp(o.box.y0, w.box.y0, p), y1: lerp(o.box.y1, w.box.y1, p) };
+      else { var dy2 = lift(w.side, w.dy, drop * (1 - p)); box = rideBox(w.side, dy2); op = clamp01(p / 0.3); }
+      ws.push({ key: w.key, x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1, tone: w.tone, look: w.look, op: op });
+    });
+    if (a) a.weights.forEach(function (o) {
+      if (wb[o.key]) return;
+      var box = rideBox(o.side, o.dy + p * drop);
+      ws.push({ key: o.key, x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1, tone: o.tone, look: o.look, op: 1 - clamp01(p / 0.8) });
+    });
+    // texts: as the bars do
+    var out = { kind: 'scales', bars: [], lines: [], texts: [], g: drawAt(G, ang, ws, 1) };
+    var xa = a ? byKey(a.texts, 'key') : Object.create(null), xb = byKey(b.texts, 'key');
+    b.texts.forEach(function (n) {
+      var o = xa[n.key], f = { key: n.key, text: n.text, cls: n.cls, px: n.px, x: n.x, cy: n.cy, anchor: n.anchor, own: n.own, op: 1, font: n.font };
+      if (o && o.text === n.text && Math.abs(o.x - n.x) < 0.5 && Math.abs(o.cy - n.cy) < 0.5) { out.texts.push(f); return; }
+      if (o) out.texts.push({ key: o.key + '#old', text: o.text, cls: o.cls, px: o.px, x: o.x, cy: o.cy, anchor: o.anchor, own: o.own, op: fo, font: o.font });
+      f.op = fi; out.texts.push(f);
+    });
+    if (a) a.texts.forEach(function (o) { if (!xb[o.key]) out.texts.push({ key: o.key, text: o.text, cls: o.cls, px: o.px, x: o.x, cy: o.cy, anchor: o.anchor, own: o.own, op: fo, font: o.font }); });
+    return out;
+  }
+
+  /* ---------- text alternative ---------- */
+  function describe(sn) {
+    function pan(name, p) { return name + ' pan, ' + p.label + (p.weights.length ? ': ' + p.weights.map(function (w) { return w.text + (w.look === 'solid' ? '' : ' (shown, does not count)'); }).join(', ') : ', empty') + '.'; }
+    var out = ['A balance scale.', pan('Left', sn.left), pan('Right', sn.right)];
+    out.push(sn.tips === 'level' ? 'The beam is level.' : 'The beam tips ' + sn.tips + ': the ' + sn.tips + ' side is heavier.');
+    if (sn.caption) out.push(sn.caption);
+    return out.join(' ').replace(/\.\./g, '.');
+  }
+
+  return { check: check, norm: norm, KEYS: KEYS, ALIAS: ALIAS, VALUE_ALIAS: VALUE_ALIAS, LIM: LIM, layoutRun: layoutRun, need: need, frameOf: frameOf, interp: interp, describe: describe, problems: problems, EMPTY: EMPTYF };
+});
+
+</script>
+<script>
+/* animated-diagram stage view for "scales": draws the drawing that AD_STAGE_SCALES computes (frame.g) into a group of the flat SVG layer.
+ * The group sits under the text layer, so the texts (which the base view draws from frame.texts) stay on top of the weights.
+ * Colours come from the page's CSS tokens (see the "stage scales" block of style.css), so both styles and both themes work. */
+(function (root) {
+  'use strict';
+  root.AD_STAGEVIEW_SCALES = function (svg, env, before) {
+    var SV = env.SV, f2 = env.f2;
+    var g = SV('g', { class: 'f-scales' }, svg); svg.insertBefore(g, before);
+    var gBase = SV('g', null, g), gStr = SV('g', null, g), gPan = SV('g', null, g), gW = SV('g', null, g), gBeam = SV('g', null, g);
+    var base = SV('rect', { class: 'sc-base' }, gBase), post = SV('line', { class: 'sc-post' }, gBase), str = SV('path', { class: 'sc-st' }, gStr);
+    var beam = SV('line', { class: 'sc-bm' }, gBeam), pivot = SV('circle', { class: 'sc-pv', r: 6 }, gBeam);
+    var pans = Object.create(null), ws = Object.create(null); // no prototype: an author's weight id may be "constructor"
+    function sync(map, items, make, set) {
+      var used = Object.create(null);
+      items.forEach(function (it) { var e = map[it.key]; if (!e) e = map[it.key] = make(it); set(e, it); used[it.key] = 1; });
+      Object.keys(map).forEach(function (k) { if (!used[k]) { map[k].rm(); delete map[k]; } });
+    }
+    function rect(r, q) { r.setAttribute('x', f2(q.x0)); r.setAttribute('y', f2(q.y0)); r.setAttribute('width', f2(Math.max(0, q.x1 - q.x0))); r.setAttribute('height', f2(Math.max(0, q.y1 - q.y0))); }
+    function render(frame) {
+      var d = frame && frame.g;
+      g.style.display = d ? '' : 'none';
+      if (!d) return;
+      g.style.opacity = d.op;
+      base.setAttribute('x', f2(d.base.x0)); base.setAttribute('y', f2(d.base.y0)); base.setAttribute('width', f2(d.base.x1 - d.base.x0)); base.setAttribute('height', f2(d.base.y1 - d.base.y0));
+      post.setAttribute('x1', f2(d.post.x)); post.setAttribute('x2', f2(d.post.x)); post.setAttribute('y1', f2(d.post.y0)); post.setAttribute('y2', f2(d.post.y1));
+      beam.setAttribute('x1', f2(d.beam.x0)); beam.setAttribute('y1', f2(d.beam.y0)); beam.setAttribute('x2', f2(d.beam.x1)); beam.setAttribute('y2', f2(d.beam.y1));
+      pivot.setAttribute('cx', f2(d.pivot.x)); pivot.setAttribute('cy', f2(d.pivot.y));
+      // two strings per pan, from the beam end to the corners of the pan
+      str.setAttribute('d', d.pans.map(function (p) { return 'M' + f2(p.x0) + ' ' + f2(p.y0) + 'L' + f2(p.ex) + ' ' + f2(p.ey) + 'L' + f2(p.x1) + ' ' + f2(p.y0); }).join(''));
+      sync(pans, d.pans, function () { var gg = SV('g', { class: 'sc-pan' }, gPan), sh = SV('rect', { class: 'sc-ps' }, gg), r = SV('rect', { class: 'sc-pr' }, gg); return { sh: sh, r: r, rm: function () { gg.remove(); } }; }, function (e, p) {
+        rect(e.r, p); rect(e.sh, { x0: p.x0, x1: p.x1, y0: p.y0 + 3, y1: p.y1 + 3 });
+      });
+      sync(ws, d.weights, function (w) {
+        var gg = SV('g', null, gW), sh = SV('rect', { class: 'sc-ws' }, gg), r = SV('rect', { class: 'sc-wr' }, gg), h = SV('rect', { class: 'sc-wh' }, gg);
+        return { g: gg, sh: sh, r: r, h: h, sig: '', rm: function () { gg.remove(); } };
+      }, function (e, w) {
+        var sig = w.tone + ' ' + w.look; if (e.sig !== sig) { e.sig = sig; e.g.setAttribute('class', 'sc sc-w t-' + w.tone + ' tone-blue l-' + w.look); }
+        e.g.setAttribute('data-id', w.key); e.g.style.opacity = w.op;
+        rect(e.r, w); rect(e.sh, { x0: w.x0, x1: w.x1, y0: w.y0 + 3, y1: w.y1 + 3 });
+        rect(e.h, { x0: w.x0 + 3, x1: w.x0 + 10, y0: w.y0 + 3, y1: w.y1 - 3 }); // the hatch band of a hatched weight: the text never sits on it
+      });
+    }
+    return { render: render };
+  };
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
 /* animated-diagram stages: pure layout for the flat stages (no DOM), shared by build.mjs, selftest.mjs and the browser.
  * A step with a "stage" draws a flat chart in screen pixels instead of the diagram. There is no camera.
  * layoutRun lays out every step of a run (consecutive steps with the same stage type) on one shared scale,
@@ -4144,9 +5025,11 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   'use strict';
   var LINE = typeof module === 'object' && module.exports ? require('./stage-line.js') : (typeof window !== 'undefined' ? window.AD_STAGE_LINE : null); // the line stage: stage-line.js
   var PATH = typeof module === 'object' && module.exports ? require('./stage-path.js') : self.AD_STAGE_PATH; // shared-change path: the path stage lives in stage-path.js
+  var SCALES = typeof module === 'object' && module.exports ? require('./stage-scales.js') : self.AD_STAGE_SCALES; // hook scales: the scales stage lives in stage-scales.js
   var GAP_LABEL = 16, GAP_TEXT = 6, GAP_NOTE = 16, STUB = 8, MIN_BAR = 3;
   var EMPTY = { bars: [], texts: [], lines: [] };
   // the panels stage (stage-panels.js): in Node a require, in the page a global that build.mjs loads only for a lesson with a panels step
+  function DIG() { return typeof module === 'object' && module.exports ? require('./stage-dig.js') : self.AD_STAGE_DIG; } // hook dig: the dig stage (stage-dig.js), loaded the same way
   function PANELS() { return typeof module === 'object' && module.exports ? require('./stage-panels.js') : self.AD_STAGE_PANELS; }
   var DOT = '\u25cf ', RING = '\u25cb ', HEAD_GAP = 8, GROUP_GAP = 10; // the reading marks, the gap under a group heading, the extra gap above one
 
@@ -4311,6 +5194,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // Every text lies inside the area and no two boxes overlap. This is the layout's own proof, the selftest repeats it from outside.
   function problems(L, area) {
     if (L.type === 'panels') return PANELS().problems(L, area); // hook panels
+    if (L.type === 'dig') return DIG().problems(L, area); // hook dig
     var out = [], eps = 0.5, i, j;
     function inside(b, what) { if (b.x0 < area.x0 - eps || b.x1 > area.x1 + eps || b.y0 < area.y0 - eps || b.y1 > area.y1 + eps) out.push(what + ' is outside the stage'); }
     L.texts.forEach(function (t) { inside(t.box, '"' + t.text + '"'); });
@@ -4341,8 +5225,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // layouts[si] is the end state of step si. For a lens, layouts[si].first is the first reading.
   function layoutRun(M, run, o) {
     if (run.type === 'panels') return PANELS().layoutRun(M, run, o); // hook panels
+    if (run.type === 'dig') return DIG().layoutRun(M, run, o); // hook dig
     if (run.type === 'line') return LINE.layoutRun(C, M, run, o);
     if (run.type === 'path') return PATH.layoutRun(M, run, o); // shared-change path
+    if (run.type === 'scales') return SCALES.layoutRun(M, run, o); // hook scales
     var scr = esize(o), padX = scr.pad, area = { x0: padX, x1: o.W - padX, y0: o.top, y1: o.H - o.bottom }, W = area.x1 - area.x0;
     var stats = runStats(M, run, o, scr), res = placeRun(M, run, o, scr, area, stats, pickGeometry(stats, area.x0, W, o));
     if (res.mode === 'stacked' && !allFit(res)) { // the stacked rows are too tall for the stage: try the wide rows, with the notes in the step panel
@@ -4392,8 +5278,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // The stage height a run needs: the full size when that stays within cap, else the compact size.
   function need(M, run, o, cap) {
     if (run.type === 'panels') return PANELS().need(M, run, o, cap); // hook panels
+    if (run.type === 'dig') return DIG().need(M, run, o, cap); // hook dig
     if (run.type === 'line') return LINE.need(C, M, run, o);
     if (run.type === 'path') return PATH.need(M, run, o); // shared-change path
+    if (run.type === 'scales') return SCALES.need(M, run, o, cap); // hook scales
     function worst(from) { var r = layoutRun(M, run, Object.assign({}, o, { H: 1e6, from: from })), h = 0; for (var s in r.layouts) h = Math.max(h, r.layouts[s].need); return Math.ceil(h); }
     var full = worst('full');
     return full <= cap ? full : worst('compact');
@@ -4402,9 +5290,11 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   /* ---------- motion ---------- */
   function frameOf(L) {
     if (L && L.type === 'panels') return PANELS().frameOf(L); // hook panels
+    if (L && L.type === 'dig') return DIG().frameOf(L); // hook dig
     if (!L) return EMPTY;
     if (L.type === 'line') return LINE.frameOf(L);
     if (L.type === 'path') return PATH.frameOf(L); // shared-change path
+    if (L.type === 'scales') return SCALES.frameOf(L); // hook scales
     return {
       bars: L.bars.map(function (b) { return { id: b.id, side: b.side, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, tone: b.tone, look: b.look, own: b.row }; }),
       texts: L.texts.map(function (t) { return { key: t.key, text: t.text, cls: t.cls, px: t.px, x: t.x, cy: t.cy, anchor: t.anchor, own: t.own, op: 1 }; }),
@@ -4419,8 +5309,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // Text fades out over the first 20% and fades in at its new place over the last 30%, so no text moves through other text.
   function interp(a, b, p, raw) {
     if ((b || a).type === 'panels') return PANELS().interp(a, b, p, raw); // hook panels
+    if ((b || a).type === 'dig') return DIG().interp(a, b, p, raw); // hook dig
     if (b && b.type === 'line') return LINE.interp(a, b, p, raw);
     if ((b || a) && (b || a).type === 'path') return PATH.interp(a, b, p, raw); // shared-change path
+    if ((b || a) && (b || a).type === 'scales') return SCALES.interp(a, b, p, raw); // hook scales
     if (a && b && a.run !== b.run) a = apart(a);
     var A = frameOf(a), B = frameOf(b), out = { bars: [], texts: [], lines: [] }, ba = byKey(A.bars, 'id'), bb = byKey(B.bars, 'id');
     B.bars.forEach(function (n) {
@@ -4462,8 +5354,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // A lens gives both readings in full, named, in the order they show. The chart ends on the second.
   function describe(sn) {
     if (sn.type === 'panels') return PANELS().describe(sn); // hook panels
+    if (sn.type === 'dig') return DIG().describe(sn); // hook dig
     if (sn.type === 'line') return LINE.describe(sn);
     if (sn.type === 'path') return PATH.describe(sn); // shared-change path
+    if (sn.type === 'scales') return SCALES.describe(sn); // hook scales
     var out = ['Bar chart.'];
     if (sn.readings) out.push('A lens with two readings: "' + sn.readings[0].name + '", then "' + sn.readings[1].name + '". The chart ends on the second.');
     if (sn.left) out.push('Left side: ' + sn.left + '.');
@@ -4504,6 +5398,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         if (!M.steps[si].flat) { si++; continue; }
         var run = runOf(M, si), o = Object.assign({}, g.o), r;
         if (run.type === 'panels') { PANELS().notes(M, run, g, out, seen); si = run.to + 1; continue; } // hook panels
+        if (run.type === 'dig') { DIG().notes(M, run, g, out, seen); si = run.to + 1; continue; } // hook dig
         if (run.type === 'line') { LINE.notes(C, M, run, g, out, seen); si = run.to + 1; continue; }
         if (g.grow) o.H = need(M, run, o, g.cap || 640);
         r = layoutRun(M, run, o);
@@ -4513,7 +5408,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
           if (L.dropped.some(function (d) { return d.kind === 'note'; })) msgs.push('note (no action needed, estimated): ' + on + 'step ' + (s + 1) + ' lists the row notes in the step panel, because the chart has no room beside the bars. To show them on the chart, shorten them.');
           if (L.dropped.some(function (d) { return d.kind === 'caption'; })) msgs.push('note (no action needed, estimated): ' + on + 'step ' + (s + 1) + ' lists the caption in the step panel, because the chart has no room for it. To show it on the chart, shorten it.');
           if (run.type === 'path') PATH.notes(L, s, on, msgs); // shared-change path
-          if (!L.fits) msgs.push('note (action suggested, estimated): ' + on + 'step ' + (s + 1) + ' does not fit its stage. Remove a row or shorten the texts.');
+          if (!L.fits) msgs.push('note (action suggested, estimated): ' + on + 'step ' + (s + 1) + ' does not fit its stage. ' + (run.type === 'scales' ? 'Remove a weight or shorten the weight texts.' : 'Remove a row or shorten the texts.'));
           msgs.forEach(function (m) { if (!seen[m]) { seen[m] = 1; out.push(m); } });
         }
         si = run.to + 1;
@@ -4549,8 +5444,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var gLines = SV('g', { class: 'f-lines' }, svg), gBars = SV('g', { class: 'f-bars' }, svg), gTexts = SV('g', { class: 'f-texts' }, svg);
     var LV = root.AD_STAGEVIEW_LINE ? root.AD_STAGEVIEW_LINE(env, svg, gTexts) : null; // the line stage: stageview-line.js
     var pv = root.AD_STAGEVIEW_PATH ? root.AD_STAGEVIEW_PATH(svg, env) : null; // shared-change path: the path stage draws into its own group of this layer
+    var sv = root.AD_STAGEVIEW_SCALES ? root.AD_STAGEVIEW_SCALES(svg, env, gTexts) : null; // hook scales: its drawing lies under the texts
     var els = { bars: Object.create(null), texts: Object.create(null), lines: Object.create(null) }, last = { bars: [], texts: [], lines: [] };
     var PV = root.AD_STAGEVIEW_PANELS ? root.AD_STAGEVIEW_PANELS({ SV: SV, f2: f2, svg: svg, before: gTexts }) : null; // hook panels: its shapes lie under the texts
+    var DV = root.AD_STAGEVIEW_DIG ? root.AD_STAGEVIEW_DIG({ SV: SV, f2: f2, svg: svg, before: gTexts }) : null; // hook dig: its shapes lie under the texts
     // keeps one element per key: creates the new ones, updates the rest, removes what the frame no longer has
     function sync(map, items, key, make, set) {
       var used = Object.create(null); // no prototype: an author's bar id may be "constructor"
@@ -4562,8 +5459,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     }
     function render(frame) {
       if (pv) { pv.render(frame.kind === 'path' ? frame : null); if (frame.kind === 'path') frame = { bars: [], texts: [], lines: [] }; } // shared-change path
+      if (sv) sv.render(frame.kind === 'scales' ? frame : null); // hook scales
       last = frame;
       if (PV) PV.render(frame.panels || []); // hook panels
+      if (DV) DV.render(frame.dig || null); // hook dig
       if (LV) LV.render(frame.line);
       sync(els.lines, frame.lines, 'key', function () { var g = SV('line', { class: 'fz' }, gLines); return { g: g }; }, function (e, l) {
         e.g.setAttribute('x1', f2(l.x)); e.g.setAttribute('x2', f2(l.x)); e.g.setAttribute('y1', f2(l.y0)); e.g.setAttribute('y2', f2(l.y1)); e.g.style.opacity = l.op;
