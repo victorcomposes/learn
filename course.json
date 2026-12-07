@@ -334,10 +334,10 @@
           "track": "mind",
           "part": "Biases and heuristics",
           "lessons": [
-            "anchoring"
+            "anchoring",
+            "framing-effect"
           ],
           "planned": [
-            "Framing effect",
             "Decoy effect",
             "Default effect",
             "Contrast effect",

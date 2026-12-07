@@ -1,0 +1,399 @@
+{
+  "id": "framing-effect",
+  "track": "mind",
+  "title": "Framing effect",
+  "why": "When a fact comes as a percent: 99% uptime, 90% success, 10% failure. The words pick the side of the fact you see.",
+  "sources": [
+    "https://gwern.net/doc/psychology/1981-tversky.pdf"
+  ],
+  "lesson": {
+    "title": "Framing effect",
+    "subtitle": "The same fact, told two ways, leads to two different choices",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a frame is",
+      "Why the same fact can feel different",
+      "What the 1981 disease study found",
+      "How to say a fact both ways",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "words",
+        "label": "The words",
+        "icon": "gauge"
+      },
+      {
+        "id": "fact",
+        "label": "The fact",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two labels",
+        "short": "Two labels",
+        "tag": "Frame",
+        "body": "A made-up example. You are buying minced beef. Two packs sit side by side at the same price.\n\nOne label says **75% lean**. The other label says **25% fat**.\n\nThe lean one sounds healthy. The fat one sounds greasy. Which pack would you pick?",
+        "metrics": {
+          "words": "lean or fat",
+          "fact": "not checked"
+        },
+        "changed": [
+          "Two labels, same price"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Label: 75% lean",
+              "says": "Sounds healthy."
+            },
+            {
+              "who": "Label: 25% fat",
+              "says": "Sounds greasy."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The same pack",
+        "short": "Same fact",
+        "tag": "Frame",
+        "body": "Check what each label means for 100 grams of beef.\n\n**75% lean** means 75 grams lean. The rest is fat: 100 - 75 = 25 grams.\n\n**25% fat** means 25 grams fat. The rest is lean: 100 - 25 = 75 grams.\n\nSame beef. Only the words differ. The words around a fact are called a **frame**.",
+        "metrics": {
+          "words": "two frames",
+          "fact": "75 g lean"
+        },
+        "changed": [
+          "75 g lean + 25 g fat",
+          "in both packs"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "grams",
+          "rows": [
+            {
+              "group": "Label: 75% lean",
+              "id": "lean1",
+              "label": "Lean",
+              "right": {
+                "value": 75,
+                "text": "75 g",
+                "tone": "ok"
+              }
+            },
+            {
+              "group": "Label: 75% lean",
+              "id": "fat1",
+              "label": "Fat",
+              "right": {
+                "value": 25,
+                "text": "25 g",
+                "tone": "warn"
+              }
+            },
+            {
+              "group": "Label: 25% fat",
+              "id": "lean2",
+              "label": "Lean",
+              "right": {
+                "value": 75,
+                "text": "75 g",
+                "tone": "ok"
+              }
+            },
+            {
+              "group": "Label: 25% fat",
+              "id": "fat2",
+              "label": "Fat",
+              "right": {
+                "value": 25,
+                "text": "25 g",
+                "tone": "warn"
+              }
+            }
+          ],
+          "caption": "Each pack: 75 g lean + 25 g fat = 100 g."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A voice in your head says: \"Lean sounds good. I will take that one.\"\n\nThat is the **framing effect**. The frame changes your choice, but the fact stays the same.\n\n\"Lean\" points at the good part of the beef. \"Fat\" points at the bad part. You weigh the word you see, not the 100 grams.",
+        "metrics": {
+          "words": "75% lean",
+          "fact": "75 g lean"
+        },
+        "changed": [
+          "The word tipped the choice"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "75% lean",
+            "weights": [
+              {
+                "text": "sounds healthy",
+                "tone": "ok"
+              }
+            ]
+          },
+          "right": {
+            "label": "25% fat",
+            "weights": [
+              {
+                "text": "sounds greasy",
+                "tone": "error"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "Lean sounds good. I will take that one."
+        }
+      },
+      {
+        "title": "Say it both ways",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **say it both ways before you choose.**\n\nTurn each label into both frames. \"75% lean\" becomes \"75% lean, 25% fat\". \"25% fat\" becomes the same thing.\n\nNow both pans hold the same beef, and the scale sits level. Choose on price or taste instead.",
+        "metrics": {
+          "words": "both ways",
+          "fact": "75 g lean"
+        },
+        "changed": [
+          "75% lean, 25% fat",
+          "The scale sits level"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "75% lean",
+            "weights": [
+              {
+                "id": "leanA",
+                "text": "75 g lean",
+                "tone": "ok"
+              },
+              {
+                "id": "fatA",
+                "text": "25 g fat",
+                "tone": "warn"
+              }
+            ]
+          },
+          "right": {
+            "label": "25% fat",
+            "weights": [
+              {
+                "id": "leanB",
+                "text": "75 g lean",
+                "tone": "ok"
+              },
+              {
+                "id": "fatB",
+                "text": "25 g fat",
+                "tone": "warn"
+              }
+            ]
+          },
+          "tips": "level",
+          "caption": "75% lean, 25% fat. Same pack."
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1981 Tversky and Kahneman asked people to imagine a disease that would kill 600 people. They chose between a safe plan and a gamble.\n\nOne group read: \"200 people will be saved.\" The other read: \"400 people will die.\" Same plan: 200 + 400 = 600.\n\nWith \"saved\", **72%** picked the safe plan. With \"die\", only **22%** did.",
+        "metrics": {
+          "words": "saved or die",
+          "fact": "same plan"
+        },
+        "changed": [
+          "Saved: 72% picked it",
+          "Die: 22% picked it"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "%",
+          "rows": [
+            {
+              "group": "Told: 200 will be saved",
+              "id": "saved",
+              "label": "Picked the safe plan",
+              "right": {
+                "value": 72,
+                "text": "72%"
+              }
+            },
+            {
+              "group": "Told: 400 will die",
+              "id": "die",
+              "label": "Picked the safe plan",
+              "right": {
+                "value": 22,
+                "text": "22%"
+              }
+            }
+          ],
+          "caption": "Same plan both times. About 150 people in each group."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. Two web hosts pitch to you.\n\nHost A says: \"Up **99%** of the time.\" Host B says: \"Down about **7 hours** a month.\"\n\nDo the sum. A month has 30 x 24 = 720 hours. 1% of 720 hours is 7.2 hours.\n\nSame service. The 99% is the \"75% lean\": the good side of one fact.",
+        "metrics": {
+          "words": "99% up",
+          "fact": "7 hours down"
+        },
+        "changed": [
+          "99% up = 7 hours down"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 3,
+          "panels": [
+            {
+              "who": "Host A",
+              "says": "Up 99% of the time."
+            },
+            {
+              "who": "Host B",
+              "says": "Down about 7 hours a month."
+            },
+            {
+              "who": "You, both ways",
+              "says": "99% up is 7 hours down."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Say it both ways.** Lean and fat. Saved and die. Up and down.\n\n**Use counts, not only percents.** \"7 hours down a month\" is easier to picture than \"99% up\".\n\n**Swap the label and ask again.** Would you still choose it if you read the other frame?\n\nA caution: the studies test the effect, not these habits.",
+        "metrics": {
+          "words": "both ways",
+          "fact": "checked"
+        },
+        "changed": [
+          "Both frames, then choose"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Both ways",
+              "says": "Lean and fat. Up and down."
+            },
+            {
+              "who": "Counts",
+              "says": "7 hours down, not 99% up."
+            },
+            {
+              "who": "Swap",
+              "says": "Read the other label. Still yes?"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is a frame?",
+      "a": "The words around a fact. \"75% lean\" and \"25% fat\" are two frames of the same beef.",
+      "points": [
+        "The words around a fact",
+        "\"75% lean\" and \"25% fat\" are two frames of the same beef"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is the framing effect?",
+      "a": "The frame changes your choice. The fact stays the same.",
+      "points": [
+        "The frame changes your choice",
+        "The fact stays the same"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against framing?",
+      "a": "Say it both ways before you choose. \"75% lean\" becomes \"75% lean, 25% fat\".",
+      "points": [
+        "Say it both ways before you choose",
+        "\"75% lean\" becomes \"75% lean, 25% fat\""
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did the 1981 disease study by Tversky and Kahneman find?",
+      "a": "One safe plan was told as \"200 will be saved\" or \"400 will die\", out of 600. With \"saved\", 72% picked it. With \"die\", 22% did.",
+      "points": [
+        "One safe plan was told as \"200 will be saved\" or \"400 will die\", out of 600",
+        "With \"saved\", 72% picked it",
+        "With \"die\", 22% did"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "A host promises 99% uptime. What is the other frame?",
+      "a": "A month has 30 x 24 = 720 hours. 1% of 720 hours is 7.2 hours down a month.",
+      "points": [
+        "A month has 30 x 24 = 720 hours",
+        "1% of 720 hours is 7.2 hours down a month"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the framing effect.",
+      "a": "Say the fact both ways. Use counts, not only percents. Swap the label and ask if you still choose it.",
+      "points": [
+        "Say the fact both ways",
+        "Use counts, not only percents",
+        "Swap the label and ask if you still choose it"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "The same fact, told as a gain or as a loss, leads to different choices. Say it both ways before you choose.",
+    "points": [
+      "**Frame**: the words around a fact. \"75% lean\" and \"25% fat\" are two frames of one fact.",
+      "**Framing effect**: the frame changes the choice while the fact stays the same.",
+      "Rule: say it both ways. A percent and its other side add up to 100%.",
+      "Tversky and Kahneman 1981: \"200 saved\" got 72% for the safe plan, \"400 die\" got 22%.",
+      "Habits: say it both ways, use counts, swap the label and ask again."
+    ],
+    "pitfalls": [
+      "A good frame is not a lie. Each label is true. The trap is reading only one side.",
+      "The studies test the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Say a percent both ways",
+    "prompt": "Write two small functions that turn a percent into both of its frames.\n\n**Contracts.** `bothWays(percent, goodWord, badWord)`: return the text `\"<percent>% <goodWord>, <100 - percent>% <badWord>\"`. Throw a `RangeError` whose message contains `0 to 100` when `percent` is below 0 or above 100.\n\n`hoursDown(uptimePercent, days)`: return the hours of downtime in `days` days. A day has 24 hours. Round to 2 decimal places. Throw the same `RangeError` when `uptimePercent` is below 0 or above 100.\n\n**Example.** `bothWays(75, 'lean', 'fat')` returns `'75% lean, 25% fat'`. `hoursDown(99, 30)` returns `7.2`, the sum from the lesson.\n\n**Simplification.** Real uptime is measured over uneven months and counts partial outages. Here every day has 24 hours and the service is either up or down.",
+    "hints": [
+      "The other frame is `100 - percent`.",
+      "Downtime is `days * 24 * (100 - uptimePercent) / 100`.",
+      "`100 - 99.9` is not exactly `0.1` in JavaScript. Round with `Math.round(x * 100) / 100`."
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "cfa1d87a4661566cb227f559b166bcbb0002abe64bbbc47f1a27232a41462a5e",
-  "generatedHash": "992c82b5c7260c35277a3243852a252638bf84255333ac273d1569c930444d1c",
+  "sourceHash": "6a651c9d8a8aaaa115807fcb4bd0a3f5b5c9ccd5ab6ea26a48a26c0648b9e00d",
+  "generatedHash": "9bef5b745016d112575b2eae85b0396e9ea5555edddced83c06addf964c3c8c4",
   "courses": [
     {
       "id": "patterns",
@@ -336,10 +336,10 @@
           "track": "mind",
           "part": "Biases and heuristics",
           "lessons": [
-            "anchoring"
+            "anchoring",
+            "framing-effect"
           ],
           "planned": [
-            "Framing effect",
             "Decoy effect",
             "Default effect",
             "Contrast effect",
@@ -1515,6 +1515,27 @@
         "pitfalls": 2
       },
       "labTitle": "Decode tags and skip unknown fields"
+    },
+    {
+      "id": "framing-effect",
+      "track": "mind",
+      "title": "Framing effect",
+      "why": "When a fact comes as a percent: 99% uptime, 90% success, 10% failure. The words pick the side of the fact you see.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "The same fact, told as a gain or as a loss, leads to different choices. Say it both ways before you choose.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Say a percent both ways"
     },
     {
       "id": "graph-queries",
