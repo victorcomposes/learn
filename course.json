@@ -337,10 +337,10 @@
             "anchoring",
             "framing-effect",
             "decoy-effect",
-            "default-effect"
+            "default-effect",
+            "contrast-effect"
           ],
           "planned": [
-            "Contrast effect",
             "Mere exposure effect"
           ]
         },

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "4583fc62a7528702b40ce9b078a26647943c12bacd4de3d59c8a8198079950a5",
-  "generatedHash": "d41aaabf17f0b09206ffc8dd28de88e05bda89a84623eaa6100e5a4419ffe1b7",
+  "sourceHash": "3b433c8d1c1cd9021baccf1e651c59241fb5f5f9bdd40cd9946c6b352ce28132",
+  "generatedHash": "d0873136bfda26cf9440a4e10495d579062679a59b1b62ab88c2a74b32c8a58f",
   "courses": [
     {
       "id": "patterns",
@@ -339,10 +339,10 @@
             "anchoring",
             "framing-effect",
             "decoy-effect",
-            "default-effect"
+            "default-effect",
+            "contrast-effect"
           ],
           "planned": [
-            "Contrast effect",
             "Mere exposure effect"
           ]
         },
@@ -1452,6 +1452,27 @@
         "pitfalls": 2
       },
       "labTitle": "Encode columns and scan only what you need"
+    },
+    {
+      "id": "contrast-effect",
+      "track": "mind",
+      "title": "Contrast effect",
+      "why": "When you judge things one after another: job candidates, code reviews, exam papers, flats to rent. The last one shapes how you see the next.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "You judge a thing by what came just before it. Judge against a fixed yardstick you wrote down first.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Felt change against a fixed yardstick"
     },
     {
       "id": "decoy-effect",

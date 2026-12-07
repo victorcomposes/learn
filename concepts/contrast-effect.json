@@ -1,0 +1,383 @@
+{
+  "id": "contrast-effect",
+  "track": "mind",
+  "title": "Contrast effect",
+  "why": "When you judge things one after another: job candidates, code reviews, exam papers, flats to rent. The last one shapes how you see the next.",
+  "sources": [
+    "https://www.communicationcache.com/uploads/1/0/8/8/10887248/perception_is_relative-_sequential_contrasts_in_the_field.pdf"
+  ],
+  "lesson": {
+    "title": "Contrast effect",
+    "subtitle": "You judge a thing by what came just before it",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a contrast is",
+      "Why the same thing can feel different",
+      "How a fixed yardstick helps",
+      "What the exam marking study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "before",
+        "label": "Just before",
+        "icon": "hourglass"
+      },
+      {
+        "id": "feels",
+        "label": "It feels",
+        "icon": "gauge"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two hands, one bowl",
+        "short": "One bowl",
+        "tag": "Contrast",
+        "body": "A made-up example. Put your left hand in cold water and your right hand in hot water. Wait a minute.\n\nNow put both hands in one bowl of water at **30°C**.\n\nYour left hand says: \"This water is warm.\" Your right hand says: \"This water is cold.\"",
+        "metrics": {
+          "before": "cold or hot",
+          "feels": "warm or cold"
+        },
+        "changed": [
+          "One bowl, two feelings"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Left hand",
+              "says": "This water is warm."
+            },
+            {
+              "who": "Right hand",
+              "says": "This water is cold."
+            }
+          ]
+        }
+      },
+      {
+        "title": "What came just before",
+        "short": "The contrast",
+        "tag": "Contrast",
+        "body": "Say the cold water was 10°C and the hot water was 45°C.\n\nLeft hand: 30 - 10 = 20 degrees warmer than before.\n\nRight hand: 45 - 30 = 15 degrees colder than before.\n\nEach hand feels the change, not the bowl. The gap between a thing and what came just before is called a **contrast**.",
+        "metrics": {
+          "before": "10°C or 45°C",
+          "feels": "the change"
+        },
+        "changed": [
+          "Left: 20 degrees warmer",
+          "Right: 15 degrees colder"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "°C",
+          "rows": [
+            {
+              "group": "Left hand",
+              "id": "lb",
+              "label": "Before",
+              "right": {
+                "value": 10,
+                "text": "10°C",
+                "tone": "info"
+              }
+            },
+            {
+              "group": "Left hand",
+              "id": "ln",
+              "label": "Now",
+              "right": {
+                "value": 30,
+                "text": "30°C",
+                "tone": "ok"
+              },
+              "note": "20 degrees warmer"
+            },
+            {
+              "group": "Right hand",
+              "id": "rb",
+              "label": "Before",
+              "right": {
+                "value": 45,
+                "text": "45°C",
+                "tone": "error"
+              }
+            },
+            {
+              "group": "Right hand",
+              "id": "rn",
+              "label": "Now",
+              "right": {
+                "value": 30,
+                "text": "30°C",
+                "tone": "ok"
+              },
+              "note": "15 degrees colder"
+            }
+          ]
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "Your hands are not lying on purpose. They compare with what came just before, and they report the gap.\n\nYour mind does the same with people, prices and work. That is the **contrast effect**: you judge a thing by what came just before it, not by the thing itself.\n\nThe water is 30°C. Only the thing before it changed.",
+        "metrics": {
+          "before": "cold or hot",
+          "feels": "warm or cold"
+        },
+        "changed": [
+          "Judged by the thing before"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 3,
+          "panels": [
+            {
+              "who": "Left hand",
+              "says": "This water is warm."
+            },
+            {
+              "who": "Right hand",
+              "says": "This water is cold."
+            },
+            {
+              "who": "Thermometer",
+              "says": "30°C. Same for both."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Use a fixed yardstick",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **judge against a fixed yardstick, not against the last thing.**\n\nFor water, the yardstick is a thermometer. It reads 30°C for both bowls, whatever your hands felt before.\n\nFor other things, write the yardstick down before you start. Then compare each item with it, one at a time.",
+        "metrics": {
+          "before": "ignored",
+          "feels": "30°C"
+        },
+        "changed": [
+          "Read the thermometer"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "°C",
+          "rows": [
+            {
+              "id": "ln",
+              "label": "Left hand bowl",
+              "right": {
+                "value": 30,
+                "text": "30°C",
+                "tone": "ok"
+              }
+            },
+            {
+              "id": "rn",
+              "label": "Right hand bowl",
+              "right": {
+                "value": 30,
+                "text": "30°C",
+                "tone": "ok"
+              }
+            }
+          ],
+          "caption": "Read the thermometer, not your hand."
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 2007 Saurabh Bhargava studied how staff marked exams in a large university course.\n\nAfter three weak exams in a row, the next exam got a kinder mark: about **12%** more lenient than usual. After three strong exams, the next one got about **6%** less.\n\nThe author calls this modest evidence. The pull lasted for one exam only.",
+        "metrics": {
+          "before": "weak or strong",
+          "feels": ""
+        },
+        "changed": [
+          "After weak: 12% kinder",
+          "After strong: 6% harsher"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "% mark",
+          "left": "harsher",
+          "right": "kinder",
+          "zero": "usual",
+          "rows": [
+            {
+              "id": "weak",
+              "label": "After 3 weak exams",
+              "right": {
+                "value": 12,
+                "text": "about 12%",
+                "tone": "ok"
+              }
+            },
+            {
+              "id": "strong",
+              "label": "After 3 strong exams",
+              "left": {
+                "value": 6,
+                "text": "about 6%",
+                "tone": "error"
+              }
+            }
+          ],
+          "caption": "The same kind of exam got a different mark, by what came just before."
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. You interview three people for one job. The first two are weak. The third is average.\n\nAfter the first two, the third seems great. You want to hire on the spot.\n\nThe two weak people are the cold water. The third person is the 30°C bowl. Score the third against your written list, not against the people before.",
+        "metrics": {
+          "before": "2 weak people",
+          "feels": "great (trap)"
+        },
+        "changed": [
+          "Score against the list"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "You, after two weak",
+              "says": "This one is great. Hire!"
+            },
+            {
+              "who": "Your written list",
+              "says": "Meets 3 of 6 needs. Average."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Write the yardstick first.** Before you judge a pile of anything, list what good looks like.\n\n**Score each item alone.** Compare it with the list, then move on.\n\n**Change the order.** If two people judge the same pile, give them different orders. The thing before changes, so the pull does too.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "before": "ignored",
+          "feels": "by the list"
+        },
+        "changed": [
+          "Write, score, shuffle"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Write first",
+              "says": "List what good looks like."
+            },
+            {
+              "who": "Score alone",
+              "says": "Compare with the list, not the last one."
+            },
+            {
+              "who": "Change the order",
+              "says": "Two judges, two orders."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is a contrast?",
+      "a": "The gap between a thing and what came just before it. 30°C water after 10°C water feels 20 degrees warmer.",
+      "points": [
+        "The gap between a thing and what came just before it",
+        "30°C water after 10°C water feels 20 degrees warmer"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is the contrast effect?",
+      "a": "You judge a thing by what came just before it. You do not judge the thing itself.",
+      "points": [
+        "You judge a thing by what came just before it",
+        "You do not judge the thing itself"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against the contrast effect?",
+      "a": "Judge against a fixed yardstick, not against the last thing. Write the yardstick down before you start.",
+      "points": [
+        "Judge against a fixed yardstick, not against the last thing",
+        "Write the yardstick down before you start"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did the 2007 exam marking study find?",
+      "a": "After three weak exams, the next mark was about 12% more lenient. After three strong exams, it was about 6% lower. The author calls this modest evidence.",
+      "points": [
+        "After three weak exams, the next mark was about 12% more lenient",
+        "After three strong exams, it was about 6% lower",
+        "The author calls this modest evidence"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "After two weak interviews, the third person seems great. What do you do?",
+      "a": "Score the third person against your written list, not against the two before. The weak two are the cold water.",
+      "points": [
+        "Score the third person against your written list, not against the two before",
+        "The weak two are the cold water"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the contrast effect.",
+      "a": "Write the yardstick first. Score each item alone against it. Give two judges different orders.",
+      "points": [
+        "Write the yardstick first",
+        "Score each item alone against it",
+        "Give two judges different orders"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "You judge a thing by what came just before it. Judge against a fixed yardstick you wrote down first.",
+    "points": [
+      "**Contrast**: the gap between a thing and what came just before it.",
+      "**Contrast effect**: you judge a thing by what came just before, not by the thing itself.",
+      "Rule: judge against a fixed yardstick, not against the last thing.",
+      "Bhargava 2007: after three weak exams the next mark was about 12% more lenient, after three strong ones about 6% lower.",
+      "Habits: write the yardstick first, score each item alone, give two judges different orders."
+    ],
+    "pitfalls": [
+      "An item can look great only because the ones before it were poor. Check it against the list.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Felt change against a fixed yardstick",
+    "prompt": "Write two small functions that compare a list of scores two ways: against the item before, and against a fixed yardstick.\n\n**Contracts.** `feltChanges(values)`: return a list with one entry for each value after the first. Each entry is `value - previous value`. Return `[]` for a list of 0 or 1 values.\n\n`againstYardstick(values, yardstick)`: return one entry for each value: `value - yardstick`. Throw a `TypeError` whose message contains `yardstick` when `yardstick` is not a finite number.\n\n**Example.** `feltChanges([10, 30])` returns `[20]`. `feltChanges([45, 30])` returns `[-15]`. `againstYardstick([30, 30], 30)` returns `[0, 0]`: both bowls are the same.\n\n**Simplification.** Real judgement mixes the item and the one before it. Here the two views are kept apart so you can compare them.",
+    "hints": [
+      "`values.slice(1).map((v, i) => v - values[i])` pairs each value with the one before it.",
+      "`Number.isFinite(x)` is false for `NaN`, `Infinity` and anything that is not a number.",
+      "`againstYardstick` never looks at the value before."
+    ]
+  }
+}
