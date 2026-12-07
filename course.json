@@ -350,10 +350,10 @@
           "part": "Biases and heuristics",
           "lessons": [
             "confirmation-bias",
-            "belief-perseverance"
+            "belief-perseverance",
+            "motivated-reasoning"
           ],
           "planned": [
-            "Motivated reasoning",
             "Availability heuristic",
             "Representativeness heuristic",
             "Base rate neglect",

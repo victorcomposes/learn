@@ -1,6 +1,6 @@
 {
-  "sourceHash": "101a8932fade79ce588c51867b92c08c52afac1c0a32da5ca3026fdd1da3ffcb",
-  "generatedHash": "81148742d4d16ab171886b0296fa00afd40a81299d904965c8c0f45159b5fd9b",
+  "sourceHash": "7eab229b496ea28b010df8803e9d1fce4a16c3d92e6165f1d1a4c054eef1740d",
+  "generatedHash": "8d113a0df157565e0c132dc4b3b6616dba7a729d4d3683a8284d99ab9c85f526",
   "courses": [
     {
       "id": "patterns",
@@ -352,10 +352,10 @@
           "part": "Biases and heuristics",
           "lessons": [
             "confirmation-bias",
-            "belief-perseverance"
+            "belief-perseverance",
+            "motivated-reasoning"
           ],
           "planned": [
-            "Motivated reasoning",
             "Availability heuristic",
             "Representativeness heuristic",
             "Base rate neglect",
@@ -1767,6 +1767,27 @@
         "pitfalls": 2
       },
       "labTitle": "Separate liking from knowing"
+    },
+    {
+      "id": "motivated-reasoning",
+      "track": "mind",
+      "title": "Motivated reasoning",
+      "why": "When the news is about you: a failing test on your change, a bad review, a number you hoped would be better. You check bad news far harder than good news.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "You reason toward the answer you want by checking bad news harder than good news. Use one test for both.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Spot a double standard in a check log"
     },
     {
       "id": "oauth-pkce",

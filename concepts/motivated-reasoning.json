@@ -1,0 +1,338 @@
+{
+  "id": "motivated-reasoning",
+  "track": "mind",
+  "title": "Motivated reasoning",
+  "why": "When the news is about you: a failing test on your change, a bad review, a number you hoped would be better. You check bad news far harder than good news.",
+  "sources": [
+    "https://fbaum.unc.edu/teaching/articles/Psych-Bulletin-1990-Kunda.pdf"
+  ],
+  "lesson": {
+    "title": "Motivated reasoning",
+    "subtitle": "You check bad news hard and wave good news through",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a double standard is",
+      "How wanting an answer bends your thinking",
+      "How to use the same test both ways",
+      "What the caffeine study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "news",
+        "label": "The news",
+        "icon": "gauge"
+      },
+      {
+        "id": "checks",
+        "label": "Times checked",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The bathroom scale",
+        "short": "The scale",
+        "tag": "Bad news",
+        "body": "A made-up example. You step on your bathroom scale. It says you weigh **2 kg** more than last week.\n\nYou think: \"This scale must be broken.\"\n\nYou step off and on again. Then twice more. 4 checks in all.",
+        "metrics": {
+          "news": "2 kg more",
+          "checks": "4"
+        },
+        "changed": [
+          "Bad news: 4 checks"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 1,
+          "panels": [
+            {
+              "who": "Scale says: +2 kg",
+              "says": "This scale must be broken. Again."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Good news gets one look",
+        "short": "Two standards",
+        "tag": "Double standard",
+        "body": "The next week the same scale says **2 kg** less.\n\nYou think: \"Great!\" You step off after one look.\n\nSame scale, same size of change. Bad news got 4 checks. Good news got 1. A different bar for news you like and news you do not is called a **double standard**.",
+        "metrics": {
+          "news": "2 kg less",
+          "checks": "1"
+        },
+        "changed": [
+          "Good news: 1 check"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "checks",
+          "rows": [
+            {
+              "id": "bad",
+              "label": "Bad news: +2 kg",
+              "right": {
+                "value": 4,
+                "text": "4 checks",
+                "tone": "error"
+              }
+            },
+            {
+              "id": "good",
+              "label": "Good news: -2 kg",
+              "right": {
+                "value": 1,
+                "text": "1 check",
+                "tone": "ok"
+              }
+            }
+          ],
+          "caption": "Same scale, same size of change. 4 checks against 1."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "For good news you ask: \"Can I believe this?\" One reason is enough.\n\nFor bad news you ask: \"Must I believe this?\" You hunt for a way out.\n\nThat is **motivated reasoning**: you reason toward the answer you want. Each step feels fair. The bias is in how hard you check.",
+        "metrics": {
+          "news": "good or bad",
+          "checks": "1 or 4"
+        },
+        "changed": [
+          "Can I? or Must I?"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Scale says: +2 kg",
+              "says": "Must I believe this? Check again."
+            },
+            {
+              "who": "Scale says: -2 kg",
+              "says": "Can I believe this? Yes!"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Use one test for both",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **check good news as hard as bad news.**\n\nAsk: \"Would I check this as hard if it said the opposite?\"\n\nIf you weigh yourself 4 times for bad news, weigh yourself 4 times for good news too. Or 1 time for both. Pick the test first, then read the result.",
+        "metrics": {
+          "news": "good or bad",
+          "checks": "same for both"
+        },
+        "changed": [
+          "Same checks both ways"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "checks",
+          "rows": [
+            {
+              "id": "bad",
+              "label": "Bad news: +2 kg",
+              "right": {
+                "value": 4,
+                "text": "4 checks"
+              }
+            },
+            {
+              "id": "good",
+              "label": "Good news: -2 kg",
+              "right": {
+                "value": 4,
+                "text": "4 checks"
+              }
+            }
+          ],
+          "caption": "Would I check this as hard if it said the opposite?"
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. Ziva Kunda gave people an article saying caffeine was a health risk for women.\n\nWomen who drank a lot of coffee were less convinced than women who drank little. Men showed no such gap.\n\nIn a later study, people who wanted to doubt the article also listed fewer strengths in its methods. They judged the study by whether they liked its answer.",
+        "metrics": {
+          "news": "caffeine risk",
+          "checks": ""
+        },
+        "changed": [
+          "Heavy drinkers less convinced"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 1,
+          "panels": [
+            {
+              "who": "Heavy coffee drinker",
+              "says": "I am not convinced."
+            },
+            {
+              "who": "Light coffee drinker",
+              "says": "That sounds right."
+            }
+          ]
+        }
+      },
+      {
+        "title": "The same trap at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. A test fails on your own change. You think: \"Flaky test.\" You run it again until it passes on the **3rd** try.\n\nThe same test fails on a colleague's change. You think: \"Their code is broken.\"\n\nRerunning your own test is stepping on the scale again. Give both changes the same check.",
+        "metrics": {
+          "news": "test failed",
+          "checks": "3 or 1"
+        },
+        "changed": [
+          "Same test, two standards"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 3,
+          "panels": [
+            {
+              "who": "Your change fails",
+              "says": "Flaky test. Run it again."
+            },
+            {
+              "who": "Their change fails",
+              "says": "Their code is broken."
+            },
+            {
+              "who": "You, one standard",
+              "says": "Same check for both changes."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Flip the news.** Ask: \"Would I check this as hard if it said the opposite?\"\n\n**Pick the test first.** Decide how many checks or retries count before you see the result.\n\n**Ask someone with no stake.** A person who does not care about the answer checks both ways alike.\n\nA caution: the studies test the effect, not these habits.",
+        "metrics": {
+          "news": "either way",
+          "checks": "set first"
+        },
+        "changed": [
+          "Flip, set, ask"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Flip",
+              "says": "Would I check this as hard the other way?"
+            },
+            {
+              "who": "Set first",
+              "says": "Pick the test before the result."
+            },
+            {
+              "who": "No stake",
+              "says": "Ask someone who does not care."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is a double standard?",
+      "a": "A different bar for news you like and news you do not. Bad news gets 4 checks, good news gets 1.",
+      "points": [
+        "A different bar for news you like and news you do not",
+        "Bad news gets 4 checks, good news gets 1"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What is motivated reasoning?",
+      "a": "You reason toward the answer you want. For good news you ask \"can I believe this?\", for bad news \"must I believe this?\".",
+      "points": [
+        "You reason toward the answer you want",
+        "For good news you ask \"can I believe this?\", for bad news \"must I believe this?\""
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against motivated reasoning?",
+      "a": "Check good news as hard as bad news. Ask if you would check this as hard if it said the opposite.",
+      "points": [
+        "Check good news as hard as bad news",
+        "Ask if you would check this as hard if it said the opposite"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Kunda find with the caffeine article?",
+      "a": "Women who drank a lot of coffee were less convinced by an article on caffeine risk than women who drank little. Men showed no such gap.",
+      "points": [
+        "Women who drank a lot of coffee were less convinced than women who drank little",
+        "Men showed no such gap"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "You rerun a failing test on your change until it passes, but blame a colleague when it fails on theirs. What is wrong?",
+      "a": "You use two standards for the same test. Give both changes the same check.",
+      "points": [
+        "You use two standards for the same test",
+        "Give both changes the same check"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against motivated reasoning.",
+      "a": "Flip the news and ask if you would check as hard. Pick the test before you see the result. Ask someone with no stake.",
+      "points": [
+        "Flip the news and ask if you would check as hard",
+        "Pick the test before you see the result",
+        "Ask someone with no stake"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "You reason toward the answer you want by checking bad news harder than good news. Use one test for both.",
+    "points": [
+      "**Double standard**: a different bar for news you like and news you do not.",
+      "**Motivated reasoning**: you reason toward the answer you want.",
+      "Good news: \"can I believe this?\" Bad news: \"must I believe this?\"",
+      "Kunda: heavy coffee drinkers were less convinced by an article on caffeine risk. Men showed no such gap.",
+      "Habits: flip the news, pick the test first, ask someone with no stake."
+    ],
+    "pitfalls": [
+      "Each step of motivated reasoning feels fair. The bias hides in how hard you check.",
+      "The studies test the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Spot a double standard in a check log",
+    "prompt": "Write two small functions that read a log of how hard you checked each piece of news.\n\nEach entry is `{ news, checks }`, where `news` is `'good'` or `'bad'` and `checks` is how many times you checked it.\n\n**Contracts.** `averageChecks(log, news)`: return the mean `checks` of the entries with that `news`. Throw a `RangeError` whose message contains `no entries` when there are none.\n\n`doubleStandard(log, tolerance)`: return `true` when the mean checks for bad news and for good news differ by more than `tolerance`. Otherwise return `false`.\n\n**Example.** For `[{ news: 'bad', checks: 4 }, { news: 'good', checks: 1 }]`, `averageChecks(log, 'bad')` returns `4` and `doubleStandard(log, 1)` returns `true`: 4 - 1 = 3, which is more than 1.\n\n**Simplification.** Real checking is not a count. Here it is, so you can measure the gap.",
+    "hints": [
+      "Filter the log by `news` first, then add up `checks`.",
+      "Check for an empty filter result before you divide.",
+      "`Math.abs(bad - good) > tolerance` gives the answer."
+    ]
+  }
+}
