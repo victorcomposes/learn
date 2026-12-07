@@ -106,28 +106,46 @@
           "Wheel at 65: guess 45"
         ],
         "stage": {
-          "type": "bars",
+          "type": "pull",
           "unit": "%",
+          "min": 0,
+          "max": 100,
+          "ticks": [
+            0,
+            50,
+            100
+          ],
           "rows": [
             {
-              "group": "Wheel stopped at 10",
               "id": "low",
-              "label": "Middle guess",
-              "right": {
+              "label": "Wheel at 10",
+              "anchor": {
+                "value": 10,
+                "text": "10"
+              },
+              "guess": {
                 "value": 25,
-                "text": "25"
+                "text": "guess 25"
               }
             },
             {
-              "group": "Wheel stopped at 65",
               "id": "high",
-              "label": "Middle guess",
-              "right": {
+              "label": "Wheel at 65",
+              "anchor": {
+                "value": 65,
+                "text": "65"
+              },
+              "guess": {
                 "value": 45,
-                "text": "45"
+                "text": "guess 45"
               }
             }
           ],
+          "gap": {
+            "from": "low",
+            "to": "high",
+            "text": "20 points from a random wheel"
+          },
           "caption": "Same question for both groups. Only the wheel differed."
         }
       },
