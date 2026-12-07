@@ -1,6 +1,6 @@
 {
-  "sourceHash": "2357fdb2a96d0d9c8cc0ffb1aa00c4cd1246566fc5bf66d7d8325b7ae332f635",
-  "generatedHash": "918f25efe9d2fb78731ebec79ff5b109d79812b02df75dc878ab21d7af6705a5",
+  "sourceHash": "4583fc62a7528702b40ce9b078a26647943c12bacd4de3d59c8a8198079950a5",
+  "generatedHash": "d41aaabf17f0b09206ffc8dd28de88e05bda89a84623eaa6100e5a4419ffe1b7",
   "courses": [
     {
       "id": "patterns",
@@ -338,10 +338,10 @@
           "lessons": [
             "anchoring",
             "framing-effect",
-            "decoy-effect"
+            "decoy-effect",
+            "default-effect"
           ],
           "planned": [
-            "Default effect",
             "Contrast effect",
             "Mere exposure effect"
           ]
@@ -1473,6 +1473,27 @@
         "pitfalls": 2
       },
       "labTitle": "Find and cover the decoy"
+    },
+    {
+      "id": "default-effect",
+      "track": "mind",
+      "title": "Default effect",
+      "why": "When a form, a plan or a setting comes with a box already ticked. Most of the time, that box decides for you.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "What happens when you do nothing is what most people end up with. Choose as if nothing were ticked, and set good defaults for others.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Resolve settings against defaults"
     },
     {
       "id": "document-or-relational",

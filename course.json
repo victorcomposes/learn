@@ -336,10 +336,10 @@
           "lessons": [
             "anchoring",
             "framing-effect",
-            "decoy-effect"
+            "decoy-effect",
+            "default-effect"
           ],
           "planned": [
-            "Default effect",
             "Contrast effect",
             "Mere exposure effect"
           ]

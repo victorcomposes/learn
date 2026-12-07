@@ -1,0 +1,359 @@
+{
+  "id": "default-effect",
+  "track": "mind",
+  "title": "Default effect",
+  "why": "When a form, a plan or a setting comes with a box already ticked. Most of the time, that box decides for you.",
+  "sources": [
+    "https://www.nber.org/system/files/working_papers/w7682/w7682.pdf"
+  ],
+  "lesson": {
+    "title": "Default effect",
+    "subtitle": "What happens when you do nothing is often what you end up with",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "6 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What a default is",
+      "Why people stay with it",
+      "How to choose as if no box were ticked",
+      "What the savings plan study found",
+      "Three habits that help"
+    ],
+    "metrics": [
+      {
+        "id": "box",
+        "label": "The box",
+        "icon": "gauge"
+      },
+      {
+        "id": "you",
+        "label": "You",
+        "icon": "check"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A ticked box",
+        "short": "A ticked box",
+        "tag": "Default",
+        "body": "A made-up example. You buy a train ticket online. At the checkout, a box is already ticked:\n\n\"Add travel insurance: **$2**.\"\n\nYou click Pay. You never looked at the box. You now own travel insurance.",
+        "metrics": {
+          "box": "ticked",
+          "you": "$2 extra"
+        },
+        "changed": [
+          "Box ticked for you"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Checkout",
+              "says": "[x] Add travel insurance: $2."
+            },
+            {
+              "who": "You",
+              "says": "Pay."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Doing nothing is a choice",
+        "short": "The default",
+        "tag": "Default",
+        "body": "Now picture the same page with the box empty. You click Pay, and you pay nothing extra.\n\nYou did the same thing both times: nothing. The box decided.\n\nWhat happens when you do nothing is called the **default**.",
+        "metrics": {
+          "box": "ticked or not",
+          "you": "$2 or $0"
+        },
+        "changed": [
+          "Same action, two results"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "$",
+          "rows": [
+            {
+              "group": "Box already ticked",
+              "id": "ticked",
+              "label": "You pay extra",
+              "right": {
+                "value": 2,
+                "text": "$2",
+                "tone": "warn"
+              }
+            },
+            {
+              "group": "Box empty",
+              "id": "empty",
+              "label": "You pay extra",
+              "right": {
+                "value": 0,
+                "text": "$0"
+              }
+            }
+          ],
+          "caption": "You did the same thing both times: nothing."
+        }
+      },
+      {
+        "title": "The trap",
+        "short": "The trap",
+        "tag": "Trap",
+        "body": "A voice in your head says: \"It was already ticked, so it must be the normal choice.\"\n\nThat is the **default effect**: people stay with the default, whatever it is.\n\nTwo reasons. Changing it takes effort, so we put it off. And we read the default as advice: someone picked it for us.",
+        "metrics": {
+          "box": "ticked",
+          "you": "$2 (trap)"
+        },
+        "changed": [
+          "Default read as advice"
+        ],
+        "stage": {
+          "type": "scales",
+          "left": {
+            "label": "Keep it",
+            "weights": [
+              {
+                "text": "no effort"
+              },
+              {
+                "text": "looks advised",
+                "tone": "error"
+              }
+            ]
+          },
+          "right": {
+            "label": "Untick it",
+            "weights": [
+              {
+                "text": "save $2",
+                "tone": "ok"
+              }
+            ]
+          },
+          "tips": "left",
+          "caption": "It was already ticked, so it must be the normal choice."
+        }
+      },
+      {
+        "title": "Choose as if the box were empty",
+        "short": "The rule",
+        "tag": "Rule",
+        "body": "The rule: **choose as if nothing were ticked.**\n\nAsk: \"Would I tick this box myself?\"\n\nFor a $2 train trip insurance, maybe yes, maybe no. Either answer is fine. What matters is that you chose it, and the box did not.",
+        "metrics": {
+          "box": "empty",
+          "you": "your call"
+        },
+        "changed": [
+          "Would I tick it myself?"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 2,
+          "panels": [
+            {
+              "who": "Checkout",
+              "says": "[x] Add travel insurance: $2."
+            },
+            {
+              "who": "You",
+              "says": "Would I tick this box myself?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Does this really happen?",
+        "short": "The evidence",
+        "tag": "Evidence",
+        "body": "Yes. In 1998 a US company changed its savings plan for retirement. Before, new staff had to sign up. After, new staff were in unless they signed out.\n\nMadrian and Shea compared staff who had worked there 3 to 15 months. Under sign up, **37%** were in. Under sign out, **86%** were in.\n\nSame plan, same company. Only the default changed.",
+        "metrics": {
+          "box": "in or out",
+          "you": ""
+        },
+        "changed": [
+          "Sign up: 37% in",
+          "Sign out: 86% in"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "%",
+          "rows": [
+            {
+              "group": "Staff had to sign up",
+              "id": "optin",
+              "label": "Staff in the plan",
+              "right": {
+                "value": 37,
+                "text": "37%"
+              }
+            },
+            {
+              "group": "Staff had to sign out",
+              "id": "optout",
+              "label": "Staff in the plan",
+              "right": {
+                "value": 86,
+                "text": "86%"
+              }
+            }
+          ],
+          "caption": "Staff with 3 to 15 months at the company. Only the default differed."
+        }
+      },
+      {
+        "title": "Defaults at work",
+        "short": "At work",
+        "tag": "Work case",
+        "body": "A made-up work case. Your team's template for new services has backups set to **off**. Few teams turn them on.\n\nThe off setting is the ticked box. Nobody chose it. They just did nothing.\n\nYou can use the effect for good. Set backups to on in the template. Teams who truly do not need them can still switch them off.",
+        "metrics": {
+          "box": "backups off",
+          "you": "set it to on"
+        },
+        "changed": [
+          "Set the good default"
+        ],
+        "stage": {
+          "type": "panels",
+          "lit": 3,
+          "panels": [
+            {
+              "who": "Template",
+              "says": "Backups: off."
+            },
+            {
+              "who": "New team",
+              "says": "Deploy."
+            },
+            {
+              "who": "You",
+              "says": "Set backups to on in the template."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Three habits that help",
+        "short": "Habits",
+        "tag": "Habits",
+        "body": "**Look for ticked boxes.** Before you click Pay or Next, read every box that is already set.\n\n**Ask: would I tick this box myself?** Choose as if nothing were ticked.\n\n**Set good defaults for others.** In a form or a template you own, make the default the choice most people should pick.\n\nA caution: the study tests the effect, not these habits.",
+        "metrics": {
+          "box": "checked by you",
+          "you": "your call"
+        },
+        "changed": [
+          "Look, ask, set"
+        ],
+        "stage": {
+          "type": "panels",
+          "panels": [
+            {
+              "who": "Look",
+              "says": "Read every box that is already set."
+            },
+            {
+              "who": "Ask",
+              "says": "Would I tick this box myself?"
+            },
+            {
+              "who": "Set",
+              "says": "Make the good choice the default."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "What is a default?",
+      "a": "What happens when you do nothing. A box already ticked at checkout is a default.",
+      "points": [
+        "What happens when you do nothing",
+        "A box already ticked at checkout is a default"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "Why do people stay with the default?",
+      "a": "Changing it takes effort, so they put it off. And they read the default as advice.",
+      "points": [
+        "Changing it takes effort, so they put it off",
+        "They read the default as advice"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What is the rule against the default effect?",
+      "a": "Choose as if nothing were ticked. Ask: would I tick this box myself?",
+      "points": [
+        "Choose as if nothing were ticked",
+        "Ask: would I tick this box myself?"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What did Madrian and Shea find in the 1998 savings plan change?",
+      "a": "For staff with 3 to 15 months at the company, 37% were in the plan when they had to sign up. 86% were in when they had to sign out. Only the default changed.",
+      "points": [
+        "Sign up: 37% of staff with 3 to 15 months were in the plan",
+        "Sign out: 86% were in",
+        "Only the default changed"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Your team's service template has backups off, and few teams turn them on. What do you do?",
+      "a": "Set backups to on in the template. Teams who do not need them can still switch them off.",
+      "points": [
+        "Set backups to on in the template",
+        "Teams who do not need them can still switch them off"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "Name three habits against the default effect.",
+      "a": "Look for boxes that are already set. Ask if you would tick each one yourself. Set good defaults in the forms and templates you own.",
+      "points": [
+        "Look for boxes that are already set",
+        "Ask if you would tick each one yourself",
+        "Set good defaults in the forms and templates you own"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "What happens when you do nothing is what most people end up with. Choose as if nothing were ticked, and set good defaults for others.",
+    "points": [
+      "**Default**: what happens when you do nothing.",
+      "**Default effect**: people stay with the default, whatever it is.",
+      "Why: changing takes effort, so people put it off, and they read the default as advice.",
+      "Madrian and Shea 2001: a savings plan went from 37% to 86% of newer staff when the default became \"in\".",
+      "Habits: look for set boxes, ask if you would tick each one, set good defaults for others."
+    ],
+    "pitfalls": [
+      "A default is not neutral. Someone picked it, and most people will keep it.",
+      "The study tests the effect, not the habits. Treat the habits as sensible practice, not proven cures."
+    ]
+  },
+  "lab": {
+    "title": "Resolve settings against defaults",
+    "prompt": "Write two small functions about defaults in a settings form.\n\n**Contracts.** `resolve(defaults, choices)`: return a new object with every key of `defaults`. Use the value from `choices` when `choices` has that key, and the default otherwise. Do not change either input. Throw an `Error` that names the key when `choices` has a key that `defaults` does not have.\n\n`keptDefaults(defaults, choices)`: return the keys, in the key order of `defaults`, whose final value came from the default. A key counts as kept when `choices` does not have it.\n\n**Example.** `resolve({ insurance: true, seat: 'any' }, { seat: 'window' })` returns `{ insurance: true, seat: 'window' }`. `keptDefaults` on the same input returns `['insurance']`.\n\n**Simplification.** Real forms track whether a person saw a field. Here a key in `choices` means the person chose it, even when the value equals the default.",
+    "hints": [
+      "Use `key in choices` to tell a choice of `false` from no choice at all.",
+      "Check for unknown keys first: loop over `Object.keys(choices)`.",
+      "`Object.keys(defaults).filter(...)` keeps the key order of `defaults`."
+    ]
+  }
+}
