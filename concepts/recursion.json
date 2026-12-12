@@ -2,10 +2,10 @@
   "id": "recursion",
   "track": "swe",
   "title": "Recursion",
-  "why": "When you walk a tree, parse nested input, or need to know why a stack overflow happened.",
+  "why": "When you read a tree walk, a JSON parser or a stack trace that repeats the same method many times.",
   "lesson": {
     "title": "Recursion",
-    "subtitle": "A function that solves a problem by calling itself on a smaller one",
+    "subtitle": "A function that answers a smaller copy of its own problem",
     "layout": "lesson",
     "style": "paper",
     "meta": [
@@ -13,26 +13,27 @@
       "Beginner"
     ],
     "outcomes": [
-      "How calls pile up as frames and answers come back down",
-      "Why a base case stops the pile"
+      "Trace each call frame as it waits and returns",
+      "Name the base case that stops the calls",
+      "Explain why deep recursion runs out of stack"
     ],
     "code": [
       "f(n):",
-      "  if n = 1:",
+      "  if n ≤ 1:",
       "    return 1              // base case",
       "  return n × f(n − 1)    // smaller copy"
     ],
-    "counterTitle": "Who is waiting",
+    "counterTitle": "Call stack",
     "steps": [
       {
         "title": "A function that calls itself",
-        "short": "Calls itself",
-        "tag": "Concept",
-        "body": "The factorial of 4 is 4 × 3 × 2 × 1. Since 3 × 2 × 1 is the factorial of 3, we can write f(4) = 4 × f(3). The problem contains a smaller copy of itself.\n\nA function written this way is recursive. Each call gets a frame on the call stack. The frame keeps the value of n for that call.",
+        "short": "Self call",
+        "tag": "Idea",
+        "body": "To get 4! you could multiply 4 by 3!, if someone handed you 3!. Recursion is that move written as code.\n\nEach call is given a frame on the call stack. The frame for f(4) stores n = 4.\n\nIts last line needs f(3), so it calls itself with a smaller n.",
         "callout": {
           "kind": "idea",
-          "title": "Picture it",
-          "text": "You answer a question by asking the same question about something smaller."
+          "title": "Nested errands",
+          "text": "You ask a colleague for 3!. They ask someone else for 2!. Each person waits, holding their own number, until an answer comes back."
         },
         "stage": {
           "type": "board",
@@ -73,7 +74,7 @@
           "labels": [
             {
               "at": "f0",
-              "text": "needs f(3)",
+              "text": "calls f(3)",
               "side": "right",
               "hot": true
             }
@@ -83,7 +84,7 @@
               "of": [
                 "f0"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ]
@@ -94,24 +95,24 @@
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(4)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "value": "nobody"
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 1
           }
         ]
       },
       {
         "title": "Calls pile up",
-        "tag": "Call",
-        "body": "f(4) cannot finish before it knows f(3), so it calls f(3) and waits. f(3) needs f(2), and f(2) needs f(1).\n\nEvery call puts a frame on top. Nothing is multiplied yet. The stack only remembers who waits for whom.",
+        "tag": "Going down",
+        "body": "The same happens one level up: f(3) needs f(2) before it can multiply. The pile grows by one frame per call.\n\nEvery frame keeps its own n while it waits. The bottom frame still holds 4, the next holds 3, and the top holds 2.\n\nOnly the top frame runs. The frames below are paused on the same line, each waiting for one return value.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -171,17 +172,17 @@
           "labels": [
             {
               "at": "f0",
-              "text": "needs f(3)",
+              "text": "calls f(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "needs f(2)",
+              "text": "calls f(2)",
               "side": "right"
             },
             {
               "at": "f2",
-              "text": "needs f(1)",
+              "text": "calls f(1)",
               "side": "right",
               "hot": true
             }
@@ -193,7 +194,7 @@
                 "f1",
                 "f2"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ]
@@ -203,31 +204,31 @@
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(2)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "chips": [
               "f(4)",
               "f(3)"
             ]
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 3
           }
         ]
       },
       {
         "title": "The base case",
-        "tag": "Base case",
-        "body": "f(1) is different. It makes no further call, because its answer is simply 1.\n\nThis is the base case, an input small enough to answer directly. The pile stops growing here.",
+        "tag": "Stop",
+        "body": "At f(1) the test `n ≤ 1` is true. This call returns 1 at once and makes no further call.\n\nWe call this stopping rule the base case. It gives the pile of calls a floor.\n\nThe ≤ matters. With `n = 1` in its place, a call of f(0) would skip the test and keep calling until the stack ran out.",
         "callout": {
           "kind": "tip",
-          "title": "Remember",
-          "text": "Every recursion needs a base case, and every call must move toward it."
+          "title": "Trace a few inputs",
+          "text": "Before trusting a recursive function, pick a few inputs and trace them by hand. Each one should land on the base case."
         },
         "stage": {
           "type": "board",
@@ -298,22 +299,22 @@
           "labels": [
             {
               "at": "f0",
-              "text": "needs f(3)",
+              "text": "calls f(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "needs f(2)",
+              "text": "calls f(2)",
               "side": "right"
             },
             {
               "at": "f2",
-              "text": "needs f(1)",
+              "text": "calls f(1)",
               "side": "right"
             },
             {
               "at": "f3",
-              "text": "returns 1",
+              "text": "answers 1",
               "side": "right",
               "hot": true
             }
@@ -326,7 +327,7 @@
                 "f2",
                 "f3"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ]
@@ -337,12 +338,12 @@
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(1)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "chips": [
               "f(4)",
               "f(3)",
@@ -350,16 +351,16 @@
             ]
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 4
           }
         ]
       },
       {
         "title": "Handing the answer back",
-        "short": "Answer back",
-        "tag": "Return",
-        "body": "f(1) returns 1 and its frame leaves the stack. That 1 is the answer f(2) was waiting for.\n\nNow f(2) can do its own small job: 2 × 1 = 2.",
+        "short": "Return",
+        "tag": "Coming back",
+        "body": "The top frame is done, so it is removed. f(2) picks up at the exact point where it paused, now holding the 1.\n\nIts multiplication can finally run: 2 × 1 = 2.\n\nThe stack shrinks by one frame for every return.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -419,12 +420,12 @@
           "labels": [
             {
               "at": "f0",
-              "text": "needs f(3)",
+              "text": "calls f(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "needs f(2)",
+              "text": "calls f(2)",
               "side": "right"
             },
             {
@@ -441,42 +442,42 @@
                 "f1",
                 "f2"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ],
-          "goal": "got 1 back"
+          "goal": "f(1) gave 1"
         },
         "code": [
           4
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(2)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "chips": [
               "f(4)",
               "f(3)"
             ]
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 3
           }
         ]
       },
       {
         "title": "Unwinding",
-        "tag": "Return",
-        "body": "The same thing happens one frame down. f(2) returns 2, and f(3) finishes with 3 × 2 = 6.\n\nThe calls went up the stack, and the answers come back down it in the opposite order.",
+        "tag": "Unwind",
+        "body": "One level down, f(3) has held n = 3 all along. The 2 arrives, and 3 × 2 = 6.\n\nCalls went in as 4, 3, 2, 1. Answers come out as 1, 2, 3, 4.\n\nThis walk back down the pile is called unwinding.",
         "callout": {
-          "kind": "note",
-          "title": "Notice",
-          "text": "Last called, first finished. The call stack is a stack."
+          "kind": "idea",
+          "title": "Like a pile of plates",
+          "text": "You take from the top the plate you put there last. A call stack hands back frames in that order too."
         },
         "stage": {
           "type": "board",
@@ -527,7 +528,7 @@
           "labels": [
             {
               "at": "f0",
-              "text": "needs f(3)",
+              "text": "calls f(3)",
               "side": "right"
             },
             {
@@ -543,37 +544,37 @@
                 "f0",
                 "f1"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ],
-          "goal": "got 2 back"
+          "goal": "f(2) gave 2"
         },
         "code": [
           4
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(3)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "chips": [
               "f(4)"
             ]
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 2
           }
         ]
       },
       {
         "title": "The answer",
-        "tag": "Result",
-        "body": "f(3) returns 6 to the first call, which has waited all this time. Then 4 × 6 = 24.\n\nFour calls used four frames. Recursion needs memory in proportion to how deep it goes.",
+        "tag": "Done",
+        "body": "f(3) hands 6 to the bottom frame. f(4) computes 4 × 6 = 24 and returns it. This frame is the last to leave.\n\nEvery call but the base case did one multiplication. The work is O(n), and so is the stack space: the pile reached n frames at its tallest.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -623,27 +624,27 @@
               "of": [
                 "f0"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ],
-          "goal": "got 6 back"
+          "goal": "f(3) gave 6"
         },
         "code": [
           4
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(4)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "value": "nobody"
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 1,
             "note": "f(4) = 24"
           }
@@ -651,13 +652,13 @@
       },
       {
         "title": "Without a base case",
-        "short": "No base case",
-        "tag": "Watch out",
-        "body": "Remove the base case and f(1) calls f(0), which calls f(−1), and on without end. No call ever returns.\n\nEach call still needs a frame, and the stack has limited room. When it runs out, the program stops with a stack overflow.",
+        "short": "Missing stop",
+        "tag": "Failure",
+        "body": "Now remove the stopping rule. The calls continue past 1 into 0, −1, −2 and below.\n\nThe stack is a fixed block of memory, and frames keep arriving. Real stacks hold thousands of frames, so the room soon runs out.\n\nThe runtime then stops it with a stack overflow. Node and Chrome throw a RangeError. .NET ends the whole process.",
         "callout": {
           "kind": "warn",
-          "title": "Watch out",
-          "text": "Deep recursion can overflow even with a base case. A loop uses one frame, however long it runs."
+          "title": "Depth is the limit",
+          "text": "Walking a list of a million items by recursion needs a million frames. The fix there is a loop, not a better base case."
         },
         "stage": {
           "type": "board",
@@ -748,7 +749,7 @@
           "labels": [
             {
               "at": "f5",
-              "text": "stack overflow",
+              "text": "no room: crash",
               "side": "right",
               "hot": true
             }
@@ -763,7 +764,7 @@
                 "f4",
                 "f5"
               ],
-              "label": "room: 4 calls",
+              "label": "room: limited",
               "height": 4.3
             }
           ]
@@ -773,12 +774,12 @@
         ],
         "counters": [
           {
-            "label": "Running",
+            "label": "Running now",
             "value": "f(−1)",
             "hot": true
           },
           {
-            "label": "Waiting",
+            "label": "Paused",
             "chips": [
               "f(4)",
               "f(3)",
@@ -788,9 +789,9 @@
             ]
           },
           {
-            "label": "Frames on the stack",
+            "label": "Frames in use",
             "value": 6,
-            "note": "no room left"
+            "note": "stack full"
           }
         ]
       }
@@ -799,86 +800,92 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why can f(4) be written with f(3)?",
-      "a": "Because 3 × 2 × 1 is the factorial of 3. So f(4) = 4 × f(3), a smaller copy of the same problem.",
+      "q": "Why may f(4) call itself?",
+      "a": "4! equals 4 × 3!, a smaller copy of the same problem. So f(4) waits for f(3), then does one multiplication.",
       "points": [
-        "3 × 2 × 1 is the factorial of 3",
-        "So f(4) = 4 × f(3), a smaller copy of itself"
+        "4! is 4 × 3!, a smaller copy of the same problem",
+        "f(4) waits for f(3), then does one multiplication"
       ],
       "step": 1
     },
     {
       "id": "c2",
-      "q": "While the calls pile up, why is nothing multiplied yet?",
-      "a": "Each call waits for the answer of the next smaller call. The stack only remembers who waits for whom.",
+      "q": "Three calls of f are paused at once. How does each remember its n?",
+      "a": "Each call has its own frame on the stack. The frame keeps that call's n while it waits.",
       "points": [
-        "Each call waits for the next smaller call",
-        "The stack only remembers who is waiting"
+        "Every call gets its own frame on the call stack",
+        "The frame keeps that call's n while it waits"
       ],
       "step": 2
     },
     {
       "id": "c3",
-      "q": "Why does every recursion need a base case?",
-      "a": "The base case answers a small input directly, so the pile of calls stops growing. Every call must move toward it.",
+      "q": "What would go wrong with `if n = 1` in place of `if n ≤ 1`?",
+      "a": "A call of f(0) would skip the test and keep calling until the stack ran out. The base case must catch every input that can arrive.",
       "points": [
-        "It answers a small input directly",
-        "It stops the pile of calls from growing"
+        "f(0) would skip the test and never stop calling",
+        "The base case must catch every input that can arrive"
       ],
       "step": 3
     },
     {
       "id": "c4",
-      "q": "In which order do the answers come back?",
-      "a": "In the reverse order of the calls: last called, first finished. A call stack works like a stack.",
+      "q": "f(2) has returned. Which call resumes next, and why?",
+      "a": "f(3), the frame right below it. Returns run in the opposite order to the calls.",
       "points": [
-        "Reverse order of the calls",
-        "Last called, first finished"
+        "f(3) resumes, because its frame sits right below",
+        "Returns run in the opposite order to the calls"
       ],
       "step": 5
     },
     {
       "id": "c5",
-      "q": "Why does f(4) use four frames of memory?",
-      "a": "Each pending call keeps its own frame. Memory grows with the depth of the calls.",
+      "q": "How much stack does f(n) use?",
+      "a": "n frames at its tallest point. So stack space is O(n), the same as the work.",
       "points": [
-        "Each pending call keeps its own frame",
-        "Memory grows with the depth of the calls"
+        "The pile reaches n frames before the first return",
+        "So stack space is O(n), the same as the work"
       ],
       "step": 6
     },
     {
       "id": "c6",
       "q": "What happens when the base case is missing?",
-      "a": "No call ever returns, so frames keep piling up. The stack runs out of room and the program stops with a stack overflow.",
+      "a": "The calls never stop, and each one adds a frame. The stack runs out of room and the runtime ends the program with a stack overflow.",
       "points": [
-        "No call ever returns, so frames pile up",
-        "The stack runs out and the program stops"
+        "The calls never stop, and each one adds a frame",
+        "The stack runs out of room and the program fails with a stack overflow"
       ],
       "step": 7
     }
   ],
   "cheatsheet": {
-    "summary": "A recursive function solves a problem by calling itself on a smaller one. A base case stops the calls, and the answers return in reverse order.",
+    "summary": "A recursive function answers a smaller copy of its own problem. Each call waits in a frame on the call stack until the base case answers.",
     "points": [
-      "Write the **base case** first: an input small enough to answer directly.",
-      "Each call must move toward the base case, as `n - 1` does.",
-      "Each pending call keeps a **frame** on the call stack.",
-      "Answers return in the reverse order of the calls: last called, first finished.",
-      "Memory use grows with the depth of the recursion."
+      "The **base case** answers directly and makes no call",
+      "Each call gets a **frame** that keeps its own variables while it waits",
+      "Returns run in the opposite order to the calls: last in, first out",
+      "Stack space grows with depth: `f(n)` needs n frames",
+      "Real stacks hold thousands of frames, not millions"
     ],
     "pitfalls": [
-      "No base case, or a call that never nears it, ends in a stack overflow.",
-      "Correct recursion can still overflow when it goes very deep. Use a loop or your own stack then."
+      "A base case that misses an input, such as `n = 1` when `f(0)` can arrive.",
+      "One recursive call per item of a long list. A correct function can still overflow the stack."
     ]
   },
   "lab": {
-    "title": "Factorial with a call stack",
-    "prompt": "Write the factorial twice: once with recursion, and once with your own stack to see the frames.\n\n**Contracts.** `factorial(n)` returns `n!` by recursion. It uses a base case at `n <= 1`. The value `0!` is `1`. Throw a `RangeError` when `n` is not a whole number of 0 or more.\n\n`factorialWithStack(n)` returns the same value with no recursion. Push one frame for each call `n, n - 1, ..., 1` onto an array. A call for `n = 0` pushes one frame, `0`. Then pop the frames and multiply on the way back. Return `{ value, peak }`, where `peak` is the largest number of frames on the stack. Throw the same `RangeError`.\n\n**Example.** `factorial(4)` is `24`. `factorialWithStack(4)` is `{ value: 24, peak: 4 }`.\n\n**Simplification.** Numbers are doubles, so the value is exact only up to `22!`.",
+    "title": "Two ways to compute n!",
+    "prompt": "Write factorial twice: once with recursion, and once with an array that does the call stack's job.\n\n`factorial(n)` returns n!. Its base case is `n <= 1`, which returns 1, so 0! is 1. Any other call returns `n * factorial(n - 1)`.\n\n`factorialWithStack(n)` uses no recursion. Push one frame per call: n, then n - 1, down to 1. A call for 0 pushes the single frame 0. Then pop the frames and multiply. Return `{ value, peak }`, where `peak` is the most frames the array held at once.\n\nBoth throw a `RangeError` unless n is a whole number of 0 or more.\n\nExample: `factorialWithStack(4)` returns `{ value: 24, peak: 4 }`.\n\nAn array is not bound by the call stack, so it can hold far more frames. One test asks for a peak of one million.\n\nSimplification: factorials above 170! do not fit a JavaScript number and become `Infinity`. The tests check exact values only up to 15!.",
     "hints": [
-      "The base case returns 1 for `n <= 1`. Every other call returns `n * factorial(n - 1)`.",
-      "Push `n`, then `n - 1`, and stop after you push a value of 1 or less. The stack length is then `peak`.",
-      "The base frame returns 1. Pop the other frames and multiply `value` by each one."
+      "For `factorial`, write the base case first, then the one recursive line.",
+      "In `factorialWithStack`, push in a loop until you push a value of 1 or less. The array length is then the peak.",
+      "Pop everything and multiply as you go. The last frame pushed, 0 or 1, adds a factor of 1."
     ]
-  }
+  },
+  "sources": [
+    "https://introcs.cs.princeton.edu/java/23recursion/",
+    "https://developer.mozilla.org/en-US/docs/Glossary/Call_stack",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.stackoverflowexception"
+  ]
 }

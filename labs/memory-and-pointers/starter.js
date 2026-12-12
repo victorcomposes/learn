@@ -7,6 +7,7 @@
  * - `write(address, value)` replaces the value in the cell.
  * - `read` and `write` throw a `RangeError` for an address outside 0 to `size - 1`.
  * - A free cell holds `undefined`, so a stored value is never `undefined`. `null` is allowed.
+ *   `alloc` and `write` throw a `TypeError` when the value is `undefined`.
  *
  * @param {number} size the number of cells
  * @returns {{ alloc(value: unknown): number, read(address: number): unknown, write(address: number, value: unknown): void }}

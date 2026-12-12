@@ -11,8 +11,12 @@ export function createMemory(size) {
       throw new RangeError(`address ${address} is outside 0..${size - 1}`);
     }
   };
+  const checkValue = (value) => {
+    if (value === undefined) throw new TypeError('undefined marks a free cell and cannot be stored');
+  };
   return {
     alloc(value) {
+      checkValue(value);
       const address = cells.indexOf(undefined);
       if (address === -1) throw new RangeError('memory is full');
       cells[address] = value;
@@ -24,6 +28,7 @@ export function createMemory(size) {
     },
     write(address, value) {
       check(address);
+      checkValue(value);
       cells[address] = value;
     },
   };

@@ -2,10 +2,10 @@
   "id": "divide-and-conquer",
   "track": "swe",
   "title": "Divide and conquer",
-  "why": "When you design or cost a sort, a search or any method that splits its input.",
+  "why": "When a job is too large for one pass and you need to know whether splitting it saves work.",
   "lesson": {
     "title": "Divide and conquer",
-    "subtitle": "Split a problem, solve the pieces, join the answers",
+    "subtitle": "Split a problem, solve the parts, join the answers",
     "layout": "lesson",
     "style": "paper",
     "meta": [
@@ -13,24 +13,25 @@
       "Beginner"
     ],
     "outcomes": [
-      "The split, solve and join recipe",
-      "How to cost it by counting pieces per level"
+      "Name the three moves: split, solve, join",
+      "Add up the work of a split tree one level at a time",
+      "Tell when splitting pays off and when it does not"
     ],
     "code": [
       "solve(problem):",
       "  if the problem is tiny:",
       "    return its answer      // base case",
       "  split it into pieces     // divide",
-      "  solve each piece alike   // conquer",
+      "  solve each piece the same way",
       "  return the joined answers  // combine"
     ],
-    "counterTitle": "The shape of the work",
+    "counterTitle": "Pieces and levels",
     "steps": [
       {
         "title": "Too big to do at once",
-        "short": "Too big",
-        "tag": "Concept",
-        "body": "Some problems are hard at full size and easy when tiny. Sorting eight cards takes thought. Sorting one card takes none.\n\nDivide and conquer is a recipe that goes from the first case to the second. Split the problem, solve the pieces, and join their answers.",
+        "short": "One big job",
+        "tag": "Idea",
+        "body": "Counting a country's votes at one desk would take forever. Split them by region, then by town, and each count is quick.\n\nDivide and conquer turns one big problem into many tiny ones. It has three moves: divide, conquer, combine.\n\nThe single cube on the board is the whole job: 8 items to process.",
         "stage": {
           "type": "board",
           "unit": "whole",
@@ -50,15 +51,15 @@
         },
         "counters": [
           {
-            "label": "Pieces at the bottom",
+            "label": "Pieces in the lowest level",
             "value": 1
           },
           {
-            "label": "Size of each",
+            "label": "Size of one piece",
             "value": 8
           },
           {
-            "label": "Levels",
+            "label": "Levels so far",
             "value": 1,
             "hot": true
           }
@@ -66,8 +67,8 @@
       },
       {
         "title": "Divide",
-        "tag": "Step",
-        "body": "Cut the problem into smaller problems of the same kind. Usually this means halves: two problems of size 4.\n\nNothing is solved yet. But the same method can now handle each half, and that is where recursion comes in.",
+        "tag": "Split",
+        "body": "The first move halves the input, so 8 becomes 4 and 4.\n\nHalf a list to sort is still a list to sort. If a cut produced a different kind of problem, the method would not apply to it.\n\nThe cut itself is cheap. For an array it can be as simple as picking the middle index.",
         "stage": {
           "type": "board",
           "unit": "split",
@@ -110,15 +111,15 @@
         ],
         "counters": [
           {
-            "label": "Pieces at the bottom",
+            "label": "Pieces in the lowest level",
             "value": 2
           },
           {
-            "label": "Size of each",
+            "label": "Size of one piece",
             "value": 4
           },
           {
-            "label": "Levels",
+            "label": "Levels so far",
             "value": 2,
             "hot": true
           }
@@ -126,9 +127,9 @@
       },
       {
         "title": "Until it is trivial",
-        "short": "Until trivial",
-        "tag": "Step",
-        "body": "Each half is halved again, and again, until pieces cannot shrink. A piece of size 1 needs no work. That is the base case.\n\nHalving 8 reaches 1 after three cuts. Halving n takes about log n cuts.",
+        "short": "Down to size 1",
+        "tag": "Recurse",
+        "body": "The halving repeats: 4 becomes 2 and 2, then every 2 becomes 1 and 1.\n\nA single item needs no sorting, and it is its own maximum. So size 1 is the base case.\n\nThree rounds of halving took 8 down to 1. With the top, that makes 4 levels.",
         "stage": {
           "type": "board",
           "unit": "split",
@@ -306,15 +307,15 @@
         ],
         "counters": [
           {
-            "label": "Pieces at the bottom",
+            "label": "Pieces in the lowest level",
             "value": 8
           },
           {
-            "label": "Size of each",
+            "label": "Size of one piece",
             "value": 1
           },
           {
-            "label": "Levels",
+            "label": "Levels so far",
             "value": 4,
             "hot": true
           }
@@ -322,13 +323,13 @@
       },
       {
         "title": "Combine on the way back",
-        "short": "Combine",
-        "tag": "Step",
-        "body": "Now the answers travel upward. Two solved pieces join into the answer for the piece above them, up to the top.\n\nThe numbers show the order in which pieces finish. Both halves are always done before the whole they belong to.",
+        "short": "Join",
+        "tag": "Join",
+        "body": "Combining starts at the bottom. Follow the numbers from 1 to 15: no node gets one until both of its children have one.\n\nFor the maximum, a join keeps the larger of two values. For sorting, it merges two sorted runs.\n\nThe whole problem, node 15, finishes last.",
         "callout": {
-          "kind": "note",
-          "title": "In merge sort",
-          "text": "This joining step is the merge."
+          "kind": "tip",
+          "title": "How a merge works",
+          "text": "Two sorted runs merge by comparing their front items and taking the smaller each time. The cost grows with their total length."
         },
         "stage": {
           "type": "board",
@@ -524,15 +525,15 @@
         ],
         "counters": [
           {
-            "label": "Pieces at the bottom",
+            "label": "Pieces in the lowest level",
             "value": 8
           },
           {
-            "label": "Size of each",
+            "label": "Size of one piece",
             "value": 1
           },
           {
-            "label": "Levels",
+            "label": "Levels so far",
             "value": 4,
             "hot": true
           }
@@ -540,9 +541,9 @@
       },
       {
         "title": "Add it up level by level",
-        "short": "Add up the levels",
+        "short": "Level by level",
         "tag": "Cost",
-        "body": "How much work is that? Look across one level. However the 8 is cut, the sizes on a level add up to 8.\n\nSuppose joining costs time in proportion to the piece size, as merging does. Then every level costs n. There are log n + 1 levels, so the total is about n log n.",
+        "body": "To price the whole tree, add the work one level at a time. A split never puts one item into two pieces, so a level's sizes add up to at most n.\n\nGive each merge a cost equal to its piece's size. Then one level costs at most n, and here each level costs 8.\n\nMultiply about n per level by about log₂ n levels. That product, n log n, is the cost of merge sort.",
         "stage": {
           "type": "board",
           "unit": "split",
@@ -714,30 +715,30 @@
           "labels": [
             {
               "at": "p0",
-              "text": "depth 0",
+              "text": "level 0",
               "side": "left"
             },
             {
               "at": "p1",
-              "text": "depth 1",
+              "text": "level 1",
               "side": "left"
             },
             {
               "at": "p3",
-              "text": "depth 2",
+              "text": "level 2",
               "side": "left"
             },
             {
               "at": "p7",
-              "text": "depth 3",
+              "text": "level 3",
               "side": "left"
             }
           ]
         },
         "memory": {
-          "title": "Work per level",
+          "title": "Cost of each level",
           "columns": [
-            "Depth",
+            "Level",
             "Work"
           ],
           "rows": [
@@ -770,9 +771,9 @@
       },
       {
         "title": "Or follow only one branch",
-        "short": "One branch",
-        "tag": "Variation",
-        "body": "Some methods split the problem and then need only one piece. Binary search looks at the middle and throws the other half away.\n\nThen the work is one piece per level, which is log n in all. Counting pieces per level and work per piece is how this kind of cost is found.",
+        "short": "One piece",
+        "tag": "Prune",
+        "body": "Some problems need only one piece. Binary search keeps the half that can hold the target and ignores the rest. A constant-cost choice on each of about log₂ n levels totals log n.\n\nQuickselect finds the k-th smallest item and also keeps one piece. Partitioning a piece costs its size. On average the piece halves, so n + n/2 + n/4 + ... stays under 2n.\n\nA run of bad pivots gives n² in the worst case.",
         "stage": {
           "type": "board",
           "unit": "split",
@@ -946,29 +947,29 @@
           {
             "label": "Merge sort",
             "value": "n log n",
-            "note": "both, n to join"
+            "note": "2 halves, join n"
           },
           {
             "label": "Binary search",
             "value": "log n",
-            "note": "one, 1 to choose",
+            "note": "1 half, choose 1",
             "hot": true
           },
           {
             "label": "Quickselect",
             "value": "n on average",
-            "note": "one, n to split"
+            "note": "1 piece, cut n"
           }
         ]
       },
       {
         "title": "When it fits",
-        "tag": "Result",
-        "body": "It works when the pieces are independent, so that solving one tells you nothing about another. Merge sort, quick sort, binary search and quickselect all follow this recipe.\n\nWhen one small piece keeps appearing inside many big ones, solving it again each time wastes work. Switch to dynamic programming then.",
+        "tag": "Fit",
+        "body": "Splitting pays off when the pieces do not overlap. Then each piece is solved once, and the levels add up as shown.\n\nWhen pieces overlap, plain recursion solves the same piece again and again. Naive Fibonacci does this and takes exponential time. Saving each answer, as dynamic programming does, fixes it.",
         "callout": {
-          "kind": "idea",
-          "title": "The four strategies",
-          "text": "Divide and conquer, greedy, backtracking and dynamic programming. Most algorithms here use one of them."
+          "kind": "note",
+          "title": "Check before you split",
+          "text": "Can each piece be solved on its own? Is the join cheap? Do the pieces share no work?"
         },
         "stage": {
           "type": "board",
@@ -1143,17 +1144,17 @@
           {
             "label": "Merge sort",
             "value": "n log n",
-            "note": "both, n to join"
+            "note": "2 halves, join n"
           },
           {
             "label": "Binary search",
             "value": "log n",
-            "note": "one, 1 to choose"
+            "note": "1 half, choose 1"
           },
           {
             "label": "Quickselect",
             "value": "n on average",
-            "note": "one, n to split"
+            "note": "1 piece, cut n"
           }
         ]
       }
@@ -1162,87 +1163,94 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why split a problem that is too big?",
-      "a": "A tiny problem is easy to answer, such as sorting one card. Splitting leads from the hard size to the easy size.",
+      "q": "Why split a problem instead of solving it in one pass?",
+      "a": "Tiny pieces are easy to answer. Divide and conquer turns one big problem into many tiny ones, then joins their answers.",
       "points": [
-        "A tiny problem is easy to answer",
-        "Splitting leads from the hard size to the easy size"
+        "Tiny pieces are easy to answer",
+        "Split into tiny pieces, solve each, then join the answers"
       ],
       "step": 1
     },
     {
       "id": "c2",
-      "q": "How many cuts take a problem of size 8 down to size 1?",
-      "a": "Three. Each cut halves the size, so halving n takes about log n cuts.",
+      "q": "When does the splitting stop?",
+      "a": "At the base case, a piece small enough to answer directly. One item is already sorted and is its own maximum.",
       "points": [
-        "Three cuts for size 8",
-        "Halving n takes about log n cuts"
+        "It stops at the base case, a piece answered directly",
+        "One item is already sorted and is its own maximum"
       ],
       "step": 3
     },
     {
       "id": "c3",
-      "q": "In what order do the pieces finish?",
-      "a": "Both halves finish before the whole they belong to. The answers join on the way back up.",
+      "q": "Why must a node wait for both children before it joins?",
+      "a": "Its join needs both answers. So answers finish from the bottom up, and the whole problem finishes last.",
       "points": [
-        "Both halves finish before their whole",
-        "The answers join on the way back up"
+        "A join needs the answers of both children",
+        "So nodes finish bottom up, and the whole problem finishes last"
       ],
       "step": 4
     },
     {
       "id": "c4",
-      "q": "Why does a method that joins in time n cost about n log n?",
-      "a": "The sizes on one level add up to n, so a level costs n. There are log n + 1 levels.",
+      "q": "Why does each level of the split tree cost at most about n?",
+      "a": "No item sits in two pieces, so a level's sizes add up to at most n. With a join of one step per item, a level costs at most n.",
       "points": [
-        "The sizes on one level add up to n",
-        "There are log n + 1 levels"
+        "No item sits in two pieces, so a level's sizes sum to at most n",
+        "A join of one step per item makes a level cost at most n"
       ],
       "step": 5
     },
     {
       "id": "c5",
-      "q": "Why does binary search cost only log n?",
-      "a": "It keeps one half and drops the other. That is one piece per level and log n levels.",
+      "q": "Quickselect keeps one piece but pays its size to split it. Why is it O(n) on average?",
+      "a": "On average the piece halves, so n + n/2 + n/4 + ... stays under 2n. Bad pivots every time give n² instead.",
       "points": [
-        "It keeps one half and drops the other",
-        "One piece per level, and log n levels"
+        "On average the piece halves at each level",
+        "n + n/2 + n/4 + ... stays under 2n",
+        "Bad pivots every time give n² in the worst case"
       ],
       "step": 6
     },
     {
       "id": "c6",
-      "q": "What goes wrong when the same small piece shows up inside many bigger pieces?",
-      "a": "Divide and conquer solves it again each time, which wastes work. Dynamic programming avoids that.",
+      "q": "What goes wrong when the pieces overlap?",
+      "a": "Plain recursion solves the shared pieces again and again, as naive Fibonacci does. Saving each answer, as dynamic programming does, fixes that.",
       "points": [
-        "The same piece is solved again each time",
-        "Dynamic programming avoids the waste"
+        "Plain recursion solves shared pieces again and again",
+        "Saving each answer, as dynamic programming does, fixes it"
       ],
       "step": 7
     }
   ],
   "cheatsheet": {
-    "summary": "Divide and conquer splits a problem, solves each piece the same way, and joins the answers. Cost it by pieces per level and work per piece.",
+    "summary": "Divide and conquer splits a problem into smaller ones of the same kind, solves each, and joins the answers on the way back.",
     "points": [
-      "Three parts: **divide**, **conquer** (recurse on the pieces) and **combine**.",
-      "The base case is a piece small enough to answer directly.",
-      "Halving n reaches size 1 after about `log n` cuts.",
-      "Merge sort: each level costs n and there are `log n + 1` levels, so about `n log n`.",
-      "Binary search keeps one half, so it costs `log n`.",
-      "It needs independent pieces. Pieces that repeat call for dynamic programming."
+      "Three moves: **split**, **solve** each piece the same way, **join**",
+      "The base case is a piece small enough to answer directly",
+      "A level's sizes add up to at most n, and halving gives about log₂ n levels",
+      "Both halves plus a linear join: `n log n`, as in merge sort",
+      "One half plus a constant choice: `log n`, as in binary search",
+      "Quickselect keeps one piece: O(n) on average, n² in the worst case"
     ],
     "pitfalls": [
-      "Overlapping pieces are solved again and again. Switch to dynamic programming.",
-      "A join that costs more than n per level changes the total. Recount it."
+      "Splitting into pieces that overlap. Shared work repeats unless you save the answers.",
+      "Splitting all the way to size 1 when a simple loop would finish small pieces faster."
     ]
   },
   "lab": {
-    "title": "Split, solve, join",
-    "prompt": "Write three functions that use the halving recipe and count its levels.\n\n**Contracts.** `maxValue(items)` returns the largest number in a non-empty array. Split the array into two halves, solve each half by recursion, and join with a comparison. Throw a `RangeError` for an empty array. Do not change the caller's array.\n\n`levels(n)` returns the number of levels of the split tree for a problem of size `n`. A piece of size `m` splits into pieces of size `ceil(m / 2)` and `floor(m / 2)`. A piece of size 1 does not split. Throw a `RangeError` unless `n` is a whole number of 1 or more.\n\n`workPerLevel(n)` returns an array. Item `d` is the sum of the piece sizes at depth `d`, where the whole problem is depth 0. Throw the same `RangeError`.\n\n**Example.** `maxValue([3, 9, 2, 7])` is `9`. `levels(8)` is `4`. `workPerLevel(8)` is `[8, 8, 8, 8]`. `workPerLevel(5)` is `[5, 5, 5, 2]`.",
+    "title": "Halve and combine",
+    "prompt": "Build one divide-and-conquer function, then two helpers that measure the split tree.\n\n`maxValue(items)` returns the largest number in a non-empty array. A single item is its own answer. Otherwise cut at `Math.floor(items.length / 2)`, find the maximum of each half the same way, and return the larger. Throw a `RangeError` for an empty array, and leave the caller's array unchanged.\n\n`levels(n)` returns how many levels the split tree has for size n, counting the whole problem as level 1. A piece of size m splits into `Math.ceil(m / 2)` and `Math.floor(m / 2)`. Size 1 does not split.\n\n`workPerLevel(n)` returns an array whose item d is the total size of the pieces at depth d. Depth 0 is the whole problem.\n\nBoth helpers throw a `RangeError` unless n is a whole number of 1 or more.\n\nExample: `levels(5)` is 4 and `workPerLevel(5)` is `[5, 5, 5, 2]`. The last level sums to only 2 because the pieces of size 1 stopped early. No level ever exceeds n.\n\nSimplification: a piece of size m counts as m units of work, as for a join that touches each item once.",
     "hints": [
-      "In `maxValue`, the base case is an array of one item. Cut at `Math.floor(items.length / 2)` and use `slice`.",
-      "`levels(n)` is 1 for n = 1. Otherwise it is 1 plus the levels of the larger half, `ceil(n / 2)`.",
-      "Write a helper `split(size, depth)` that adds `size` to `sums[depth]`, then calls itself for both halves while `size > 1`."
+      "In `maxValue`, `slice` gives each half as a new array, so the input stays intact.",
+      "`levels` can follow the larger piece, `Math.ceil(n / 2)`, since it is the last to reach 1.",
+      "For `workPerLevel`, walk the tree with a helper `(size, depth)` that adds `size` to `sums[depth]` and recurses on both pieces."
     ]
-  }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm",
+    "https://algs4.cs.princeton.edu/22mergesort/",
+    "https://en.wikipedia.org/wiki/Quickselect",
+    "https://introcs.cs.princeton.edu/java/23recursion/"
+  ]
 }

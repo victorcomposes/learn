@@ -52,10 +52,10 @@ export const tests = [
     },
   },
   {
-    name: 'both versions agree and the explicit stack survives a deep call',
+    name: 'both versions agree and the explicit stack goes far deeper than recursion can',
     run: async (m) => {
       for (let n = 0; n <= 15; n++) assertEqual(m.factorialWithStack(n).value, m.factorial(n), `value for ${n}`);
-      assertEqual(m.factorialWithStack(20000).peak, 20000, 'peak for 20000');
+      assertEqual(m.factorialWithStack(1_000_000).peak, 1_000_000, 'peak for one million, far deeper than the call stack allows');
       assertRangeError(() => m.factorialWithStack(-3), 'factorialWithStack(-3)');
     },
   },

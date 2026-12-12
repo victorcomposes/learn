@@ -76,6 +76,16 @@ export const tests = [
     },
   },
   {
+    name: 'undefined cannot be stored, because it marks a free cell',
+    run: async (m) => {
+      const mem = m.createMemory(2);
+      assertThrows(() => mem.alloc(undefined), TypeError, 'alloc undefined');
+      assertEqual(mem.alloc(null), 0, 'null is a normal value and takes the first cell');
+      assertThrows(() => mem.write(0, undefined), TypeError, 'write undefined');
+      assertEqual(mem.read(0), null, 'the cell keeps null');
+    },
+  },
+  {
     name: 'addresses outside the memory throw a RangeError',
     run: async (m) => {
       const mem = m.createMemory(2);

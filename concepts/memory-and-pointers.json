@@ -2,10 +2,10 @@
   "id": "memory-and-pointers",
   "track": "swe",
   "title": "Memory and pointers",
-  "why": "When a bug changes data you did not touch, or a null reference stops a program.",
+  "why": "When two variables in your code change together because they refer to the same object.",
   "lesson": {
     "title": "Memory and pointers",
-    "subtitle": "A cell holds a value, and a pointer holds the address of a cell",
+    "subtitle": "What a variable really is, and what a reference stores",
     "layout": "lesson",
     "style": "paper",
     "meta": [
@@ -13,8 +13,9 @@
       "Beginner"
     ],
     "outcomes": [
-      "What an address is and what a pointer holds",
-      "Why two pointers to one cell share every change"
+      "Tell a value apart from the address that leads to it",
+      "Predict what a write through a shared reference changes",
+      "Explain why following null fails"
     ],
     "code": [
       "x ← 42",
@@ -24,16 +25,16 @@
       "q ← p",
       "p ← nothing"
     ],
-    "counterTitle": "Who holds what",
+    "counterTitle": "Cells in use",
     "steps": [
       {
         "title": "Numbered cells",
-        "tag": "Concept",
-        "body": "Memory is one long row of cells. Each cell has a number, its address, and holds one value.\n\nThe row here has seven cells, numbered 0 to 6. Real memory has billions of them.",
+        "tag": "Cells",
+        "body": "Picture a corridor of identical lockers, each with a number painted on the door. Memory is built the same way.\n\nThe number on a cell is called its address. The program finds a value by its address, never by searching.\n\nThis board needs just seven cells, labelled 0 to 6.",
         "callout": {
-          "kind": "idea",
-          "title": "Picture it",
-          "text": "A street of houses. The number says where a house is, and the house holds the contents."
+          "kind": "note",
+          "title": "A simplified picture",
+          "text": "These cells start at 0 for clarity. Most real systems use address 0 to mean null and keep the lowest pages off-limits, so a stray null use fails fast."
         },
         "stage": {
           "type": "board",
@@ -66,20 +67,20 @@
         },
         "counters": [
           {
-            "label": "Nothing stored yet",
+            "label": "Cells taken",
             "value": 0
           }
         ]
       },
       {
         "title": "A variable is a named cell",
-        "short": "A named cell",
-        "tag": "Store",
-        "body": "The statement x ← 42 picks a free cell and stores 42 in it. The program also notes that the name x means that cell.\n\nLater you write x, and the machine goes to address 2.",
+        "short": "Variables",
+        "tag": "Variable",
+        "body": "The line `x ← 42` needs somewhere to live. Cell 2 is free, so 42 goes there.\n\nFrom now on, x is shorthand for cell 2. Compiled code drops the shorthand and uses the number.",
         "callout": {
-          "kind": "note",
-          "title": "Notice",
-          "text": "The name is for you. The machine works only with addresses."
+          "kind": "tip",
+          "title": "Two numbers",
+          "text": "Keep the address (2) and the contents (42) apart. A pointer stores the first kind, never the second."
         },
         "stage": {
           "type": "board",
@@ -141,13 +142,13 @@
       },
       {
         "title": "A pointer holds an address",
-        "short": "A pointer",
-        "tag": "Point",
-        "body": "An address is a number, and a cell can hold any number. So a cell can hold the address of another cell.\n\nThat is a pointer. The cell named p sits at address 5 and holds 2. It points at x.",
+        "short": "Pointers",
+        "tag": "Address",
+        "body": "Now `p ← the address of x`. The cell at 5 receives the number 2. That number is an ordinary value, just like 42.\n\nWhat makes p a pointer is how the program uses it. It treats 2 as directions to another cell, drawn as the arrow.\n\nA C# variable of a class type works this way. It stores a reference to the object, not the object.",
         "callout": {
-          "kind": "tip",
-          "title": "Read it as",
-          "text": "p knows where x is. It does not mean that p is 42."
+          "kind": "idea",
+          "title": "A slip with a number",
+          "text": "A pointer is a slip of paper with a locker number on it. The slip is not the locker, and it holds nothing but the number."
         },
         "stage": {
           "type": "board",
@@ -234,12 +235,12 @@
       },
       {
         "title": "Follow the pointer",
-        "tag": "Read",
-        "body": "To use a pointer you follow it. Read the address it holds, go to that cell, and take the value you find there.\n\nFollowing p leads to cell 2, which holds 42.",
+        "tag": "Dereference",
+        "body": "Reading through p takes two reads. First the machine reads p and gets 2. Then it reads cell 2 and gets 42.\n\nThis is called dereferencing. Every `order.Total` in C# does it: load the reference, then load the field from the object it names.",
         "callout": {
-          "kind": "tip",
-          "title": "Cost",
-          "text": "One extra hop. A linked list makes this hop for every node."
+          "kind": "note",
+          "title": "Two trips",
+          "text": "Following p means two trips to memory instead of one. Code that chases many pointers pays that again and again."
         },
         "stage": {
           "type": "board",
@@ -308,7 +309,7 @@
           ],
           "callout": {
             "at": "x",
-            "text": "value at p → 42",
+            "text": "read via p: 42",
             "hot": true
           }
         },
@@ -331,12 +332,12 @@
       },
       {
         "title": "Write through it",
-        "tag": "Write",
-        "body": "You can also store through a pointer. Writing 7 at the address in p replaces the value in cell 2.\n\nThe code never mentions x, yet x is now 7. It is the same cell.",
+        "tag": "Write via p",
+        "body": "Now `write 7 at p`. The machine reads p, gets 2, and stores 7 in that cell.\n\nLook at x without touching it: it reads 7. The write went to cell 2, and cell 2 is x.\n\nA C# method that receives an object can change it the same way, and the caller sees the change.",
         "callout": {
           "kind": "warn",
-          "title": "Watch out",
-          "text": "This is how one part of a program changes data that another part thinks is its own."
+          "title": "Change at a distance",
+          "text": "A write through a pointer edits a cell that other names also show. Code that reads x sees 7, though no line that mentions x changed."
         },
         "stage": {
           "type": "board",
@@ -405,7 +406,7 @@
           ],
           "callout": {
             "at": "x",
-            "text": "x is now 7",
+            "text": "2 now holds 7",
             "hot": true
           }
         },
@@ -428,9 +429,9 @@
       },
       {
         "title": "Two pointers, one cell",
-        "short": "Two pointers",
-        "tag": "Copy",
-        "body": "Copying a pointer copies the address and not the cell. After q ← p, the cell q holds 2 as well.\n\nNow p and q lead to the same cell. A change made through one is seen through the other.",
+        "short": "Aliases",
+        "tag": "Alias",
+        "body": "`q ← p` fills a new cell, 0, with the contents of p. The value 7 stays where it was. Only the number 2 is duplicated.\n\nNow two cells hold the same address. They are aliases: two routes to one value.\n\nEdit cell 2 via q, then read via p, and you get the edited value.",
         "stage": {
           "type": "board",
           "unit": "mem",
@@ -540,12 +541,12 @@
       },
       {
         "title": "Pointing at nothing",
-        "tag": "Null",
-        "body": "A pointer need not point anywhere. A special value, usually called null, means nothing.\n\nNow p is null. The cell q still points at x, and x is untouched.",
+        "tag": "No cell",
+        "body": "`p ← nothing` stores null in p. Null means no cell: p no longer leads anywhere.\n\nNothing else changes. Cell 2 keeps its 7, and the arrow from q still lands there.\n\nFollowing p now has no target. In .NET that throws a NullReferenceException. In C it is undefined behaviour and often a crash.",
         "callout": {
           "kind": "warn",
-          "title": "Watch out",
-          "text": "Following a null pointer is an error. A null pointer is also how a linked list ends."
+          "title": "Check before you follow",
+          "text": "Any pointer that may hold null needs a check before it is followed. Without one, the read fails at run time."
         },
         "stage": {
           "type": "board",
@@ -655,88 +656,96 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why does the machine use an address and not the name x?",
-      "a": "A cell is found by its number. The name x is a label for you, and the program turns it into the address.",
+      "q": "Your code says `x ← 42`. What does the running program actually keep?",
+      "a": "A cell at some address, here 2, that holds 42. The name x is for people. The program uses the address.",
       "points": [
-        "A cell is found by its number",
-        "The name x is a label for you"
+        "A free cell, here 2, now holds 42",
+        "The program finds it by its address, not by the name x"
       ],
       "step": 2
     },
     {
       "id": "c2",
-      "q": "What does the cell p hold when it points at x?",
-      "a": "It holds the address of x. It does not hold the value of x.",
+      "q": "What turns an ordinary number into a pointer?",
+      "a": "Only how the program uses it. The number 2 in p is treated as the address of another cell.",
       "points": [
-        "It holds the address of x",
-        "It does not hold the value of x"
+        "The cell p holds a plain number, 2",
+        "The program treats that number as the address of x"
       ],
       "step": 3
     },
     {
       "id": "c3",
-      "q": "What does it cost to follow a pointer?",
-      "a": "One extra hop. You read the address in the pointer, then go to that cell and read the value.",
+      "q": "Why does reading through a pointer cost more than reading x?",
+      "a": "It takes two reads. One gets the address from p, and the second gets the value at that address.",
       "points": [
-        "One extra hop",
-        "Read the address, then go to that cell"
+        "The first read gets the address stored in p",
+        "The second read gets the value at that address"
       ],
       "step": 4
     },
     {
       "id": "c4",
-      "q": "Why does x change when you write 7 through p?",
-      "a": "p holds the address of the cell of x. Writing at that address replaces the value in the same cell.",
+      "q": "A line writes 7 through p and never mentions x. Why does x change?",
+      "a": "p holds 2, and x is the cell at 2. The write lands in the cell that x names.",
       "points": [
-        "p holds the address of the cell of x",
-        "The write replaces the value in that same cell"
+        "p holds the address 2",
+        "x is the cell at 2, so the write lands in x"
       ],
       "step": 5
     },
     {
       "id": "c5",
-      "q": "What does copying a pointer, q ← p, copy?",
-      "a": "It copies the address and not the cell. Then p and q both lead to the same cell.",
+      "q": "After `q ← p`, how many copies of the value 7 exist?",
+      "a": "One. q copies the address 2, so p and q are two routes to the same cell.",
       "points": [
-        "It copies the address, not the cell",
-        "p and q lead to the same cell"
+        "`q ← p` copies the address 2, not the value 7",
+        "p and q lead to one cell, so a write via either shows in both"
       ],
       "step": 6
     },
     {
       "id": "c6",
-      "q": "What goes wrong when you follow a null pointer?",
-      "a": "There is no cell to read, so the program fails with an error. Check for null before you follow a pointer.",
+      "q": "p was set to null. What happens when code follows it?",
+      "a": "Null means no cell, so the read has no target. .NET throws a NullReferenceException, and in C it is undefined behaviour.",
       "points": [
-        "There is no cell to read, so the program fails",
-        "Check for null before you follow a pointer"
+        "Null means no cell, so there is nothing to read",
+        ".NET throws a NullReferenceException. In C it is undefined behaviour"
       ],
       "step": 7
     }
   ],
   "cheatsheet": {
-    "summary": "A cell holds a value at an address. A pointer is a cell that holds the address of another cell. Following it reads or writes that cell.",
+    "summary": "Memory is a row of numbered cells. A pointer is a cell that holds the address of another cell, so many names can reach one value.",
     "points": [
-      "Memory is a row of numbered cells. The number is the **address**.",
-      "A variable name is a label for one cell. The machine works with the address.",
-      "A **pointer** holds an address. Following it costs one extra hop.",
-      "Writing through a pointer changes the cell it points at.",
-      "Copying a pointer copies the address, not the cell. Both pointers lead to one cell.",
-      "**null** means a pointer that points at nothing."
+      "A variable is a cell, and the program knows it by its **address**",
+      "A pointer stores an address, an ordinary number used as directions",
+      "Reading through a pointer takes two reads: the address, then the value",
+      "Copying a pointer copies the address, so both copies reach one cell",
+      "**null** means no cell. Most systems use address 0 for it",
+      "Real memory gives each byte an address, and a 32-bit int spans 4 bytes"
     ],
     "pitfalls": [
-      "Following a null pointer is an error. Check for null first.",
-      "A write through one pointer changes what every pointer to that cell sees.",
-      "The value of a pointer is an address. It is not the value it points at."
+      "Expecting `q ← p` to copy the object. It copies the reference, so a write through q changes what p sees.",
+      "Following a pointer that may be null without a check first."
     ]
   },
   "lab": {
-    "title": "Build a tiny memory",
-    "prompt": "Build a small memory of numbered cells and two helpers that follow a pointer.\n\n**Contracts.** `createMemory(size)` returns an object with three methods. `alloc(value)` stores `value` in the lowest free cell and returns its address. It throws a `RangeError` when no cell is free. `read(address)` returns the value in a cell. `write(address, value)` replaces it. Both throw a `RangeError` for an address outside `0` to `size - 1`. Free cells hold `undefined`, so a value is never `undefined`. The value `null` is allowed.\n\n`follow(memory, pointer)` reads the address stored in the cell `pointer`, then returns the value in that cell. `writeThrough(memory, pointer, value)` writes `value` at the address stored in `pointer`. Both throw a `TypeError` when the pointer holds `null`.\n\n**Example.** After `x = mem.alloc(42)` and `p = mem.alloc(x)`, the call `follow(mem, p)` returns `42`. After `writeThrough(mem, p, 7)`, `mem.read(x)` returns `7`.\n\n**Simplification.** The memory has no free operation, so a cell never becomes free again.",
+    "title": "Cells and addresses",
+    "prompt": "Model memory as a row of numbered cells, then use it to follow pointers.\n\n`createMemory(size)` returns an object with three methods. `alloc(value)` stores the value in the lowest free cell and returns that cell's address. `read(address)` returns what the cell holds. `write(address, value)` replaces it.\n\nAddresses run from 0 to `size - 1`. `read` and `write` throw a `RangeError` for any other address, and `alloc` throws one when every cell is taken. A free cell holds `undefined`, so `alloc` and `write` throw a `TypeError` when given `undefined`. `null` is a normal value.\n\n`follow(memory, pointer)` reads the address stored at `pointer` and returns the value at that address. `writeThrough(memory, pointer, value)` stores the value at that address. Both throw a `TypeError` when the pointer holds `null`.\n\nExample: in `createMemory(4)`, `alloc(42)` returns 0 and `alloc(0)` returns 1. Then `follow(mem, 1)` returns 42.\n\nSimplifications: one cell here holds any value, and addresses start at 0. Real memory gives each byte its own address, a 32-bit int spans 4 of them, and address 0 is kept for null.",
     "hints": [
-      "Keep the cells in an array filled with `undefined`. `indexOf(undefined)` finds the lowest free cell.",
-      "Write one small check function for the address range and call it from `read` and `write`.",
-      "`follow` is two reads. `writeThrough` is one read and one write."
+      "Back the memory with an array of `size` cells filled with `undefined`. `indexOf(undefined)` finds the lowest free cell.",
+      "Write one helper that checks an address is a whole number inside the range, and call it from `read` and `write`.",
+      "`follow` is two reads: `memory.read(pointer)` gives an address, and `memory.read(address)` gives the value."
     ]
-  }
+  },
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
+    "https://en.wikipedia.org/wiki/Null_pointer",
+    "https://en.wikipedia.org/wiki/Byte_addressing",
+    "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/reference-types",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.nullreferenceexception"
+  ]
 }
