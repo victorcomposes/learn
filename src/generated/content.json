@@ -1,6 +1,6 @@
 {
-  "sourceHash": "73f5dc66bea9d0a3679c1054bf57b76d87a2368278147fa10acfb22c8065e8ee",
-  "generatedHash": "75cc5fbb24f33fedfc2daad23924bf4aa56c19dcb8f85c7c592c8ebaf665b38d",
+  "sourceHash": "2fdca17e383359fc2a232b31f7ae5190c5e9a61583da1e7b143067cbf95c6a55",
+  "generatedHash": "69a3c0fc7e3fc73c81ceffb02d2261fdb82dcbebd183ab9849be83274ab6df95",
   "courses": [
     {
       "id": "patterns",
@@ -1358,7 +1358,8 @@
           "title": "How things work",
           "track": "eng",
           "lessons": [
-            "series-circuit"
+            "series-circuit",
+            "gear-ratio"
           ],
           "planned": []
         }
@@ -1678,6 +1679,27 @@
         "pitfalls": 2
       },
       "labTitle": "Say a percent both ways"
+    },
+    {
+      "id": "gear-ratio",
+      "track": "eng",
+      "title": "Gear ratio",
+      "why": "When you pick a motor and a gearbox to lift a heavy load, or wonder why a low gear makes a hill easier.",
+      "steps": 8,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "A gear pair trades speed for turning force. Speed changes by the teeth ratio, torque by the opposite ratio, and the power stays the same.",
+        "points": 6,
+        "pitfalls": 3
+      },
+      "labTitle": "Solve a gear train"
     },
     {
       "id": "graph-queries",

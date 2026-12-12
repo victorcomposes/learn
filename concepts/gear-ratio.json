@@ -1,0 +1,464 @@
+{
+  "id": "gear-ratio",
+  "track": "eng",
+  "title": "Gear ratio",
+  "why": "When you pick a motor and a gearbox to lift a heavy load, or wonder why a low gear makes a hill easier.",
+  "sources": [
+    "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines",
+    "https://openstax.org/books/college-physics-2e/pages/10-3-dynamics-of-rotational-motion-rotational-inertia",
+    "https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion",
+    "https://en.wikipedia.org/wiki/Gear_train"
+  ],
+  "lesson": {
+    "title": "Gear ratio",
+    "subtitle": "Gears trade speed for turning force",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "8 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "How the teeth you count give the turns of a gear",
+      "Why a small gear driving a big one turns it slower",
+      "Why the big gear gains turning force, called torque",
+      "The trade: speed down by the ratio, torque up by the same ratio",
+      "Why touching gears turn opposite ways",
+      "How a motor lifts a heavy load through a gear pair"
+    ],
+    "metrics": [
+      {
+        "id": "speed",
+        "label": "Output turns",
+        "icon": "gauge"
+      },
+      {
+        "id": "force",
+        "label": "Output force",
+        "icon": "bolt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A bike on a steep hill",
+        "short": "Hill gear",
+        "tag": "Teeth",
+        "body": "A made-up bike on a steep hill. Your feet turn the **pedal gear**. It has **30 teeth**. A chain carries the turn to the **back gear**, which drives the back wheel.\n\nIn the hill gear the back gear has **30 teeth** too. One pedal turn moves 30 teeth, and the back gear has 30 teeth. So 30 teeth / 30 teeth = **1 turn** of the back gear for each pedal turn.\n\nThis is the easy gear for a climb. The next steps show why.",
+        "callout": {
+          "kind": "note",
+          "text": "A real bike joins the two gears with a chain. The picture draws them touching. The teeth count the same way. Step 6 shows the one difference."
+        },
+        "metrics": {
+          "speed": "1 turn"
+        },
+        "changed": [
+          "Pedal gear: 30 teeth",
+          "Back gear: 30 teeth",
+          "1 turn for 1 turn"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "30 teeth, 1 turn"
+            },
+            {
+              "id": "hill",
+              "teeth": 30,
+              "label": "Back gear",
+              "text": "30 teeth, 1 turn",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "30 teeth / 30 teeth = 1 back gear turn per pedal turn."
+        }
+      },
+      {
+        "title": "Shift for the flat road",
+        "short": "Flat gear",
+        "tag": "Shifting",
+        "body": "On the flat road you want more speed. You shift the chain to a smaller back gear with **15 teeth**. The pedal gear still has **30 teeth**.\n\nOne pedal turn still moves 30 teeth. Each turn of a 15-tooth gear takes only 15 teeth.\n\nGuess how many turns the back gear makes.",
+        "metrics": {
+          "speed": "?"
+        },
+        "changed": [
+          "Back gear: 15 teeth",
+          "Pedal gear: still 30 teeth"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "30 teeth, 1 turn"
+            },
+            {
+              "id": "flat",
+              "teeth": 15,
+              "label": "Back gear",
+              "text": "15 teeth, ? turns",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "Pedal gear 30 teeth. Back gear 15 teeth. How many back gear turns?"
+        },
+        "guess": {
+          "q": "One pedal turn moves 30 teeth. The back gear has 15 teeth. How many turns does the back gear make?",
+          "options": [
+            "1 turn",
+            "2 turns",
+            "Half a turn"
+          ],
+          "answer": 1,
+          "why": "2 turns. One pedal turn moves 30 teeth, and each turn of the back gear takes 15 teeth. So the back gear turns twice."
+        }
+      },
+      {
+        "title": "Twice the speed",
+        "short": "Speed",
+        "tag": "Turns",
+        "body": "The back gear makes **2 turns** for each pedal turn. The sum is the pedal gear's teeth over the back gear's teeth: 30 teeth / 15 teeth = 2 turns.\n\nThe teeth that pass the touching point each second are equal on both gears. So the gear with fewer teeth turns more often.\n\nHill gear: 30 teeth / 30 teeth = 1 turn. Flat gear: 30 teeth / 15 teeth = 2 turns. The flat gear is faster.\n\nNow think about your legs.",
+        "metrics": {
+          "speed": "2 turns"
+        },
+        "changed": [
+          "30 teeth / 15 teeth = 2 turns",
+          "Fewer teeth, more turns"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "30 teeth, 1 turn"
+            },
+            {
+              "id": "flat",
+              "teeth": 15,
+              "label": "Back gear",
+              "text": "15 teeth, 2 turns",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "30 teeth / 15 teeth = 2 back gear turns per pedal turn."
+        },
+        "guess": {
+          "q": "The back gear turns 2 times per pedal turn. How does a pedal push feel, next to the hill gear?",
+          "options": [
+            "Easier",
+            "The same",
+            "Harder"
+          ],
+          "answer": 2,
+          "why": "Harder. You gain speed, and you pay for it in turning force. The next step counts how much."
+        }
+      },
+      {
+        "title": "Faster means weaker",
+        "short": "Force",
+        "tag": "Turning force",
+        "body": "A gear also carries a **turning force**: how hard it twists its shaft. Your legs give the pedal gear **1x**.\n\nThe back gear gets its share by the teeth. Flat gear: 15 teeth / 30 teeth = **0.5x**. It turns twice as fast with half the turning force.\n\nTo get 1x at the back gear again, you push twice as hard. That is why the flat gear feels harder.\n\nHill gear: 30 teeth / 30 teeth = 1x. Nothing is lost, so a climb feels easier.",
+        "callout": {
+          "kind": "note",
+          "text": "Made-up units. 1x is the turning force your legs give the pedal gear."
+        },
+        "metrics": {
+          "speed": "2 turns",
+          "force": "0.5x"
+        },
+        "changed": [
+          "15 teeth / 30 teeth = 0.5x",
+          "Twice the speed, half the force"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "30 teeth, 1 turn",
+              "force": "1x force"
+            },
+            {
+              "id": "flat",
+              "teeth": 15,
+              "label": "Back gear",
+              "text": "15 teeth, 2 turns",
+              "force": "0.5x force",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "Back gear: 15 teeth / 30 teeth = 0.5x the turning force."
+        }
+      },
+      {
+        "title": "Speed and force trade",
+        "short": "The trade",
+        "tag": "Power",
+        "body": "Multiply the turns of a gear by its turning force. The pedal gear gives 1 turn x 1x force = 1.\n\nHill gear: 1 turn x 1x force = 1.\n\nFlat gear: 2 turns x 0.5x force = 1.\n\nThe product is the same. This product is the **power** that the gears carry. A pair of gears passes power along. It makes none.\n\nSo what you gain in speed, you lose in force, by the same number. A real chain and real teeth lose a little power to friction.",
+        "metrics": {
+          "speed": "2 turns",
+          "force": "0.5x"
+        },
+        "changed": [
+          "2 turns x 0.5x = 1",
+          "Same power in both gears"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "30 teeth, 1 turn",
+              "force": "1x force"
+            },
+            {
+              "id": "flat",
+              "teeth": 15,
+              "label": "Back gear",
+              "text": "15 teeth, 2 turns",
+              "force": "0.5x force",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "Flat gear: 2 turns x 0.5x = 1. Hill gear: 1 turn x 1x = 1."
+        }
+      },
+      {
+        "title": "Touching gears turn opposite ways",
+        "short": "Direction",
+        "tag": "Direction",
+        "body": "Watch the two gears turn. A tooth of the pedal gear pushes a tooth of the back gear. So the back gear turns the **opposite way** to the pedal gear. Two touching gears always turn opposite ways.\n\nA real bike differs here. The chain runs round both gears, so they turn the same way.\n\nThe sums do not change. Count the teeth, divide, and you get the turns. Only the direction needs this care.",
+        "metrics": {
+          "speed": "2 turns",
+          "force": "0.5x"
+        },
+        "changed": [
+          "Touching gears: opposite ways",
+          "A chain: the same way"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "pedal",
+              "teeth": 30,
+              "label": "Pedal gear",
+              "text": "turns clockwise",
+              "force": "1x force"
+            },
+            {
+              "id": "flat",
+              "teeth": 15,
+              "label": "Back gear",
+              "text": "turns the other way",
+              "force": "0.5x force",
+              "hot": true
+            }
+          ],
+          "turn": 1,
+          "caption": "Touching gears turn opposite ways."
+        }
+      },
+      {
+        "title": "A motor lifts a heavy load",
+        "short": "Motor",
+        "tag": "Gear ratio",
+        "body": "A made-up lift. A motor spins fast, but its turning force is small. It drives a **10-tooth** gear. That gear touches a **40-tooth** gear on the lift.\n\nThis is the flat gear the other way round. On the bike the big gear drove the small one. Here the small gear drives the big one.\n\nThe motor gear drives. The lift gear is driven. The **gear ratio** is the teeth of the driven gear over the teeth of the driving gear: 40 teeth / 10 teeth = **4**.\n\nGuess what a ratio of 4 does.",
+        "metrics": {
+          "speed": "?",
+          "force": "?"
+        },
+        "changed": [
+          "Motor gear: 10 teeth",
+          "Lift gear: 40 teeth",
+          "Gear ratio: 4"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "motor",
+              "teeth": 10,
+              "label": "Motor gear",
+              "text": "10 teeth, 4 turns"
+            },
+            {
+              "id": "lift",
+              "teeth": 40,
+              "label": "Lift gear",
+              "text": "40 teeth, ? turns",
+              "hot": true
+            }
+          ],
+          "turn": 4,
+          "caption": "Gear ratio: 40 teeth / 10 teeth = 4."
+        },
+        "guess": {
+          "q": "The motor gear turns 4 times. What does the 40-tooth lift gear do?",
+          "options": [
+            "1 turn, 4x the turning force",
+            "4 turns, 4x the turning force",
+            "1 turn, a quarter of the force"
+          ],
+          "answer": 0,
+          "why": "1 turn, 4x the turning force. 4 motor turns move 4 x 10 teeth = 40 teeth. That is one turn of the 40-tooth gear."
+        }
+      },
+      {
+        "title": "Slower and stronger",
+        "short": "Torque",
+        "tag": "Torque",
+        "body": "For 4 motor turns the lift gear turns once: 4 turns / 4 = 1 turn. The speed falls by the gear ratio.\n\nEngineers call turning force **torque**. We count it in newton-metres, N m. Say the motor gives 0.5 N m. The torque rises by the same ratio: 0.5 N m x 4 = **2 N m**.\n\nCheck the trade. Motor: 4 turns x 0.5 N m = 2. Lift gear: 1 turn x 2 N m = 2. The same power goes through.\n\nA drum on the lift gear's shaft can lift 4 times the load, at a quarter of the speed.",
+        "callout": {
+          "kind": "note",
+          "text": "Made-up numbers and ideal gears. Friction makes the real torque a little lower than 2 N m."
+        },
+        "metrics": {
+          "speed": "1 per 4 turns",
+          "force": "4x"
+        },
+        "changed": [
+          "Speed: 4 turns / 4 = 1 turn",
+          "Torque: 0.5 N m x 4 = 2 N m"
+        ],
+        "stage": {
+          "type": "gears",
+          "unit": "turn",
+          "gears": [
+            {
+              "id": "motor",
+              "teeth": 10,
+              "label": "Motor gear",
+              "text": "10 teeth, 4 turns",
+              "force": "0.5 N m"
+            },
+            {
+              "id": "lift",
+              "teeth": 40,
+              "label": "Lift gear",
+              "text": "40 teeth, 1 turn",
+              "force": "2 N m",
+              "hot": true
+            }
+          ],
+          "turn": 4,
+          "caption": "40 teeth / 10 teeth = 4. Speed / 4, torque x 4."
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "A 30-tooth pedal gear drives a 15-tooth back gear. How many turns does the back gear make for each pedal turn?",
+      "a": "2 turns. One pedal turn moves 30 teeth, and 30 teeth / 15 teeth = 2.",
+      "points": [
+        "2 turns for each pedal turn",
+        "30 teeth / 15 teeth = 2",
+        "The gear with fewer teeth turns more often"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c2",
+      "q": "Why does the flat gear feel harder to push than the hill gear?",
+      "a": "The back gear turns twice as fast, so it gets half the turning force: 15 teeth / 30 teeth = 0.5x. You must push twice as hard for the same effect.",
+      "points": [
+        "The back gear turns twice as fast",
+        "It gets 15 teeth / 30 teeth = 0.5x the turning force",
+        "You push twice as hard to make up for it"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c3",
+      "q": "Gears trade speed for turning force. What stays the same?",
+      "a": "The turns times the turning force, which is the power. Flat gear: 2 turns x 0.5x = 1. Hill gear: 1 turn x 1x = 1.",
+      "points": [
+        "Turns x turning force is the power",
+        "2 turns x 0.5x = 1 turn x 1x = 1",
+        "Real gears lose a little power to friction"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c4",
+      "q": "One gear turns right and touches a second gear. Which way does the second gear turn?",
+      "a": "Left. Touching gears turn opposite ways. A chain between two gears makes them turn the same way.",
+      "points": [
+        "Touching gears turn opposite ways",
+        "A chain makes two gears turn the same way"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c5",
+      "q": "A 10-tooth motor gear drives a 40-tooth gear. Why can you not get 4x the speed and 4x the torque together?",
+      "a": "The speed falls by 4 as the torque rises by 4. The turns times the torque stays the same, so the gears cannot add power.",
+      "points": [
+        "Speed falls by 4 as torque rises by 4",
+        "Turns x torque stays the same",
+        "Gears carry power along and add none"
+      ],
+      "step": 8
+    },
+    {
+      "id": "c6",
+      "q": "A motor gives 0.5 N m through a 10-tooth gear that drives a 40-tooth gear. What torque does the 40-tooth gear give?",
+      "a": "2 N m. The gear ratio is 40 teeth / 10 teeth = 4, so 0.5 N m x 4 = 2 N m. Friction makes the real value a little lower.",
+      "points": [
+        "Gear ratio: 40 teeth / 10 teeth = 4",
+        "Torque: 0.5 N m x 4 = 2 N m"
+      ],
+      "step": 8
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A gear pair trades speed for turning force. Speed changes by the teeth ratio, torque by the opposite ratio, and the power stays the same.",
+    "points": [
+      "**Turns**: the same number of teeth pass on both gears, so `turns out = turns in x teeth in / teeth out`.",
+      "**Gear ratio** is `driven teeth / driving teeth`. Example: 40 teeth / 10 teeth = 4.",
+      "**Slower and stronger**: a ratio above 1 divides the speed by the ratio and multiplies the torque by it.",
+      "**Power**: `torque x speed` stays the same for ideal gears. Example: 0.5 N m x 4 turns = 2 N m x 1 turn.",
+      "**Direction**: two touching gears turn opposite ways. A chain between two gears keeps the same way.",
+      "**Bike**: flat gear 30 teeth / 15 teeth = 2 turns and 0.5x force. Hill gear: 1 turn and 1x force."
+    ],
+    "pitfalls": [
+      "Do not expect more speed and more torque together. The power in is the power out, less friction.",
+      "The torque ratio equals the gear ratio only for ideal gears. Real teeth lose a little power to friction.",
+      "Do not flip the ratio. Gear ratio is driven over driving: the bike's flat gear has 15 teeth / 30 teeth = 0.5."
+    ]
+  },
+  "lab": {
+    "title": "Solve a gear train",
+    "prompt": "Write one function that solves a train of meshing gears.\n\n**Contract.** `gearTrain(teeth, rpmIn, torqueIn)`: `teeth` lists the teeth of each gear in order, and the first gear drives. `rpmIn` is the speed of the first gear in turns per minute. `torqueIn` is its torque. Return `{ ratio, rpmOut, torqueOut, direction }`.\n\n`ratio` is the last gear's teeth over the first gear's teeth. `rpmOut` is `rpmIn / ratio`. `torqueOut` is `torqueIn * ratio`. `direction` is `'opposite'` when the last gear turns against the first, and `'same'` when it turns with it. Every mesh reverses the direction.\n\nThrow a `RangeError` whose message contains `two` when there are fewer than two gears. Throw a `RangeError` whose message contains `teeth` when any gear does not have a whole number of teeth above 0.\n\n**Example.** `gearTrain([10, 40], 1200, 0.5)` returns `{ ratio: 4, rpmOut: 300, torqueOut: 2, direction: 'opposite' }`. A middle gear is an idler: `gearTrain([10, 20, 40], 1200, 0.5)` gives the same ratio, with `direction: 'same'`.\n\n**Simplification.** The gears are ideal, with no friction. The tests allow a tiny rounding error, so do not round your answers.",
+    "hints": [
+      "Only the first and the last gear set the ratio. A gear in the middle cancels out.",
+      "A train of `n` gears has `n - 1` meshes. An even number of meshes gives the `'same'` direction.",
+      "Check the input first: `Number.isInteger(t) && t > 0` for every gear in `teeth`."
+    ]
+  }
+}

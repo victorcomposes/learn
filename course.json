@@ -1356,7 +1356,8 @@
           "title": "How things work",
           "track": "eng",
           "lessons": [
-            "series-circuit"
+            "series-circuit",
+            "gear-ratio"
           ],
           "planned": []
         }
