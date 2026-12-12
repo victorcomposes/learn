@@ -1,0 +1,1029 @@
+{
+  "id": "prefix-sums",
+  "track": "swe",
+  "title": "Prefix sums",
+  "why": "When the same data must answer many range totals, such as sales between any two dates.",
+  "lesson": {
+    "title": "Prefix sums",
+    "subtitle": "Pay once for running totals, then sum any range with one subtraction",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "Build the running totals in one pass",
+      "Answer sum(i, j) with one subtraction",
+      "Handle a range that starts at index 0"
+    ],
+    "code": [
+      "build(a):",
+      "  total[0] ← a[0]",
+      "  for i from 1 to n − 1:",
+      "    total[i] ← total[i − 1] + a[i]",
+      "",
+      "sum(i, j):",
+      "  if i = 0: return total[j]",
+      "  return total[j] − total[i − 1]"
+    ],
+    "counterTitle": "Two ways to sum",
+    "steps": [
+      {
+        "title": "Adding up a stretch",
+        "short": "A stretch",
+        "tag": "Problem",
+        "body": "Take the range from index 1 to index 4. Summing it directly gives 1 + 4 + 1 + 5 = 11.\n\nThat is one addition per value. Every new question walks its stretch again, even when it overlaps one you already added.",
+        "stage": {
+          "type": "board",
+          "unit": "one",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                6,
+                1.5
+              ],
+              "index": 6
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 0,
+              "value": 4,
+              "state": "hot"
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 0,
+              "value": 5,
+              "state": "hot"
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 0,
+              "value": 9
+            }
+          ],
+          "bands": [
+            {
+              "from": 1,
+              "to": 4,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                -0.1
+              ],
+              "text": "values",
+              "side": "top"
+            }
+          ],
+          "callout": {
+            "at": "a2",
+            "text": "1 + 4 + 1 + 5 = 11",
+            "hot": true
+          },
+          "runner": {
+            "path": [
+              "a1",
+              "a2",
+              "a3",
+              "a4"
+            ],
+            "light": true
+          }
+        },
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "1+4+1+5 = 11"
+          },
+          {
+            "label": "Use the totals",
+            "value": "–"
+          }
+        ]
+      },
+      {
+        "title": "Keep a running total",
+        "short": "Running total",
+        "tag": "Build",
+        "body": "Build a second row. Each cell holds the total of all values from index 0 up to its own index.\n\ntotal[0] copies a[0], which is 3. From there total[i] = total[i − 1] + a[i], giving 3, 4, 8, 9, 14, 23. One pass, one addition per cell.",
+        "callout": {
+          "kind": "idea",
+          "title": "A variant",
+          "text": "Some code makes the totals row one cell longer, with a 0 in front. That removes the special case for a range starting at 0."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "two",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                2.9
+              ],
+              "to": [
+                6,
+                4.5
+              ],
+              "index": 6
+            },
+            {
+              "from": [
+                0.9,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.1
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 3,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 3,
+              "value": 4
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 3,
+              "value": 5
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 3,
+              "value": 9
+            },
+            {
+              "id": "t0",
+              "x": 1,
+              "y": 0,
+              "value": 3,
+              "order": 0
+            },
+            {
+              "id": "t1",
+              "x": 2,
+              "y": 0,
+              "value": 4,
+              "order": 0
+            },
+            {
+              "id": "t2",
+              "x": 3,
+              "y": 0,
+              "value": 8,
+              "order": 1
+            },
+            {
+              "id": "t3",
+              "x": 4,
+              "y": 0,
+              "value": 9,
+              "order": 2
+            },
+            {
+              "id": "t4",
+              "x": 5,
+              "y": 0,
+              "value": 14,
+              "order": 3
+            },
+            {
+              "id": "t5",
+              "x": 6,
+              "y": 0,
+              "value": 23,
+              "order": 4
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                2.9
+              ],
+              "text": "values",
+              "side": "top"
+            },
+            {
+              "at": [
+                1.2,
+                -0.1
+              ],
+              "text": "running totals",
+              "side": "top"
+            }
+          ]
+        },
+        "code": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "–"
+          },
+          {
+            "label": "Use the totals",
+            "value": "–"
+          }
+        ]
+      },
+      {
+        "title": "One subtraction",
+        "tag": "Query",
+        "body": "Ask for sum(1, 4) again. The prefix up to index 4 is total[4] = 14. It includes index 0, worth total[0] = 3, which lies outside the range.\n\nSubtracting gives 14 − 3 = 11. That matches the walk, with one operation in place of four.",
+        "callout": {
+          "kind": "tip",
+          "title": "Why it works",
+          "text": "Both totals start at index 0. The subtraction cancels the shared part and leaves only the values from i to j."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "two",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                2.9
+              ],
+              "to": [
+                6,
+                4.5
+              ],
+              "index": 6
+            },
+            {
+              "from": [
+                0.9,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.1
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 3,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 3,
+              "value": 4
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 3,
+              "value": 5
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 3,
+              "value": 9
+            },
+            {
+              "id": "t0",
+              "x": 1,
+              "y": 0,
+              "value": 3,
+              "state": "hot"
+            },
+            {
+              "id": "t1",
+              "x": 2,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "t2",
+              "x": 3,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "t3",
+              "x": 4,
+              "y": 0,
+              "value": 9
+            },
+            {
+              "id": "t4",
+              "x": 5,
+              "y": 0,
+              "value": 14,
+              "state": "found"
+            },
+            {
+              "id": "t5",
+              "x": 6,
+              "y": 0,
+              "value": 23
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                2.9
+              ],
+              "text": "values",
+              "side": "top"
+            },
+            {
+              "at": [
+                1.2,
+                -0.1
+              ],
+              "text": "running totals",
+              "side": "top"
+            }
+          ],
+          "bands": [
+            {
+              "from": 1,
+              "to": 4,
+              "y": 3,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "t4",
+            "text": "14 − 3 = 11",
+            "hot": true
+          }
+        },
+        "code": [
+          6,
+          8
+        ],
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "1+4+1+5 = 11"
+          },
+          {
+            "label": "Use the totals",
+            "value": "14 − 3 = 11",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Any stretch",
+        "tag": "Query",
+        "body": "sum(3, 5) works the same way. Take total[5] = 23 and total[2] = 8.\n\n23 − 8 = 15, matching 1 + 5 + 9. The length of a range never changes the work: one subtraction.",
+        "stage": {
+          "type": "board",
+          "unit": "two",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                2.9
+              ],
+              "to": [
+                6,
+                4.5
+              ],
+              "index": 6
+            },
+            {
+              "from": [
+                0.9,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.1
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 3,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 3,
+              "value": 4
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 3,
+              "value": 5
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 3,
+              "value": 9
+            },
+            {
+              "id": "t0",
+              "x": 1,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "t1",
+              "x": 2,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "t2",
+              "x": 3,
+              "y": 0,
+              "value": 8,
+              "state": "hot"
+            },
+            {
+              "id": "t3",
+              "x": 4,
+              "y": 0,
+              "value": 9
+            },
+            {
+              "id": "t4",
+              "x": 5,
+              "y": 0,
+              "value": 14
+            },
+            {
+              "id": "t5",
+              "x": 6,
+              "y": 0,
+              "value": 23,
+              "state": "found"
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                2.9
+              ],
+              "text": "values",
+              "side": "top"
+            },
+            {
+              "at": [
+                1.2,
+                -0.1
+              ],
+              "text": "running totals",
+              "side": "top"
+            }
+          ],
+          "bands": [
+            {
+              "from": 3,
+              "to": 5,
+              "y": 3,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "t5",
+            "text": "23 − 8 = 15",
+            "hot": true
+          }
+        },
+        "code": [
+          6,
+          8
+        ],
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "1+5+9 = 15"
+          },
+          {
+            "label": "Use the totals",
+            "value": "23 − 8 = 15",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "From the start",
+        "tag": "Query",
+        "body": "sum(0, 3) begins at index 0, so total[i − 1] would point before the row. Line 7 catches this case.\n\nReturn total[3] directly. It holds 3 + 1 + 4 + 1 = 9.",
+        "callout": {
+          "kind": "warn",
+          "title": "Index −1",
+          "text": "Without the check the code reads total[−1]. C# throws an IndexOutOfRangeException. JavaScript returns undefined, and the sum becomes NaN."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "two",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                2.9
+              ],
+              "to": [
+                6,
+                4.5
+              ],
+              "index": 6
+            },
+            {
+              "from": [
+                0.9,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.1
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 3,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 3,
+              "value": 4
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 3,
+              "value": 5
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 3,
+              "value": 9
+            },
+            {
+              "id": "t0",
+              "x": 1,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "t1",
+              "x": 2,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "t2",
+              "x": 3,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "t3",
+              "x": 4,
+              "y": 0,
+              "value": 9,
+              "state": "found"
+            },
+            {
+              "id": "t4",
+              "x": 5,
+              "y": 0,
+              "value": 14
+            },
+            {
+              "id": "t5",
+              "x": 6,
+              "y": 0,
+              "value": 23
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                2.9
+              ],
+              "text": "values",
+              "side": "top"
+            },
+            {
+              "at": [
+                1.2,
+                -0.1
+              ],
+              "text": "running totals",
+              "side": "top"
+            }
+          ],
+          "bands": [
+            {
+              "from": 0,
+              "to": 3,
+              "y": 3,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "t3",
+            "text": "total[3] = 9",
+            "hot": true
+          }
+        },
+        "code": [
+          6,
+          7
+        ],
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "3+1+4+1 = 9"
+          },
+          {
+            "label": "Use the totals",
+            "value": "9",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "What you trade",
+        "tag": "Recap",
+        "body": "The totals cost O(n) time and n extra cells, paid once.\n\nAfter that every range sum is O(1). A change to one value invalidates every total at or after its index, so those totals need recomputing.",
+        "callout": {
+          "kind": "note",
+          "title": "When it pays",
+          "text": "For a single question, walking the range is cheaper. The build pays off when many range questions follow."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "two",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                2.9
+              ],
+              "to": [
+                6,
+                4.5
+              ],
+              "index": 6
+            },
+            {
+              "from": [
+                0.9,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.1
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "a0",
+              "x": 0,
+              "y": 3,
+              "value": 3
+            },
+            {
+              "id": "a1",
+              "x": 1,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a2",
+              "x": 2,
+              "y": 3,
+              "value": 4
+            },
+            {
+              "id": "a3",
+              "x": 3,
+              "y": 3,
+              "value": 1
+            },
+            {
+              "id": "a4",
+              "x": 4,
+              "y": 3,
+              "value": 5
+            },
+            {
+              "id": "a5",
+              "x": 5,
+              "y": 3,
+              "value": 9
+            },
+            {
+              "id": "t0",
+              "x": 1,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "t1",
+              "x": 2,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "t2",
+              "x": 3,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "t3",
+              "x": 4,
+              "y": 0,
+              "value": 9
+            },
+            {
+              "id": "t4",
+              "x": 5,
+              "y": 0,
+              "value": 14
+            },
+            {
+              "id": "t5",
+              "x": 6,
+              "y": 0,
+              "value": 23
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.2,
+                2.9
+              ],
+              "text": "values",
+              "side": "top"
+            },
+            {
+              "at": [
+                1.2,
+                -0.1
+              ],
+              "text": "running totals",
+              "side": "top"
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Add one by one",
+            "value": "–"
+          },
+          {
+            "label": "Use the totals",
+            "value": "–"
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why is walking a range a poor fit for many range questions?",
+      "a": "Each question adds every value in its range again. Overlapping ranges repeat the same additions.",
+      "points": [
+        "A walk costs one addition per value in the range",
+        "Each new question repeats work, even on overlapping ranges"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "What does total[i] hold, and how is it built?",
+      "a": "The sum of all values from index 0 up to i. Each cell is the cell before it plus a[i].",
+      "points": [
+        "total[i] = a[0] + ... + a[i]",
+        "Built in one pass: total[i] = total[i − 1] + a[i]"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "With totals [3, 4, 8, 9, 14, 23], what is sum(1, 4)?",
+      "a": "total[4] − total[0] = 14 − 3 = 11. The shared part from index 0 cancels out.",
+      "points": [
+        "Take total[4] = 14 and total[0] = 3",
+        "14 − 3 = 11, since the part from index 0 cancels"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "sum(0, 3) uses the general formula. What goes wrong?",
+      "a": "It reads total[−1], which does not exist. C# throws and JavaScript gives NaN. Return total[j] when i is 0.",
+      "points": [
+        "The formula reads total[−1], which does not exist",
+        "Return total[j] directly when i is 0"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What do prefix sums cost, and when do they pay off?",
+      "a": "O(n) time and n cells to build once, then O(1) per range. They pay off when many ranges are asked.",
+      "points": [
+        "Build once: O(n) time and n extra cells",
+        "Each range is then O(1), so many questions repay the build"
+      ],
+      "step": 6
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Build total[i] = a[0] + ... + a[i] once in O(n). Then sum(i, j) = total[j] − total[i − 1], or total[j] when i is 0.",
+    "points": [
+      "Build: `total[i] = total[i - 1] + a[i]`, one pass",
+      "Range: `total[j] - total[i - 1]`, **O(1)**",
+      "A range from index 0 is just `total[j]`",
+      "Costs n extra cells",
+      "A changed value forces a rebuild from its index on"
+    ],
+    "pitfalls": [
+      "Reading `total[i - 1]` when i is 0.",
+      "Using totals on data that changes between questions, which forces a rebuild each time."
+    ]
+  },
+  "lab": {
+    "title": "Running totals",
+    "prompt": "Build running totals once, then answer range sums with one subtraction.\n\n`buildTotals(a)` returns a new array of the same length where cell i holds `a[0] + ... + a[i]`. It does not change `a`.\n\n`rangeSum(totals, i, j)` returns the sum of the original values from index i to index j, both included. Throw a `RangeError` unless i and j are whole numbers with 0 ≤ i ≤ j < `totals.length`.\n\nExample: `buildTotals([3, 1, 4, 1, 5, 9])` returns `[3, 4, 8, 9, 14, 23]`. Then `rangeSum(totals, 1, 4)` returns 11 and `rangeSum(totals, 0, 3)` returns 9.",
+    "hints": [
+      "Keep one running sum in a loop and push it after adding each value.",
+      "The general answer is `totals[j] - totals[i - 1]`.",
+      "When i is 0 there is nothing to subtract, so return `totals[j]`."
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Prefix_sum",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.indexoutofrangeexception"
+  ]
+}

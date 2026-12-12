@@ -1,0 +1,871 @@
+{
+  "id": "dynamic-arrays",
+  "track": "swe",
+  "title": "Dynamic arrays",
+  "why": "When a List<T> grows inside a hot loop and you want to know what each Add really costs.",
+  "lesson": {
+    "title": "Dynamic arrays",
+    "subtitle": "How a list keeps growing on top of a block that cannot",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "Tell size apart from capacity",
+      "Trace the three parts of a grow",
+      "Explain why appends are O(1) on average"
+    ],
+    "code": [
+      "append(x):",
+      "  if size = capacity:",
+      "    grow()",
+      "  a[size] ← x",
+      "  size ← size + 1",
+      "",
+      "grow():",
+      "  get a block with twice the cells",
+      "  for each value in the old block:",
+      "    copy it to the same index",
+      "  free the old block, use the new"
+    ],
+    "counterTitle": "Room in the array",
+    "steps": [
+      {
+        "title": "A fixed number of cells",
+        "short": "Fixed cells",
+        "tag": "Concept",
+        "body": "A dynamic array is a plain array plus two numbers. Capacity is how many cells the block has. Size is how many of them hold values.\n\nHere capacity is 3 and size is 2. Cell 2 is free for the next append.",
+        "callout": {
+          "kind": "note",
+          "title": "In .NET",
+          "text": "`List<T>` is built this way. `Capacity` reports the cells of its internal array, and `Count` reports the values in use."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "small",
+          "boards": [
+            {
+              "from": [
+                -0.4,
+                -0.4
+              ],
+              "to": [
+                3.4,
+                1.9
+              ],
+              "index": 3,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 3,
+                "rows": 1,
+                "size": 0.88,
+                "hot": [
+                  2
+                ]
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 0.1,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 8
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                -0.1,
+                -0.4
+              ],
+              "text": "capacity 3",
+              "side": "top"
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 3",
+            "value": 2
+          },
+          {
+            "label": "Appends made",
+            "value": 2
+          },
+          {
+            "label": "Values copied",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "title": "Append, while there is room",
+        "short": "Room to append",
+        "tag": "Append",
+        "body": "Append 13. Size is 2 and capacity is 3, so the test on line 2 is false.\n\nCell 2 receives 13 and size rises to 3. That cost one write, the same as on a plain array. No free cell remains.",
+        "stage": {
+          "type": "board",
+          "unit": "small",
+          "boards": [
+            {
+              "from": [
+                -0.4,
+                -0.4
+              ],
+              "to": [
+                3.4,
+                1.9
+              ],
+              "index": 3,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 3,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 0.1,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 8
+            },
+            {
+              "id": "v13",
+              "x": 2.1,
+              "y": 0.1,
+              "value": 13
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                -0.1,
+                -0.4
+              ],
+              "text": "capacity 3",
+              "side": "top"
+            }
+          ],
+          "callout": {
+            "at": "v13",
+            "text": "full",
+            "hot": true
+          }
+        },
+        "code": [
+          1,
+          4,
+          5
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 3",
+            "value": 3,
+            "hot": true
+          },
+          {
+            "label": "Appends made",
+            "value": 3
+          },
+          {
+            "label": "Values copied",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "title": "No room",
+        "tag": "Problem",
+        "body": "The next value is 21. Line 2 finds size and capacity both at 3, so a grow must run before the write.\n\nThe bytes after the block may hold other data, so the block stays as it is. 21 waits outside.",
+        "stage": {
+          "type": "board",
+          "unit": "small",
+          "boards": [
+            {
+              "from": [
+                -0.4,
+                -0.4
+              ],
+              "to": [
+                3.4,
+                1.9
+              ],
+              "index": 3,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 3,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 0.1,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 8
+            },
+            {
+              "id": "v13",
+              "x": 2.1,
+              "y": 0.1,
+              "value": 13
+            },
+            {
+              "id": "v21",
+              "x": 3.1,
+              "y": 0.1,
+              "value": 21
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                -0.1,
+                -0.4
+              ],
+              "text": "capacity 3",
+              "side": "top"
+            }
+          ]
+        },
+        "code": [
+          1,
+          2
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 3",
+            "value": 3,
+            "hot": true
+          },
+          {
+            "label": "Appends made",
+            "value": 3
+          },
+          {
+            "label": "Values copied",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "title": "Make a bigger one",
+        "short": "Bigger block",
+        "tag": "Grow",
+        "body": "Grow requests a fresh block of six cells, double the old three.\n\nThe new block starts empty. The old block still holds 5, 8 and 13, and 21 is still waiting.",
+        "callout": {
+          "kind": "idea",
+          "title": "Why twice",
+          "text": "Add a single cell and the very next append overflows again, with another full copy. Doubling leaves as many free cells as there are values."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "grown",
+          "boards": [
+            {
+              "id": "new",
+              "from": [
+                0.85,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  1.06,
+                  0.06
+                ],
+                "cols": 6,
+                "rows": 1,
+                "size": 0.88,
+                "hot": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "old",
+              "from": [
+                -0.15,
+                2.45
+              ],
+              "to": [
+                3.15,
+                3.75
+              ],
+              "index": 3,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  2.66
+                ],
+                "cols": 3,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 2.7,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 2.7,
+              "value": 8
+            },
+            {
+              "id": "v13",
+              "x": 2.1,
+              "y": 2.7,
+              "value": 13
+            },
+            {
+              "id": "v21",
+              "x": 3.1,
+              "y": 2.7,
+              "value": 21
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                1.3,
+                -0.15
+              ],
+              "text": "capacity 6",
+              "side": "top"
+            },
+            {
+              "at": [
+                0.3,
+                2.45
+              ],
+              "text": "capacity 3",
+              "side": "top"
+            }
+          ]
+        },
+        "code": [
+          3,
+          7,
+          8
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 3",
+            "value": 3,
+            "hot": true
+          },
+          {
+            "label": "Appends made",
+            "value": 3
+          },
+          {
+            "label": "Values copied",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "title": "Move everything across",
+        "short": "Copy across",
+        "tag": "Grow",
+        "body": "Copying runs from index 0 upwards: 5 lands in new cell 0, 8 in cell 1, 13 in cell 2.\n\nThe copy work equals the number of values, here 3. So one grow is O(n), and that whole cost lands on a single append.",
+        "callout": {
+          "kind": "note",
+          "title": "Plan ahead",
+          "text": "When you know the final count, pass it as the starting capacity, as in `new List<T>(1000)`. Then no grow happens while you fill it."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "grown",
+          "boards": [
+            {
+              "id": "new",
+              "from": [
+                0.85,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": [
+                " ",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  1.06,
+                  0.06
+                ],
+                "cols": 6,
+                "rows": 1,
+                "size": 0.88,
+                "hot": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "old",
+              "from": [
+                -0.15,
+                2.45
+              ],
+              "to": [
+                3.15,
+                3.75
+              ],
+              "index": 3,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  2.66
+                ],
+                "cols": 3,
+                "rows": 1,
+                "size": 0.88,
+                "hot": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 5,
+              "order": 0
+            },
+            {
+              "id": "v8",
+              "x": 2.1,
+              "y": 0.1,
+              "value": 8,
+              "order": 1
+            },
+            {
+              "id": "v13",
+              "x": 3.1,
+              "y": 0.1,
+              "value": 13,
+              "order": 2
+            },
+            {
+              "id": "v21",
+              "x": 3.1,
+              "y": 2.7,
+              "value": 21
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                1.3,
+                -0.15
+              ],
+              "text": "capacity 6",
+              "side": "top"
+            },
+            {
+              "at": [
+                0.3,
+                2.45
+              ],
+              "text": "capacity 3",
+              "side": "top"
+            }
+          ]
+        },
+        "code": [
+          9,
+          10
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 6",
+            "value": 3
+          },
+          {
+            "label": "Appends made",
+            "value": 3
+          },
+          {
+            "label": "Values copied",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "Swap, then append",
+        "short": "Swap, append",
+        "tag": "Append",
+        "body": "The list switches its internal reference to the new block. In .NET the garbage collector later reclaims the old one.\n\n21 is then written to cell 3. Size is 4 and capacity is 6.",
+        "stage": {
+          "type": "board",
+          "unit": "six",
+          "boards": [
+            {
+              "id": "new",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                6.15,
+                1.15
+              ],
+              "index": 6,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 6,
+                "rows": 1,
+                "size": 0.88,
+                "hot": [
+                  4,
+                  5
+                ]
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 0.1,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 8
+            },
+            {
+              "id": "v13",
+              "x": 2.1,
+              "y": 0.1,
+              "value": 13
+            },
+            {
+              "id": "v21",
+              "x": 3.1,
+              "y": 0.1,
+              "value": 21,
+              "order": 1
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.3,
+                -0.15
+              ],
+              "text": "capacity 6",
+              "side": "top"
+            }
+          ]
+        },
+        "code": [
+          4,
+          5,
+          11
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 6",
+            "value": 4
+          },
+          {
+            "label": "Appends made",
+            "value": 4
+          },
+          {
+            "label": "Values copied",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "Cheap again",
+        "tag": "Result",
+        "body": "Cells 4 and 5 take 34 and 55 without any copying. Capacity is used up once more.\n\nOver these six appends, only three values were ever copied. With doubling, the copies over n appends add up to less than 2n. So one append costs O(1) on average.",
+        "callout": {
+          "kind": "tip",
+          "title": "Amortised cost",
+          "text": "Cost spread across a sequence of operations goes by the name amortised cost. A single append can be slow, yet n appends together stay O(n)."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "six",
+          "boards": [
+            {
+              "id": "new",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                6.15,
+                1.15
+              ],
+              "index": 6,
+              "thick": 0.5,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 6,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "v5",
+              "x": 0.1,
+              "y": 0.1,
+              "value": 5
+            },
+            {
+              "id": "v8",
+              "x": 1.1,
+              "y": 0.1,
+              "value": 8
+            },
+            {
+              "id": "v13",
+              "x": 2.1,
+              "y": 0.1,
+              "value": 13
+            },
+            {
+              "id": "v21",
+              "x": 3.1,
+              "y": 0.1,
+              "value": 21
+            },
+            {
+              "id": "v34",
+              "x": 4.1,
+              "y": 0.1,
+              "value": 34,
+              "order": 0
+            },
+            {
+              "id": "v55",
+              "x": 5.1,
+              "y": 0.1,
+              "value": 55,
+              "order": 1
+            }
+          ],
+          "labels": [
+            {
+              "at": [
+                0.3,
+                -0.15
+              ],
+              "text": "capacity 6",
+              "side": "top"
+            }
+          ],
+          "callout": {
+            "at": "v55",
+            "text": "full",
+            "hot": true
+          }
+        },
+        "code": [
+          4,
+          5
+        ],
+        "counters": [
+          {
+            "label": "Size",
+            "note": "of 6",
+            "value": 6,
+            "hot": true
+          },
+          {
+            "label": "Appends made",
+            "value": 6
+          },
+          {
+            "label": "Values copied",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "A dynamic array has size 2 and capacity 3. What do the two numbers count?",
+      "a": "Capacity counts the cells in the block. Size counts the cells that hold values.",
+      "points": [
+        "Capacity: the cells the block has",
+        "Size: the cells that hold values"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "Size equals capacity and an append arrives. Why can the array not just use the next cell?",
+      "a": "Neighbouring memory may hold other data, so the block cannot extend. The array has to get a bigger block first.",
+      "points": [
+        "The block has no free cell left",
+        "Neighbouring memory may hold other data, so the block cannot extend"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "Why does a grow double the capacity, not add one cell?",
+      "a": "With one extra cell, each append overflows and copies all values again. Doubling leaves room for as many appends as there are values.",
+      "points": [
+        "One extra cell means a full copy on each append",
+        "Doubling leaves room for as many appends as there are values"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "What does one grow do, in order?",
+      "a": "It gets a block with twice the cells, copies every value to the same index, then frees the old block.",
+      "points": [
+        "Get a block with twice the cells",
+        "Copy each value to the same index",
+        "Free the old block and use the new one"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Six appends into a capacity-3 array caused three copies. What does one append cost on average?",
+      "a": "O(1) amortised. With doubling the copies stay below 2n for n appends.",
+      "points": [
+        "Copies over n appends stay below 2n",
+        "So the average cost per append is constant"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A dynamic array tracks size and capacity. When full it doubles, copies each value across and frees the old block, so append is O(1) amortised.",
+    "points": [
+      "**Capacity** = cells in the block. **Size** = cells in use",
+      "Append with room: one write, **O(1)**",
+      "Append when full: a block of 2× capacity, copy every value, then write",
+      "One grow is **O(n)**, but copies over n appends stay below 2n",
+      ".NET `List<T>` and Python `list` are dynamic arrays"
+    ],
+    "pitfalls": [
+      "Growing by a fixed number of cells. Every grow copies everything, so n appends cost O(n²).",
+      "Judging the structure by the one slow append. The cost is amortised over many appends."
+    ]
+  },
+  "lab": {
+    "title": "A growing array",
+    "prompt": "Build a dynamic array on top of fixed-size blocks, and count the copies.\n\n`createDynamicArray(initialCapacity)` returns an object with these members. `append(x)` adds x at the end. When size equals capacity, it first grows: a new block with twice the cells, every value copied across, then the old block dropped. `get(i)` returns the value at index i and throws a `RangeError` unless 0 ≤ i < size. `size()` and `capacity()` return the two counts. `copies()` returns how many values were copied by all grows so far.\n\n`initialCapacity` must be a whole number of at least 1, otherwise throw a `RangeError`.\n\nExample: `createDynamicArray(3)`, then append 5, 8, 13, 21, 34 and 55. Now `size()` is 6, `capacity()` is 6 and `copies()` is 3.\n\nSimplification: a real list also shrinks when it gets mostly empty. This one only grows.",
+    "hints": [
+      "Use `new Array(capacity)` for a block and never write past its length.",
+      "Copy with a plain loop over the used cells and add one to the copy count per value.",
+      "Check size against capacity at the top of `append`, before you write."
+    ]
+  },
+  "sources": [
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
+    "https://algs4.cs.princeton.edu/13stacks/",
+    "https://algs4.cs.princeton.edu/14analysis/",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.capacity"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "sourceHash": "73706ba7e01de6cb10e824ef819b1f9fb17f668a0bd0ca315e25f7a6be698f51",
-  "generatedHash": "543260216e747a6fd514ad1360087b2ac6d0059e170c57e033beee96f431f480",
+  "sourceHash": "98d47b9c7c6901056ccd23206f196e19428a432e3d15ad9f73bc804ae3455c12",
+  "generatedHash": "4586282d852413d8f37f7a6cff0d080cd6976c694a683a8da4b9411bc2731e1c",
   "courses": [
     {
       "id": "patterns",
@@ -1396,13 +1396,14 @@
           "id": "arrays-and-strings",
           "title": "Arrays and strings",
           "track": "swe",
-          "lessons": [],
+          "lessons": [
+            "arrays",
+            "dynamic-arrays",
+            "two-pointers",
+            "sliding-window",
+            "prefix-sums"
+          ],
           "planned": [
-            "Arrays",
-            "Dynamic arrays",
-            "Two pointers",
-            "Sliding window",
-            "Prefix sums",
             "Maximum subarray",
             "Merge intervals",
             "Pattern matching",
@@ -1601,6 +1602,27 @@
         "pitfalls": 2
       },
       "labTitle": "Measure the pull of an anchor"
+    },
+    {
+      "id": "arrays",
+      "track": "swe",
+      "title": "Arrays",
+      "why": "When you pick between an array and a list for data that is read by position or edited in the middle.",
+      "steps": 6,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "An array is one block of equal cells. Reading any index is O(1). An insert or a remove inside the row shifts the rest, so it is O(n).",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "A fixed-size array"
     },
     {
       "id": "availability-heuristic",
@@ -1873,6 +1895,26 @@
         "pitfalls": 2
       },
       "labTitle": "Shred a document into rows and back"
+    },
+    {
+      "id": "dynamic-arrays",
+      "track": "swe",
+      "title": "Dynamic arrays",
+      "why": "When a List<T> grows inside a hot loop and you want to know what each Add really costs.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "A dynamic array tracks size and capacity. When full it doubles, copies each value across and frees the old block, so append is O(1) amortised.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "A growing array"
     },
     {
       "id": "fan-out-read-or-write",
@@ -2189,6 +2231,26 @@
       "labTitle": "Compute and verify an S256 challenge"
     },
     {
+      "id": "prefix-sums",
+      "track": "swe",
+      "title": "Prefix sums",
+      "why": "When the same data must answer many range totals, such as sales between any two dates.",
+      "steps": 6,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "Build total[i] = a[0] + ... + a[i] once in O(n). Then sum(i, j) = total[j] − total[i − 1], or total[j] when i is 0.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Running totals"
+    },
+    {
       "id": "recursion",
       "track": "swe",
       "title": "Recursion",
@@ -2252,6 +2314,26 @@
       "labTitle": "Size a series loop and an LED resistor"
     },
     {
+      "id": "sliding-window",
+      "track": "swe",
+      "title": "Sliding window",
+      "why": "When you keep a rolling total over a stream, such as the requests seen in the last five minutes.",
+      "steps": 6,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "Sum the first k values once. Each slide then drops the oldest value and adds the newest. The whole scan is O(n) for any width.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "The best window"
+    },
+    {
       "id": "sunk-cost-fallacy",
       "track": "mind",
       "title": "Sunk cost fallacy",
@@ -2313,6 +2395,26 @@
         "pitfalls": 3
       },
       "labTitle": "Build an outbox relay and an idempotent consumer"
+    },
+    {
+      "id": "two-pointers",
+      "track": "swe",
+      "title": "Two pointers",
+      "why": "When you need a matching pair from sorted data and a loop over every pair is too slow.",
+      "steps": 6,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss rules out one value, so the scan is O(n).",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Find the pair"
     },
     {
       "id": "webhook-retry",

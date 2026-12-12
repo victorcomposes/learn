@@ -1394,13 +1394,14 @@
           "id": "arrays-and-strings",
           "title": "Arrays and strings",
           "track": "swe",
-          "lessons": [],
+          "lessons": [
+            "arrays",
+            "dynamic-arrays",
+            "two-pointers",
+            "sliding-window",
+            "prefix-sums"
+          ],
           "planned": [
-            "Arrays",
-            "Dynamic arrays",
-            "Two pointers",
-            "Sliding window",
-            "Prefix sums",
             "Maximum subarray",
             "Merge intervals",
             "Pattern matching",

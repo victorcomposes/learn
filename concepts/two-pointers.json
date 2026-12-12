@@ -1,0 +1,708 @@
+{
+  "id": "two-pointers",
+  "track": "swe",
+  "title": "Two pointers",
+  "why": "When you need a matching pair from sorted data and a loop over every pair is too slow.",
+  "lesson": {
+    "title": "Two pointers",
+    "subtitle": "Close in on a pair from both ends of a sorted row",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "Pick which marker moves after each sum",
+      "Explain why the scan never skips the answer",
+      "Compare n − 1 sums with n(n − 1)/2 pairs"
+    ],
+    "code": [
+      "find_pair(a, target):",
+      "  left ← 0, right ← n − 1",
+      "  while left < right:",
+      "    sum ← a[left] + a[right]",
+      "    if sum = target: return left, right",
+      "    if sum < target: left ← left + 1",
+      "    else: right ← right − 1",
+      "  return none"
+    ],
+    "counterTitle": "Work done",
+    "steps": [
+      {
+        "title": "A sorted row",
+        "tag": "Problem",
+        "body": "The row holds seven sorted values, and the goal is a pair whose sum is 14.\n\nChecking pairs with a nested loop means 7 × 6 / 2 = 21 sums, and that count grows with n².",
+        "callout": {
+          "kind": "warn",
+          "title": "Order is required",
+          "text": "The method below relies on the row being sorted. On unsorted data, sort it first. Sorting is O(n log n), still far less than every pair."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15
+            }
+          ],
+          "goal": "target 14"
+        },
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 0,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "title": "Start at both ends",
+        "short": "Both ends",
+        "tag": "Compare",
+        "body": "`left` starts at index 0 and `right` at index 6, and their values are summed.\n\nThe sum 1 + 15 = 16 overshoots the target by 2. So one of the two values cannot be in the pair.",
+        "callout": {
+          "kind": "idea",
+          "title": "Two dials",
+          "text": "Moving `left` up can only raise the sum. Moving `right` down can only lower it. Each marker controls one direction."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15,
+              "state": "hot"
+            }
+          ],
+          "goal": "target 14",
+          "pointers": [
+            {
+              "at": "c0",
+              "text": "left"
+            },
+            {
+              "at": "c6",
+              "text": "right"
+            }
+          ],
+          "callout": {
+            "at": "c6",
+            "text": "1 + 15 = 16 · too big"
+          }
+        },
+        "code": [
+          2,
+          4
+        ],
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 1,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "title": "Too big: step right in",
+        "short": "Too big: right in",
+        "tag": "Narrow",
+        "body": "Because the sum overshot, `right` shifts down to index 5 and 15 leaves the search.\n\nWhy is that safe? Paired with 1, the smallest value available, 15 already went over. Any larger partner would go over by more. The next sum, 1 + 12 = 13, falls short.",
+        "callout": {
+          "kind": "note",
+          "title": "Gone for good",
+          "text": "Every miss eliminates a value permanently. Neither marker ever has a reason to step backwards."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12,
+              "state": "hot"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15,
+              "state": "out"
+            }
+          ],
+          "goal": "target 14",
+          "pointers": [
+            {
+              "at": "c0",
+              "text": "left"
+            },
+            {
+              "at": "c5",
+              "text": "right"
+            }
+          ],
+          "callout": {
+            "at": "c5",
+            "text": "1 + 12 = 13 · too small"
+          }
+        },
+        "code": [
+          7
+        ],
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 2,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "title": "Too small: step left in",
+        "short": "Too small: left in",
+        "tag": "Narrow",
+        "body": "Falling short means `left` shifts up to index 1, and 1 leaves the search.\n\nMirror reasoning: 1 plus 12, the largest value still in play, is under 14. Then 4 + 12 = 16 overshoots once more.",
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4,
+              "state": "hot"
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12,
+              "state": "hot"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15,
+              "state": "out"
+            }
+          ],
+          "goal": "target 14",
+          "pointers": [
+            {
+              "at": "c1",
+              "text": "left"
+            },
+            {
+              "at": "c5",
+              "text": "right"
+            }
+          ],
+          "callout": {
+            "at": "c5",
+            "text": "4 + 12 = 16 · too big"
+          }
+        },
+        "code": [
+          6
+        ],
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 3,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "title": "Found",
+        "tag": "Result",
+        "body": "That overshoot moves `right` down to index 4, where 10 sits.\n\nNow 4 + 10 hits 14 exactly. Four sums found the answer: indexes 1 and 4. If `left` and `right` had crossed without a hit, no pair would exist.",
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4,
+              "state": "found"
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10,
+              "state": "found"
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12,
+              "state": "out"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15,
+              "state": "out"
+            }
+          ],
+          "goal": "target 14",
+          "pointers": [
+            {
+              "at": "c1",
+              "text": "left"
+            },
+            {
+              "at": "c4",
+              "text": "right"
+            }
+          ],
+          "callout": {
+            "at": "c4",
+            "text": "4 + 10 = 14",
+            "hot": true
+          }
+        },
+        "code": [
+          5
+        ],
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 4,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      },
+      {
+        "title": "Why it is fast",
+        "tag": "Cost",
+        "body": "A sum that misses always removes one candidate value. On n values that is at most n − 1 sums.\n\nThat bounds the scan at O(n). The nested loop needs O(n²). On this row, 4 sums did the job of up to 21.",
+        "callout": {
+          "kind": "tip",
+          "title": "Same scan, bigger problem",
+          "text": "The usual 3SUM method fixes one value and runs this scan on the values after it. That gives O(n²) overall."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 4,
+              "state": "found"
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 5
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 10,
+              "state": "found"
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 12,
+              "state": "out"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 15,
+              "state": "out"
+            }
+          ],
+          "goal": "target 14",
+          "pointers": [
+            {
+              "at": "c1",
+              "text": "left"
+            },
+            {
+              "at": "c4",
+              "text": "right"
+            }
+          ],
+          "callout": {
+            "at": "c4",
+            "text": "4 + 10 = 14",
+            "hot": true
+          }
+        },
+        "counters": [
+          {
+            "label": "Sums checked",
+            "value": 4,
+            "hot": true
+          },
+          {
+            "label": "Pairs in the row",
+            "value": 21
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "The sum of the two ends is too big. Which marker moves, and why?",
+      "a": "`right` shifts down by one. Paired with the smallest remaining value it already overshoots, so no partner can work.",
+      "points": [
+        "`right` shifts down by one",
+        "Even its smallest partner overshoots, so it can never fit"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c2",
+      "q": "The sum is too small. Which marker moves, and why?",
+      "a": "`left` shifts up by one. Paired with the largest remaining value it still falls short, so no partner can work.",
+      "points": [
+        "`left` shifts up by one",
+        "Even its largest partner falls short, so it can never fit"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c3",
+      "q": "How do you know that a sorted row holds no such pair?",
+      "a": "`left` and `right` cross with no hit. Every value was eliminated on the way.",
+      "points": [
+        "The loop ends when `left` meets `right`",
+        "Every value was ruled out, so no pair exists"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c4",
+      "q": "At most how many sums does the scan check on n values?",
+      "a": "n − 1. Each sum that misses rules out one value, and the markers stop when they meet.",
+      "points": [
+        "Each miss rules out exactly one value",
+        "So at most n − 1 sums, which is O(n)"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c5",
+      "q": "What goes wrong if you run the scan on an unsorted row?",
+      "a": "The rule for moving a marker no longer holds. A value it rules out could still be part of the pair, so the pair can be missed.",
+      "points": [
+        "The moves are only safe because the row is sorted",
+        "Unsorted, a ruled-out value may belong to the pair"
+      ],
+      "step": 1
+    }
+  ],
+  "cheatsheet": {
+    "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss rules out one value, so the scan is O(n).",
+    "points": [
+      "Needs **sorted** input",
+      "sum > target: `right -= 1`. sum < target: `left += 1`",
+      "Each miss rules out one value for good",
+      "Stop on a match, or when `left` meets `right`",
+      "At most n − 1 sums, against n(n − 1)/2 pairs"
+    ],
+    "pitfalls": [
+      "Running it on unsorted data. The moves are only safe because of the order.",
+      "Looping while `left <= right`, which pairs a value with itself."
+    ]
+  },
+  "lab": {
+    "title": "Find the pair",
+    "prompt": "Find two values in a sorted array that add up to a target, with two markers.\n\n`findPair(a, target)` takes an array of numbers in ascending order. It returns `{ pair, sums }`. `pair` is `[left, right]`, the two indexes with `left < right`, or `null` when no pair exists. `sums` is how many sums the scan checked.\n\nStart with left at index 0 and right at the last index. Add the two values. On a match, stop. When the sum is too small, move left one place right. When it is too big, move right one place left. Stop when the markers meet.\n\nExample: `findPair([1, 4, 5, 7, 10, 12, 15], 14)` returns `{ pair: [1, 4], sums: 4 }`.",
+    "hints": [
+      "A `while (left < right)` loop with one sum per pass does the whole job.",
+      "Add one to `sums` each time you compute a sum, before you compare it.",
+      "An empty array or an array of one value has no pair, and the loop never runs."
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/3SUM",
+    "https://algs4.cs.princeton.edu/14analysis/"
+  ]
+}

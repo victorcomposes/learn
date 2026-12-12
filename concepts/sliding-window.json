@@ -1,0 +1,745 @@
+{
+  "id": "sliding-window",
+  "track": "swe",
+  "title": "Sliding window",
+  "why": "When you keep a rolling total over a stream, such as the requests seen in the last five minutes.",
+  "lesson": {
+    "title": "Sliding window",
+    "subtitle": "Update the last total instead of adding the window again",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "Update a window total with one subtraction and one addition",
+      "Keep the best window while sliding",
+      "Count the work: one full sum, then n − k slides"
+    ],
+    "code": [
+      "best_window(a, k):",
+      "  sum ← a[0] + ... + a[k − 1]",
+      "  best ← sum",
+      "  for i from k to n − 1:",
+      "    sum ← sum − a[i − k]",
+      "    sum ← sum + a[i]",
+      "    if sum > best: best ← sum",
+      "  return best"
+    ],
+    "counterTitle": "Window totals",
+    "steps": [
+      {
+        "title": "Best run of three",
+        "short": "Best run",
+        "tag": "Problem",
+        "body": "Among seven values, find the three adjacent ones with the biggest total.\n\nThe row holds five such runs. Adding each one from scratch takes k additions per run, so the work is O(n × k).",
+        "callout": {
+          "kind": "note",
+          "title": "Neighbours only",
+          "text": "The three values must be adjacent. A fixed-width stretch of the row like this is called a window."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Totals so far",
+            "value": "none"
+          },
+          {
+            "label": "Best total",
+            "value": "–"
+          }
+        ]
+      },
+      {
+        "title": "The first window",
+        "short": "First window",
+        "tag": "Start",
+        "body": "The opening window covers indexes 0 to 2, and its total is 4 + 2 + 7 = 13.\n\nNo later window is summed in full. For now 13 is also the best.",
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4,
+              "state": "hot"
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2,
+              "state": "hot"
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7,
+              "state": "hot"
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6
+            }
+          ],
+          "bands": [
+            {
+              "from": 0,
+              "to": 2,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "c1",
+            "text": "4 + 2 + 7 = 13",
+            "hot": true
+          },
+          "pointers": [
+            {
+              "at": "c1",
+              "text": "best 13",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          2,
+          3
+        ],
+        "counters": [
+          {
+            "label": "Totals so far",
+            "chips": [
+              "13"
+            ]
+          },
+          {
+            "label": "Best total",
+            "value": 13,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Slide, don’t start over",
+        "short": "Slide",
+        "tag": "Slide",
+        "body": "Shift the window by one index. The value 4 is no longer covered, and the value 1 now is.\n\n13 already includes 2 and 7. Taking 4 off and adding 1 gives 13 − 4 + 1 = 10.",
+        "callout": {
+          "kind": "tip",
+          "title": "Width does not matter",
+          "text": "A 3-value window and a 3,000-value window update at identical cost. The price of a slide does not depend on k."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2,
+              "state": "hot"
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7,
+              "state": "hot"
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6
+            }
+          ],
+          "bands": [
+            {
+              "from": 1,
+              "to": 3,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "c2",
+            "text": "13 − 4 + 1 = 10",
+            "hot": true
+          },
+          "pointers": [
+            {
+              "at": "c1",
+              "text": "best 13",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          5,
+          6
+        ],
+        "counters": [
+          {
+            "label": "Totals so far",
+            "chips": [
+              "13",
+              "10"
+            ]
+          },
+          {
+            "label": "Best total",
+            "value": 13,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Keep the best",
+        "tag": "Slide",
+        "body": "The next shift removes 2 and adds 8, so the total becomes 10 − 2 + 8 = 16.\n\nSince 16 is larger than 13, the window at indexes 2 to 4 becomes the new best.",
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7,
+              "state": "hot"
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8,
+              "state": "hot"
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6
+            }
+          ],
+          "bands": [
+            {
+              "from": 2,
+              "to": 4,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "c3",
+            "text": "10 − 2 + 8 = 16",
+            "hot": true
+          },
+          "pointers": [
+            {
+              "at": "c3",
+              "text": "best 16",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          7
+        ],
+        "counters": [
+          {
+            "label": "Totals so far",
+            "chips": [
+              "13",
+              "10",
+              "16"
+            ]
+          },
+          {
+            "label": "Best total",
+            "value": 16,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "To the end",
+        "tag": "Slide",
+        "body": "The window has two shifts left. First 16 − 7 + 3 = 12, which does not beat the best.\n\nThen 12 − 1 + 6 = 17. That is a new best, at indexes 4 to 6.",
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8,
+              "state": "hot"
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3,
+              "state": "hot"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6,
+              "state": "hot"
+            }
+          ],
+          "bands": [
+            {
+              "from": 4,
+              "to": 6,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "c5",
+            "text": "12 − 1 + 6 = 17",
+            "hot": true
+          },
+          "pointers": [
+            {
+              "at": "c5",
+              "text": "best 17",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "counters": [
+          {
+            "label": "Totals so far",
+            "chips": [
+              "13",
+              "10",
+              "16",
+              "12",
+              "17"
+            ]
+          },
+          {
+            "label": "Best total",
+            "value": 17,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Why it is fast",
+        "tag": "Cost",
+        "body": "One full sum of k values, then two cheap operations per slide. Here the work was one three-value sum plus four slides.\n\nThe whole scan is O(n), whatever the width. Recomputing each window in full would instead cost O(n × k).",
+        "callout": {
+          "kind": "tip",
+          "title": "Moving averages",
+          "text": "A simple moving average uses the same update. The newest value joins the total, the oldest leaves, and the total is divided by k."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "row",
+          "boards": [
+            {
+              "from": [
+                -0.1,
+                -0.1
+              ],
+              "to": [
+                7,
+                1.5
+              ],
+              "index": 7
+            }
+          ],
+          "cubes": [
+            {
+              "id": "c0",
+              "x": 0,
+              "y": 0,
+              "value": 4
+            },
+            {
+              "id": "c1",
+              "x": 1,
+              "y": 0,
+              "value": 2
+            },
+            {
+              "id": "c2",
+              "x": 2,
+              "y": 0,
+              "value": 7
+            },
+            {
+              "id": "c3",
+              "x": 3,
+              "y": 0,
+              "value": 1
+            },
+            {
+              "id": "c4",
+              "x": 4,
+              "y": 0,
+              "value": 8,
+              "state": "hot"
+            },
+            {
+              "id": "c5",
+              "x": 5,
+              "y": 0,
+              "value": 3,
+              "state": "hot"
+            },
+            {
+              "id": "c6",
+              "x": 6,
+              "y": 0,
+              "value": 6,
+              "state": "hot"
+            }
+          ],
+          "bands": [
+            {
+              "from": 4,
+              "to": 6,
+              "y": 0,
+              "hot": true
+            }
+          ],
+          "callout": {
+            "at": "c5",
+            "text": "12 − 1 + 6 = 17",
+            "hot": true
+          },
+          "pointers": [
+            {
+              "at": "c5",
+              "text": "best 17",
+              "quiet": true
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Totals so far",
+            "chips": [
+              "13",
+              "10",
+              "16",
+              "12",
+              "17"
+            ]
+          },
+          {
+            "label": "Best total",
+            "value": 17,
+            "hot": true
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Summing every window of k values from scratch costs what?",
+      "a": "k additions for each of the n − k + 1 windows. That is O(n × k), slow for wide windows.",
+      "points": [
+        "Each window needs k additions",
+        "n − k + 1 windows makes it O(n × k)"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "The window [4, 2, 7] sums to 13. How do you get the total of [2, 7, 1]?",
+      "a": "Remove 4, which is no longer covered, and add 1, which now is: 13 − 4 + 1 = 10.",
+      "points": [
+        "Take off the value no longer covered: 13 − 4",
+        "Add the newly covered value: + 1 = 10"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "Why does a slide cost the same for a window of 3 and a window of 3,000?",
+      "a": "A slide touches only the two edge values. Everything between them is already part of the total.",
+      "points": [
+        "A slide changes only the two edge values",
+        "Everything between them is already part of the total"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "When does the best window change during the scan?",
+      "a": "When a new window total beats the best so far. Here 16 replaced 13, and later 17 replaced 16.",
+      "points": [
+        "Compare each new total with the best so far",
+        "Replace the best only when the new total is larger"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c5",
+      "q": "How much work does the sliding scan do on n values with width k?",
+      "a": "One sum of k values, then n − k slides of two operations each. That is O(n).",
+      "points": [
+        "One full sum of the first k values",
+        "Then n − k slides of two operations each, so O(n)"
+      ],
+      "step": 6
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Sum the first k values once. Each slide then drops the oldest value and adds the newest. The whole scan is O(n) for any width.",
+    "points": [
+      "First window: k additions",
+      "Each slide: `sum = sum - a[i - k] + a[i]`",
+      "Compare after each slide to keep the best",
+      "n − k slides after the first sum, so **O(n)**",
+      "A moving average uses the same update"
+    ],
+    "pitfalls": [
+      "An off-by-one on the value that leaves. When `a[i]` enters, `a[i - k]` leaves.",
+      "Skipping the check that k is between 1 and the length of the row."
+    ]
+  },
+  "lab": {
+    "title": "The best window",
+    "prompt": "Find the window of k neighbouring values with the largest total, in one pass.\n\n`bestWindow(a, k)` returns `{ start, sum }`: the index where the best window starts and its total. On a tie, keep the window that starts first. Throw a `RangeError` unless k is a whole number from 1 to `a.length`.\n\nSum the first k values once. Then for each step to the right, subtract the value that leaves and add the value that enters, and keep the best total seen.\n\nExample: `bestWindow([4, 2, 7, 1, 8, 3, 6], 3)` returns `{ start: 4, sum: 17 }`.",
+    "hints": [
+      "The first loop sums `a[0]` to `a[k - 1]`. The second loop runs i from k to `a.length - 1`.",
+      "When `a[i]` enters, `a[i - k]` leaves.",
+      "A window that ends at i starts at `i - k + 1`. Record that start when the total beats the best."
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Moving_average",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  ]
+}
