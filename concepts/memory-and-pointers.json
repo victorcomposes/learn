@@ -39,6 +39,7 @@
         "stage": {
           "type": "board",
           "unit": "mem",
+          "sweep": true,
           "boards": [
             {
               "id": "mem",
@@ -62,7 +63,16 @@
                 ],
                 "cols": 7,
                 "rows": 1,
-                "size": 0.88
+                "size": 0.88,
+                "hot": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
               }
             }
           ],
