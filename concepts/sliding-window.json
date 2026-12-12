@@ -2,7 +2,7 @@
   "id": "sliding-window",
   "track": "swe",
   "title": "Sliding window",
-  "why": "When you keep a rolling total over a stream, such as the requests seen in the last five minutes.",
+  "why": "When you keep a rolling total over a stream, such as the response times of the last 100 requests.",
   "lesson": {
     "title": "Sliding window",
     "subtitle": "Update the last total instead of adding the window again",
@@ -22,8 +22,7 @@
       "  sum ← a[0] + ... + a[k − 1]",
       "  best ← sum",
       "  for i from k to n − 1:",
-      "    sum ← sum − a[i − k]",
-      "    sum ← sum + a[i]",
+      "    sum ← sum + a[i] − a[i − k]",
       "    if sum > best: best ← sum",
       "  return best"
     ],
@@ -33,7 +32,7 @@
         "title": "Best run of three",
         "short": "Best run",
         "tag": "Problem",
-        "body": "Among seven values, find the three adjacent ones with the biggest total.\n\nThe row holds five such runs. Adding each one from scratch takes k additions per run, so the work is O(n × k).",
+        "body": "Among seven values, find the three adjacent ones with the biggest total. Call the width k, here 3.\n\nThe row holds five such windows. A nested loop re-adds each of the n − k + 1 windows, which is O(n × k).",
         "callout": {
           "kind": "note",
           "title": "Neighbours only",
@@ -102,11 +101,11 @@
         },
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "value": "none"
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": "–"
           }
         ]
@@ -115,7 +114,7 @@
         "title": "The first window",
         "short": "First window",
         "tag": "Start",
-        "body": "The opening window covers indexes 0 to 2, and its total is 4 + 2 + 7 = 13.\n\nNo later window is summed in full. For now 13 is also the best.",
+        "body": "The opening window covers indexes 0 to 2, and its total is 4 + 2 + 7 = 13.\n\nNo later window is summed in full. With nothing to compare against, `best` starts at 13.",
         "stage": {
           "type": "board",
           "unit": "row",
@@ -206,27 +205,27 @@
         ],
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "chips": [
               "13"
             ]
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": 13,
             "hot": true
           }
         ]
       },
       {
-        "title": "Slide, don’t start over",
-        "short": "Slide",
+        "title": "Reuse the last total",
+        "short": "Reuse",
         "tag": "Slide",
-        "body": "Shift the window by one index. The value 4 is no longer covered, and the value 1 now is.\n\n13 already includes 2 and 7. Taking 4 off and adding 1 gives 13 − 4 + 1 = 10.",
+        "body": "The windows [4, 2, 7] and [2, 7, 1] share 2 + 7. So the new total is 13 − 4 + 1 = 10.\n\nThe shared values are never read again.",
         "callout": {
           "kind": "tip",
           "title": "Width does not matter",
-          "text": "A 3-value window and a 3,000-value window update at identical cost. The price of a slide does not depend on k."
+          "text": "A slide reads two cells, `a[i − k]` and `a[i]`. k is not part of that cost."
         },
         "stage": {
           "type": "board",
@@ -313,19 +312,18 @@
           ]
         },
         "code": [
-          5,
-          6
+          5
         ],
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "chips": [
               "13",
               "10"
             ]
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": 13,
             "hot": true
           }
@@ -420,11 +418,11 @@
           ]
         },
         "code": [
-          7
+          6
         ],
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "chips": [
               "13",
               "10",
@@ -432,7 +430,7 @@
             ]
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": 16,
             "hot": true
           }
@@ -529,12 +527,11 @@
         "code": [
           4,
           5,
-          6,
-          7
+          6
         ],
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "chips": [
               "13",
               "10",
@@ -544,7 +541,7 @@
             ]
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": 17,
             "hot": true
           }
@@ -553,7 +550,7 @@
       {
         "title": "Why it is fast",
         "tag": "Cost",
-        "body": "One full sum of k values, then two cheap operations per slide. Here the work was one three-value sum plus four slides.\n\nThe whole scan is O(n), whatever the width. Recomputing each window in full would instead cost O(n × k).",
+        "body": "One full sum of k values, then two cheap operations per slide. Here the work was one three-value sum plus four slides.\n\nThe whole scan is O(n), whatever the width. A nested loop re-adds each of the n − k + 1 windows, which is O(n × k).",
         "callout": {
           "kind": "tip",
           "title": "Moving averages",
@@ -645,7 +642,7 @@
         },
         "counters": [
           {
-            "label": "Totals so far",
+            "label": "Window totals seen",
             "chips": [
               "13",
               "10",
@@ -655,7 +652,7 @@
             ]
           },
           {
-            "label": "Best total",
+            "label": "Largest so far",
             "value": 17,
             "hot": true
           }
@@ -667,9 +664,9 @@
     {
       "id": "c1",
       "q": "Summing every window of k values from scratch costs what?",
-      "a": "k additions for each of the n − k + 1 windows. That is O(n × k), slow for wide windows.",
+      "a": "k − 1 additions for each of the n − k + 1 windows. That is O(n × k), slow for wide windows.",
       "points": [
-        "Each window needs k additions",
+        "Each window needs k − 1 additions",
         "n − k + 1 windows makes it O(n × k)"
       ],
       "step": 1
@@ -687,17 +684,17 @@
     {
       "id": "c3",
       "q": "Why does a slide cost the same for a window of 3 and a window of 3,000?",
-      "a": "A slide touches only the two edge values. Everything between them is already part of the total.",
+      "a": "A slide reads two cells, `a[i − k]` and `a[i]`. k is not part of that cost.",
       "points": [
-        "A slide changes only the two edge values",
-        "Everything between them is already part of the total"
+        "A slide reads only `a[i − k]` and `a[i]`",
+        "The width k never enters the cost of a slide"
       ],
       "step": 3
     },
     {
       "id": "c4",
       "q": "When does the best window change during the scan?",
-      "a": "When a new window total beats the best so far. Here 16 replaced 13, and later 17 replaced 16.",
+      "a": "Whenever a window total is larger than the current best. Here 16 replaced 13, and later 17 replaced 16.",
       "points": [
         "Compare each new total with the best so far",
         "Replace the best only when the new total is larger"
@@ -718,7 +715,7 @@
   "cheatsheet": {
     "summary": "Sum the first k values once. Each slide then drops the oldest value and adds the newest. The whole scan is O(n) for any width.",
     "points": [
-      "First window: k additions",
+      "First window: k − 1 additions",
       "Each slide: `sum = sum - a[i - k] + a[i]`",
       "Compare after each slide to keep the best",
       "n − k slides after the first sum, so **O(n)**",
@@ -739,7 +736,8 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Moving_average",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+    "https://cses.fi/book/book.pdf",
+    "https://usaco.guide/gold/sliding-window",
+    "https://en.wikipedia.org/wiki/Moving_average"
   ]
 }

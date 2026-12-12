@@ -1,6 +1,6 @@
 {
-  "sourceHash": "98d47b9c7c6901056ccd23206f196e19428a432e3d15ad9f73bc804ae3455c12",
-  "generatedHash": "4586282d852413d8f37f7a6cff0d080cd6976c694a683a8da4b9411bc2731e1c",
+  "sourceHash": "4a9b150f78606c5cf61c64a8944f3cc4b4344c20b2ef7cdd6b24cf5c13932ee8",
+  "generatedHash": "0919823f5b08193a50a75d6d92ba9d871012098eb8ce868778b4694f19c7b8cd",
   "courses": [
     {
       "id": "patterns",
@@ -1607,7 +1607,7 @@
       "id": "arrays",
       "track": "swe",
       "title": "Arrays",
-      "why": "When you pick between an array and a list for data that is read by position or edited in the middle.",
+      "why": "When you pick between an array and a linked list for data that is read by position or edited in the middle.",
       "steps": 6,
       "cardIds": [
         "c1",
@@ -1618,7 +1618,7 @@
         "c6"
       ],
       "sheet": {
-        "summary": "An array is one block of equal cells. Reading any index is O(1). An insert or a remove inside the row shifts the rest, so it is O(n).",
+        "summary": "Values sit back to back in one memory block. Reading any index is O(1). An insert or a remove inside the row shifts the rest, so it is O(n).",
         "points": 5,
         "pitfalls": 2
       },
@@ -2244,11 +2244,11 @@
         "c5"
       ],
       "sheet": {
-        "summary": "Build total[i] = a[0] + ... + a[i] once in O(n). Then sum(i, j) = total[j] − total[i − 1], or total[j] when i is 0.",
+        "summary": "Build prefix[i] = a[0] + ... + a[i] once in O(n). Then range(i, j) = prefix[j] − prefix[i − 1], or prefix[j] when i is 0.",
         "points": 5,
         "pitfalls": 2
       },
-      "labTitle": "Running totals"
+      "labTitle": "The prefix row"
     },
     {
       "id": "recursion",
@@ -2317,7 +2317,7 @@
       "id": "sliding-window",
       "track": "swe",
       "title": "Sliding window",
-      "why": "When you keep a rolling total over a stream, such as the requests seen in the last five minutes.",
+      "why": "When you keep a rolling total over a stream, such as the response times of the last 100 requests.",
       "steps": 6,
       "cardIds": [
         "c1",
@@ -2410,7 +2410,7 @@
         "c5"
       ],
       "sheet": {
-        "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss rules out one value, so the scan is O(n).",
+        "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss shrinks the gap by one, so the scan is O(n).",
         "points": 5,
         "pitfalls": 2
       },

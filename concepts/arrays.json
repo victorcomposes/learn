@@ -2,7 +2,7 @@
   "id": "arrays",
   "track": "swe",
   "title": "Arrays",
-  "why": "When you pick between an array and a list for data that is read by position or edited in the middle.",
+  "why": "When you pick between an array and a linked list for data that is read by position or edited in the middle.",
   "lesson": {
     "title": "Arrays",
     "subtitle": "Why a read by index is instant and an insert is not",
@@ -24,25 +24,27 @@
       "insert(i, x):",
       "  for k from size − 1 down to i:",
       "    a[k + 1] ← a[k]",
-      "  a[i] ← x",
+      "  a[i] ← x, size ← size + 1",
       "",
       "remove(i):",
       "  for k from i + 1 to size − 1:",
       "    a[k − 1] ← a[k]",
+      "  size ← size − 1",
       "",
       "append(x):",
-      "  a[size] ← x"
+      "  a[size] ← x",
+      "  size ← size + 1"
     ],
     "counterTitle": "Cost per operation",
     "steps": [
       {
         "title": "Cells in a row",
         "tag": "Concept",
-        "body": "Memory for an array comes as a single block, divided into cells that all have the same size. The cells are numbered from 0, one after another.\n\nThis block has seven cells. Five hold values and the last two are still free.",
+        "body": "The runtime reserves the array’s memory in one piece. Each slot has the same width, and slots are counted from 0.\n\nThis block has seven cells. Our code uses five of them and tracks that count in `size`. Cells 5 and 6 are spare until `size` grows.",
         "callout": {
           "kind": "note",
           "title": "In C#",
-          "text": "`new int[7]` reserves one block with room for seven ints. The length is set when the array is created and never changes after that."
+          "text": "`new int[7]` reserves one block with room for seven ints. The length is set when the array is created and never changes. All seven cells start as 0."
         },
         "stage": {
           "type": "board",
@@ -127,8 +129,7 @@
         ]
       },
       {
-        "title": "Jump straight there",
-        "short": "Read by index",
+        "title": "Read by index",
         "tag": "Read",
         "body": "To read `a[3]`, the machine takes the start address of the block and adds 3 times the cell size. That sum is the address of the cell.\n\nOne multiply, one add, one read. The work is identical for index 3 and for index 3 million, so a read is O(1).",
         "callout": {
@@ -201,7 +202,7 @@
           ],
           "callout": {
             "at": "v25",
-            "text": "a[3] → 25",
+            "text": "a[3] = 25",
             "hot": true
           }
         },
@@ -234,7 +235,7 @@
         "title": "Insert in the middle",
         "short": "Insert",
         "tag": "Insert",
-        "body": "The new value 15 belongs at index 2, but that cell is in use. Every value from index 2 onwards has to shift up by one index.\n\nThe last one goes first: 31, then 25, then 19. With cell 2 empty, 15 is written there. Inserting at index 0 would move all of them, so insert is O(n).",
+        "body": "An insert opens a slot by moving the tail one cell right. Here 15 must go to index 2, which is occupied.\n\nThe tail moves last value first: 31, then 25, then 19. Then 15 is written into cell 2 and `size` grows to 6. An insert at index 0 would move every value, so insert is O(n).",
         "callout": {
           "kind": "warn",
           "title": "Start from the end",
@@ -343,7 +344,7 @@
         "title": "Remove from the middle",
         "short": "Remove",
         "tag": "Remove",
-        "body": "Next, delete the 12 at index 1. The values in use must stay contiguous, so the gap has to close.\n\n15, 19, 25 and 31 each shift down one index, starting with 15. That is four writes to delete a single value. The closer the gap is to the front, the more writes it takes.",
+        "body": "Next, delete the 12 at index 1. The values in use must stay contiguous, so the gap has to close.\n\nStarting with 15, the four later values each move one cell left, and `size` drops to 5. A delete at index 0 shifts all n − 1 later values, so remove is O(n).",
         "callout": {
           "kind": "idea",
           "title": "When order does not matter",
@@ -419,7 +420,8 @@
         "code": [
           9,
           10,
-          11
+          11,
+          12
         ],
         "counters": [
           {
@@ -446,7 +448,7 @@
         "title": "Add at the end",
         "short": "Append",
         "tag": "Append",
-        "body": "Append 40. The array keeps a count of the cells in use, so the first free cell is always known.\n\nCell 5 receives 40 in a single write. The values already stored stay where they are, so append is O(1).",
+        "body": "Append 40. Our code keeps the count in `size`, so the first free cell is `a[size]`.\n\nCell 5 receives 40 in a single write and `size` becomes 6. The values already stored stay where they are, so append is O(1).",
         "callout": {
           "kind": "tip",
           "title": "Build from the back",
@@ -521,8 +523,9 @@
           ]
         },
         "code": [
-          13,
-          14
+          14,
+          15,
+          16
         ],
         "counters": [
           {
@@ -549,7 +552,7 @@
         "title": "When it is full",
         "short": "Full",
         "tag": "Limit",
-        "body": "52 fills cell 6, the last empty one. The block now has no free cell.\n\nThe next append has nowhere to go. Growing in place is not possible, since the bytes after the block may hold other data. The next lesson shows the usual fix.",
+        "body": "52 fills cell 6, the last spare one, and `size` reaches 7. The block now has no free cell.\n\nThe next append has nowhere to go. Growing in place is not possible, since the bytes after the block may hold other data. The next lesson shows the usual fix.",
         "callout": {
           "kind": "warn",
           "title": "Past the end",
@@ -631,8 +634,9 @@
           }
         },
         "code": [
-          13,
-          14
+          14,
+          15,
+          16
         ],
         "counters": [
           {
@@ -671,10 +675,10 @@
     {
       "id": "c2",
       "q": "You insert 15 at index 2 of [7, 12, 19, 25, 31]. Which values move, and in what order?",
-      "a": "31, then 25, then 19 each move one cell right. The last value moves first so that no value is overwritten.",
+      "a": "31 goes to index 5 first, then 25 to 4, then 19 to 3. Last to first means nothing is overwritten.",
       "points": [
-        "The three values from index 2 onwards move one cell right",
-        "They move last first: 31, 25, then 19"
+        "The three values from index 2 onwards each move one cell right",
+        "Last to first: 31 to index 5, 25 to 4, then 19 to 3"
       ],
       "step": 3
     },
@@ -691,20 +695,20 @@
     {
       "id": "c4",
       "q": "Removing index 1 from a row of five values costs how many moves?",
-      "a": "Four. Every value after the gap steps one cell left to close it.",
+      "a": "Four. 15, 19, 25 and 31 each drop to the index below, so index 1 holds a value again.",
       "points": [
-        "The gap at index 1 must close",
-        "The four values after it each step one cell left"
+        "The four values after index 1 each move one cell left",
+        "Index 1 then holds 15, so no gap is left"
       ],
       "step": 4
     },
     {
       "id": "c5",
       "q": "Why is append O(1) when insert in the middle is O(n)?",
-      "a": "Append writes into the first free cell at the end. No other value has to move.",
+      "a": "Append writes `a[size]` and adds one to size. Stored values keep their slots.",
       "points": [
-        "The array knows its first free cell",
-        "Writing there moves no other value"
+        "Append writes `a[size]`, then adds one to size",
+        "No stored value changes its slot"
       ],
       "step": 5
     },
@@ -720,12 +724,12 @@
     }
   ],
   "cheatsheet": {
-    "summary": "An array is one block of equal cells. Reading any index is O(1). An insert or a remove inside the row shifts the rest, so it is O(n).",
+    "summary": "Values sit back to back in one memory block. Reading any index is O(1). An insert or a remove inside the row shifts the rest, so it is O(n).",
     "points": [
       "Address of `a[i]` = start + i × cell size, so a read is **O(1)**",
       "Insert at i moves every later value one cell right, last first: **O(n)**",
       "Remove at i moves every later value one cell left: **O(n)**",
-      "Append into the first free cell moves nothing: **O(1)**",
+      "Append is one write to `a[size]`: **O(1)**",
       "A plain array has a fixed length. A full one takes no more values"
     ],
     "pitfalls": [

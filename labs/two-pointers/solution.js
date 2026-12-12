@@ -4,7 +4,7 @@
  * @param {number[]} a
  * @param {number} target
  */
-export function findPair(a, target) {
+export function pairWithSum(a, target) {
   let left = 0;
   let right = a.length - 1;
   let sums = 0;

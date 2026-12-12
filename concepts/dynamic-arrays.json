@@ -25,10 +25,10 @@
       "  size ← size + 1",
       "",
       "grow():",
-      "  get a block with twice the cells",
-      "  for each value in the old block:",
-      "    copy it to the same index",
-      "  free the old block, use the new"
+      "  new ← block of 2 × capacity cells",
+      "  for k from 0 to size − 1:",
+      "    new[k] ← a[k]",
+      "  a ← new, capacity ← 2 × capacity"
     ],
     "counterTitle": "Room in the array",
     "steps": [
@@ -36,7 +36,7 @@
         "title": "A fixed number of cells",
         "short": "Fixed cells",
         "tag": "Concept",
-        "body": "A dynamic array is a plain array plus two numbers. Capacity is how many cells the block has. Size is how many of them hold values.\n\nHere capacity is 3 and size is 2. Cell 2 is free for the next append.",
+        "body": "A dynamic array is a plain array plus two numbers. Capacity is how many cells the block has. Size is how many of them hold values.\n\nThis block has 3 cells and 2 of them are in use. Cell 2 is free for the next append.",
         "callout": {
           "kind": "note",
           "title": "In .NET",
@@ -98,16 +98,11 @@
         },
         "counters": [
           {
-            "label": "Size",
-            "note": "of 3",
-            "value": 2
+            "label": "Used / capacity",
+            "value": "2 / 3"
           },
           {
-            "label": "Appends made",
-            "value": 2
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 0
           }
         ]
@@ -186,17 +181,12 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 3",
-            "value": 3,
+            "label": "Used / capacity",
+            "value": "3 / 3",
             "hot": true
           },
           {
-            "label": "Appends made",
-            "value": 3
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 0
           }
         ]
@@ -274,30 +264,24 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 3",
-            "value": 3,
+            "label": "Used / capacity",
+            "value": "3 / 3",
             "hot": true
           },
           {
-            "label": "Appends made",
-            "value": 3
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 0
           }
         ]
       },
       {
-        "title": "Make a bigger one",
-        "short": "Bigger block",
+        "title": "Double the block",
         "tag": "Grow",
         "body": "Grow requests a fresh block of six cells, double the old three.\n\nThe new block starts empty. The old block still holds 5, 8 and 13, and 21 is still waiting.",
         "callout": {
           "kind": "idea",
-          "title": "Why twice",
-          "text": "Add a single cell and the very next append overflows again, with another full copy. Doubling leaves as many free cells as there are values."
+          "title": "Growth factor",
+          "text": "Growing by one cell copies the whole array on every append, which totals O(n²). Doubling pushes each copy further away."
         },
         "stage": {
           "type": "board",
@@ -416,26 +400,21 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 3",
-            "value": 3,
+            "label": "Used / capacity",
+            "value": "3 / 3",
             "hot": true
           },
           {
-            "label": "Appends made",
-            "value": 3
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 0
           }
         ]
       },
       {
-        "title": "Move everything across",
-        "short": "Copy across",
+        "title": "Copy every value",
+        "short": "Copy values",
         "tag": "Grow",
-        "body": "Copying runs from index 0 upwards: 5 lands in new cell 0, 8 in cell 1, 13 in cell 2.\n\nThe copy work equals the number of values, here 3. So one grow is O(n), and that whole cost lands on a single append.",
+        "body": "Copying runs from index 0 upwards: 5 lands in new cell 0, 8 in cell 1, 13 in cell 2.\n\nThe copy work equals the number of values, here 3. So the append of 21 alone costs O(n), not O(1).",
         "callout": {
           "kind": "note",
           "title": "Plan ahead",
@@ -562,25 +541,20 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 6",
-            "value": 3
+            "label": "Used / capacity",
+            "value": "3 / 3"
           },
           {
-            "label": "Appends made",
-            "value": 3
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 3
           }
         ]
       },
       {
-        "title": "Swap, then append",
-        "short": "Swap, append",
+        "title": "Switch blocks, then write",
+        "short": "Switch, write",
         "tag": "Append",
-        "body": "The list switches its internal reference to the new block. In .NET the garbage collector later reclaims the old one.\n\n21 is then written to cell 3. Size is 4 and capacity is 6.",
+        "body": "Line 11 points `a` at the new block and sets capacity to 6. In .NET the garbage collector later reclaims the old block.\n\n21 is then written to cell 3. Size is 4 and capacity is 6.",
         "stage": {
           "type": "board",
           "unit": "six",
@@ -657,28 +631,24 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 6",
-            "value": 4
+            "label": "Used / capacity",
+            "value": "4 / 6"
           },
           {
-            "label": "Appends made",
-            "value": 4
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 3
           }
         ]
       },
       {
-        "title": "Cheap again",
+        "title": "Back to one write",
+        "short": "One write again",
         "tag": "Result",
-        "body": "Cells 4 and 5 take 34 and 55 without any copying. Capacity is used up once more.\n\nOver these six appends, only three values were ever copied. With doubling, the copies over n appends add up to less than 2n. So one append costs O(1) on average.",
+        "body": "34 and 55 cost one write each. Size reaches 6 of 6.\n\nCopies so far: 3. Later grows copy 6, then 12, then 24. A doubling series sums to less than twice its last term, and the last grow copies fewer than n values. So 3 + 6 + 12 + … stays below 2n.",
         "callout": {
           "kind": "tip",
           "title": "Amortised cost",
-          "text": "Cost spread across a sequence of operations goes by the name amortised cost. A single append can be slow, yet n appends together stay O(n)."
+          "text": "Amortised cost is the total for n operations divided by n. One append can copy everything, yet n appends cost O(n) in total."
         },
         "stage": {
           "type": "board",
@@ -769,17 +739,12 @@
         ],
         "counters": [
           {
-            "label": "Size",
-            "note": "of 6",
-            "value": 6,
+            "label": "Used / capacity",
+            "value": "6 / 6",
             "hot": true
           },
           {
-            "label": "Appends made",
-            "value": 6
-          },
-          {
-            "label": "Values copied",
+            "label": "Copies so far",
             "value": 3
           }
         ]
@@ -810,10 +775,10 @@
     {
       "id": "c3",
       "q": "Why does a grow double the capacity, not add one cell?",
-      "a": "With one extra cell, each append overflows and copies all values again. Doubling leaves room for as many appends as there are values.",
+      "a": "Growing by one cell copies the whole array on every append, O(n²) in total. Doubling keeps the copies over n appends below 2n.",
       "points": [
-        "One extra cell means a full copy on each append",
-        "Doubling leaves room for as many appends as there are values"
+        "One extra cell means a full copy on every append: O(n²) in total",
+        "Doubling keeps the copies over n appends below 2n"
       ],
       "step": 4
     },
@@ -866,6 +831,7 @@
     "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf",
     "https://algs4.cs.princeton.edu/13stacks/",
     "https://algs4.cs.princeton.edu/14analysis/",
-    "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.capacity"
+    "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.capacity",
+    "https://www.cs.cmu.edu/~15451-s21/lectures/lec03-amortized.pdf"
   ]
 }

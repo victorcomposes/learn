@@ -5,7 +5,7 @@
   "why": "When the same data must answer many range totals, such as sales between any two dates.",
   "lesson": {
     "title": "Prefix sums",
-    "subtitle": "Pay once for running totals, then sum any range with one subtraction",
+    "subtitle": "Pay once for a prefix row, then sum any range with one subtraction",
     "layout": "lesson",
     "style": "paper",
     "meta": [
@@ -13,27 +13,27 @@
       "Beginner"
     ],
     "outcomes": [
-      "Build the running totals in one pass",
-      "Answer sum(i, j) with one subtraction",
+      "Build the prefix row in one pass",
+      "Answer range(i, j) with one subtraction",
       "Handle a range that starts at index 0"
     ],
     "code": [
       "build(a):",
-      "  total[0] ← a[0]",
-      "  for i from 1 to n − 1:",
-      "    total[i] ← total[i − 1] + a[i]",
-      "",
-      "sum(i, j):",
-      "  if i = 0: return total[j]",
-      "  return total[j] − total[i − 1]"
+      "  running ← 0",
+      "  for i from 0 to n − 1:",
+      "    running ← running + a[i]",
+      "    prefix[i] ← running",
+      "range(i, j):",
+      "  if i = 0: return prefix[j]",
+      "  return prefix[j] − prefix[i − 1]"
     ],
-    "counterTitle": "Two ways to sum",
+    "counterTitle": "Range sum check",
     "steps": [
       {
-        "title": "Adding up a stretch",
-        "short": "A stretch",
+        "title": "Summing a range",
+        "short": "A range",
         "tag": "Problem",
-        "body": "Take the range from index 1 to index 4. Summing it directly gives 1 + 4 + 1 + 5 = 11.\n\nThat is one addition per value. Every new question walks its stretch again, even when it overlaps one you already added.",
+        "body": "Summing a[1..4] directly reads four cells: 1 + 4 + 1 + 5 = 11. A second query on a[2..5] reads three of them again.\n\nA range of m values takes m − 1 additions, every time it is asked.",
         "stage": {
           "type": "board",
           "unit": "one",
@@ -127,24 +127,24 @@
         },
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "1+4+1+5 = 11"
           },
           {
-            "label": "Use the totals",
+            "label": "From the prefix row",
             "value": "–"
           }
         ]
       },
       {
-        "title": "Keep a running total",
-        "short": "Running total",
+        "title": "Build the prefix row",
+        "short": "Prefix row",
         "tag": "Build",
-        "body": "Build a second row. Each cell holds the total of all values from index 0 up to its own index.\n\ntotal[0] copies a[0], which is 3. From there total[i] = total[i − 1] + a[i], giving 3, 4, 8, 9, 14, 23. One pass, one addition per cell.",
+        "body": "A second row holds, in each cell, the total of all values from index 0 up to that index.\n\n`running` starts at 0 and adds each value in turn, so the row reads 3, 4, 8, 9, 14, 23. One pass, one addition per cell.",
         "callout": {
           "kind": "idea",
           "title": "A variant",
-          "text": "Some code makes the totals row one cell longer, with a 0 in front. That removes the special case for a range starting at 0."
+          "text": "Some code makes the prefix row one cell longer, with a 0 in front. That removes the special case for a range starting at 0."
         },
         "stage": {
           "type": "board",
@@ -275,7 +275,7 @@
                 1.2,
                 -0.1
               ],
-              "text": "running totals",
+              "text": "prefix sums",
               "side": "top"
             }
           ]
@@ -284,15 +284,16 @@
           1,
           2,
           3,
-          4
+          4,
+          5
         ],
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "–"
           },
           {
-            "label": "Use the totals",
+            "label": "From the prefix row",
             "value": "–"
           }
         ]
@@ -300,11 +301,11 @@
       {
         "title": "One subtraction",
         "tag": "Query",
-        "body": "Ask for sum(1, 4) again. The prefix up to index 4 is total[4] = 14. It includes index 0, worth total[0] = 3, which lies outside the range.\n\nSubtracting gives 14 − 3 = 11. That matches the walk, with one operation in place of four.",
+        "body": "`prefix[4]` is a[0] + … + a[4] = 14. Remove a[0], which is `prefix[0]` = 3. Only a[1] to a[4] remain: 11.\n\nThat is one subtraction in place of three additions.",
         "callout": {
           "kind": "tip",
           "title": "Why it works",
-          "text": "Both totals start at index 0. The subtraction cancels the shared part and leaves only the values from i to j."
+          "text": "Both prefix values start at index 0. The subtraction cancels the shared part and leaves only the values from i to j."
         },
         "stage": {
           "type": "board",
@@ -431,7 +432,7 @@
                 1.2,
                 -0.1
               ],
-              "text": "running totals",
+              "text": "prefix sums",
               "side": "top"
             }
           ],
@@ -455,20 +456,20 @@
         ],
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "1+4+1+5 = 11"
           },
           {
-            "label": "Use the totals",
-            "value": "14 − 3 = 11",
+            "label": "From the prefix row",
+            "value": "14−3 = 11",
             "hot": true
           }
         ]
       },
       {
-        "title": "Any stretch",
+        "title": "Another range",
         "tag": "Query",
-        "body": "sum(3, 5) works the same way. Take total[5] = 23 and total[2] = 8.\n\n23 − 8 = 15, matching 1 + 5 + 9. The length of a range never changes the work: one subtraction.",
+        "body": "For range(3, 5), the code reads `prefix[5]` = 23 and `prefix[2]` = 8.\n\n23 − 8 = 15, matching 1 + 5 + 9. A range of a thousand values would still cost one subtraction.",
         "stage": {
           "type": "board",
           "unit": "two",
@@ -594,7 +595,7 @@
                 1.2,
                 -0.1
               ],
-              "text": "running totals",
+              "text": "prefix sums",
               "side": "top"
             }
           ],
@@ -618,12 +619,12 @@
         ],
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "1+5+9 = 15"
           },
           {
-            "label": "Use the totals",
-            "value": "23 − 8 = 15",
+            "label": "From the prefix row",
+            "value": "23−8 = 15",
             "hot": true
           }
         ]
@@ -631,11 +632,11 @@
       {
         "title": "From the start",
         "tag": "Query",
-        "body": "sum(0, 3) begins at index 0, so total[i − 1] would point before the row. Line 7 catches this case.\n\nReturn total[3] directly. It holds 3 + 1 + 4 + 1 = 9.",
+        "body": "range(0, 3) begins at index 0, so `prefix[i − 1]` would point before the row. Line 7 catches this case.\n\nReturn `prefix[3]` directly. It holds 3 + 1 + 4 + 1 = 9.",
         "callout": {
           "kind": "warn",
           "title": "Index −1",
-          "text": "Without the check the code reads total[−1]. C# throws an IndexOutOfRangeException. JavaScript returns undefined, and the sum becomes NaN."
+          "text": "Drop line 7 and range(0, 3) becomes `prefix[3] − prefix[−1]`. C# throws an IndexOutOfRangeException. JavaScript reads undefined, and the result is NaN."
         },
         "stage": {
           "type": "board",
@@ -761,7 +762,7 @@
                 1.2,
                 -0.1
               ],
-              "text": "running totals",
+              "text": "prefix sums",
               "side": "top"
             }
           ],
@@ -775,7 +776,7 @@
           ],
           "callout": {
             "at": "t3",
-            "text": "total[3] = 9",
+            "text": "prefix[3] = 9",
             "hot": true
           }
         },
@@ -785,11 +786,11 @@
         ],
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "3+1+4+1 = 9"
           },
           {
-            "label": "Use the totals",
+            "label": "From the prefix row",
             "value": "9",
             "hot": true
           }
@@ -798,11 +799,11 @@
       {
         "title": "What you trade",
         "tag": "Recap",
-        "body": "The totals cost O(n) time and n extra cells, paid once.\n\nAfter that every range sum is O(1). A change to one value invalidates every total at or after its index, so those totals need recomputing.",
+        "body": "Building the prefix row costs O(n) time and n extra cells, paid once. After that every range sum is O(1).\n\nChange a[2] from 4 to 6 and `prefix[2]` to `prefix[5]` each rise by 2. One update costs O(n).",
         "callout": {
           "kind": "note",
           "title": "When it pays",
-          "text": "For a single question, walking the range is cheaper. The build pays off when many range questions follow."
+          "text": "For a single question, summing the range directly is cheaper. The build pays off when many range questions follow."
         },
         "stage": {
           "type": "board",
@@ -927,18 +928,18 @@
                 1.2,
                 -0.1
               ],
-              "text": "running totals",
+              "text": "prefix sums",
               "side": "top"
             }
           ]
         },
         "counters": [
           {
-            "label": "Add one by one",
+            "label": "Direct sum",
             "value": "–"
           },
           {
-            "label": "Use the totals",
+            "label": "From the prefix row",
             "value": "–"
           }
         ]
@@ -948,41 +949,41 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why is walking a range a poor fit for many range questions?",
-      "a": "Each question adds every value in its range again. Overlapping ranges repeat the same additions.",
+      "q": "Why is summing each range directly a poor fit for many range questions?",
+      "a": "A range of m values costs m − 1 additions every time. Overlapping ranges add the same values again.",
       "points": [
-        "A walk costs one addition per value in the range",
+        "A direct sum of m values costs m − 1 additions",
         "Each new question repeats work, even on overlapping ranges"
       ],
       "step": 1
     },
     {
       "id": "c2",
-      "q": "What does total[i] hold, and how is it built?",
-      "a": "The sum of all values from index 0 up to i. Each cell is the cell before it plus a[i].",
+      "q": "What does prefix[i] hold, and how is it built?",
+      "a": "The sum of all values from index 0 up to i. A running sum adds a[i] and stores the result in prefix[i].",
       "points": [
-        "total[i] = a[0] + ... + a[i]",
-        "Built in one pass: total[i] = total[i − 1] + a[i]"
+        "prefix[i] = a[0] + ... + a[i]",
+        "One pass: add a[i] to a running sum, then store it"
       ],
       "step": 2
     },
     {
       "id": "c3",
-      "q": "With totals [3, 4, 8, 9, 14, 23], what is sum(1, 4)?",
-      "a": "total[4] − total[0] = 14 − 3 = 11. The shared part from index 0 cancels out.",
+      "q": "With the prefix row [3, 4, 8, 9, 14, 23], what is range(1, 4)?",
+      "a": "prefix[4] − prefix[0] = 14 − 3 = 11. The part from index 0 cancels out.",
       "points": [
-        "Take total[4] = 14 and total[0] = 3",
+        "Take prefix[4] = 14 and prefix[0] = 3",
         "14 − 3 = 11, since the part from index 0 cancels"
       ],
       "step": 3
     },
     {
       "id": "c4",
-      "q": "sum(0, 3) uses the general formula. What goes wrong?",
-      "a": "It reads total[−1], which does not exist. C# throws and JavaScript gives NaN. Return total[j] when i is 0.",
+      "q": "range(0, 3) uses the general formula. What goes wrong?",
+      "a": "It reads prefix[−1], which does not exist. C# throws and JavaScript gives NaN. Return prefix[j] when i is 0.",
       "points": [
-        "The formula reads total[−1], which does not exist",
-        "Return total[j] directly when i is 0"
+        "The formula reads prefix[−1], which does not exist",
+        "Return prefix[j] directly when i is 0"
       ],
       "step": 5
     },
@@ -998,31 +999,32 @@
     }
   ],
   "cheatsheet": {
-    "summary": "Build total[i] = a[0] + ... + a[i] once in O(n). Then sum(i, j) = total[j] − total[i − 1], or total[j] when i is 0.",
+    "summary": "Build prefix[i] = a[0] + ... + a[i] once in O(n). Then range(i, j) = prefix[j] − prefix[i − 1], or prefix[j] when i is 0.",
     "points": [
-      "Build: `total[i] = total[i - 1] + a[i]`, one pass",
-      "Range: `total[j] - total[i - 1]`, **O(1)**",
-      "A range from index 0 is just `total[j]`",
+      "Build: add each `a[i]` to a running sum and store it in `prefix[i]`",
+      "Range: `prefix[j] - prefix[i - 1]`, **O(1)**",
+      "A range from index 0 is just `prefix[j]`",
       "Costs n extra cells",
       "A changed value forces a rebuild from its index on"
     ],
     "pitfalls": [
-      "Reading `total[i - 1]` when i is 0.",
-      "Using totals on data that changes between questions, which forces a rebuild each time."
+      "Reading `prefix[i - 1]` when i is 0.",
+      "Using a prefix row on data that changes between questions, which forces a rebuild each time."
     ]
   },
   "lab": {
-    "title": "Running totals",
-    "prompt": "Build running totals once, then answer range sums with one subtraction.\n\n`buildTotals(a)` returns a new array of the same length where cell i holds `a[0] + ... + a[i]`. It does not change `a`.\n\n`rangeSum(totals, i, j)` returns the sum of the original values from index i to index j, both included. Throw a `RangeError` unless i and j are whole numbers with 0 ≤ i ≤ j < `totals.length`.\n\nExample: `buildTotals([3, 1, 4, 1, 5, 9])` returns `[3, 4, 8, 9, 14, 23]`. Then `rangeSum(totals, 1, 4)` returns 11 and `rangeSum(totals, 0, 3)` returns 9.",
+    "title": "The prefix row",
+    "prompt": "Build the prefix row once, then answer range sums with one subtraction.\n\n`buildPrefix(a)` returns a new array of the same length where cell i holds `a[0] + ... + a[i]`. It does not change `a`.\n\n`rangeSum(prefix, i, j)` returns the sum of the original values from index i to index j, both included. Throw a `RangeError` unless i and j are whole numbers with 0 ≤ i ≤ j < `prefix.length`.\n\nExample: `buildPrefix([3, 1, 4, 1, 5, 9])` returns `[3, 4, 8, 9, 14, 23]`. Then `rangeSum(prefix, 1, 4)` returns 11 and `rangeSum(prefix, 0, 3)` returns 9.",
     "hints": [
       "Keep one running sum in a loop and push it after adding each value.",
-      "The general answer is `totals[j] - totals[i - 1]`.",
-      "When i is 0 there is nothing to subtract, so return `totals[j]`."
+      "The general answer is `prefix[j] - prefix[i - 1]`.",
+      "For i = 0 the answer is `prefix[j]` alone."
     ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Prefix_sum",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "https://cses.fi/book/book.pdf",
+    "https://usaco.guide/silver/prefix-sums",
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
     "https://learn.microsoft.com/en-us/dotnet/api/system.indexoutofrangeexception"
   ]

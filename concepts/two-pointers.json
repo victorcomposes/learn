@@ -18,25 +18,26 @@
       "Compare n − 1 sums with n(n − 1)/2 pairs"
     ],
     "code": [
-      "find_pair(a, target):",
-      "  left ← 0, right ← n − 1",
+      "pair_with_sum(a, t):",
+      "  left ← 0",
+      "  right ← n − 1",
       "  while left < right:",
-      "    sum ← a[left] + a[right]",
-      "    if sum = target: return left, right",
-      "    if sum < target: left ← left + 1",
-      "    else: right ← right − 1",
-      "  return none"
+      "    s ← a[left] + a[right]",
+      "    if s > t: right ← right − 1",
+      "    else if s < t: left ← left + 1",
+      "    else: return (left, right)",
+      "  return no pair"
     ],
     "counterTitle": "Work done",
     "steps": [
       {
         "title": "A sorted row",
         "tag": "Problem",
-        "body": "The row holds seven sorted values, and the goal is a pair whose sum is 14.\n\nChecking pairs with a nested loop means 7 × 6 / 2 = 21 sums, and that count grows with n².",
+        "body": "A nested loop would test every pair of these seven sorted values. That is 7 × 6 / 2 = 21 sums, and the count grows with n².\n\nThe goal is one pair whose sum is 14. Sorted order allows a much shorter search.",
         "callout": {
           "kind": "warn",
           "title": "Order is required",
-          "text": "The method below relies on the row being sorted. On unsorted data, sort it first. Sorting is O(n log n), still far less than every pair."
+          "text": "The method below relies on the row being sorted. On unsorted data, sort it first, and keep each value’s original index if you need it. Sorting is O(n log n), still far less than every pair."
         },
         "stage": {
           "type": "board",
@@ -102,12 +103,12 @@
         },
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 0,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
@@ -120,7 +121,7 @@
         "callout": {
           "kind": "idea",
           "title": "Two dials",
-          "text": "Moving `left` up can only raise the sum. Moving `right` down can only lower it. Each marker controls one direction."
+          "text": "Moving `left` up can never lower the sum. Moving `right` down can never raise it. Each marker pushes the sum one way."
         },
         "stage": {
           "type": "board",
@@ -197,34 +198,35 @@
           ],
           "callout": {
             "at": "c6",
-            "text": "1 + 15 = 16 · too big"
+            "text": "1 + 15 = 16 > 14"
           }
         },
         "code": [
           2,
-          4
+          3,
+          5
         ],
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 1,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
       },
       {
-        "title": "Too big: step right in",
-        "short": "Too big: right in",
+        "title": "Sum too big: move right",
+        "short": "Too big: right moves",
         "tag": "Narrow",
-        "body": "Because the sum overshot, `right` shifts down to index 5 and 15 leaves the search.\n\nWhy is that safe? Paired with 1, the smallest value available, 15 already went over. Any larger partner would go over by more. The next sum, 1 + 12 = 13, falls short.",
+        "body": "Because the sum overshot, `right` shifts down to index 5 and 15 leaves the search.\n\nWhy is that safe? Every partner of 15 is at least 1, so every sum with 15 is at least 16. The next sum, 1 + 12 = 13, falls short.",
         "callout": {
           "kind": "note",
-          "title": "Gone for good",
-          "text": "Every miss eliminates a value permanently. Neither marker ever has a reason to step backwards."
+          "title": "One-way markers",
+          "text": "`left` only climbs and `right` only drops. A value they pass is never checked again."
         },
         "stage": {
           "type": "board",
@@ -302,29 +304,29 @@
           ],
           "callout": {
             "at": "c5",
-            "text": "1 + 12 = 13 · too small"
+            "text": "1 + 12 = 13 < 14"
           }
         },
         "code": [
-          7
+          6
         ],
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 2,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
       },
       {
-        "title": "Too small: step left in",
-        "short": "Too small: left in",
+        "title": "Sum too small: move left",
+        "short": "Too small: left moves",
         "tag": "Narrow",
-        "body": "Falling short means `left` shifts up to index 1, and 1 leaves the search.\n\nMirror reasoning: 1 plus 12, the largest value still in play, is under 14. Then 4 + 12 = 16 overshoots once more.",
+        "body": "Falling short means `left` shifts up to index 1, and 1 leaves the search.\n\nEvery partner of 1 is now at most 12, so every sum with 1 is at most 13. Then 4 + 12 = 16 overshoots.",
         "stage": {
           "type": "board",
           "unit": "row",
@@ -402,20 +404,20 @@
           ],
           "callout": {
             "at": "c5",
-            "text": "4 + 12 = 16 · too big"
+            "text": "4 + 12 = 16 > 14"
           }
         },
         "code": [
-          6
+          7
         ],
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 3,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
@@ -423,7 +425,7 @@
       {
         "title": "Found",
         "tag": "Result",
-        "body": "That overshoot moves `right` down to index 4, where 10 sits.\n\nNow 4 + 10 hits 14 exactly. Four sums found the answer: indexes 1 and 4. If `left` and `right` had crossed without a hit, no pair would exist.",
+        "body": "That overshoot moves `right` down to index 4, where 10 sits.\n\nNow 4 + 10 hits 14 exactly. Four sums found the answer: indexes 1 and 4. The loop gives up only when `left` = `right`, with no value left to pair.",
         "stage": {
           "type": "board",
           "unit": "row",
@@ -507,16 +509,16 @@
           }
         },
         "code": [
-          5
+          8
         ],
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 4,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
@@ -524,7 +526,7 @@
       {
         "title": "Why it is fast",
         "tag": "Cost",
-        "body": "A sum that misses always removes one candidate value. On n values that is at most n − 1 sums.\n\nThat bounds the scan at O(n). The nested loop needs O(n²). On this row, 4 sums did the job of up to 21.",
+        "body": "The gap `right − left` starts at n − 1 and each miss shrinks it by one. So there are at most n − 1 sums: O(n).\n\nHere 4 sums ran, where a nested loop may need 21.",
         "callout": {
           "kind": "tip",
           "title": "Same scan, bigger problem",
@@ -614,12 +616,12 @@
         },
         "counters": [
           {
-            "label": "Sums checked",
+            "label": "Sums computed",
             "value": 4,
             "hot": true
           },
           {
-            "label": "Pairs in the row",
+            "label": "Possible pairs",
             "value": 21
           }
         ]
@@ -630,27 +632,27 @@
     {
       "id": "c1",
       "q": "The sum of the two ends is too big. Which marker moves, and why?",
-      "a": "`right` shifts down by one. Paired with the smallest remaining value it already overshoots, so no partner can work.",
+      "a": "`right` shifts down by one. Every partner is at least a[left], so every sum with a[right] is at least the sum just seen.",
       "points": [
         "`right` shifts down by one",
-        "Even its smallest partner overshoots, so it can never fit"
+        "Every sum with a[right] is at least a[left] + a[right], already too big"
       ],
       "step": 3
     },
     {
       "id": "c2",
       "q": "The sum is too small. Which marker moves, and why?",
-      "a": "`left` shifts up by one. Paired with the largest remaining value it still falls short, so no partner can work.",
+      "a": "`left` shifts up by one. Every partner is at most a[right], so every sum with a[left] is at most the sum just seen.",
       "points": [
         "`left` shifts up by one",
-        "Even its largest partner falls short, so it can never fit"
+        "Every sum with a[left] is at most a[left] + a[right], already too small"
       ],
       "step": 4
     },
     {
       "id": "c3",
       "q": "How do you know that a sorted row holds no such pair?",
-      "a": "`left` and `right` cross with no hit. Every value was eliminated on the way.",
+      "a": "`left` and `right` meet with no hit. Every value was eliminated on the way.",
       "points": [
         "The loop ends when `left` meets `right`",
         "Every value was ruled out, so no pair exists"
@@ -660,10 +662,10 @@
     {
       "id": "c4",
       "q": "At most how many sums does the scan check on n values?",
-      "a": "n − 1. Each sum that misses rules out one value, and the markers stop when they meet.",
+      "a": "n − 1. The gap `right − left` starts at n − 1 and each miss shrinks it by one.",
       "points": [
-        "Each miss rules out exactly one value",
-        "So at most n − 1 sums, which is O(n)"
+        "The gap `right − left` starts at n − 1",
+        "Each miss shrinks the gap by one, so at most n − 1 sums: O(n)"
       ],
       "step": 6
     },
@@ -679,11 +681,11 @@
     }
   ],
   "cheatsheet": {
-    "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss rules out one value, so the scan is O(n).",
+    "summary": "On a sorted row start at both ends. Too big moves `right` in, too small moves `left` in. Each miss shrinks the gap by one, so the scan is O(n).",
     "points": [
       "Needs **sorted** input",
       "sum > target: `right -= 1`. sum < target: `left += 1`",
-      "Each miss rules out one value for good",
+      "A passed value is never checked again",
       "Stop on a match, or when `left` meets `right`",
       "At most n − 1 sums, against n(n − 1)/2 pairs"
     ],
@@ -694,7 +696,7 @@
   },
   "lab": {
     "title": "Find the pair",
-    "prompt": "Find two values in a sorted array that add up to a target, with two markers.\n\n`findPair(a, target)` takes an array of numbers in ascending order. It returns `{ pair, sums }`. `pair` is `[left, right]`, the two indexes with `left < right`, or `null` when no pair exists. `sums` is how many sums the scan checked.\n\nStart with left at index 0 and right at the last index. Add the two values. On a match, stop. When the sum is too small, move left one place right. When it is too big, move right one place left. Stop when the markers meet.\n\nExample: `findPair([1, 4, 5, 7, 10, 12, 15], 14)` returns `{ pair: [1, 4], sums: 4 }`.",
+    "prompt": "Find two values in a sorted array that add up to a target, with two markers.\n\n`pairWithSum(a, target)` takes an array of numbers in ascending order. It returns `{ pair, sums }`. `pair` is `[left, right]`, the two indexes with `left < right`, or `null` when no pair exists. `sums` is how many sums the scan checked.\n\nStart with left at index 0 and right at the last index. Add the two values. On a match, stop. A sum below the target advances left by one. A sum above it pulls right back by one. Stop when the markers meet.\n\nExample: `pairWithSum([1, 4, 5, 7, 10, 12, 15], 14)` returns `{ pair: [1, 4], sums: 4 }`.",
     "hints": [
       "A `while (left < right)` loop with one sum per pass does the whole job.",
       "Add one to `sums` each time you compute a sum, before you compare it.",

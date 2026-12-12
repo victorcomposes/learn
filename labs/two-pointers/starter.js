@@ -12,6 +12,6 @@
  * @param {number} target
  * @returns {{ pair: [number, number] | null, sums: number }}
  */
-export function findPair(a, target) {
+export function pairWithSum(a, target) {
   throw new Error('Not implemented');
 }
