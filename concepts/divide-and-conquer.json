@@ -1,0 +1,1248 @@
+{
+  "id": "divide-and-conquer",
+  "track": "swe",
+  "title": "Divide and conquer",
+  "why": "When you design or cost a sort, a search or any method that splits its input.",
+  "lesson": {
+    "title": "Divide and conquer",
+    "subtitle": "Split a problem, solve the pieces, join the answers",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "The split, solve and join recipe",
+      "How to cost it by counting pieces per level"
+    ],
+    "code": [
+      "solve(problem):",
+      "  if the problem is tiny:",
+      "    return its answer      // base case",
+      "  split it into pieces     // divide",
+      "  solve each piece alike   // conquer",
+      "  return the joined answers  // combine"
+    ],
+    "counterTitle": "The shape of the work",
+    "steps": [
+      {
+        "title": "Too big to do at once",
+        "short": "Too big",
+        "tag": "Concept",
+        "body": "Some problems are hard at full size and easy when tiny. Sorting eight cards takes thought. Sorting one card takes none.\n\nDivide and conquer is a recipe that goes from the first case to the second. Split the problem, solve the pieces, and join their answers.",
+        "stage": {
+          "type": "board",
+          "unit": "whole",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8
+            }
+          ],
+          "callout": {
+            "at": "p0",
+            "text": "a problem of size 8",
+            "hot": true
+          }
+        },
+        "counters": [
+          {
+            "label": "Pieces at the bottom",
+            "value": 1
+          },
+          {
+            "label": "Size of each",
+            "value": 8
+          },
+          {
+            "label": "Levels",
+            "value": 1,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Divide",
+        "tag": "Step",
+        "body": "Cut the problem into smaller problems of the same kind. Usually this means halves: two problems of size 4.\n\nNothing is solved yet. But the same method can now handle each half, and that is where recursion comes in.",
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "plain"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "hot"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "hot"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            }
+          ]
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Pieces at the bottom",
+            "value": 2
+          },
+          {
+            "label": "Size of each",
+            "value": 4
+          },
+          {
+            "label": "Levels",
+            "value": 2,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Until it is trivial",
+        "short": "Until trivial",
+        "tag": "Step",
+        "body": "Each half is halved again, and again, until pieces cannot shrink. A piece of size 1 needs no work. That is the base case.\n\nHalving 8 reaches 1 after three cuts. Halving n takes about log n cuts.",
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "plain"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p3",
+              "x": 0.2,
+              "y": 5.6,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p4",
+              "x": 2,
+              "y": 3.8,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p5",
+              "x": 3.8,
+              "y": 2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p6",
+              "x": 5.6,
+              "y": 0.2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p7",
+              "x": 1.2,
+              "y": 7.5,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p8",
+              "x": 2.1,
+              "y": 6.6,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p9",
+              "x": 3,
+              "y": 5.7,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p10",
+              "x": 3.9,
+              "y": 4.8,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p11",
+              "x": 4.8,
+              "y": 3.9,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p12",
+              "x": 5.7,
+              "y": 3,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p13",
+              "x": 6.6,
+              "y": 2.1,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p14",
+              "x": 7.5,
+              "y": 1.2,
+              "value": 1,
+              "state": "found"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            },
+            {
+              "from": "p1",
+              "to": "p3"
+            },
+            {
+              "from": "p1",
+              "to": "p4"
+            },
+            {
+              "from": "p2",
+              "to": "p5"
+            },
+            {
+              "from": "p2",
+              "to": "p6"
+            },
+            {
+              "from": "p3",
+              "to": "p7"
+            },
+            {
+              "from": "p3",
+              "to": "p8"
+            },
+            {
+              "from": "p4",
+              "to": "p9"
+            },
+            {
+              "from": "p4",
+              "to": "p10"
+            },
+            {
+              "from": "p5",
+              "to": "p11"
+            },
+            {
+              "from": "p5",
+              "to": "p12"
+            },
+            {
+              "from": "p6",
+              "to": "p13"
+            },
+            {
+              "from": "p6",
+              "to": "p14"
+            }
+          ]
+        },
+        "code": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "counters": [
+          {
+            "label": "Pieces at the bottom",
+            "value": 8
+          },
+          {
+            "label": "Size of each",
+            "value": 1
+          },
+          {
+            "label": "Levels",
+            "value": 4,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Combine on the way back",
+        "short": "Combine",
+        "tag": "Step",
+        "body": "Now the answers travel upward. Two solved pieces join into the answer for the piece above them, up to the top.\n\nThe numbers show the order in which pieces finish. Both halves are always done before the whole they belong to.",
+        "callout": {
+          "kind": "note",
+          "title": "In merge sort",
+          "text": "This joining step is the merge."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "plain"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p3",
+              "x": 0.2,
+              "y": 5.6,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p4",
+              "x": 2,
+              "y": 3.8,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p5",
+              "x": 3.8,
+              "y": 2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p6",
+              "x": 5.6,
+              "y": 0.2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p7",
+              "x": 1.2,
+              "y": 7.5,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p8",
+              "x": 2.1,
+              "y": 6.6,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p9",
+              "x": 3,
+              "y": 5.7,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p10",
+              "x": 3.9,
+              "y": 4.8,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p11",
+              "x": 4.8,
+              "y": 3.9,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p12",
+              "x": 5.7,
+              "y": 3,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p13",
+              "x": 6.6,
+              "y": 2.1,
+              "value": 1,
+              "state": "found"
+            },
+            {
+              "id": "p14",
+              "x": 7.5,
+              "y": 1.2,
+              "value": 1,
+              "state": "found"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            },
+            {
+              "from": "p1",
+              "to": "p3"
+            },
+            {
+              "from": "p1",
+              "to": "p4"
+            },
+            {
+              "from": "p2",
+              "to": "p5"
+            },
+            {
+              "from": "p2",
+              "to": "p6"
+            },
+            {
+              "from": "p3",
+              "to": "p7"
+            },
+            {
+              "from": "p3",
+              "to": "p8"
+            },
+            {
+              "from": "p4",
+              "to": "p9"
+            },
+            {
+              "from": "p4",
+              "to": "p10"
+            },
+            {
+              "from": "p5",
+              "to": "p11"
+            },
+            {
+              "from": "p5",
+              "to": "p12"
+            },
+            {
+              "from": "p6",
+              "to": "p13"
+            },
+            {
+              "from": "p6",
+              "to": "p14"
+            }
+          ],
+          "badges": {
+            "p7": 1,
+            "p8": 2,
+            "p3": 3,
+            "p9": 4,
+            "p10": 5,
+            "p4": 6,
+            "p1": 7,
+            "p11": 8,
+            "p12": 9,
+            "p5": 10,
+            "p13": 11,
+            "p14": 12
+          },
+          "marks": {
+            "p6": 13,
+            "p2": 14,
+            "p0": 15
+          }
+        },
+        "code": [
+          5,
+          6
+        ],
+        "counters": [
+          {
+            "label": "Pieces at the bottom",
+            "value": 8
+          },
+          {
+            "label": "Size of each",
+            "value": 1
+          },
+          {
+            "label": "Levels",
+            "value": 4,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Add it up level by level",
+        "short": "Add up the levels",
+        "tag": "Cost",
+        "body": "How much work is that? Look across one level. However the 8 is cut, the sizes on a level add up to 8.\n\nSuppose joining costs time in proportion to the piece size, as merging does. Then every level costs n. There are log n + 1 levels, so the total is about n log n.",
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "plain"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p3",
+              "x": 0.2,
+              "y": 5.6,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p4",
+              "x": 2,
+              "y": 3.8,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p5",
+              "x": 3.8,
+              "y": 2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p6",
+              "x": 5.6,
+              "y": 0.2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p7",
+              "x": 1.2,
+              "y": 7.5,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p8",
+              "x": 2.1,
+              "y": 6.6,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p9",
+              "x": 3,
+              "y": 5.7,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p10",
+              "x": 3.9,
+              "y": 4.8,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p11",
+              "x": 4.8,
+              "y": 3.9,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p12",
+              "x": 5.7,
+              "y": 3,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p13",
+              "x": 6.6,
+              "y": 2.1,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p14",
+              "x": 7.5,
+              "y": 1.2,
+              "value": 1,
+              "state": "plain"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            },
+            {
+              "from": "p1",
+              "to": "p3"
+            },
+            {
+              "from": "p1",
+              "to": "p4"
+            },
+            {
+              "from": "p2",
+              "to": "p5"
+            },
+            {
+              "from": "p2",
+              "to": "p6"
+            },
+            {
+              "from": "p3",
+              "to": "p7"
+            },
+            {
+              "from": "p3",
+              "to": "p8"
+            },
+            {
+              "from": "p4",
+              "to": "p9"
+            },
+            {
+              "from": "p4",
+              "to": "p10"
+            },
+            {
+              "from": "p5",
+              "to": "p11"
+            },
+            {
+              "from": "p5",
+              "to": "p12"
+            },
+            {
+              "from": "p6",
+              "to": "p13"
+            },
+            {
+              "from": "p6",
+              "to": "p14"
+            }
+          ],
+          "labels": [
+            {
+              "at": "p0",
+              "text": "depth 0",
+              "side": "left"
+            },
+            {
+              "at": "p1",
+              "text": "depth 1",
+              "side": "left"
+            },
+            {
+              "at": "p3",
+              "text": "depth 2",
+              "side": "left"
+            },
+            {
+              "at": "p7",
+              "text": "depth 3",
+              "side": "left"
+            }
+          ]
+        },
+        "memory": {
+          "title": "Work per level",
+          "columns": [
+            "Depth",
+            "Work"
+          ],
+          "rows": [
+            [
+              "0",
+              "1 × 8 = 8"
+            ],
+            [
+              "1",
+              "2 × 4 = 8"
+            ],
+            [
+              "2",
+              "4 × 2 = 8"
+            ],
+            [
+              "3",
+              "8 × 1 = 8"
+            ],
+            [
+              "Total",
+              "4 × 8 = 32"
+            ]
+          ],
+          "changed": [
+            5,
+            2
+          ]
+        }
+      },
+      {
+        "title": "Or follow only one branch",
+        "short": "One branch",
+        "tag": "Variation",
+        "body": "Some methods split the problem and then need only one piece. Binary search looks at the middle and throws the other half away.\n\nThen the work is one piece per level, which is log n in all. Counting pieces per level and work per piece is how this kind of cost is found.",
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "hot"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "hot"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "out"
+            },
+            {
+              "id": "p3",
+              "x": 0.2,
+              "y": 5.6,
+              "value": 2,
+              "state": "hot"
+            },
+            {
+              "id": "p4",
+              "x": 2,
+              "y": 3.8,
+              "value": 2,
+              "state": "out"
+            },
+            {
+              "id": "p5",
+              "x": 3.8,
+              "y": 2,
+              "value": 2,
+              "state": "out"
+            },
+            {
+              "id": "p6",
+              "x": 5.6,
+              "y": 0.2,
+              "value": 2,
+              "state": "out"
+            },
+            {
+              "id": "p7",
+              "x": 1.2,
+              "y": 7.5,
+              "value": 1,
+              "state": "hot"
+            },
+            {
+              "id": "p8",
+              "x": 2.1,
+              "y": 6.6,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p9",
+              "x": 3,
+              "y": 5.7,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p10",
+              "x": 3.9,
+              "y": 4.8,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p11",
+              "x": 4.8,
+              "y": 3.9,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p12",
+              "x": 5.7,
+              "y": 3,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p13",
+              "x": 6.6,
+              "y": 2.1,
+              "value": 1,
+              "state": "out"
+            },
+            {
+              "id": "p14",
+              "x": 7.5,
+              "y": 1.2,
+              "value": 1,
+              "state": "out"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            },
+            {
+              "from": "p1",
+              "to": "p3"
+            },
+            {
+              "from": "p1",
+              "to": "p4"
+            },
+            {
+              "from": "p2",
+              "to": "p5"
+            },
+            {
+              "from": "p2",
+              "to": "p6"
+            },
+            {
+              "from": "p3",
+              "to": "p7"
+            },
+            {
+              "from": "p3",
+              "to": "p8"
+            },
+            {
+              "from": "p4",
+              "to": "p9"
+            },
+            {
+              "from": "p4",
+              "to": "p10"
+            },
+            {
+              "from": "p5",
+              "to": "p11"
+            },
+            {
+              "from": "p5",
+              "to": "p12"
+            },
+            {
+              "from": "p6",
+              "to": "p13"
+            },
+            {
+              "from": "p6",
+              "to": "p14"
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Merge sort",
+            "value": "n log n",
+            "note": "both, n to join"
+          },
+          {
+            "label": "Binary search",
+            "value": "log n",
+            "note": "one, 1 to choose",
+            "hot": true
+          },
+          {
+            "label": "Quickselect",
+            "value": "n on average",
+            "note": "one, n to split"
+          }
+        ]
+      },
+      {
+        "title": "When it fits",
+        "tag": "Result",
+        "body": "It works when the pieces are independent, so that solving one tells you nothing about another. Merge sort, quick sort, binary search and quickselect all follow this recipe.\n\nWhen one small piece keeps appearing inside many big ones, solving it again each time wastes work. Switch to dynamic programming then.",
+        "callout": {
+          "kind": "idea",
+          "title": "The four strategies",
+          "text": "Divide and conquer, greedy, backtracking and dynamic programming. Most algorithms here use one of them."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "split",
+          "cubes": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "value": 8,
+              "state": "plain"
+            },
+            {
+              "id": "p1",
+              "x": -0.35,
+              "y": 3.25,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p2",
+              "x": 3.25,
+              "y": -0.35,
+              "value": 4,
+              "state": "plain"
+            },
+            {
+              "id": "p3",
+              "x": 0.2,
+              "y": 5.6,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p4",
+              "x": 2,
+              "y": 3.8,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p5",
+              "x": 3.8,
+              "y": 2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p6",
+              "x": 5.6,
+              "y": 0.2,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "p7",
+              "x": 1.2,
+              "y": 7.5,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p8",
+              "x": 2.1,
+              "y": 6.6,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p9",
+              "x": 3,
+              "y": 5.7,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p10",
+              "x": 3.9,
+              "y": 4.8,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p11",
+              "x": 4.8,
+              "y": 3.9,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p12",
+              "x": 5.7,
+              "y": 3,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p13",
+              "x": 6.6,
+              "y": 2.1,
+              "value": 1,
+              "state": "plain"
+            },
+            {
+              "id": "p14",
+              "x": 7.5,
+              "y": 1.2,
+              "value": 1,
+              "state": "plain"
+            }
+          ],
+          "edges": [
+            {
+              "from": "p0",
+              "to": "p1"
+            },
+            {
+              "from": "p0",
+              "to": "p2"
+            },
+            {
+              "from": "p1",
+              "to": "p3"
+            },
+            {
+              "from": "p1",
+              "to": "p4"
+            },
+            {
+              "from": "p2",
+              "to": "p5"
+            },
+            {
+              "from": "p2",
+              "to": "p6"
+            },
+            {
+              "from": "p3",
+              "to": "p7"
+            },
+            {
+              "from": "p3",
+              "to": "p8"
+            },
+            {
+              "from": "p4",
+              "to": "p9"
+            },
+            {
+              "from": "p4",
+              "to": "p10"
+            },
+            {
+              "from": "p5",
+              "to": "p11"
+            },
+            {
+              "from": "p5",
+              "to": "p12"
+            },
+            {
+              "from": "p6",
+              "to": "p13"
+            },
+            {
+              "from": "p6",
+              "to": "p14"
+            }
+          ]
+        },
+        "counters": [
+          {
+            "label": "Merge sort",
+            "value": "n log n",
+            "note": "both, n to join"
+          },
+          {
+            "label": "Binary search",
+            "value": "log n",
+            "note": "one, 1 to choose"
+          },
+          {
+            "label": "Quickselect",
+            "value": "n on average",
+            "note": "one, n to split"
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why split a problem that is too big?",
+      "a": "A tiny problem is easy to answer, such as sorting one card. Splitting leads from the hard size to the easy size.",
+      "points": [
+        "A tiny problem is easy to answer",
+        "Splitting leads from the hard size to the easy size"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "How many cuts take a problem of size 8 down to size 1?",
+      "a": "Three. Each cut halves the size, so halving n takes about log n cuts.",
+      "points": [
+        "Three cuts for size 8",
+        "Halving n takes about log n cuts"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "In what order do the pieces finish?",
+      "a": "Both halves finish before the whole they belong to. The answers join on the way back up.",
+      "points": [
+        "Both halves finish before their whole",
+        "The answers join on the way back up"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "Why does a method that joins in time n cost about n log n?",
+      "a": "The sizes on one level add up to n, so a level costs n. There are log n + 1 levels.",
+      "points": [
+        "The sizes on one level add up to n",
+        "There are log n + 1 levels"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why does binary search cost only log n?",
+      "a": "It keeps one half and drops the other. That is one piece per level and log n levels.",
+      "points": [
+        "It keeps one half and drops the other",
+        "One piece per level, and log n levels"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What goes wrong when the same small piece shows up inside many bigger pieces?",
+      "a": "Divide and conquer solves it again each time, which wastes work. Dynamic programming avoids that.",
+      "points": [
+        "The same piece is solved again each time",
+        "Dynamic programming avoids the waste"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Divide and conquer splits a problem, solves each piece the same way, and joins the answers. Cost it by pieces per level and work per piece.",
+    "points": [
+      "Three parts: **divide**, **conquer** (recurse on the pieces) and **combine**.",
+      "The base case is a piece small enough to answer directly.",
+      "Halving n reaches size 1 after about `log n` cuts.",
+      "Merge sort: each level costs n and there are `log n + 1` levels, so about `n log n`.",
+      "Binary search keeps one half, so it costs `log n`.",
+      "It needs independent pieces. Pieces that repeat call for dynamic programming."
+    ],
+    "pitfalls": [
+      "Overlapping pieces are solved again and again. Switch to dynamic programming.",
+      "A join that costs more than n per level changes the total. Recount it."
+    ]
+  },
+  "lab": {
+    "title": "Split, solve, join",
+    "prompt": "Write three functions that use the halving recipe and count its levels.\n\n**Contracts.** `maxValue(items)` returns the largest number in a non-empty array. Split the array into two halves, solve each half by recursion, and join with a comparison. Throw a `RangeError` for an empty array. Do not change the caller's array.\n\n`levels(n)` returns the number of levels of the split tree for a problem of size `n`. A piece of size `m` splits into pieces of size `ceil(m / 2)` and `floor(m / 2)`. A piece of size 1 does not split. Throw a `RangeError` unless `n` is a whole number of 1 or more.\n\n`workPerLevel(n)` returns an array. Item `d` is the sum of the piece sizes at depth `d`, where the whole problem is depth 0. Throw the same `RangeError`.\n\n**Example.** `maxValue([3, 9, 2, 7])` is `9`. `levels(8)` is `4`. `workPerLevel(8)` is `[8, 8, 8, 8]`. `workPerLevel(5)` is `[5, 5, 5, 2]`.",
+    "hints": [
+      "In `maxValue`, the base case is an array of one item. Cut at `Math.floor(items.length / 2)` and use `slice`.",
+      "`levels(n)` is 1 for n = 1. Otherwise it is 1 plus the levels of the larger half, `ceil(n / 2)`.",
+      "Write a helper `split(size, depth)` that adds `size` to `sums[depth]`, then calls itself for both halves while `size > 1`."
+    ]
+  }
+}

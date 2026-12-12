@@ -1,0 +1,884 @@
+{
+  "id": "recursion",
+  "track": "swe",
+  "title": "Recursion",
+  "why": "When you walk a tree, parse nested input, or need to know why a stack overflow happened.",
+  "lesson": {
+    "title": "Recursion",
+    "subtitle": "A function that solves a problem by calling itself on a smaller one",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "How calls pile up as frames and answers come back down",
+      "Why a base case stops the pile"
+    ],
+    "code": [
+      "f(n):",
+      "  if n = 1:",
+      "    return 1              // base case",
+      "  return n × f(n − 1)    // smaller copy"
+    ],
+    "counterTitle": "Who is waiting",
+    "steps": [
+      {
+        "title": "A function that calls itself",
+        "short": "Calls itself",
+        "tag": "Concept",
+        "body": "The factorial of 4 is 4 × 3 × 2 × 1. Since 3 × 2 × 1 is the factorial of 3, we can write f(4) = 4 × f(3). The problem contains a smaller copy of itself.\n\nA function written this way is recursive. Each call gets a frame on the call stack. The frame keeps the value of n for that call.",
+        "callout": {
+          "kind": "idea",
+          "title": "Picture it",
+          "text": "You answer a question by asking the same question about something smaller."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "needs f(3)",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ]
+        },
+        "code": [
+          1,
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(4)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "value": "nobody"
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "title": "Calls pile up",
+        "tag": "Call",
+        "body": "f(4) cannot finish before it knows f(3), so it calls f(3) and waits. f(3) needs f(2), and f(2) needs f(1).\n\nEvery call puts a frame on top. Nothing is multiplied yet. The stack only remembers who waits for whom.",
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "plain"
+            },
+            {
+              "id": "f1",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=3",
+              "state": "plain"
+            },
+            {
+              "id": "f2",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 2,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=2",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "needs f(3)",
+              "side": "right"
+            },
+            {
+              "at": "f1",
+              "text": "needs f(2)",
+              "side": "right"
+            },
+            {
+              "at": "f2",
+              "text": "needs f(1)",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0",
+                "f1",
+                "f2"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ]
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(2)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "chips": [
+              "f(4)",
+              "f(3)"
+            ]
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "The base case",
+        "tag": "Base case",
+        "body": "f(1) is different. It makes no further call, because its answer is simply 1.\n\nThis is the base case, an input small enough to answer directly. The pile stops growing here.",
+        "callout": {
+          "kind": "tip",
+          "title": "Remember",
+          "text": "Every recursion needs a base case, and every call must move toward it."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "plain"
+            },
+            {
+              "id": "f1",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=3",
+              "state": "plain"
+            },
+            {
+              "id": "f2",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 2,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=2",
+              "state": "plain"
+            },
+            {
+              "id": "f3",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 3,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=1",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "needs f(3)",
+              "side": "right"
+            },
+            {
+              "at": "f1",
+              "text": "needs f(2)",
+              "side": "right"
+            },
+            {
+              "at": "f2",
+              "text": "needs f(1)",
+              "side": "right"
+            },
+            {
+              "at": "f3",
+              "text": "returns 1",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0",
+                "f1",
+                "f2",
+                "f3"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ]
+        },
+        "code": [
+          2,
+          3
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(1)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "chips": [
+              "f(4)",
+              "f(3)",
+              "f(2)"
+            ]
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "title": "Handing the answer back",
+        "short": "Answer back",
+        "tag": "Return",
+        "body": "f(1) returns 1 and its frame leaves the stack. That 1 is the answer f(2) was waiting for.\n\nNow f(2) can do its own small job: 2 × 1 = 2.",
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "plain"
+            },
+            {
+              "id": "f1",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=3",
+              "state": "plain"
+            },
+            {
+              "id": "f2",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 2,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=2",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "needs f(3)",
+              "side": "right"
+            },
+            {
+              "at": "f1",
+              "text": "needs f(2)",
+              "side": "right"
+            },
+            {
+              "at": "f2",
+              "text": "2 × 1 = 2",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0",
+                "f1",
+                "f2"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ],
+          "goal": "got 1 back"
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(2)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "chips": [
+              "f(4)",
+              "f(3)"
+            ]
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "Unwinding",
+        "tag": "Return",
+        "body": "The same thing happens one frame down. f(2) returns 2, and f(3) finishes with 3 × 2 = 6.\n\nThe calls went up the stack, and the answers come back down it in the opposite order.",
+        "callout": {
+          "kind": "note",
+          "title": "Notice",
+          "text": "Last called, first finished. The call stack is a stack."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "plain"
+            },
+            {
+              "id": "f1",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=3",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "needs f(3)",
+              "side": "right"
+            },
+            {
+              "at": "f1",
+              "text": "3 × 2 = 6",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0",
+                "f1"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ],
+          "goal": "got 2 back"
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(3)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "chips": [
+              "f(4)"
+            ]
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "title": "The answer",
+        "tag": "Result",
+        "body": "f(3) returns 6 to the first call, which has waited all this time. Then 4 × 6 = 24.\n\nFour calls used four frames. Recursion needs memory in proportion to how deep it goes.",
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f0",
+              "text": "4 × 6 = 24",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ],
+          "goal": "got 6 back"
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(4)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "value": "nobody"
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 1,
+            "note": "f(4) = 24"
+          }
+        ]
+      },
+      {
+        "title": "Without a base case",
+        "short": "No base case",
+        "tag": "Watch out",
+        "body": "Remove the base case and f(1) calls f(0), which calls f(−1), and on without end. No call ever returns.\n\nEach call still needs a frame, and the stack has limited room. When it runs out, the program stops with a stack overflow.",
+        "callout": {
+          "kind": "warn",
+          "title": "Watch out",
+          "text": "Deep recursion can overflow even with a base case. A loop uses one frame, however long it runs."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "stack",
+          "boards": [
+            {
+              "id": "stack",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4.4,
+                4.4
+              ],
+              "thick": 0.75,
+              "text": "CALL STACK",
+              "rim": 0.6,
+              "well": [
+                2.2,
+                2.2,
+                1.6
+              ]
+            }
+          ],
+          "cubes": [
+            {
+              "id": "f0",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 0,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=4",
+              "state": "plain"
+            },
+            {
+              "id": "f1",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=3",
+              "state": "plain"
+            },
+            {
+              "id": "f2",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 2,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=2",
+              "state": "plain"
+            },
+            {
+              "id": "f3",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 3,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=1",
+              "state": "plain"
+            },
+            {
+              "id": "f4",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 4,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=0",
+              "state": "plain"
+            },
+            {
+              "id": "f5",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 5,
+              "size": 1.4,
+              "height": 0.8,
+              "value": "n=−1",
+              "state": "hot"
+            }
+          ],
+          "labels": [
+            {
+              "at": "f5",
+              "text": "stack overflow",
+              "side": "right",
+              "hot": true
+            }
+          ],
+          "groups": [
+            {
+              "of": [
+                "f0",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5"
+              ],
+              "label": "room: 4 calls",
+              "height": 4.3
+            }
+          ]
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "Running",
+            "value": "f(−1)",
+            "hot": true
+          },
+          {
+            "label": "Waiting",
+            "chips": [
+              "f(4)",
+              "f(3)",
+              "f(2)",
+              "f(1)",
+              "f(0)"
+            ]
+          },
+          {
+            "label": "Frames on the stack",
+            "value": 6,
+            "note": "no room left"
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why can f(4) be written with f(3)?",
+      "a": "Because 3 × 2 × 1 is the factorial of 3. So f(4) = 4 × f(3), a smaller copy of the same problem.",
+      "points": [
+        "3 × 2 × 1 is the factorial of 3",
+        "So f(4) = 4 × f(3), a smaller copy of itself"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "While the calls pile up, why is nothing multiplied yet?",
+      "a": "Each call waits for the answer of the next smaller call. The stack only remembers who waits for whom.",
+      "points": [
+        "Each call waits for the next smaller call",
+        "The stack only remembers who is waiting"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c3",
+      "q": "Why does every recursion need a base case?",
+      "a": "The base case answers a small input directly, so the pile of calls stops growing. Every call must move toward it.",
+      "points": [
+        "It answers a small input directly",
+        "It stops the pile of calls from growing"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "In which order do the answers come back?",
+      "a": "In the reverse order of the calls: last called, first finished. A call stack works like a stack.",
+      "points": [
+        "Reverse order of the calls",
+        "Last called, first finished"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why does f(4) use four frames of memory?",
+      "a": "Each pending call keeps its own frame. Memory grows with the depth of the calls.",
+      "points": [
+        "Each pending call keeps its own frame",
+        "Memory grows with the depth of the calls"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What happens when the base case is missing?",
+      "a": "No call ever returns, so frames keep piling up. The stack runs out of room and the program stops with a stack overflow.",
+      "points": [
+        "No call ever returns, so frames pile up",
+        "The stack runs out and the program stops"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A recursive function solves a problem by calling itself on a smaller one. A base case stops the calls, and the answers return in reverse order.",
+    "points": [
+      "Write the **base case** first: an input small enough to answer directly.",
+      "Each call must move toward the base case, as `n - 1` does.",
+      "Each pending call keeps a **frame** on the call stack.",
+      "Answers return in the reverse order of the calls: last called, first finished.",
+      "Memory use grows with the depth of the recursion."
+    ],
+    "pitfalls": [
+      "No base case, or a call that never nears it, ends in a stack overflow.",
+      "Correct recursion can still overflow when it goes very deep. Use a loop or your own stack then."
+    ]
+  },
+  "lab": {
+    "title": "Factorial with a call stack",
+    "prompt": "Write the factorial twice: once with recursion, and once with your own stack to see the frames.\n\n**Contracts.** `factorial(n)` returns `n!` by recursion. It uses a base case at `n <= 1`. The value `0!` is `1`. Throw a `RangeError` when `n` is not a whole number of 0 or more.\n\n`factorialWithStack(n)` returns the same value with no recursion. Push one frame for each call `n, n - 1, ..., 1` onto an array. A call for `n = 0` pushes one frame, `0`. Then pop the frames and multiply on the way back. Return `{ value, peak }`, where `peak` is the largest number of frames on the stack. Throw the same `RangeError`.\n\n**Example.** `factorial(4)` is `24`. `factorialWithStack(4)` is `{ value: 24, peak: 4 }`.\n\n**Simplification.** Numbers are doubles, so the value is exact only up to `22!`.",
+    "hints": [
+      "The base case returns 1 for `n <= 1`. Every other call returns `n * factorial(n - 1)`.",
+      "Push `n`, then `n - 1`, and stop after you push a value of 1 or less. The stack length is then `peak`.",
+      "The base frame returns 1. Pop the other frames and multiply `value` by each one."
+    ]
+  }
+}

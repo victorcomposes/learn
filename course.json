@@ -1382,13 +1382,13 @@
           "id": "foundations",
           "title": "Foundations",
           "track": "swe",
-          "lessons": [],
-          "planned": [
-            "Big-O notation",
-            "Memory and pointers",
-            "Recursion",
-            "Divide and conquer"
-          ]
+          "lessons": [
+            "big-o-notation",
+            "memory-and-pointers",
+            "recursion",
+            "divide-and-conquer"
+          ],
+          "planned": []
         },
         {
           "id": "arrays-and-strings",

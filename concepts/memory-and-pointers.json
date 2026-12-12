@@ -1,0 +1,742 @@
+{
+  "id": "memory-and-pointers",
+  "track": "swe",
+  "title": "Memory and pointers",
+  "why": "When a bug changes data you did not touch, or a null reference stops a program.",
+  "lesson": {
+    "title": "Memory and pointers",
+    "subtitle": "A cell holds a value, and a pointer holds the address of a cell",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What an address is and what a pointer holds",
+      "Why two pointers to one cell share every change"
+    ],
+    "code": [
+      "x ← 42",
+      "p ← the address of x",
+      "read the value at p         // 42",
+      "write 7 at p               // x is now 7",
+      "q ← p",
+      "p ← nothing"
+    ],
+    "counterTitle": "Who holds what",
+    "steps": [
+      {
+        "title": "Numbered cells",
+        "tag": "Concept",
+        "body": "Memory is one long row of cells. Each cell has a number, its address, and holds one value.\n\nThe row here has seven cells, numbered 0 to 6. Real memory has billions of them.",
+        "callout": {
+          "kind": "idea",
+          "title": "Picture it",
+          "text": "A street of houses. The number says where a house is, and the house holds the contents."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": []
+        },
+        "counters": [
+          {
+            "label": "Nothing stored yet",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "title": "A variable is a named cell",
+        "short": "A named cell",
+        "tag": "Store",
+        "body": "The statement x ← 42 picks a free cell and stores 42 in it. The program also notes that the name x means that cell.\n\nLater you write x, and the machine goes to address 2.",
+        "callout": {
+          "kind": "note",
+          "title": "Notice",
+          "text": "The name is for you. The machine works only with addresses."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 42,
+              "state": "hot"
+            }
+          ],
+          "pointers": [
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          1
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 42,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "A pointer holds an address",
+        "short": "A pointer",
+        "tag": "Point",
+        "body": "An address is a number, and a cell can hold any number. So a cell can hold the address of another cell.\n\nThat is a pointer. The cell named p sits at address 5 and holds 2. It points at x.",
+        "callout": {
+          "kind": "tip",
+          "title": "Read it as",
+          "text": "p knows where x is. It does not mean that p is 42."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 42,
+              "state": "plain"
+            },
+            {
+              "id": "p",
+              "x": 5.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "hot"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "p",
+              "to": "x"
+            }
+          ],
+          "pointers": [
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            },
+            {
+              "at": "p",
+              "text": "p",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          2
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 42
+          },
+          {
+            "label": "p",
+            "note": "at 5",
+            "value": 2,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Follow the pointer",
+        "tag": "Read",
+        "body": "To use a pointer you follow it. Read the address it holds, go to that cell, and take the value you find there.\n\nFollowing p leads to cell 2, which holds 42.",
+        "callout": {
+          "kind": "tip",
+          "title": "Cost",
+          "text": "One extra hop. A linked list makes this hop for every node."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 42,
+              "state": "found"
+            },
+            {
+              "id": "p",
+              "x": 5.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "plain"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "p",
+              "to": "x"
+            }
+          ],
+          "pointers": [
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            },
+            {
+              "at": "p",
+              "text": "p",
+              "quiet": true
+            }
+          ],
+          "callout": {
+            "at": "x",
+            "text": "value at p → 42",
+            "hot": true
+          }
+        },
+        "code": [
+          3
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 42,
+            "hot": true
+          },
+          {
+            "label": "p",
+            "note": "at 5",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "title": "Write through it",
+        "tag": "Write",
+        "body": "You can also store through a pointer. Writing 7 at the address in p replaces the value in cell 2.\n\nThe code never mentions x, yet x is now 7. It is the same cell.",
+        "callout": {
+          "kind": "warn",
+          "title": "Watch out",
+          "text": "This is how one part of a program changes data that another part thinks is its own."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 7,
+              "state": "found"
+            },
+            {
+              "id": "p",
+              "x": 5.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "plain"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "p",
+              "to": "x"
+            }
+          ],
+          "pointers": [
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            },
+            {
+              "at": "p",
+              "text": "p",
+              "quiet": true
+            }
+          ],
+          "callout": {
+            "at": "x",
+            "text": "x is now 7",
+            "hot": true
+          }
+        },
+        "code": [
+          4
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 7,
+            "hot": true
+          },
+          {
+            "label": "p",
+            "note": "at 5",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "title": "Two pointers, one cell",
+        "short": "Two pointers",
+        "tag": "Copy",
+        "body": "Copying a pointer copies the address and not the cell. After q ← p, the cell q holds 2 as well.\n\nNow p and q lead to the same cell. A change made through one is seen through the other.",
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "q",
+              "x": 0.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "hot"
+            },
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 7,
+              "state": "plain"
+            },
+            {
+              "id": "p",
+              "x": 5.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "plain"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "q",
+              "to": "x"
+            },
+            {
+              "from": "p",
+              "to": "x",
+              "quiet": true
+            }
+          ],
+          "pointers": [
+            {
+              "at": "q",
+              "text": "q",
+              "quiet": true
+            },
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            },
+            {
+              "at": "p",
+              "text": "p",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          5
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 7
+          },
+          {
+            "label": "p",
+            "note": "at 5",
+            "value": 2
+          },
+          {
+            "label": "q",
+            "note": "at 0",
+            "value": 2,
+            "hot": true
+          }
+        ]
+      },
+      {
+        "title": "Pointing at nothing",
+        "tag": "Null",
+        "body": "A pointer need not point anywhere. A special value, usually called null, means nothing.\n\nNow p is null. The cell q still points at x, and x is untouched.",
+        "callout": {
+          "kind": "warn",
+          "title": "Watch out",
+          "text": "Following a null pointer is an error. A null pointer is also how a linked list ends."
+        },
+        "stage": {
+          "type": "board",
+          "unit": "mem",
+          "boards": [
+            {
+              "id": "mem",
+              "from": [
+                -0.15,
+                -0.15
+              ],
+              "to": [
+                7.15,
+                1.15
+              ],
+              "index": 7,
+              "thick": 0.9,
+              "slots": {
+                "at": [
+                  0.06,
+                  0.06
+                ],
+                "cols": 7,
+                "rows": 1,
+                "size": 0.88
+              }
+            }
+          ],
+          "cubes": [
+            {
+              "id": "q",
+              "x": 0.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 2,
+              "state": "plain"
+            },
+            {
+              "id": "x",
+              "x": 2.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": 7,
+              "state": "plain"
+            },
+            {
+              "id": "p",
+              "x": 5.06,
+              "y": 0.06,
+              "size": 0.88,
+              "height": 0.8,
+              "value": "null",
+              "state": "hot"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "q",
+              "to": "x",
+              "quiet": true
+            }
+          ],
+          "pointers": [
+            {
+              "at": "q",
+              "text": "q",
+              "quiet": true
+            },
+            {
+              "at": "x",
+              "text": "x",
+              "quiet": true
+            },
+            {
+              "at": "p",
+              "text": "p",
+              "quiet": true
+            }
+          ]
+        },
+        "code": [
+          6
+        ],
+        "counters": [
+          {
+            "label": "x",
+            "note": "at 2",
+            "value": 7
+          },
+          {
+            "label": "p",
+            "note": "at 5",
+            "value": "null",
+            "hot": true
+          },
+          {
+            "label": "q",
+            "note": "at 0",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does the machine use an address and not the name x?",
+      "a": "A cell is found by its number. The name x is a label for you, and the program turns it into the address.",
+      "points": [
+        "A cell is found by its number",
+        "The name x is a label for you"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "What does the cell p hold when it points at x?",
+      "a": "It holds the address of x. It does not hold the value of x.",
+      "points": [
+        "It holds the address of x",
+        "It does not hold the value of x"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "What does it cost to follow a pointer?",
+      "a": "One extra hop. You read the address in the pointer, then go to that cell and read the value.",
+      "points": [
+        "One extra hop",
+        "Read the address, then go to that cell"
+      ],
+      "step": 4
+    },
+    {
+      "id": "c4",
+      "q": "Why does x change when you write 7 through p?",
+      "a": "p holds the address of the cell of x. Writing at that address replaces the value in the same cell.",
+      "points": [
+        "p holds the address of the cell of x",
+        "The write replaces the value in that same cell"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "What does copying a pointer, q ← p, copy?",
+      "a": "It copies the address and not the cell. Then p and q both lead to the same cell.",
+      "points": [
+        "It copies the address, not the cell",
+        "p and q lead to the same cell"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What goes wrong when you follow a null pointer?",
+      "a": "There is no cell to read, so the program fails with an error. Check for null before you follow a pointer.",
+      "points": [
+        "There is no cell to read, so the program fails",
+        "Check for null before you follow a pointer"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A cell holds a value at an address. A pointer is a cell that holds the address of another cell. Following it reads or writes that cell.",
+    "points": [
+      "Memory is a row of numbered cells. The number is the **address**.",
+      "A variable name is a label for one cell. The machine works with the address.",
+      "A **pointer** holds an address. Following it costs one extra hop.",
+      "Writing through a pointer changes the cell it points at.",
+      "Copying a pointer copies the address, not the cell. Both pointers lead to one cell.",
+      "**null** means a pointer that points at nothing."
+    ],
+    "pitfalls": [
+      "Following a null pointer is an error. Check for null first.",
+      "A write through one pointer changes what every pointer to that cell sees.",
+      "The value of a pointer is an address. It is not the value it points at."
+    ]
+  },
+  "lab": {
+    "title": "Build a tiny memory",
+    "prompt": "Build a small memory of numbered cells and two helpers that follow a pointer.\n\n**Contracts.** `createMemory(size)` returns an object with three methods. `alloc(value)` stores `value` in the lowest free cell and returns its address. It throws a `RangeError` when no cell is free. `read(address)` returns the value in a cell. `write(address, value)` replaces it. Both throw a `RangeError` for an address outside `0` to `size - 1`. Free cells hold `undefined`, so a value is never `undefined`. The value `null` is allowed.\n\n`follow(memory, pointer)` reads the address stored in the cell `pointer`, then returns the value in that cell. `writeThrough(memory, pointer, value)` writes `value` at the address stored in `pointer`. Both throw a `TypeError` when the pointer holds `null`.\n\n**Example.** After `x = mem.alloc(42)` and `p = mem.alloc(x)`, the call `follow(mem, p)` returns `42`. After `writeThrough(mem, p, 7)`, `mem.read(x)` returns `7`.\n\n**Simplification.** The memory has no free operation, so a cell never becomes free again.",
+    "hints": [
+      "Keep the cells in an array filled with `undefined`. `indexOf(undefined)` finds the lowest free cell.",
+      "Write one small check function for the address range and call it from `read` and `write`.",
+      "`follow` is two reads. `writeThrough` is one read and one write."
+    ]
+  }
+}

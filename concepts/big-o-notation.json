@@ -1,0 +1,4042 @@
+{
+  "id": "big-o-notation",
+  "track": "swe",
+  "title": "Big-O notation",
+  "why": "When you judge whether code will still be fast with a hundred times more data.",
+  "lesson": {
+    "title": "Big-O notation",
+    "subtitle": "How the number of steps grows with the size of the input",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "Algorithms",
+      "Beginner"
+    ],
+    "outcomes": [
+      "What Big-O counts and what it ignores",
+      "Why a loop inside a loop is the first thing to fix"
+    ],
+    "code": [
+      "first(a):",
+      "  return a[0]",
+      "",
+      "find(a, x):",
+      "  repeat: test the middle, keep a half",
+      "",
+      "total(a):",
+      "  for each item in a:",
+      "    add it to the sum",
+      "",
+      "all_pairs(a):",
+      "  for each item in a:",
+      "    for each item in a again:",
+      "      compare the two"
+    ],
+    "counterTitle": "Steps taken",
+    "steps": [
+      {
+        "title": "Count steps, not seconds",
+        "tag": "Concept",
+        "body": "A stopwatch measures one machine on one day. A step count says something about the method itself.\n\nWe ask how the count grows with n, the size of the input. Each cube here is one step. At n = 2 the four methods look alike.",
+        "stage": {
+          "type": "board",
+          "unit": "n2",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                1.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                2.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "2 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -8.9
+              ],
+              "to": [
+                2.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "4 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            }
+          ],
+          "tag": "n = 2"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 1
+          },
+          {
+            "label": "O(n)",
+            "value": 2
+          },
+          {
+            "label": "O(n²)",
+            "value": 4
+          }
+        ],
+        "short": "Count steps",
+        "callout": {
+          "kind": "note",
+          "title": "Notice",
+          "text": "On a tiny input almost any method is fast. The gap opens as n grows."
+        }
+      },
+      {
+        "title": "Double the input",
+        "tag": "Grow",
+        "body": "Now n = 4. One stack did not change. One gained a single cube. One doubled. One grew fourfold.\n\nThis response to growth is what Big-O describes.",
+        "stage": {
+          "type": "board",
+          "unit": "n4",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                2.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "2 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                4.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "4 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -10.9
+              ],
+              "to": [
+                4.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "16 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            }
+          ],
+          "tag": "n = 4"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 2
+          },
+          {
+            "label": "O(n)",
+            "value": 4
+          },
+          {
+            "label": "O(n²)",
+            "value": 16
+          }
+        ]
+      },
+      {
+        "title": "Double it again",
+        "tag": "Grow",
+        "body": "At n = 8 each stack grows in its own way once more: not at all, by one, by double, by four times.\n\nBig-O keeps the shape of the growth and drops the details. Both 2n and n + 5 steps are O(n).",
+        "stage": {
+          "type": "board",
+          "unit": "n8",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                3.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "3 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                8.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "8 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -14.9
+              ],
+              "to": [
+                8.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "64 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "log-2",
+              "x": 2.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-4",
+              "x": 4.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-5",
+              "x": 5.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-6",
+              "x": 6.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "lin-7",
+              "x": 7.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-4",
+              "x": 4.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-5",
+              "x": 5.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-6",
+              "x": 6.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-0-7",
+              "x": 7.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-4",
+              "x": 4.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-5",
+              "x": 5.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-6",
+              "x": 6.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-1-7",
+              "x": 7.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-4",
+              "x": 4.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-5",
+              "x": 5.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-6",
+              "x": 6.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-2-7",
+              "x": 7.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-4",
+              "x": 4.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-5",
+              "x": 5.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-6",
+              "x": 6.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-3-7",
+              "x": 7.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-0",
+              "x": 0.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-1",
+              "x": 1.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-2",
+              "x": 2.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-3",
+              "x": 3.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-4",
+              "x": 4.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-5",
+              "x": 5.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-6",
+              "x": 6.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-4-7",
+              "x": 7.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-0",
+              "x": 0.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-1",
+              "x": 1.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-2",
+              "x": 2.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-3",
+              "x": 3.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-4",
+              "x": 4.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-5",
+              "x": 5.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-6",
+              "x": 6.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-5-7",
+              "x": 7.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-0",
+              "x": 0.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-1",
+              "x": 1.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-2",
+              "x": 2.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-3",
+              "x": 3.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-4",
+              "x": 4.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-5",
+              "x": 5.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-6",
+              "x": 6.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-6-7",
+              "x": 7.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-0",
+              "x": 0.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-1",
+              "x": 1.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-2",
+              "x": 2.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-3",
+              "x": 3.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-4",
+              "x": 4.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-5",
+              "x": 5.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-6",
+              "x": 6.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            },
+            {
+              "id": "quad-7-7",
+              "x": 7.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "plain"
+            }
+          ],
+          "tag": "n = 8"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 3
+          },
+          {
+            "label": "O(n)",
+            "value": 8
+          },
+          {
+            "label": "O(n²)",
+            "value": 64
+          }
+        ],
+        "callout": {
+          "kind": "tip",
+          "title": "Read it as",
+          "text": "O(n) means the work grows in step with n."
+        }
+      },
+      {
+        "title": "O(1): constant",
+        "tag": "Constant",
+        "body": "The work does not depend on n. Reading a cell of an array by its index takes one step for 8 items or for 8 million.\n\nNo method can do better than this.",
+        "stage": {
+          "type": "board",
+          "unit": "n8",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                3.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "3 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                8.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "8 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -14.9
+              ],
+              "to": [
+                8.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "64 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-2",
+              "x": 2.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-4",
+              "x": 4.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-5",
+              "x": 5.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-6",
+              "x": 6.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-7",
+              "x": 7.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-4",
+              "x": 4.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-5",
+              "x": 5.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-6",
+              "x": 6.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-7",
+              "x": 7.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-4",
+              "x": 4.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-5",
+              "x": 5.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-6",
+              "x": 6.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-7",
+              "x": 7.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-4",
+              "x": 4.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-5",
+              "x": 5.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-6",
+              "x": 6.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-7",
+              "x": 7.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-4",
+              "x": 4.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-5",
+              "x": 5.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-6",
+              "x": 6.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-7",
+              "x": 7.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-0",
+              "x": 0.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-1",
+              "x": 1.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-2",
+              "x": 2.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-3",
+              "x": 3.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-4",
+              "x": 4.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-5",
+              "x": 5.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-6",
+              "x": 6.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-7",
+              "x": 7.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-0",
+              "x": 0.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-1",
+              "x": 1.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-2",
+              "x": 2.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-3",
+              "x": 3.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-4",
+              "x": 4.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-5",
+              "x": 5.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-6",
+              "x": 6.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-7",
+              "x": 7.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-0",
+              "x": 0.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-1",
+              "x": 1.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-2",
+              "x": 2.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-3",
+              "x": 3.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-4",
+              "x": 4.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-5",
+              "x": 5.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-6",
+              "x": 6.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-7",
+              "x": 7.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-0",
+              "x": 0.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-1",
+              "x": 1.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-2",
+              "x": 2.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-3",
+              "x": 3.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-4",
+              "x": 4.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-5",
+              "x": 5.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-6",
+              "x": 6.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-7",
+              "x": 7.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            }
+          ],
+          "tag": "n = 8"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1,
+            "hot": true
+          },
+          {
+            "label": "O(log n)",
+            "value": 3
+          },
+          {
+            "label": "O(n)",
+            "value": 8
+          },
+          {
+            "label": "O(n²)",
+            "value": 64
+          }
+        ],
+        "code": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "O(log n): logarithmic",
+        "tag": "Logarithmic",
+        "body": "Each step discards half of what remains, as binary search does. Doubling the input adds only one more step.\n\nA million items need about 20 steps. A billion need about 30.",
+        "stage": {
+          "type": "board",
+          "unit": "n8",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                3.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "3 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                8.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "8 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -14.9
+              ],
+              "to": [
+                8.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "64 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "log-2",
+              "x": 2.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-4",
+              "x": 4.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-5",
+              "x": 5.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-6",
+              "x": 6.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-7",
+              "x": 7.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-4",
+              "x": 4.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-5",
+              "x": 5.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-6",
+              "x": 6.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-7",
+              "x": 7.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-4",
+              "x": 4.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-5",
+              "x": 5.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-6",
+              "x": 6.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-7",
+              "x": 7.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-4",
+              "x": 4.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-5",
+              "x": 5.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-6",
+              "x": 6.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-7",
+              "x": 7.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-4",
+              "x": 4.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-5",
+              "x": 5.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-6",
+              "x": 6.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-7",
+              "x": 7.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-0",
+              "x": 0.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-1",
+              "x": 1.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-2",
+              "x": 2.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-3",
+              "x": 3.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-4",
+              "x": 4.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-5",
+              "x": 5.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-6",
+              "x": 6.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-7",
+              "x": 7.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-0",
+              "x": 0.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-1",
+              "x": 1.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-2",
+              "x": 2.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-3",
+              "x": 3.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-4",
+              "x": 4.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-5",
+              "x": 5.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-6",
+              "x": 6.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-7",
+              "x": 7.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-0",
+              "x": 0.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-1",
+              "x": 1.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-2",
+              "x": 2.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-3",
+              "x": 3.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-4",
+              "x": 4.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-5",
+              "x": 5.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-6",
+              "x": 6.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-7",
+              "x": 7.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-0",
+              "x": 0.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-1",
+              "x": 1.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-2",
+              "x": 2.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-3",
+              "x": 3.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-4",
+              "x": 4.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-5",
+              "x": 5.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-6",
+              "x": 6.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-7",
+              "x": 7.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            }
+          ],
+          "tag": "n = 8"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 3,
+            "hot": true
+          },
+          {
+            "label": "O(n)",
+            "value": 8
+          },
+          {
+            "label": "O(n²)",
+            "value": 64
+          }
+        ],
+        "code": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "O(n): linear",
+        "tag": "Linear",
+        "body": "Every item is visited once, as when you add up a list or search an unsorted one. Twice the input means twice the work.\n\nOften this cannot be beaten, since an item you never look at may be the one that matters.",
+        "stage": {
+          "type": "board",
+          "unit": "n8",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                3.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "3 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                8.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "8 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -14.9
+              ],
+              "to": [
+                8.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "64 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-2",
+              "x": 2.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-4",
+              "x": 4.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-5",
+              "x": 5.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-6",
+              "x": 6.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "lin-7",
+              "x": 7.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-4",
+              "x": 4.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-5",
+              "x": 5.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-6",
+              "x": 6.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-7",
+              "x": 7.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-4",
+              "x": 4.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-5",
+              "x": 5.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-6",
+              "x": 6.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-1-7",
+              "x": 7.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-4",
+              "x": 4.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-5",
+              "x": 5.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-6",
+              "x": 6.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-2-7",
+              "x": 7.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-4",
+              "x": 4.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-5",
+              "x": 5.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-6",
+              "x": 6.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-3-7",
+              "x": 7.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-0",
+              "x": 0.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-1",
+              "x": 1.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-2",
+              "x": 2.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-3",
+              "x": 3.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-4",
+              "x": 4.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-5",
+              "x": 5.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-6",
+              "x": 6.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-4-7",
+              "x": 7.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-0",
+              "x": 0.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-1",
+              "x": 1.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-2",
+              "x": 2.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-3",
+              "x": 3.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-4",
+              "x": 4.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-5",
+              "x": 5.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-6",
+              "x": 6.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-5-7",
+              "x": 7.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-0",
+              "x": 0.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-1",
+              "x": 1.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-2",
+              "x": 2.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-3",
+              "x": 3.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-4",
+              "x": 4.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-5",
+              "x": 5.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-6",
+              "x": 6.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-6-7",
+              "x": 7.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-0",
+              "x": 0.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-1",
+              "x": 1.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-2",
+              "x": 2.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-3",
+              "x": 3.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-4",
+              "x": 4.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-5",
+              "x": 5.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-6",
+              "x": 6.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-7-7",
+              "x": 7.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            }
+          ],
+          "tag": "n = 8"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 3
+          },
+          {
+            "label": "O(n)",
+            "value": 8,
+            "hot": true
+          },
+          {
+            "label": "O(n²)",
+            "value": 64
+          }
+        ],
+        "code": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "title": "O(n²): quadratic",
+        "tag": "Quadratic",
+        "body": "Every item meets every other item, which is a loop inside a loop. Twice the input means four times the work.\n\nAt 8 items that is fine. At a million items it is a trillion steps, so this is the first thing to fix.",
+        "stage": {
+          "type": "board",
+          "unit": "n8",
+          "boards": [
+            {
+              "id": "b-one",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.3,
+                1.3
+              ],
+              "label": "O(1)",
+              "note": "1 step"
+            },
+            {
+              "id": "b-log",
+              "from": [
+                0,
+                -2.2
+              ],
+              "to": [
+                3.3,
+                -0.9000000000000001
+              ],
+              "label": "O(log n)",
+              "note": "3 steps"
+            },
+            {
+              "id": "b-lin",
+              "from": [
+                0,
+                -4.4
+              ],
+              "to": [
+                8.3,
+                -3.1000000000000005
+              ],
+              "label": "O(n)",
+              "note": "8 steps"
+            },
+            {
+              "id": "b-quad",
+              "from": [
+                0,
+                -14.9
+              ],
+              "to": [
+                8.3,
+                -6.6
+              ],
+              "label": "O(n²)",
+              "note": "64 steps"
+            }
+          ],
+          "cubes": [
+            {
+              "id": "one-0",
+              "x": 0.15,
+              "y": 0.15,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-0",
+              "x": 0.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-1",
+              "x": 1.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "log-2",
+              "x": 2.15,
+              "y": -2.0500000000000003,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-0",
+              "x": 0.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-1",
+              "x": 1.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-2",
+              "x": 2.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-3",
+              "x": 3.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-4",
+              "x": 4.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-5",
+              "x": 5.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-6",
+              "x": 6.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "lin-7",
+              "x": 7.15,
+              "y": -4.25,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "out"
+            },
+            {
+              "id": "quad-0-0",
+              "x": 0.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-1",
+              "x": 1.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-2",
+              "x": 2.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-3",
+              "x": 3.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-4",
+              "x": 4.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-5",
+              "x": 5.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-6",
+              "x": 6.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-0-7",
+              "x": 7.15,
+              "y": -7.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-0",
+              "x": 0.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-1",
+              "x": 1.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-2",
+              "x": 2.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-3",
+              "x": 3.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-4",
+              "x": 4.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-5",
+              "x": 5.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-6",
+              "x": 6.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-1-7",
+              "x": 7.15,
+              "y": -8.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-0",
+              "x": 0.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-1",
+              "x": 1.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-2",
+              "x": 2.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-3",
+              "x": 3.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-4",
+              "x": 4.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-5",
+              "x": 5.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-6",
+              "x": 6.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-2-7",
+              "x": 7.15,
+              "y": -9.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-0",
+              "x": 0.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-1",
+              "x": 1.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-2",
+              "x": 2.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-3",
+              "x": 3.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-4",
+              "x": 4.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-5",
+              "x": 5.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-6",
+              "x": 6.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-3-7",
+              "x": 7.15,
+              "y": -10.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-0",
+              "x": 0.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-1",
+              "x": 1.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-2",
+              "x": 2.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-3",
+              "x": 3.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-4",
+              "x": 4.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-5",
+              "x": 5.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-6",
+              "x": 6.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-4-7",
+              "x": 7.15,
+              "y": -11.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-0",
+              "x": 0.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-1",
+              "x": 1.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-2",
+              "x": 2.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-3",
+              "x": 3.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-4",
+              "x": 4.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-5",
+              "x": 5.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-6",
+              "x": 6.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-5-7",
+              "x": 7.15,
+              "y": -12.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-0",
+              "x": 0.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-1",
+              "x": 1.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-2",
+              "x": 2.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-3",
+              "x": 3.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-4",
+              "x": 4.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-5",
+              "x": 5.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-6",
+              "x": 6.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-6-7",
+              "x": 7.15,
+              "y": -13.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-0",
+              "x": 0.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-1",
+              "x": 1.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-2",
+              "x": 2.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-3",
+              "x": 3.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-4",
+              "x": 4.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-5",
+              "x": 5.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-6",
+              "x": 6.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            },
+            {
+              "id": "quad-7-7",
+              "x": 7.15,
+              "y": -14.6,
+              "size": 0.85,
+              "height": 0.7,
+              "state": "hot"
+            }
+          ],
+          "tag": "n = 8"
+        },
+        "counters": [
+          {
+            "label": "O(1)",
+            "value": 1
+          },
+          {
+            "label": "O(log n)",
+            "value": 3
+          },
+          {
+            "label": "O(n)",
+            "value": 8
+          },
+          {
+            "label": "O(n²)",
+            "value": 64,
+            "hot": true
+          }
+        ],
+        "code": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "callout": {
+          "kind": "idea",
+          "title": "Rule of thumb",
+          "text": "Much of algorithm work turns an O(n²) idea into O(n) or O(n log n)."
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why do we count steps instead of seconds?",
+      "a": "Seconds change with the machine and the day. A step count describes the method itself, so it holds anywhere.",
+      "points": [
+        "Seconds depend on the machine and the day",
+        "A step count describes the method itself"
+      ],
+      "step": 1
+    },
+    {
+      "id": "c2",
+      "q": "When n doubles, how does each stack react?",
+      "a": "O(1) stays put and O(log n) gains one step. O(n) doubles and O(n²) grows fourfold.",
+      "points": [
+        "O(1) stays put and O(log n) gains one step",
+        "O(n) doubles and O(n²) grows fourfold"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c3",
+      "q": "Why are 2n steps and n + 5 steps both O(n)?",
+      "a": "Big-O keeps the shape of the growth and drops constants and small terms. Both grow in step with n.",
+      "points": [
+        "Big-O drops constants and small terms",
+        "Both grow in step with n"
+      ],
+      "step": 3
+    },
+    {
+      "id": "c4",
+      "q": "Why does doubling the input add only one step to O(log n)?",
+      "a": "Each step discards half of what is left. Twice the input needs just one more halving.",
+      "points": [
+        "Each step discards half of what is left",
+        "Twice the input needs one more halving"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c5",
+      "q": "Why is O(n) often the best you can do on an unsorted list?",
+      "a": "An item you never look at may be the one that matters. So you must visit every item once.",
+      "points": [
+        "An unvisited item may be the one that matters",
+        "So every item must be visited once"
+      ],
+      "step": 6
+    },
+    {
+      "id": "c6",
+      "q": "What goes wrong when a loop sits inside a loop over the same data?",
+      "a": "The work grows as n². Twice the input costs four times the work, and a million items cost about a trillion steps.",
+      "points": [
+        "The work grows as n²",
+        "Twice the input costs four times the work",
+        "A million items cost about a trillion steps"
+      ],
+      "step": 7
+    }
+  ],
+  "cheatsheet": {
+    "summary": "Big-O names how the number of steps grows with the input size n. It keeps the shape of the growth and drops constants.",
+    "points": [
+      "**O(1)**: the work does not depend on n, such as reading `a[i]`.",
+      "**O(log n)**: each step discards half of the input, as binary search does.",
+      "**O(n)**: every item is visited once, such as a sum or an unsorted search.",
+      "**O(n²)**: a loop inside a loop over the same data. Twice the input costs four times the work.",
+      "Drop constants and small terms: 2n and n + 5 are both O(n).",
+      "At a million items: about 20 steps for log n, a million for n, a trillion for n²."
+    ],
+    "pitfalls": [
+      "Big-O ignores constants, so for small n an O(n²) method can beat an O(n log n) one.",
+      "Big-O describes growth, not seconds. Measure before you tune.",
+      "Nested loops are not always O(n²). Count how often the inner loop runs."
+    ]
+  },
+  "lab": {
+    "title": "Count the steps",
+    "prompt": "Write three functions that return how many steps a method takes. Counting steps shows how each method grows.\n\n**Contracts.** `linearSteps(items, target)` scans `items` from the start and stops at the first item equal to `target`. It returns the number of items it looked at. A missing target costs `items.length`.\n\n`binarySteps(sorted, target)` searches a sorted array. Look at the middle index `Math.floor((lo + hi) / 2)`, keep one half, and repeat. Return the number of middle looks. Stop at once when you find the target.\n\n`pairSteps(items)` compares every item with every item, itself included, in a loop inside a loop. Return the number of comparisons.\n\n**Example.** `linearSteps([5, 3, 8, 1], 8)` is `3`. `binarySteps([1, 2, 3, 4, 5, 6, 7, 8], 1)` is `3`. `pairSteps([1, 2, 3])` is `9`.",
+    "hints": [
+      "Add one to a counter each time the method looks at an item.",
+      "In `binarySteps`, keep `lo` and `hi`. A target below the middle sets `hi = mid - 1`. A larger target sets `lo = mid + 1`.",
+      "Stop the loop when `lo > hi`. An empty array costs 0 steps."
+    ]
+  }
+}
