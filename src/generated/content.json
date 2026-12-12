@@ -1,6 +1,6 @@
 {
-  "sourceHash": "b16630ab0cb79ccb2d79f49bee69df5bd54ccb66764c44aec10ada45a25a2738",
-  "generatedHash": "926d4caf6a907f2066d0a8846bd7b91f6dd741610f758564b22e1d9c091011c3",
+  "sourceHash": "1a8212fcc4087d8973c4e4d880e06633bda2d0e1f8301db64111ba09a4f25180",
+  "generatedHash": "f3846da32eccff3744855bc50527e09b49c43c4fe1857fa1043b09f7c6aed475",
   "courses": [
     {
       "id": "patterns",
@@ -1372,6 +1372,210 @@
             "gear-ratio"
           ],
           "planned": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithms",
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Big-O notation",
+            "Memory and pointers",
+            "Recursion",
+            "Divide and conquer"
+          ]
+        },
+        {
+          "id": "arrays-and-strings",
+          "title": "Arrays and strings",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Arrays",
+            "Dynamic arrays",
+            "Two pointers",
+            "Sliding window",
+            "Prefix sums",
+            "Maximum subarray",
+            "Merge intervals",
+            "Pattern matching",
+            "KMP search",
+            "2D arrays"
+          ]
+        },
+        {
+          "id": "linked-lists",
+          "title": "Linked lists",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Singly linked lists",
+            "Doubly linked lists",
+            "Fast and slow pointers",
+            "Reversing a list",
+            "Merging sorted lists",
+            "LRU cache"
+          ]
+        },
+        {
+          "id": "stacks-and-queues",
+          "title": "Stacks and queues",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Stacks",
+            "Balanced brackets",
+            "Queues",
+            "Circular buffer",
+            "Deques",
+            "Monotonic stack",
+            "Monotonic queue"
+          ]
+        },
+        {
+          "id": "hashing",
+          "title": "Hashing",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Hash tables",
+            "Collision handling",
+            "Resizing and rehashing",
+            "Sets and maps",
+            "Bloom filters"
+          ]
+        },
+        {
+          "id": "trees",
+          "title": "Trees",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Binary trees",
+            "Tree traversals",
+            "Lowest common ancestor",
+            "Binary search trees",
+            "BST deletion",
+            "Balanced trees",
+            "Tries",
+            "Segment trees"
+          ]
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Binary heaps",
+            "Building a heap",
+            "Priority queues",
+            "Top-K problems",
+            "Median of a stream",
+            "Heap sort"
+          ]
+        },
+        {
+          "id": "graphs",
+          "title": "Graphs",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Graph representation",
+            "Breadth-first search",
+            "Depth-first search",
+            "Connected components",
+            "Cycle detection",
+            "Topological sort",
+            "Strongly connected components",
+            "Shortest paths",
+            "Bellman-Ford",
+            "Floyd-Warshall",
+            "Union-find",
+            "Minimum spanning trees",
+            "Prim's algorithm"
+          ]
+        },
+        {
+          "id": "sorting-and-searching",
+          "title": "Sorting and searching",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Binary search",
+            "Binary search on the answer",
+            "Simple sorts",
+            "Merge sort",
+            "Quick sort",
+            "Quickselect",
+            "Counting and radix sort",
+            "Stability and the sorting limit"
+          ]
+        },
+        {
+          "id": "greedy-algorithms",
+          "title": "Greedy algorithms",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Interval scheduling",
+            "Huffman coding",
+            "When greedy fails"
+          ]
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Subsets",
+            "Permutations",
+            "N-Queens",
+            "Solving a maze"
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic programming",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Memoization",
+            "Tabulation",
+            "Grid paths",
+            "Knapsack",
+            "Coin change",
+            "Longest increasing subsequence",
+            "Sequences",
+            "Edit distance"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit manipulation",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "Bits and masks",
+            "Bit tricks",
+            "Bitsets"
+          ]
+        },
+        {
+          "id": "hard-problems",
+          "title": "Hard problems",
+          "track": "swe",
+          "lessons": [],
+          "planned": [
+            "P vs NP"
+          ]
         }
       ]
     }
