@@ -1,6 +1,6 @@
 {
-  "sourceHash": "2fdca17e383359fc2a232b31f7ae5190c5e9a61583da1e7b143067cbf95c6a55",
-  "generatedHash": "69a3c0fc7e3fc73c81ceffb02d2261fdb82dcbebd183ab9849be83274ab6df95",
+  "sourceHash": "b20c408a48ab51b6877a26fc08aa77a447a1adec30c2cd2ab6441c3fb4dd677f",
+  "generatedHash": "c9025f823ee5f7af3c7b308f5836d1ffe8b52825b41207647c56ae33c85208e5",
   "courses": [
     {
       "id": "patterns",
@@ -1695,7 +1695,7 @@
         "c6"
       ],
       "sheet": {
-        "summary": "A gear pair trades speed for turning force. Speed changes by the teeth ratio, torque by the opposite ratio, and the power stays the same.",
+        "summary": "A gear pair trades speed for turning force. Speed falls by the gear ratio, torque rises by it, and the power stays the same.",
         "points": 6,
         "pitfalls": 3
       },
