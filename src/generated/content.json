@@ -1,6 +1,6 @@
 {
-  "sourceHash": "2f0883e09f474800d7b32a8ef382852fba4a6700c1cba6245e6fd7ecafcbf194",
-  "generatedHash": "9bab6787f421146ff4cabd396b0115862a96f1d967b3284753eea1d55cdda948",
+  "sourceHash": "dc067ebfc0902d47baa2f2352ae738e10a8ab8ceb85f8686246aeddf2bf4acd6",
+  "generatedHash": "543260216e747a6fd514ad1360087b2ac6d0059e170c57e033beee96f431f480",
   "courses": [
     {
       "id": "patterns",
@@ -1384,13 +1384,13 @@
           "id": "foundations",
           "title": "Foundations",
           "track": "swe",
-          "lessons": [],
-          "planned": [
-            "Big-O notation",
-            "Memory and pointers",
-            "Recursion",
-            "Divide and conquer"
-          ]
+          "lessons": [
+            "big-o-notation",
+            "memory-and-pointers",
+            "recursion",
+            "divide-and-conquer"
+          ],
+          "planned": []
         },
         {
           "id": "arrays-and-strings",
@@ -1666,6 +1666,27 @@
       "labTitle": "Drop the beliefs whose reasons fell"
     },
     {
+      "id": "big-o-notation",
+      "track": "swe",
+      "title": "Big-O notation",
+      "why": "When you judge whether code that is fine on a test table will survive a production table a thousand times larger.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "Big-O describes how work grows with the input size n. It is an upper bound that keeps the fastest-growing term and drops constants.",
+        "points": 6,
+        "pitfalls": 3
+      },
+      "labTitle": "Count the work"
+    },
+    {
       "id": "blue-green-deploy",
       "track": "devops",
       "title": "Blue-green deployment",
@@ -1810,6 +1831,27 @@
         "pitfalls": 2
       },
       "labTitle": "Resolve settings against defaults"
+    },
+    {
+      "id": "divide-and-conquer",
+      "track": "swe",
+      "title": "Divide and conquer",
+      "why": "When a job is too large for one pass and you need to know whether splitting it saves work.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "Divide and conquer splits a problem into smaller ones of the same kind, solves each, and joins the answers on the way back.",
+        "points": 6,
+        "pitfalls": 2
+      },
+      "labTitle": "Halve and combine"
     },
     {
       "id": "document-or-relational",
@@ -2043,6 +2085,27 @@
       "labTitle": "Join suppliers in one batched call"
     },
     {
+      "id": "memory-and-pointers",
+      "track": "swe",
+      "title": "Memory and pointers",
+      "why": "When two variables in your code change together because they refer to the same object.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "Memory is a row of numbered cells. A pointer is a cell that holds the address of another cell, so many names can reach one value.",
+        "points": 6,
+        "pitfalls": 2
+      },
+      "labTitle": "Cells and addresses"
+    },
+    {
       "id": "mere-exposure-effect",
       "track": "mind",
       "title": "Mere exposure effect",
@@ -2124,6 +2187,27 @@
         "pitfalls": 3
       },
       "labTitle": "Compute and verify an S256 challenge"
+    },
+    {
+      "id": "recursion",
+      "track": "swe",
+      "title": "Recursion",
+      "why": "When you read a tree walk, a JSON parser or a stack trace that repeats the same method many times.",
+      "steps": 7,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "A recursive function answers a smaller copy of its own problem. Each call waits in a frame on the call stack until the base case answers.",
+        "points": 5,
+        "pitfalls": 2
+      },
+      "labTitle": "Two ways to compute n!"
     },
     {
       "id": "rolling-upgrade-data-flow",
