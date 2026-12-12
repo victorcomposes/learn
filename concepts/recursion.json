@@ -18,10 +18,10 @@
       "Explain why deep recursion runs out of stack"
     ],
     "code": [
-      "f(n):",
+      "fact(n):",
       "  if n ≤ 1:",
-      "    return 1              // base case",
-      "  return n × f(n − 1)    // smaller copy"
+      "    return 1             // base case",
+      "  return n × fact(n − 1) // smaller copy"
     ],
     "counterTitle": "Call stack",
     "steps": [
@@ -29,7 +29,7 @@
         "title": "A function that calls itself",
         "short": "Self call",
         "tag": "Idea",
-        "body": "To get 4! you could multiply 4 by 3!, if someone handed you 3!. Recursion is that move written as code.\n\nEach call is given a frame on the call stack. The frame for f(4) stores n = 4.\n\nIts last line needs f(3), so it calls itself with a smaller n.",
+        "body": "To get 4! you could multiply 4 by 3!, if someone handed you 3!. Recursion is that move written as code.\n\nEach call is given a frame on the call stack. The frame for fact(4) stores n = 4.\n\nIts last line needs fact(3), so it calls itself with a smaller n.",
         "callout": {
           "kind": "idea",
           "title": "Nested errands",
@@ -67,14 +67,14 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "hot"
             }
           ],
           "labels": [
             {
               "at": "f0",
-              "text": "calls f(3)",
+              "text": "calls fact(3)",
               "side": "right",
               "hot": true
             }
@@ -84,7 +84,7 @@
               "of": [
                 "f0"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -96,7 +96,7 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(4)",
+            "value": "fact(4)",
             "hot": true
           },
           {
@@ -112,7 +112,7 @@
       {
         "title": "Calls pile up",
         "tag": "Going down",
-        "body": "The same happens one level up: f(3) needs f(2) before it can multiply. The pile grows by one frame per call.\n\nEvery frame keeps its own n while it waits. The bottom frame still holds 4, the next holds 3, and the top holds 2.\n\nOnly the top frame runs. The frames below are paused on the same line, each waiting for one return value.",
+        "body": "The same happens one level up: fact(3) needs fact(2) before it can multiply. The pile grows by one frame per call.\n\nEvery frame keeps its own n while it waits. The bottom frame still holds 4, the next holds 3, and the top holds 2.\n\nOnly the top frame runs. The frames below are paused on the same line, each waiting for one return value.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -145,7 +145,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "plain"
             },
             {
@@ -155,7 +155,7 @@
               "z": 1,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=3",
+              "value": "fact(3)",
               "state": "plain"
             },
             {
@@ -165,24 +165,24 @@
               "z": 2,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=2",
+              "value": "fact(2)",
               "state": "hot"
             }
           ],
           "labels": [
             {
               "at": "f0",
-              "text": "calls f(3)",
+              "text": "calls fact(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "calls f(2)",
+              "text": "calls fact(2)",
               "side": "right"
             },
             {
               "at": "f2",
-              "text": "calls f(1)",
+              "text": "calls fact(1)",
               "side": "right",
               "hot": true
             }
@@ -194,7 +194,7 @@
                 "f1",
                 "f2"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -205,14 +205,14 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(2)",
+            "value": "fact(2)",
             "hot": true
           },
           {
-            "label": "Paused",
+            "label": "Paused, by n",
             "chips": [
-              "f(4)",
-              "f(3)"
+              "4",
+              "3"
             ]
           },
           {
@@ -224,7 +224,7 @@
       {
         "title": "The base case",
         "tag": "Stop",
-        "body": "At f(1) the test `n ≤ 1` is true. This call returns 1 at once and makes no further call.\n\nWe call this stopping rule the base case. It gives the pile of calls a floor.\n\nThe ≤ matters. With `n = 1` in its place, a call of f(0) would skip the test and keep calling until the stack ran out.",
+        "body": "At fact(1) the test `n ≤ 1` is true. This call returns 1 at once and makes no further call.\n\nWe call this stopping rule the base case. It gives the pile of calls a floor.\n\nThe ≤ matters. With `n = 1` in its place, a call of fact(0) would skip the test and keep calling until the stack ran out.",
         "callout": {
           "kind": "tip",
           "title": "Trace a few inputs",
@@ -262,7 +262,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "plain"
             },
             {
@@ -272,7 +272,7 @@
               "z": 1,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=3",
+              "value": "fact(3)",
               "state": "plain"
             },
             {
@@ -282,7 +282,7 @@
               "z": 2,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=2",
+              "value": "fact(2)",
               "state": "plain"
             },
             {
@@ -292,24 +292,24 @@
               "z": 3,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=1",
+              "value": "fact(1)",
               "state": "hot"
             }
           ],
           "labels": [
             {
               "at": "f0",
-              "text": "calls f(3)",
+              "text": "calls fact(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "calls f(2)",
+              "text": "calls fact(2)",
               "side": "right"
             },
             {
               "at": "f2",
-              "text": "calls f(1)",
+              "text": "calls fact(1)",
               "side": "right"
             },
             {
@@ -327,7 +327,7 @@
                 "f2",
                 "f3"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -339,15 +339,15 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(1)",
+            "value": "fact(1)",
             "hot": true
           },
           {
-            "label": "Paused",
+            "label": "Paused, by n",
             "chips": [
-              "f(4)",
-              "f(3)",
-              "f(2)"
+              "4",
+              "3",
+              "2"
             ]
           },
           {
@@ -360,7 +360,7 @@
         "title": "Handing the answer back",
         "short": "Return",
         "tag": "Coming back",
-        "body": "The top frame is done, so it is removed. f(2) picks up at the exact point where it paused, now holding the 1.\n\nIts multiplication can finally run: 2 × 1 = 2.\n\nThe stack shrinks by one frame for every return.",
+        "body": "The top frame is done, so it is removed. fact(2) picks up at the exact point where it paused, now holding the 1.\n\nIts multiplication can finally run: 2 × 1 = 2.\n\nThe stack shrinks by one frame for every return.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -393,7 +393,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "plain"
             },
             {
@@ -403,7 +403,7 @@
               "z": 1,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=3",
+              "value": "fact(3)",
               "state": "plain"
             },
             {
@@ -413,19 +413,19 @@
               "z": 2,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=2",
+              "value": "fact(2)",
               "state": "hot"
             }
           ],
           "labels": [
             {
               "at": "f0",
-              "text": "calls f(3)",
+              "text": "calls fact(3)",
               "side": "right"
             },
             {
               "at": "f1",
-              "text": "calls f(2)",
+              "text": "calls fact(2)",
               "side": "right"
             },
             {
@@ -442,11 +442,11 @@
                 "f1",
                 "f2"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
-          "goal": "f(1) gave 1"
+          "goal": "fact(1) gave 1"
         },
         "code": [
           4
@@ -454,14 +454,14 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(2)",
+            "value": "fact(2)",
             "hot": true
           },
           {
-            "label": "Paused",
+            "label": "Paused, by n",
             "chips": [
-              "f(4)",
-              "f(3)"
+              "4",
+              "3"
             ]
           },
           {
@@ -473,7 +473,7 @@
       {
         "title": "Unwinding",
         "tag": "Unwind",
-        "body": "One level down, f(3) has held n = 3 all along. The 2 arrives, and 3 × 2 = 6.\n\nCalls went in as 4, 3, 2, 1. Answers come out as 1, 2, 3, 4.\n\nThis walk back down the pile is called unwinding.",
+        "body": "One level down, fact(3) has held n = 3 all along. The 2 arrives, and 3 × 2 = 6.\n\nCalls went in as 4, 3, 2, 1. Answers come out as 1, 2, 3, 4.\n\nThis walk back down the pile is called unwinding.",
         "callout": {
           "kind": "idea",
           "title": "Like a pile of plates",
@@ -511,7 +511,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "plain"
             },
             {
@@ -521,14 +521,14 @@
               "z": 1,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=3",
+              "value": "fact(3)",
               "state": "hot"
             }
           ],
           "labels": [
             {
               "at": "f0",
-              "text": "calls f(3)",
+              "text": "calls fact(3)",
               "side": "right"
             },
             {
@@ -544,11 +544,11 @@
                 "f0",
                 "f1"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
-          "goal": "f(2) gave 2"
+          "goal": "fact(2) gave 2"
         },
         "code": [
           4
@@ -556,13 +556,13 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(3)",
+            "value": "fact(3)",
             "hot": true
           },
           {
-            "label": "Paused",
+            "label": "Paused, by n",
             "chips": [
-              "f(4)"
+              "4"
             ]
           },
           {
@@ -574,7 +574,7 @@
       {
         "title": "The answer",
         "tag": "Done",
-        "body": "f(3) hands 6 to the bottom frame. f(4) computes 4 × 6 = 24 and returns it. This frame is the last to leave.\n\nEvery call but the base case did one multiplication. The work is O(n), and so is the stack space: the pile reached n frames at its tallest.",
+        "body": "fact(3) hands 6 to the bottom frame. fact(4) computes 4 × 6 = 24 and returns it. This frame is the last to leave.\n\nEvery call but the base case did one multiplication. The work is O(n), and so is the stack space: the pile reached n frames at its tallest.",
         "stage": {
           "type": "board",
           "unit": "stack",
@@ -607,7 +607,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "hot"
             }
           ],
@@ -624,11 +624,11 @@
               "of": [
                 "f0"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
-          "goal": "f(3) gave 6"
+          "goal": "fact(3) gave 6"
         },
         "code": [
           4
@@ -636,7 +636,7 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(4)",
+            "value": "fact(4)",
             "hot": true
           },
           {
@@ -646,7 +646,7 @@
           {
             "label": "Frames in use",
             "value": 1,
-            "note": "f(4) = 24"
+            "note": "fact(4) = 24"
           }
         ]
       },
@@ -692,7 +692,7 @@
               "z": 0,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=4",
+              "value": "fact(4)",
               "state": "plain"
             },
             {
@@ -702,7 +702,7 @@
               "z": 1,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=3",
+              "value": "fact(3)",
               "state": "plain"
             },
             {
@@ -712,7 +712,7 @@
               "z": 2,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=2",
+              "value": "fact(2)",
               "state": "plain"
             },
             {
@@ -722,7 +722,7 @@
               "z": 3,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=1",
+              "value": "fact(1)",
               "state": "plain"
             },
             {
@@ -732,7 +732,7 @@
               "z": 4,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=0",
+              "value": "fact(0)",
               "state": "plain"
             },
             {
@@ -742,7 +742,7 @@
               "z": 5,
               "size": 1.4,
               "height": 0.8,
-              "value": "n=−1",
+              "value": "fact(−1)",
               "state": "hot"
             }
           ],
@@ -764,7 +764,7 @@
                 "f4",
                 "f5"
               ],
-              "label": "room: limited",
+              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -775,17 +775,17 @@
         "counters": [
           {
             "label": "Running now",
-            "value": "f(−1)",
+            "value": "fact(−1)",
             "hot": true
           },
           {
-            "label": "Paused",
+            "label": "Paused, by n",
             "chips": [
-              "f(4)",
-              "f(3)",
-              "f(2)",
-              "f(1)",
-              "f(0)"
+              "4",
+              "3",
+              "2",
+              "1",
+              "0"
             ]
           },
           {
@@ -800,17 +800,17 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why may f(4) call itself?",
-      "a": "4! equals 4 × 3!, a smaller copy of the same problem. So f(4) waits for f(3), then does one multiplication.",
+      "q": "Why may fact(4) call itself?",
+      "a": "4! equals 4 × 3!, a smaller copy of the same problem. So fact(4) waits for fact(3), then does one multiplication.",
       "points": [
         "4! is 4 × 3!, a smaller copy of the same problem",
-        "f(4) waits for f(3), then does one multiplication"
+        "fact(4) waits for fact(3), then does one multiplication"
       ],
       "step": 1
     },
     {
       "id": "c2",
-      "q": "Three calls of f are paused at once. How does each remember its n?",
+      "q": "Three calls of fact are paused at once. How does each remember its n?",
       "a": "Each call has its own frame on the stack. The frame keeps that call's n while it waits.",
       "points": [
         "Every call gets its own frame on the call stack",
@@ -821,26 +821,26 @@
     {
       "id": "c3",
       "q": "What would go wrong with `if n = 1` in place of `if n ≤ 1`?",
-      "a": "A call of f(0) would skip the test and keep calling until the stack ran out. The base case must catch every input that can arrive.",
+      "a": "A call of fact(0) would skip the test and keep calling until the stack ran out. The base case must catch every input that can arrive.",
       "points": [
-        "f(0) would skip the test and never stop calling",
+        "fact(0) would skip the test and never stop calling",
         "The base case must catch every input that can arrive"
       ],
       "step": 3
     },
     {
       "id": "c4",
-      "q": "f(2) has returned. Which call resumes next, and why?",
-      "a": "f(3), the frame right below it. Returns run in the opposite order to the calls.",
+      "q": "fact(2) has returned. Which call resumes next, and why?",
+      "a": "fact(3), the frame right below it. Returns run in the opposite order to the calls.",
       "points": [
-        "f(3) resumes, because its frame sits right below",
+        "fact(3) resumes, because its frame sits right below",
         "Returns run in the opposite order to the calls"
       ],
       "step": 5
     },
     {
       "id": "c5",
-      "q": "How much stack does f(n) use?",
+      "q": "How much stack does fact(n) use?",
       "a": "n frames at its tallest point. So stack space is O(n), the same as the work.",
       "points": [
         "The pile reaches n frames before the first return",
@@ -865,11 +865,11 @@
       "The **base case** answers directly and makes no call",
       "Each call gets a **frame** that keeps its own variables while it waits",
       "Returns run in the opposite order to the calls: last in, first out",
-      "Stack space grows with depth: `f(n)` needs n frames",
+      "Stack space grows with depth: `fact(n)` needs n frames",
       "Real stacks hold thousands of frames, not millions"
     ],
     "pitfalls": [
-      "A base case that misses an input, such as `n = 1` when `f(0)` can arrive.",
+      "A base case that misses an input, such as `n = 1` when `fact(0)` can arrive.",
       "One recursive call per item of a long list. A correct function can still overflow the stack."
     ]
   },

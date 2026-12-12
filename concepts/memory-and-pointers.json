@@ -30,11 +30,11 @@
       {
         "title": "Numbered cells",
         "tag": "Cells",
-        "body": "Picture a corridor of identical lockers, each with a number painted on the door. Memory is built the same way.\n\nThe number on a cell is called its address. The program finds a value by its address, never by searching.\n\nThis board needs just seven cells, labelled 0 to 6.",
+        "body": "Picture a corridor of identical lockers, each with a number painted on the door. Memory is built the same way.\n\nThe number on a cell is called its address. The program finds a value by its address, never by searching.\n\nThis board needs just seven cells, labelled 100 to 106.",
         "callout": {
           "kind": "note",
-          "title": "A simplified picture",
-          "text": "These cells start at 0 for clarity. Most real systems use address 0 to mean null and keep the lowest pages off-limits, so a stray null use fails fast."
+          "title": "Why not start at 0?",
+          "text": "Most systems use address 0 to mean null, a pointer to no cell. They also keep the lowest pages of memory off-limits, so a stray null use fails fast."
         },
         "stage": {
           "type": "board",
@@ -50,7 +50,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -76,11 +79,11 @@
         "title": "A variable is a named cell",
         "short": "Variables",
         "tag": "Variable",
-        "body": "The line `x ← 42` needs somewhere to live. Cell 2 is free, so 42 goes there.\n\nFrom now on, x is shorthand for cell 2. Compiled code drops the shorthand and uses the number.",
+        "body": "The line `x ← 42` needs somewhere to live. Cell 102 is free, so 42 goes there.\n\nFrom now on, x is shorthand for cell 102. Compiled code drops the shorthand and uses the number.",
         "callout": {
           "kind": "tip",
           "title": "Two numbers",
-          "text": "Keep the address (2) and the contents (42) apart. A pointer stores the first kind, never the second."
+          "text": "Keep the address (102) and the contents (42) apart. A pointer stores the first kind, never the second."
         },
         "stage": {
           "type": "board",
@@ -96,7 +99,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -134,7 +140,7 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 42,
             "hot": true
           }
@@ -144,7 +150,7 @@
         "title": "A pointer holds an address",
         "short": "Pointers",
         "tag": "Address",
-        "body": "Now `p ← the address of x`. The cell at 5 receives the number 2. That number is an ordinary value, just like 42.\n\nWhat makes p a pointer is how the program uses it. It treats 2 as directions to another cell, drawn as the arrow.\n\nA C# variable of a class type works this way. It stores a reference to the object, not the object.",
+        "body": "Now `p ← the address of x`. The cell at 105 receives the number 102. That number is an ordinary value, just like 42.\n\nWhat makes p a pointer is how the program uses it. It treats 102 as directions to another cell, drawn as the arrow.\n\nA C# variable of a class type works this way. It stores a reference to the object, not the object.",
         "callout": {
           "kind": "idea",
           "title": "A slip with a number",
@@ -164,7 +170,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -193,7 +202,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "hot"
             }
           ],
@@ -222,13 +231,13 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 42
           },
           {
             "label": "p",
-            "note": "at 5",
-            "value": 2,
+            "note": "at 105",
+            "value": 102,
             "hot": true
           }
         ]
@@ -236,7 +245,7 @@
       {
         "title": "Follow the pointer",
         "tag": "Dereference",
-        "body": "Reading through p takes two reads. First the machine reads p and gets 2. Then it reads cell 2 and gets 42.\n\nThis is called dereferencing. Every `order.Total` in C# does it: load the reference, then load the field from the object it names.",
+        "body": "Reading through p takes two reads. First the machine reads p and gets 102. Then it reads cell 102 and gets 42.\n\nThis is called dereferencing. Every `order.Total` in C# does it: load the reference, then load the field from the object it names.",
         "callout": {
           "kind": "note",
           "title": "Two trips",
@@ -256,7 +265,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -285,7 +297,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "plain"
             }
           ],
@@ -319,21 +331,21 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 42,
             "hot": true
           },
           {
             "label": "p",
-            "note": "at 5",
-            "value": 2
+            "note": "at 105",
+            "value": 102
           }
         ]
       },
       {
         "title": "Write through it",
         "tag": "Write via p",
-        "body": "Now `write 7 at p`. The machine reads p, gets 2, and stores 7 in that cell.\n\nLook at x without touching it: it reads 7. The write went to cell 2, and cell 2 is x.\n\nA C# method that receives an object can change it the same way, and the caller sees the change.",
+        "body": "Now `write 7 at p`. The machine reads p, gets 102, and stores 7 in that cell.\n\nLook at x without touching it: it reads 7. The write went to cell 102, and cell 102 is x.\n\nA C# method that receives an object can change it the same way, and the caller sees the change.",
         "callout": {
           "kind": "warn",
           "title": "Change at a distance",
@@ -353,7 +365,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -382,7 +397,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "plain"
             }
           ],
@@ -406,7 +421,7 @@
           ],
           "callout": {
             "at": "x",
-            "text": "2 now holds 7",
+            "text": "102 now holds 7",
             "hot": true
           }
         },
@@ -416,14 +431,14 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 7,
             "hot": true
           },
           {
             "label": "p",
-            "note": "at 5",
-            "value": 2
+            "note": "at 105",
+            "value": 102
           }
         ]
       },
@@ -431,7 +446,7 @@
         "title": "Two pointers, one cell",
         "short": "Aliases",
         "tag": "Alias",
-        "body": "`q ← p` fills a new cell, 0, with the contents of p. The value 7 stays where it was. Only the number 2 is duplicated.\n\nNow two cells hold the same address. They are aliases: two routes to one value.\n\nEdit cell 2 via q, then read via p, and you get the edited value.",
+        "body": "`q ← p` fills a new cell, 100, with the contents of p. The value 7 stays where it was. Only the number 102 is duplicated.\n\nNow two cells hold the same address. They are aliases: two routes to one value.\n\nEdit cell 102 via q, then read via p, and you get the edited value.",
         "stage": {
           "type": "board",
           "unit": "mem",
@@ -446,7 +461,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -466,7 +484,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "hot"
             },
             {
@@ -484,7 +502,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "plain"
             }
           ],
@@ -523,18 +541,18 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 7
           },
           {
             "label": "p",
-            "note": "at 5",
-            "value": 2
+            "note": "at 105",
+            "value": 102
           },
           {
             "label": "q",
-            "note": "at 0",
-            "value": 2,
+            "note": "at 100",
+            "value": 102,
             "hot": true
           }
         ]
@@ -542,7 +560,7 @@
       {
         "title": "Pointing at nothing",
         "tag": "No cell",
-        "body": "`p ← nothing` stores null in p. Null means no cell: p no longer leads anywhere.\n\nNothing else changes. Cell 2 keeps its 7, and the arrow from q still lands there.\n\nFollowing p now has no target. In .NET that throws a NullReferenceException. In C it is undefined behaviour and often a crash.",
+        "body": "`p ← nothing` stores null in p. Null means no cell: p no longer leads anywhere.\n\nNothing else changes. Cell 102 keeps its 7, and the arrow from q still lands there.\n\nFollowing p now has no target. In .NET that throws a NullReferenceException. In C it is undefined behaviour and often a crash.",
         "callout": {
           "kind": "warn",
           "title": "Check before you follow",
@@ -562,7 +580,10 @@
                 7.15,
                 1.15
               ],
-              "index": 7,
+              "index": {
+                "count": 7,
+                "from": 100
+              },
               "thick": 0.9,
               "slots": {
                 "at": [
@@ -582,7 +603,7 @@
               "y": 0.06,
               "size": 0.88,
               "height": 0.8,
-              "value": 2,
+              "value": 102,
               "state": "plain"
             },
             {
@@ -635,19 +656,19 @@
         "counters": [
           {
             "label": "x",
-            "note": "at 2",
+            "note": "at 102",
             "value": 7
           },
           {
             "label": "p",
-            "note": "at 5",
+            "note": "at 105",
             "value": "null",
             "hot": true
           },
           {
             "label": "q",
-            "note": "at 0",
-            "value": 2
+            "note": "at 100",
+            "value": 102
           }
         ]
       }
@@ -657,9 +678,9 @@
     {
       "id": "c1",
       "q": "Your code says `x ← 42`. What does the running program actually keep?",
-      "a": "A cell at some address, here 2, that holds 42. The name x is for people. The program uses the address.",
+      "a": "A cell at some address, here 102, that holds 42. The name x is for people. The program uses the address.",
       "points": [
-        "A free cell, here 2, now holds 42",
+        "A free cell, here 102, now holds 42",
         "The program finds it by its address, not by the name x"
       ],
       "step": 2
@@ -667,9 +688,9 @@
     {
       "id": "c2",
       "q": "What turns an ordinary number into a pointer?",
-      "a": "Only how the program uses it. The number 2 in p is treated as the address of another cell.",
+      "a": "Only how the program uses it. The number 102 in p is treated as the address of another cell.",
       "points": [
-        "The cell p holds a plain number, 2",
+        "The cell p holds a plain number, 102",
         "The program treats that number as the address of x"
       ],
       "step": 3
@@ -687,19 +708,19 @@
     {
       "id": "c4",
       "q": "A line writes 7 through p and never mentions x. Why does x change?",
-      "a": "p holds 2, and x is the cell at 2. The write lands in the cell that x names.",
+      "a": "p holds 102, and x is the cell at 102. The write lands in the cell that x names.",
       "points": [
-        "p holds the address 2",
-        "x is the cell at 2, so the write lands in x"
+        "p holds the address 102",
+        "x is the cell at 102, so the write lands in x"
       ],
       "step": 5
     },
     {
       "id": "c5",
       "q": "After `q ← p`, how many copies of the value 7 exist?",
-      "a": "One. q copies the address 2, so p and q are two routes to the same cell.",
+      "a": "One. q copies the address 102, so p and q are two routes to the same cell.",
       "points": [
-        "`q ← p` copies the address 2, not the value 7",
+        "`q ← p` copies the address 102, not the value 7",
         "p and q lead to one cell, so a write via either shows in both"
       ],
       "step": 6
