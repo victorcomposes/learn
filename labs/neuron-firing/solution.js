@@ -1,7 +1,7 @@
 /**
  * Simulate a leaky integrate-and-fire neuron, one tick per millisecond, and return the spike times.
  *
- * @param {{ t: number, mv: number }[]} inputs nudges, in any order
+ * @param {{ t: number, mv: number }[]} inputs inputs in mV, in any order, `mv` may be negative
  * @param {{ duration: number, rest?: number, threshold?: number, leak?: number, refractory?: number }} options
  * @returns {number[]} the ticks at which the neuron fires, in rising order
  */
@@ -11,7 +11,7 @@ export function spikeTimes(inputs, options) {
   let blockedUntil = -1;
   const spikes = [];
   for (let t = 0; t < duration; t++) {
-    v = Math.max(rest, v - leak);
+    v = v > rest ? Math.max(rest, v - leak) : Math.min(rest, v + leak);
     if (t <= blockedUntil) continue;
     for (const input of inputs) if (input.t === t) v += input.mv;
     if (v >= threshold) {

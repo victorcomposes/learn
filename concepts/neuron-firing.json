@@ -8,7 +8,8 @@
     "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons",
     "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
     "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html",
-    "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html"
+    "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html",
+    "https://neuronaldynamics.epfl.ch/online/Ch7.S2.html"
   ],
   "lesson": {
     "title": "How a neuron fires",
@@ -16,13 +17,13 @@
     "layout": "lesson",
     "style": "paper",
     "meta": [
-      "9 min",
+      "10 min",
       "Beginner"
     ],
     "outcomes": [
       "How a bucket with a leak tips at a line",
       "How a neuron works like that bucket",
-      "Why close inputs add and slow ones fade",
+      "Why inputs close in time add and far-apart ones fade",
       "What opens and shuts during a spike",
       "Why a stronger input gives more spikes, not bigger ones"
     ],
@@ -43,14 +44,14 @@
         "title": "A bucket that tips",
         "short": "The bucket",
         "tag": "Bucket",
-        "body": "At a water park, a big bucket hangs over the crowd. Water pours into it at **2 litres a minute**. The bucket starts empty.\n\nA line at **10 litres** marks the bucket. When the water reaches the line, the bucket tips. Everyone gets soaked at once.\n\nThe sum: 0 L + 5 min x 2 L/min = **10 L**. Then the bucket returns empty and starts again.",
+        "body": "At a water park, a big bucket hangs over the crowd. Kids throw jugs of water into it.\n\nA line on the bucket marks **6 litres**. When the water reaches the line, the bucket tips. Everyone gets soaked at once.\n\nThen the bucket swings back up, empty, and the kids start again.",
         "metrics": {
-          "level": "10 L",
+          "level": "6 L",
           "result": "Tips"
         },
         "changed": [
-          "Line: 10 L",
-          "Pour: 2 L/min",
+          "Line: 6 L",
+          "Kids throw jugs",
           "Tips, then empty"
         ],
         "stage": {
@@ -61,18 +62,18 @@
               "id": "bucket",
               "label": "Bucket",
               "min": 0,
-              "max": 12,
+              "max": 8,
               "level": {
-                "value": 10,
-                "text": "10 L"
+                "value": 6,
+                "text": "6 L"
               },
               "in": {
-                "rate": 2,
-                "text": "pour 2 L/min"
+                "rate": 4,
+                "text": "jugs thrown"
               },
               "mark": {
-                "value": 10,
-                "text": "line 10 L"
+                "value": 6,
+                "text": "line 6 L"
               },
               "reset": {
                 "value": 0,
@@ -81,22 +82,69 @@
             }
           ],
           "fire": "bucket",
-          "fireText": "Tips",
-          "caption": "It tips at the line and returns empty."
+          "fireText": "Tips!",
+          "caption": "It tips at the line and swings back empty."
+        }
+      },
+      {
+        "title": "Jugs add up",
+        "short": "Jugs add",
+        "tag": "Jugs",
+        "body": "Each jug holds **2 litres**. The bucket starts empty, and each jug adds 2 L.\n\nThe sum: 0 L + 3 x 2 L = **6 L**. The third jug brings the water to the line, and the bucket tips.\n\nSo jugs add up until the water reaches the line.",
+        "metrics": {
+          "level": "6 L",
+          "result": "Tips"
+        },
+        "changed": [
+          "Jug: 2 L",
+          "3 jugs: 6 L",
+          "Tips at the line"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "L",
+          "tanks": [
+            {
+              "id": "bucket",
+              "label": "Bucket",
+              "min": 0,
+              "max": 8,
+              "level": {
+                "value": 6,
+                "text": "6 L"
+              },
+              "in": {
+                "rate": 4,
+                "text": "3 jugs x 2 L"
+              },
+              "mark": {
+                "value": 6,
+                "text": "line 6 L"
+              },
+              "reset": {
+                "value": 0,
+                "text": "0 L"
+              }
+            }
+          ],
+          "fire": "bucket",
+          "fireText": "Tips!",
+          "caption": "3 jugs x 2 L reach the 6 L line."
         }
       },
       {
         "title": "A small hole",
         "short": "The leak",
         "tag": "Leak",
-        "body": "Now the bucket has a small hole in the bottom. Water leaves through it at **1 litre a minute**.\n\nA slow trickle pours into the bucket at **1 litre a minute**. The bucket holds **3 litres** and the line is at 10 litres.\n\nCall a hole like this a **leak**.",
+        "body": "Now the bucket has a small hole in the bottom. Water leaks out at **1 litre a minute**. Call this a **leak**.\n\nOne 2 L jug takes 2 L / 1 L per min = 2 min to drain. Jugs thrown far apart never reach the line, because each one drains before the next arrives.\n\nJugs thrown together still tip it: 0 L + 3 x 2 L = 6 L.",
         "metrics": {
-          "level": "3 L",
+          "level": "2 L",
           "result": "?"
         },
         "changed": [
-          "Pour: 1 L/min",
-          "Leak: 1 L/min"
+          "Leak: 1 L/min",
+          "1 jug drains in 2 min",
+          "Far apart: fades"
         ],
         "stage": {
           "type": "tank",
@@ -106,53 +154,54 @@
               "id": "bucket",
               "label": "Bucket",
               "min": 0,
-              "max": 12,
+              "max": 8,
               "level": {
-                "value": 3,
-                "text": "3 L"
+                "value": 2,
+                "text": "2 L"
               },
               "in": {
-                "rate": 1,
-                "text": "pour 1 L/min"
+                "rate": 0,
+                "text": "no jug now"
               },
               "out": {
                 "rate": 1,
                 "text": "leak 1 L/min"
               },
               "mark": {
-                "value": 10,
-                "text": "line 10 L"
+                "value": 6,
+                "text": "line 6 L"
               },
               "reset": {
                 "value": 0,
                 "text": "0 L"
               }
             }
-          ]
+          ],
+          "caption": "The leak drains one 2 L jug in 2 minutes."
         },
         "guess": {
-          "q": "The trickle is 1 L/min and the leak is 1 L/min. Will the bucket ever tip?",
+          "q": "Three jugs arrive 5 minutes apart. The leak takes 1 L a minute. Will the bucket tip?",
           "options": [
-            "No, the leak matches it",
-            "Yes, but slowly"
+            "No, each jug drains first",
+            "Yes, 3 x 2 L is 6 L"
           ],
           "answer": 0,
-          "why": "1 L/min in - 1 L/min out = 0 L/min. The level stays at 3 L, far below the 10 L line. A slow pour never tips a leaky bucket."
+          "why": "Each 2 L jug drains in 2 L / 1 L per min = 2 min, before the next one arrives. The level never passes 2 L, far below the 6 L line."
         }
       },
       {
-        "title": "A faster pour",
+        "title": "Faster jugs, more tips",
         "short": "All or nothing",
         "tag": "All or nothing",
-        "body": "Now pour faster: **6 litres a minute**. The leak still takes 1 litre a minute.\n\nThe sum: 0 L + 2 min x (6 L/min - 1 L/min) = **10 L**. So the bucket tips every 2 minutes. At 2 L/min with no leak, it tips every 5 minutes. A faster pour means more tips each minute.\n\nEach tip dumps all 10 L, never 5 L. The bucket tips fully or not at all. This is **all-or-nothing**.",
+        "body": "Now throw jugs faster. Each jug is still 2 L, and the leak is still 1 L a minute.\n\n2 jugs a minute is 4 L a minute. The sum: 0 L + 2 min x (4 L/min - 1 L/min) = **6 L**. So the bucket tips every 2 minutes. At 1 jug a minute, 6 min x (2 L/min - 1 L/min) = 6 L, so it tips every 6 minutes. Faster jugs give more tips a minute.\n\nEach tip dumps all 6 L, never 3 L. The bucket tips fully or not at all. This is **all-or-nothing**.",
         "metrics": {
-          "level": "10 L",
-          "result": "All 10 L"
+          "level": "6 L",
+          "result": "All 6 L"
         },
         "changed": [
-          "Pour: 6 L/min",
-          "Tips every 2 min",
-          "Always the whole 10 L"
+          "Fast: tips every 2 min",
+          "Slow: tips every 6 min",
+          "Always the whole 6 L"
         ],
         "stage": {
           "type": "tank",
@@ -162,22 +211,22 @@
               "id": "bucket",
               "label": "Bucket",
               "min": 0,
-              "max": 12,
+              "max": 8,
               "level": {
-                "value": 10,
-                "text": "10 L"
+                "value": 6,
+                "text": "6 L"
               },
               "in": {
-                "rate": 6,
-                "text": "pour 6 L/min"
+                "rate": 4,
+                "text": "2 jugs a minute"
               },
               "out": {
                 "rate": 1,
                 "text": "leak 1 L/min"
               },
               "mark": {
-                "value": 10,
-                "text": "line 10 L"
+                "value": 6,
+                "text": "line 6 L"
               },
               "reset": {
                 "value": 0,
@@ -186,18 +235,18 @@
             }
           ],
           "fire": "bucket",
-          "fireText": "Tips",
-          "caption": "Each tip dumps the whole 10 L."
+          "fireText": "Tips!",
+          "caption": "Each tip dumps the whole 6 L."
         }
       },
       {
         "title": "The neuron is the bucket",
         "short": "The neuron",
         "tag": "Neuron",
-        "body": "A neuron works like the bucket. The bucket's line is the neuron's **threshold**, at -55 mV. A millivolt (mV) is a thousandth of a volt.\n\nAn empty bucket is a neuron at rest, near -70 mV. Each input from another neuron is a nudge of water. Here one nudge adds 5 mV.\n\nThe sum: -70 mV + 3 x 5 mV = **-55 mV**. The voltage reaches the threshold, and the neuron fires. These numbers are typical, and they vary between neurons.",
+        "body": "A neuron works like the bucket. It has a small voltage between its inside and its outside. At rest the inside is about 70 mV below the outside. We write this as -70 mV. A millivolt (mV) is a thousandth of a volt. So the empty bucket is -70 mV, not 0.\n\nThe bucket's line is the neuron's **threshold**, at -55 mV. Each input is one jug. Here one jug is 5 mV.\n\nThe sum: -70 mV + 3 x 5 mV = **-55 mV**. The neuron fires. A real input is often much smaller, so a real neuron needs many at once.",
         "metrics": {
           "level": "-55 mV",
-          "result": "Fires"
+          "result": "Spike"
         },
         "changed": [
           "Rest: -70 mV",
@@ -232,7 +281,7 @@
             }
           ],
           "fire": "neuron",
-          "fireText": "Fires",
+          "fireText": "Spike!",
           "caption": "The line is the threshold. The neuron fires, then returns to rest."
         }
       },
@@ -240,13 +289,13 @@
         "title": "Close inputs add together",
         "short": "Summation",
         "tag": "Summation",
-        "body": "One nudge lifts the neuron from -70 mV to -65 mV. Then the leak pulls the voltage back toward -70 mV.\n\nSo nudges that arrive far apart fade. Each one is gone before the next arrives, and the neuron never fires.\n\nNudges that arrive close together add. The sum: -70 mV + 3 x 5 mV = **-55 mV**. Call this adding **summation**.",
+        "body": "One input lifts the neuron from -70 mV to -65 mV. Like the bucket, the neuron leaks: the voltage sinks back toward -70 mV. Here the leak takes 1 mV each millisecond (ms), a thousandth of a second. So one input fades in 5 mV / 1 mV per ms = 5 ms.\n\nInputs far apart in time fade, and the neuron never fires. Inputs close together in time add, because the leak has little time to act. Three at the same moment: -70 mV + 3 x 5 mV = **-55 mV**. Inputs from different places add too. Call this adding **summation**.\n\nSome inputs push the other way. They lower the voltage, away from the threshold, like scooping water out.",
         "metrics": {
           "level": "-65 mV",
           "result": "Fades"
         },
         "changed": [
-          "After one nudge: -65 mV",
+          "After one input: -65 mV",
           "Leak: 1 mV/ms",
           "Far apart: fades"
         ],
@@ -281,29 +330,29 @@
               }
             }
           ],
-          "caption": "One nudge: -70 mV + 5 mV = -65 mV. The leak drains it."
+          "caption": "-70 mV + 5 mV = -65 mV. The leak drains it."
         },
         "guess": {
-          "q": "Three 5 mV nudges arrive 30 ms apart. The leak takes 1 mV per ms. Will it fire?",
+          "q": "Three 5 mV inputs arrive 30 ms apart. The leak takes 1 mV per ms. Will it fire?",
           "options": [
             "No, each one fades first",
             "Yes, 3 x 5 mV is enough"
           ],
           "answer": 0,
-          "why": "Each 5 mV nudge is gone after 5 ms, long before the next one. The voltage never passes -65 mV. Only close nudges sum to -55 mV."
+          "why": "Each 5 mV input is gone after 5 mV / 1 mV per ms = 5 ms, long before the next one. The voltage never passes -65 mV. Only inputs at nearly the same moment sum to -55 mV."
         }
       },
       {
         "title": "The spike starts",
         "short": "The spike",
         "tag": "Spike",
-        "body": "At -55 mV the neuron fires a **spike**, also called an action potential. Sodium channels open in the cell membrane. Sodium ions (Na+) enter the cell fast.\n\nNa+ carries positive charge, so the voltage rises fast to about +35 mV. Textbooks give +30 to +40 mV. The whole spike lasts about 2 ms.\n\nHodgkin and Huxley measured these currents in a squid's giant axon, in 1952.",
+        "body": "At -55 mV the neuron fires a **spike**. Tiny gates in its skin open, and sodium (Na+) rushes in. Na+ is positive, so the inside becomes less negative. The rise opens more gates, and more Na+ rushes in. So once it starts, the spike runs to the top on its own. A tipping bucket does the same: once it leans past its balance point, it tips all the way.\n\nThe voltage peaks at about +35 mV. Textbooks give +30 to +40 mV. The spike lasts about 2 ms. Another name for it is an action potential.\n\nHodgkin and Huxley measured these currents in a squid's giant axon, in 1952.",
         "metrics": {
           "level": "+35 mV",
           "result": "Spike"
         },
         "changed": [
-          "Na+ channels: open",
+          "Na+ gates: open",
           "Na+ flows in",
           "Voltage: +35 mV"
         ],
@@ -328,11 +377,11 @@
             },
             {
               "id": "na",
-              "label": "Na+ channels open"
+              "label": "Na+ gates open"
             },
             {
               "id": "k",
-              "label": "K+ channels open"
+              "label": "K+ gates open"
             }
           ],
           "series": [
@@ -387,7 +436,8 @@
                 ]
               ],
               "text": "+35 mV",
-              "tone": "info"
+              "tone": "info",
+              "style": "solid"
             },
             {
               "id": "na",
@@ -428,7 +478,8 @@
                 ]
               ],
               "text": "open",
-              "tone": "warn"
+              "tone": "warn",
+              "style": "solid"
             },
             {
               "id": "k",
@@ -469,13 +520,16 @@
                 ]
               ],
               "text": "closed",
-              "tone": "ok"
+              "tone": "ok",
+              "style": "solid"
             }
           ],
-          "marks": [
+          "levels": [
             {
-              "at": 1.3,
-              "text": "threshold -55 mV"
+              "lane": "v",
+              "y": -55,
+              "text": "threshold -55 mV",
+              "tone": "error"
             }
           ],
           "cursor": {
@@ -487,14 +541,14 @@
         "title": "The spike ends",
         "short": "The fall",
         "tag": "Falling",
-        "body": "At the peak, the sodium channels shut. Potassium channels (K+) open. Potassium ions carry positive charge out of the cell, so the voltage falls fast.\n\nThe voltage dips below rest. Then the potassium channels close, and the voltage returns to -70 mV.",
+        "body": "At the peak, the sodium gates lock shut. Slower potassium (K+) gates open. K+ is positive too, and it flows out, so the voltage falls fast.\n\nThe potassium gates are slow to close, so the voltage dips below rest, to about -80 mV. Then they close, and it returns to -70 mV.\n\nCall these gates **ion channels**. The bucket only empties. The neuron's voltage swings far past the line and back, then dips a little below where it started.",
         "metrics": {
           "level": "below rest",
           "result": "Falls"
         },
         "changed": [
-          "Na+ channels: shut",
-          "K+ channels: open",
+          "Na+ gates: locked",
+          "K+ gates: open",
           "K+ flows out"
         ],
         "stage": {
@@ -577,7 +631,8 @@
                 ]
               ],
               "text": "below rest",
-              "tone": "info"
+              "tone": "info",
+              "style": "solid"
             },
             {
               "id": "na",
@@ -617,8 +672,9 @@
                   0
                 ]
               ],
-              "text": "closed",
-              "tone": "warn"
+              "text": "locked",
+              "tone": "warn",
+              "style": "solid"
             },
             {
               "id": "k",
@@ -659,7 +715,16 @@
                 ]
               ],
               "text": "open",
-              "tone": "ok"
+              "tone": "ok",
+              "style": "solid"
+            }
+          ],
+          "levels": [
+            {
+              "lane": "v",
+              "y": -55,
+              "text": "threshold -55 mV",
+              "tone": "error"
             }
           ],
           "cursor": {
@@ -671,13 +736,14 @@
         "title": "A short rest",
         "short": "Refractory",
         "tag": "Refractory",
-        "body": "Just after a spike, the sodium channels cannot open again at once. So the neuron cannot fire for a short time, even with a strong input.\n\nThis short time is the **refractory period**. The neuron then sits at -70 mV and is ready for the next input.",
+        "body": "Just after a spike, the sodium gates stay locked shut. For about 1 to 2 ms, no input can make the neuron fire. This short time is the **refractory period**.\n\nFor a few ms more, the voltage sits below rest. A normal input now falls short, but a stronger one can still fire it. Then the neuron is back at -70 mV.\n\nA tipped bucket is the same. It cannot tip again while it swings back up.",
         "metrics": {
-          "level": "-70 mV",
-          "result": "Cannot fire"
+          "level": "below rest",
+          "result": "Stronger only"
         },
         "changed": [
-          "Short wait",
+          "No spike: about 1 to 2 ms",
+          "Stronger input needed: a few ms more",
           "Then back at -70 mV"
         ],
         "stage": {
@@ -760,7 +826,8 @@
                 ]
               ],
               "text": "-70 mV",
-              "tone": "info"
+              "tone": "info",
+              "style": "solid"
             },
             {
               "id": "na",
@@ -801,7 +868,8 @@
                 ]
               ],
               "text": "closed",
-              "tone": "warn"
+              "tone": "warn",
+              "style": "solid"
             },
             {
               "id": "k",
@@ -842,12 +910,21 @@
                 ]
               ],
               "text": "closed",
-              "tone": "ok"
+              "tone": "ok",
+              "style": "solid"
+            }
+          ],
+          "levels": [
+            {
+              "lane": "v",
+              "y": -55,
+              "text": "threshold -55 mV",
+              "tone": "error"
             }
           ],
           "cursor": {
-            "x": 2.8,
-            "text": "no new spike"
+            "x": 2.3,
+            "text": "no input fires it"
           }
         }
       },
@@ -855,7 +932,7 @@
         "title": "More input, more spikes",
         "short": "Rate coding",
         "tag": "Rate coding",
-        "body": "Every spike has the same size, about +35 mV. Like the bucket's 10 L, it is all-or-nothing. A stronger input cannot make a bigger spike.\n\nIt makes spikes come more often. In this example, a weak input gives 2 spikes in 100 ms. The sum: 2 spikes x 10 = **20 spikes a second**. A strong input gives 5 spikes in 100 ms, or 5 x 10 = **50 a second**.\n\nThe firing rate carries the message. Call this **rate coding**.",
+        "body": "Every spike peaks at about the same voltage, about +35 mV. Like the bucket, which always tips its whole 6 L, a spike is all-or-nothing. A stronger input makes spikes come more often.\n\nA weak input gives 2 spikes in 100 ms. 100 ms is a tenth of a second: 1000 ms / 100 ms = 10. So 2 spikes x 10 = **20 spikes a second**. A strong input gives 5 spikes: 5 x 10 = **50 a second**.\n\nThe firing rate carries much of the message. Call this **rate coding**. The timing of spikes can carry a message too.",
         "metrics": {
           "level": "same size",
           "result": "5 spikes"
@@ -881,11 +958,11 @@
           "lanes": [
             {
               "id": "weak",
-              "label": "Weak input"
+              "label": "Weak: 2 spikes"
             },
             {
               "id": "strong",
-              "label": "Strong input"
+              "label": "Strong: 5 spikes"
             }
           ],
           "series": [
@@ -894,6 +971,7 @@
               "label": "Weak",
               "lane": "weak",
               "shape": "step",
+              "style": "solid",
               "points": [
                 [
                   0,
@@ -920,7 +998,7 @@
                   0
                 ]
               ],
-              "text": "2 spikes",
+              "text": "20 a second",
               "tone": "warn"
             },
             {
@@ -928,6 +1006,7 @@
               "label": "Strong",
               "lane": "strong",
               "shape": "step",
+              "style": "solid",
               "points": [
                 [
                   0,
@@ -978,7 +1057,7 @@
                   0
                 ]
               ],
-              "text": "5 spikes",
+              "text": "50 a second",
               "tone": "ok"
             }
           ]
@@ -989,76 +1068,78 @@
   "cards": [
     {
       "id": "c1",
-      "q": "Why does a slow trickle never tip a bucket that has a hole?",
-      "a": "The leak removes as much as the trickle adds: 1 L/min - 1 L/min = 0 L/min. The level stays far below the 10 L line.",
+      "q": "Three 2 L jugs arrive 5 minutes apart. Why does the bucket with a hole not tip?",
+      "a": "The leak drains each jug in 2 minutes, before the next one arrives. Only jugs thrown together add up to the 6 L line.",
       "points": [
-        "The leak removes as much as the trickle adds: 1 L/min - 1 L/min = 0",
-        "So the level never reaches the 10 L line"
+        "The leak drains one 2 L jug in 2 L / 1 L per min = 2 min",
+        "So jugs 5 minutes apart never add up to the 6 L line"
       ],
-      "step": 2
+      "step": 3
     },
     {
       "id": "c2",
-      "q": "Three 5 mV nudges arrive 30 ms apart. Why does the neuron not fire?",
-      "a": "The leak drains each nudge before the next one arrives. Only nudges close together sum to -55 mV.",
+      "q": "Three 5 mV inputs arrive 30 ms apart. Why does the neuron not fire?",
+      "a": "The leak drains each input in 5 ms, before the next one arrives. Only inputs at nearly the same moment sum to -55 mV.",
       "points": [
-        "The leak drains each 5 mV nudge before the next one arrives",
-        "Only nudges close together sum to the -55 mV threshold"
+        "The leak drains each 5 mV input in 5 ms, before the next one arrives",
+        "Only inputs at nearly the same moment sum to the -55 mV threshold"
       ],
-      "step": 5
+      "step": 6
     },
     {
       "id": "c3",
       "q": "What makes the voltage shoot up and then fall during a spike?",
-      "a": "Sodium channels open and Na+ enters the cell, so the voltage rises fast. Then the sodium channels shut and potassium channels open, and K+ flows out.",
+      "a": "Sodium gates open and Na+ enters the cell, so the voltage rises fast. Then the sodium gates lock shut and potassium gates open, and K+ flows out.",
       "points": [
-        "Na+ channels open and Na+ enters the cell, so the voltage rises fast",
-        "Na+ channels shut and K+ channels open",
+        "Na+ gates open and Na+ enters the cell, so the voltage rises fast",
+        "Na+ gates lock shut and K+ gates open",
         "K+ flows out, so the voltage falls, below rest at first"
-      ],
-      "step": 7
-    },
-    {
-      "id": "c4",
-      "q": "A strong input arrives just after a spike. Why does the neuron not fire at once?",
-      "a": "It is in the refractory period. The sodium channels cannot open again at once, so no new spike can start.",
-      "points": [
-        "It is in the refractory period, a short time after a spike",
-        "The sodium channels cannot open again at once"
       ],
       "step": 8
     },
     {
+      "id": "c4",
+      "q": "A normal input arrives just after a spike. Why does the neuron not fire?",
+      "a": "It is in the refractory period. The sodium gates stay locked for about 1 to 2 ms, then only a stronger input can fire the neuron for a few ms more.",
+      "points": [
+        "The refractory period follows a spike",
+        "The sodium gates stay locked for about 1 to 2 ms",
+        "For a few ms more, only a stronger input can fire it"
+      ],
+      "step": 9
+    },
+    {
       "id": "c5",
       "q": "How does a neuron tell its neighbours that an input is strong?",
-      "a": "Every spike has the same size, so a strong input makes spikes come more often. The firing rate carries the message.",
+      "a": "Every spike has the same size, so a strong input makes spikes come more often. The firing rate carries much of the message.",
       "points": [
         "Every spike has the same size, so size cannot carry the message",
         "A strong input makes spikes come more often"
       ],
-      "step": 9
+      "step": 10
     }
   ],
   "cheatsheet": {
     "summary": "A neuron sums its inputs, leaks back toward rest and fires an all-or-nothing spike at threshold. A stronger input gives more spikes, not bigger ones.",
     "points": [
-      "**Typical values**: rest -70 mV, threshold -55 mV, peak about +30 to +40 mV. They vary between neurons.",
+      "**Typical values**: rest -70 mV, threshold -55 mV, peak about +35 mV. They vary between neurons.",
       "**Leak**: pulls the voltage back toward rest, so a lone or slow input fades.",
       "**Summation**: inputs close together add. Three 5 mV inputs: -70 mV + 3 x 5 mV = -55 mV.",
-      "**Spike**: Na+ channels open and Na+ enters. Then Na+ channels shut, K+ channels open and K+ leaves the cell.",
-      "**Refractory period**: a short time after a spike when the neuron cannot fire again.",
+      "**Spike**: Na+ gates open and Na+ enters. Then Na+ gates lock shut, K+ gates open and K+ leaves the cell.",
+      "**Refractory period**: for about 1 to 2 ms after a spike no input can fire the neuron. For a few ms more only a stronger input can.",
       "**Rate coding**: every spike has the same size. A stronger input gives more spikes each second."
     ],
     "pitfalls": [
-      "The 5 mV nudge, the 1 mV/ms leak and the spike counts are examples, not measurements. Real values vary.",
-      "The lab model keeps the leak, the threshold and the refractory period. It skips the spike shape and the channels."
+      "The 5 mV input, the 1 mV/ms leak and the spike counts are examples, not measurements. Real values vary.",
+      "A real leak is not a fixed 1 mV per ms. It is fastest far from rest and slows near rest.",
+      "Some inputs are inhibitory. They lower the voltage and make a spike less likely."
     ]
   },
   "lab": {
     "title": "Simulate a leaky neuron",
-    "prompt": "Write two small functions. The first simulates a leaky integrate-and-fire neuron and returns its spike times. The second turns spike times into a firing rate.\n\n**Contracts.** `spikeTimes(inputs, options)`: `inputs` is a list of `{ t, mv }`, a nudge of `mv` millivolts at tick `t` (whole ms, any order). `options` is `{ duration, rest = -70, threshold = -55, leak = 1, refractory = 2 }`. The voltage starts at `rest`. Run ticks `t` = 0 to `duration - 1`. On each tick, first lower the voltage by `leak`, but never below `rest`. Then add every input with that `t`. When the voltage is at or above `threshold`, record `t`, set the voltage to `rest` and ignore inputs for the next `refractory` ticks. Return the spike ticks in rising order.\n\n`firingRate(spikes, duration)` returns spikes per second for a run of `duration` ms. Throw a `RangeError` whose message contains `duration` when `duration` is 0 or less.\n\n**Example.** `spikeTimes([{ t: 10, mv: 5 }, { t: 10, mv: 5 }, { t: 10, mv: 5 }], { duration: 20 })` returns `[10]`, because -70 + 3 x 5 = -55. `firingRate([10, 20], 100)` returns `20`.\n\n**Simplification.** Real neurons leak in proportion to the voltage, and the spike has a shape. Here the leak is a fixed number of mV per tick and a spike is one instant.",
+    "prompt": "Write two small functions. The first simulates a leaky integrate-and-fire neuron and returns its spike times. The second turns spike times into a firing rate.\n\n**Contracts.** `spikeTimes(inputs, options)`: `inputs` is a list of `{ t, mv }`, an input of `mv` millivolts at tick `t` (whole ms, any order, `mv` may be negative). `options` is `{ duration, rest = -70, threshold = -55, leak = 1, refractory = 2 }`. The voltage starts at `rest`. Run ticks `t` = 0 to `duration - 1`. On each tick, first move the voltage `leak` mV toward `rest`, and stop at `rest`. Then add every input with that `t`. When the voltage is at or above `threshold`, record `t`, set the voltage to `rest` and ignore inputs for the next `refractory` ticks. Return the spike ticks in rising order.\n\n`firingRate(spikes, duration)` returns spikes per second for a run of `duration` ms. Throw a `RangeError` whose message contains `duration` when `duration` is 0 or less.\n\n**Example.** `spikeTimes([{ t: 10, mv: 5 }, { t: 10, mv: 5 }, { t: 10, mv: 5 }], { duration: 20 })` returns `[10]`, because -70 + 3 x 5 = -55. `firingRate([10, 20], 100)` returns `20`.\n\n**Simplification.** Real neurons leak in proportion to how far the voltage is from rest, so it decays exponentially. Here the leak is a fixed number of mV per tick. A spike is one instant, and nothing fires during the refractory period, though a stronger input can fire a real neuron late in it.",
     "hints": [
-      "Keep the voltage in a variable and loop over the ticks. Lower it by `leak` with `Math.max(rest, v - leak)`.",
+      "Keep the voltage in a variable and loop over the ticks. Each tick, move it toward `rest` by `leak`: use `Math.max` when it is above `rest` and `Math.min` when it is below.",
       "Track the last tick that ignores inputs. After a spike at `t`, that tick is `t + refractory`. Skip the inputs while `t` is at or below it.",
       "On each tick, loop over `inputs` and add the `mv` of every input whose `t` equals the tick."
     ]

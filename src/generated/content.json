@@ -1,6 +1,6 @@
 {
-  "sourceHash": "b20c408a48ab51b6877a26fc08aa77a447a1adec30c2cd2ab6441c3fb4dd677f",
-  "generatedHash": "c9025f823ee5f7af3c7b308f5836d1ffe8b52825b41207647c56ae33c85208e5",
+  "sourceHash": "b16630ab0cb79ccb2d79f49bee69df5bd54ccb66764c44aec10ada45a25a2738",
+  "generatedHash": "926d4caf6a907f2066d0a8846bd7b91f6dd741610f758564b22e1d9c091011c3",
   "courses": [
     {
       "id": "patterns",
@@ -237,6 +237,16 @@
       "title": "Thinking and behaviour",
       "note": "How people think, reason, decide, behave and influence each other. A first table of contents, not yet checked against academic sources.",
       "modules": [
+        {
+          "id": "how-the-brain-works",
+          "title": "How the brain works",
+          "track": "mind",
+          "part": "Brain basics",
+          "lessons": [
+            "neuron-firing"
+          ],
+          "planned": []
+        },
         {
           "id": "tb-01",
           "title": "Attention and perception",
@@ -1847,6 +1857,26 @@
         "pitfalls": 2
       },
       "labTitle": "Spot a double standard in a check log"
+    },
+    {
+      "id": "neuron-firing",
+      "track": "mind",
+      "title": "How a neuron fires",
+      "why": "When you read about the brain or neural networks and need to know what one neuron does before it sends a signal.",
+      "steps": 10,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "sheet": {
+        "summary": "A neuron sums its inputs, leaks back toward rest and fires an all-or-nothing spike at threshold. A stronger input gives more spikes, not bigger ones.",
+        "points": 6,
+        "pitfalls": 3
+      },
+      "labTitle": "Simulate a leaky neuron"
     },
     {
       "id": "oauth-pkce",

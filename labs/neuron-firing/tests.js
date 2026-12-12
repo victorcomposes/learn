@@ -14,36 +14,43 @@ function assertThrows(fn, type, mustContain, what) {
   throw new Error(`${what}: expected a ${type.name}, got a normal return`);
 }
 
-const nudge = (t, mv) => ({ t, mv });
+const input = (t, mv) => ({ t, mv });
 // A steady drip: one input of `mv` on every tick.
-const drip = (mv, n) => Array.from({ length: n }, (_, t) => nudge(t, mv));
+const drip = (mv, n) => Array.from({ length: n }, (_, t) => input(t, mv));
 
 export const tests = [
   {
-    name: 'The lesson example: three 5 mV nudges at once reach -55 mV and fire',
+    name: 'The lesson example: three 5 mV inputs at once reach -55 mV and fire',
     run: async (m) => {
-      assertEqual(m.spikeTimes([nudge(10, 5), nudge(10, 5), nudge(10, 5)], { duration: 20 }), [10], '-70 + 3 x 5 = -55, equal to the threshold');
-      assertEqual(m.spikeTimes([nudge(10, 5), nudge(10, 5)], { duration: 20 }), [], '-70 + 2 x 5 = -60, below the threshold');
+      assertEqual(m.spikeTimes([input(10, 5), input(10, 5), input(10, 5)], { duration: 20 }), [10], '-70 + 3 x 5 = -55, equal to the threshold');
+      assertEqual(m.spikeTimes([input(10, 5), input(10, 5)], { duration: 20 }), [], '-70 + 2 x 5 = -60, below the threshold');
     },
   },
   {
-    name: 'Nudges far apart fade and never fire',
+    name: 'Inputs far apart fade and never fire',
     run: async (m) => {
-      assertEqual(m.spikeTimes([nudge(10, 5), nudge(20, 5), nudge(30, 5)], { duration: 40 }), [], 'three 5 mV nudges, 10 ticks apart');
+      assertEqual(m.spikeTimes([input(10, 5), input(20, 5), input(30, 5)], { duration: 40 }), [], 'three 5 mV inputs, 10 ticks apart');
     },
   },
   {
     name: 'The leak runs before the inputs, one tick at a time',
     run: async (m) => {
-      assertEqual(m.spikeTimes([nudge(10, 8), nudge(11, 8)], { duration: 20 }), [11], 'two ticks: -62, then -63 + 8 = -55');
-      assertEqual(m.spikeTimes([nudge(10, 8), nudge(12, 8)], { duration: 20 }), [], 'one tick longer: -62, then -64 + 8 = -56');
-      assertEqual(m.spikeTimes([nudge(10, 5), nudge(20, 5), nudge(30, 5)], { duration: 40, leak: 0 }), [30], 'with no leak the nudges sum: -65, -60, -55');
+      assertEqual(m.spikeTimes([input(10, 8), input(11, 8)], { duration: 20 }), [11], 'two ticks: -62, then -63 + 8 = -55');
+      assertEqual(m.spikeTimes([input(10, 8), input(12, 8)], { duration: 20 }), [], 'one tick longer: -62, then -64 + 8 = -56');
+      assertEqual(m.spikeTimes([input(10, 5), input(20, 5), input(30, 5)], { duration: 40, leak: 0 }), [30], 'with no leak the inputs sum: -65, -60, -55');
     },
   },
   {
     name: 'The leak never takes the voltage below rest',
     run: async (m) => {
-      assertEqual(m.spikeTimes([nudge(50, 15)], { duration: 60 }), [50], 'a long wait at rest, then one 15 mV nudge');
+      assertEqual(m.spikeTimes([input(50, 15)], { duration: 60 }), [50], 'a long wait at rest, then one 15 mV input');
+    },
+  },
+  {
+    name: 'An inhibitory input lowers the voltage, and the leak lifts it back to rest',
+    run: async (m) => {
+      assertEqual(m.spikeTimes([input(10, 5), input(10, 5), input(10, 5), input(10, -5)], { duration: 20 }), [], '-70 + 15 - 5 = -60, below the threshold');
+      assertEqual(m.spikeTimes([input(10, -5), input(11, 8), input(11, 8)], { duration: 20 }), [], '-75, then the leak lifts it to -74, then -74 + 16 = -58');
     },
   },
   {
@@ -57,8 +64,8 @@ export const tests = [
   {
     name: 'Input order does not matter and a late input is ignored',
     run: async (m) => {
-      assertEqual(m.spikeTimes([nudge(11, 8), nudge(10, 8)], { duration: 20 }), [11], 'unsorted inputs');
-      assertEqual(m.spikeTimes([nudge(10, 8), nudge(11, 8)], { duration: 11 }), [], 'the input at tick 11 is outside a 11 ms run');
+      assertEqual(m.spikeTimes([input(11, 8), input(10, 8)], { duration: 20 }), [11], 'unsorted inputs');
+      assertEqual(m.spikeTimes([input(10, 8), input(11, 8)], { duration: 11 }), [], 'the input at tick 11 is outside a 11 ms run');
     },
   },
   {
