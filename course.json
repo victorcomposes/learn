@@ -236,6 +236,16 @@
       "note": "How people think, reason, decide, behave and influence each other. A first table of contents, not yet checked against academic sources.",
       "modules": [
         {
+          "id": "how-the-brain-works",
+          "title": "How the brain works",
+          "track": "mind",
+          "part": "Brain basics",
+          "lessons": [
+            "neuron-firing"
+          ],
+          "planned": []
+        },
+        {
           "id": "tb-01",
           "title": "Attention and perception",
           "track": "mind",

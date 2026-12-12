@@ -1,0 +1,1066 @@
+{
+  "id": "neuron-firing",
+  "track": "mind",
+  "title": "How a neuron fires",
+  "why": "When you read about the brain or neural networks and need to know what one neuron does before it sends a signal.",
+  "sources": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons",
+    "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+    "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html",
+    "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html"
+  ],
+  "lesson": {
+    "title": "How a neuron fires",
+    "subtitle": "A tipping bucket that fires at a line",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "9 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "How a bucket with a leak tips at a line",
+      "How a neuron works like that bucket",
+      "Why close inputs add and slow ones fade",
+      "What opens and shuts during a spike",
+      "Why a stronger input gives more spikes, not bigger ones"
+    ],
+    "metrics": [
+      {
+        "id": "level",
+        "label": "Level or voltage",
+        "icon": "gauge"
+      },
+      {
+        "id": "result",
+        "label": "Result",
+        "icon": "bolt"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A bucket that tips",
+        "short": "The bucket",
+        "tag": "Bucket",
+        "body": "At a water park, a big bucket hangs over the crowd. Water pours into it at **2 litres a minute**. The bucket starts empty.\n\nA line at **10 litres** marks the bucket. When the water reaches the line, the bucket tips. Everyone gets soaked at once.\n\nThe sum: 0 L + 5 min x 2 L/min = **10 L**. Then the bucket returns empty and starts again.",
+        "metrics": {
+          "level": "10 L",
+          "result": "Tips"
+        },
+        "changed": [
+          "Line: 10 L",
+          "Pour: 2 L/min",
+          "Tips, then empty"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "L",
+          "tanks": [
+            {
+              "id": "bucket",
+              "label": "Bucket",
+              "min": 0,
+              "max": 12,
+              "level": {
+                "value": 10,
+                "text": "10 L"
+              },
+              "in": {
+                "rate": 2,
+                "text": "pour 2 L/min"
+              },
+              "mark": {
+                "value": 10,
+                "text": "line 10 L"
+              },
+              "reset": {
+                "value": 0,
+                "text": "0 L"
+              }
+            }
+          ],
+          "fire": "bucket",
+          "fireText": "Tips",
+          "caption": "It tips at the line and returns empty."
+        }
+      },
+      {
+        "title": "A small hole",
+        "short": "The leak",
+        "tag": "Leak",
+        "body": "Now the bucket has a small hole in the bottom. Water leaves through it at **1 litre a minute**.\n\nA slow trickle pours into the bucket at **1 litre a minute**. The bucket holds **3 litres** and the line is at 10 litres.\n\nCall a hole like this a **leak**.",
+        "metrics": {
+          "level": "3 L",
+          "result": "?"
+        },
+        "changed": [
+          "Pour: 1 L/min",
+          "Leak: 1 L/min"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "L",
+          "tanks": [
+            {
+              "id": "bucket",
+              "label": "Bucket",
+              "min": 0,
+              "max": 12,
+              "level": {
+                "value": 3,
+                "text": "3 L"
+              },
+              "in": {
+                "rate": 1,
+                "text": "pour 1 L/min"
+              },
+              "out": {
+                "rate": 1,
+                "text": "leak 1 L/min"
+              },
+              "mark": {
+                "value": 10,
+                "text": "line 10 L"
+              },
+              "reset": {
+                "value": 0,
+                "text": "0 L"
+              }
+            }
+          ]
+        },
+        "guess": {
+          "q": "The trickle is 1 L/min and the leak is 1 L/min. Will the bucket ever tip?",
+          "options": [
+            "No, the leak matches it",
+            "Yes, but slowly"
+          ],
+          "answer": 0,
+          "why": "1 L/min in - 1 L/min out = 0 L/min. The level stays at 3 L, far below the 10 L line. A slow pour never tips a leaky bucket."
+        }
+      },
+      {
+        "title": "A faster pour",
+        "short": "All or nothing",
+        "tag": "All or nothing",
+        "body": "Now pour faster: **6 litres a minute**. The leak still takes 1 litre a minute.\n\nThe sum: 0 L + 2 min x (6 L/min - 1 L/min) = **10 L**. So the bucket tips every 2 minutes. At 2 L/min with no leak, it tips every 5 minutes. A faster pour means more tips each minute.\n\nEach tip dumps all 10 L, never 5 L. The bucket tips fully or not at all. This is **all-or-nothing**.",
+        "metrics": {
+          "level": "10 L",
+          "result": "All 10 L"
+        },
+        "changed": [
+          "Pour: 6 L/min",
+          "Tips every 2 min",
+          "Always the whole 10 L"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "L",
+          "tanks": [
+            {
+              "id": "bucket",
+              "label": "Bucket",
+              "min": 0,
+              "max": 12,
+              "level": {
+                "value": 10,
+                "text": "10 L"
+              },
+              "in": {
+                "rate": 6,
+                "text": "pour 6 L/min"
+              },
+              "out": {
+                "rate": 1,
+                "text": "leak 1 L/min"
+              },
+              "mark": {
+                "value": 10,
+                "text": "line 10 L"
+              },
+              "reset": {
+                "value": 0,
+                "text": "0 L"
+              }
+            }
+          ],
+          "fire": "bucket",
+          "fireText": "Tips",
+          "caption": "Each tip dumps the whole 10 L."
+        }
+      },
+      {
+        "title": "The neuron is the bucket",
+        "short": "The neuron",
+        "tag": "Neuron",
+        "body": "A neuron works like the bucket. The bucket's line is the neuron's **threshold**, at -55 mV. A millivolt (mV) is a thousandth of a volt.\n\nAn empty bucket is a neuron at rest, near -70 mV. Each input from another neuron is a nudge of water. Here one nudge adds 5 mV.\n\nThe sum: -70 mV + 3 x 5 mV = **-55 mV**. The voltage reaches the threshold, and the neuron fires. These numbers are typical, and they vary between neurons.",
+        "metrics": {
+          "level": "-55 mV",
+          "result": "Fires"
+        },
+        "changed": [
+          "Rest: -70 mV",
+          "Threshold: -55 mV",
+          "One input: +5 mV"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "mV",
+          "tanks": [
+            {
+              "id": "neuron",
+              "label": "Neuron",
+              "min": -80,
+              "max": -40,
+              "level": {
+                "value": -55,
+                "text": "-55 mV"
+              },
+              "in": {
+                "rate": 3,
+                "text": "3 inputs x 5 mV"
+              },
+              "mark": {
+                "value": -55,
+                "text": "threshold -55 mV"
+              },
+              "reset": {
+                "value": -70,
+                "text": "-70 mV"
+              }
+            }
+          ],
+          "fire": "neuron",
+          "fireText": "Fires",
+          "caption": "The line is the threshold. The neuron fires, then returns to rest."
+        }
+      },
+      {
+        "title": "Close inputs add together",
+        "short": "Summation",
+        "tag": "Summation",
+        "body": "One nudge lifts the neuron from -70 mV to -65 mV. Then the leak pulls the voltage back toward -70 mV.\n\nSo nudges that arrive far apart fade. Each one is gone before the next arrives, and the neuron never fires.\n\nNudges that arrive close together add. The sum: -70 mV + 3 x 5 mV = **-55 mV**. Call this adding **summation**.",
+        "metrics": {
+          "level": "-65 mV",
+          "result": "Fades"
+        },
+        "changed": [
+          "After one nudge: -65 mV",
+          "Leak: 1 mV/ms",
+          "Far apart: fades"
+        ],
+        "stage": {
+          "type": "tank",
+          "unit": "mV",
+          "tanks": [
+            {
+              "id": "neuron",
+              "label": "Neuron",
+              "min": -80,
+              "max": -40,
+              "level": {
+                "value": -65,
+                "text": "-65 mV"
+              },
+              "in": {
+                "rate": 0,
+                "text": "no input"
+              },
+              "out": {
+                "rate": 1,
+                "text": "leak 1 mV/ms"
+              },
+              "mark": {
+                "value": -55,
+                "text": "threshold -55 mV"
+              },
+              "reset": {
+                "value": -70,
+                "text": "-70 mV"
+              }
+            }
+          ],
+          "caption": "One nudge: -70 mV + 5 mV = -65 mV. The leak drains it."
+        },
+        "guess": {
+          "q": "Three 5 mV nudges arrive 30 ms apart. The leak takes 1 mV per ms. Will it fire?",
+          "options": [
+            "No, each one fades first",
+            "Yes, 3 x 5 mV is enough"
+          ],
+          "answer": 0,
+          "why": "Each 5 mV nudge is gone after 5 ms, long before the next one. The voltage never passes -65 mV. Only close nudges sum to -55 mV."
+        }
+      },
+      {
+        "title": "The spike starts",
+        "short": "The spike",
+        "tag": "Spike",
+        "body": "At -55 mV the neuron fires a **spike**, also called an action potential. Sodium channels open in the cell membrane. Sodium ions (Na+) enter the cell fast.\n\nNa+ carries positive charge, so the voltage rises fast to about +35 mV. Textbooks give +30 to +40 mV. The whole spike lasts about 2 ms.\n\nHodgkin and Huxley measured these currents in a squid's giant axon, in 1952.",
+        "metrics": {
+          "level": "+35 mV",
+          "result": "Spike"
+        },
+        "changed": [
+          "Na+ channels: open",
+          "Na+ flows in",
+          "Voltage: +35 mV"
+        ],
+        "stage": {
+          "type": "line",
+          "unit": "ms",
+          "x": "time (ms)",
+          "upTo": 1.9,
+          "ticks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "lanes": [
+            {
+              "id": "v",
+              "label": "Membrane voltage"
+            },
+            {
+              "id": "na",
+              "label": "Na+ channels open"
+            },
+            {
+              "id": "k",
+              "label": "K+ channels open"
+            }
+          ],
+          "series": [
+            {
+              "id": "v",
+              "label": "Voltage",
+              "lane": "v",
+              "points": [
+                [
+                  0,
+                  -70
+                ],
+                [
+                  1,
+                  -70
+                ],
+                [
+                  1.3,
+                  -55
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  1.9,
+                  35
+                ],
+                [
+                  2.3,
+                  10
+                ],
+                [
+                  2.8,
+                  -40
+                ],
+                [
+                  3.4,
+                  -75
+                ],
+                [
+                  4.2,
+                  -80
+                ],
+                [
+                  5,
+                  -72
+                ],
+                [
+                  6,
+                  -70
+                ]
+              ],
+              "text": "+35 mV",
+              "tone": "info"
+            },
+            {
+              "id": "na",
+              "label": "Na+",
+              "lane": "na",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1.3,
+                  0.3
+                ],
+                [
+                  1.6,
+                  0.9
+                ],
+                [
+                  1.9,
+                  1
+                ],
+                [
+                  2.3,
+                  0.1
+                ],
+                [
+                  2.8,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "open",
+              "tone": "warn"
+            },
+            {
+              "id": "k",
+              "label": "K+",
+              "lane": "k",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  2.3,
+                  0.2
+                ],
+                [
+                  2.8,
+                  0.7
+                ],
+                [
+                  3.4,
+                  1
+                ],
+                [
+                  4.2,
+                  0.7
+                ],
+                [
+                  5,
+                  0.2
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "closed",
+              "tone": "ok"
+            }
+          ],
+          "marks": [
+            {
+              "at": 1.3,
+              "text": "threshold -55 mV"
+            }
+          ],
+          "cursor": {
+            "text": "peak +35 mV"
+          }
+        }
+      },
+      {
+        "title": "The spike ends",
+        "short": "The fall",
+        "tag": "Falling",
+        "body": "At the peak, the sodium channels shut. Potassium channels (K+) open. Potassium ions carry positive charge out of the cell, so the voltage falls fast.\n\nThe voltage dips below rest. Then the potassium channels close, and the voltage returns to -70 mV.",
+        "metrics": {
+          "level": "below rest",
+          "result": "Falls"
+        },
+        "changed": [
+          "Na+ channels: shut",
+          "K+ channels: open",
+          "K+ flows out"
+        ],
+        "stage": {
+          "type": "line",
+          "unit": "ms",
+          "x": "time (ms)",
+          "upTo": 3.4,
+          "ticks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "lanes": [
+            {
+              "id": "v",
+              "label": "Membrane voltage"
+            },
+            {
+              "id": "na",
+              "label": "Na+ channels open"
+            },
+            {
+              "id": "k",
+              "label": "K+ channels open"
+            }
+          ],
+          "series": [
+            {
+              "id": "v",
+              "label": "Voltage",
+              "lane": "v",
+              "points": [
+                [
+                  0,
+                  -70
+                ],
+                [
+                  1,
+                  -70
+                ],
+                [
+                  1.3,
+                  -55
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  1.9,
+                  35
+                ],
+                [
+                  2.3,
+                  10
+                ],
+                [
+                  2.8,
+                  -40
+                ],
+                [
+                  3.4,
+                  -75
+                ],
+                [
+                  4.2,
+                  -80
+                ],
+                [
+                  5,
+                  -72
+                ],
+                [
+                  6,
+                  -70
+                ]
+              ],
+              "text": "below rest",
+              "tone": "info"
+            },
+            {
+              "id": "na",
+              "label": "Na+",
+              "lane": "na",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1.3,
+                  0.3
+                ],
+                [
+                  1.6,
+                  0.9
+                ],
+                [
+                  1.9,
+                  1
+                ],
+                [
+                  2.3,
+                  0.1
+                ],
+                [
+                  2.8,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "closed",
+              "tone": "warn"
+            },
+            {
+              "id": "k",
+              "label": "K+",
+              "lane": "k",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  2.3,
+                  0.2
+                ],
+                [
+                  2.8,
+                  0.7
+                ],
+                [
+                  3.4,
+                  1
+                ],
+                [
+                  4.2,
+                  0.7
+                ],
+                [
+                  5,
+                  0.2
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "open",
+              "tone": "ok"
+            }
+          ],
+          "cursor": {
+            "text": "K+ open"
+          }
+        }
+      },
+      {
+        "title": "A short rest",
+        "short": "Refractory",
+        "tag": "Refractory",
+        "body": "Just after a spike, the sodium channels cannot open again at once. So the neuron cannot fire for a short time, even with a strong input.\n\nThis short time is the **refractory period**. The neuron then sits at -70 mV and is ready for the next input.",
+        "metrics": {
+          "level": "-70 mV",
+          "result": "Cannot fire"
+        },
+        "changed": [
+          "Short wait",
+          "Then back at -70 mV"
+        ],
+        "stage": {
+          "type": "line",
+          "unit": "ms",
+          "x": "time (ms)",
+          "upTo": 6,
+          "ticks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "lanes": [
+            {
+              "id": "v",
+              "label": "Membrane voltage"
+            },
+            {
+              "id": "na",
+              "label": "Na+ channels open"
+            },
+            {
+              "id": "k",
+              "label": "K+ channels open"
+            }
+          ],
+          "series": [
+            {
+              "id": "v",
+              "label": "Voltage",
+              "lane": "v",
+              "points": [
+                [
+                  0,
+                  -70
+                ],
+                [
+                  1,
+                  -70
+                ],
+                [
+                  1.3,
+                  -55
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  1.9,
+                  35
+                ],
+                [
+                  2.3,
+                  10
+                ],
+                [
+                  2.8,
+                  -40
+                ],
+                [
+                  3.4,
+                  -75
+                ],
+                [
+                  4.2,
+                  -80
+                ],
+                [
+                  5,
+                  -72
+                ],
+                [
+                  6,
+                  -70
+                ]
+              ],
+              "text": "-70 mV",
+              "tone": "info"
+            },
+            {
+              "id": "na",
+              "label": "Na+",
+              "lane": "na",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1.3,
+                  0.3
+                ],
+                [
+                  1.6,
+                  0.9
+                ],
+                [
+                  1.9,
+                  1
+                ],
+                [
+                  2.3,
+                  0.1
+                ],
+                [
+                  2.8,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "closed",
+              "tone": "warn"
+            },
+            {
+              "id": "k",
+              "label": "K+",
+              "lane": "k",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.6,
+                  0
+                ],
+                [
+                  2.3,
+                  0.2
+                ],
+                [
+                  2.8,
+                  0.7
+                ],
+                [
+                  3.4,
+                  1
+                ],
+                [
+                  4.2,
+                  0.7
+                ],
+                [
+                  5,
+                  0.2
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "text": "closed",
+              "tone": "ok"
+            }
+          ],
+          "cursor": {
+            "x": 2.8,
+            "text": "no new spike"
+          }
+        }
+      },
+      {
+        "title": "More input, more spikes",
+        "short": "Rate coding",
+        "tag": "Rate coding",
+        "body": "Every spike has the same size, about +35 mV. Like the bucket's 10 L, it is all-or-nothing. A stronger input cannot make a bigger spike.\n\nIt makes spikes come more often. In this example, a weak input gives 2 spikes in 100 ms. The sum: 2 spikes x 10 = **20 spikes a second**. A strong input gives 5 spikes in 100 ms, or 5 x 10 = **50 a second**.\n\nThe firing rate carries the message. Call this **rate coding**.",
+        "metrics": {
+          "level": "same size",
+          "result": "5 spikes"
+        },
+        "changed": [
+          "Weak: 2 spikes",
+          "Strong: 5 spikes",
+          "Same size"
+        ],
+        "stage": {
+          "type": "line",
+          "unit": "train",
+          "x": "time (ms)",
+          "upTo": 100,
+          "ticks": [
+            0,
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "lanes": [
+            {
+              "id": "weak",
+              "label": "Weak input"
+            },
+            {
+              "id": "strong",
+              "label": "Strong input"
+            }
+          ],
+          "series": [
+            {
+              "id": "weak",
+              "label": "Weak",
+              "lane": "weak",
+              "shape": "step",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  23,
+                  0
+                ],
+                [
+                  70,
+                  1
+                ],
+                [
+                  73,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ]
+              ],
+              "text": "2 spikes",
+              "tone": "warn"
+            },
+            {
+              "id": "strong",
+              "label": "Strong",
+              "lane": "strong",
+              "shape": "step",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  13,
+                  0
+                ],
+                [
+                  30,
+                  1
+                ],
+                [
+                  33,
+                  0
+                ],
+                [
+                  50,
+                  1
+                ],
+                [
+                  53,
+                  0
+                ],
+                [
+                  70,
+                  1
+                ],
+                [
+                  73,
+                  0
+                ],
+                [
+                  90,
+                  1
+                ],
+                [
+                  93,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ]
+              ],
+              "text": "5 spikes",
+              "tone": "ok"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Why does a slow trickle never tip a bucket that has a hole?",
+      "a": "The leak removes as much as the trickle adds: 1 L/min - 1 L/min = 0 L/min. The level stays far below the 10 L line.",
+      "points": [
+        "The leak removes as much as the trickle adds: 1 L/min - 1 L/min = 0",
+        "So the level never reaches the 10 L line"
+      ],
+      "step": 2
+    },
+    {
+      "id": "c2",
+      "q": "Three 5 mV nudges arrive 30 ms apart. Why does the neuron not fire?",
+      "a": "The leak drains each nudge before the next one arrives. Only nudges close together sum to -55 mV.",
+      "points": [
+        "The leak drains each 5 mV nudge before the next one arrives",
+        "Only nudges close together sum to the -55 mV threshold"
+      ],
+      "step": 5
+    },
+    {
+      "id": "c3",
+      "q": "What makes the voltage shoot up and then fall during a spike?",
+      "a": "Sodium channels open and Na+ enters the cell, so the voltage rises fast. Then the sodium channels shut and potassium channels open, and K+ flows out.",
+      "points": [
+        "Na+ channels open and Na+ enters the cell, so the voltage rises fast",
+        "Na+ channels shut and K+ channels open",
+        "K+ flows out, so the voltage falls, below rest at first"
+      ],
+      "step": 7
+    },
+    {
+      "id": "c4",
+      "q": "A strong input arrives just after a spike. Why does the neuron not fire at once?",
+      "a": "It is in the refractory period. The sodium channels cannot open again at once, so no new spike can start.",
+      "points": [
+        "It is in the refractory period, a short time after a spike",
+        "The sodium channels cannot open again at once"
+      ],
+      "step": 8
+    },
+    {
+      "id": "c5",
+      "q": "How does a neuron tell its neighbours that an input is strong?",
+      "a": "Every spike has the same size, so a strong input makes spikes come more often. The firing rate carries the message.",
+      "points": [
+        "Every spike has the same size, so size cannot carry the message",
+        "A strong input makes spikes come more often"
+      ],
+      "step": 9
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A neuron sums its inputs, leaks back toward rest and fires an all-or-nothing spike at threshold. A stronger input gives more spikes, not bigger ones.",
+    "points": [
+      "**Typical values**: rest -70 mV, threshold -55 mV, peak about +30 to +40 mV. They vary between neurons.",
+      "**Leak**: pulls the voltage back toward rest, so a lone or slow input fades.",
+      "**Summation**: inputs close together add. Three 5 mV inputs: -70 mV + 3 x 5 mV = -55 mV.",
+      "**Spike**: Na+ channels open and Na+ enters. Then Na+ channels shut, K+ channels open and K+ leaves the cell.",
+      "**Refractory period**: a short time after a spike when the neuron cannot fire again.",
+      "**Rate coding**: every spike has the same size. A stronger input gives more spikes each second."
+    ],
+    "pitfalls": [
+      "The 5 mV nudge, the 1 mV/ms leak and the spike counts are examples, not measurements. Real values vary.",
+      "The lab model keeps the leak, the threshold and the refractory period. It skips the spike shape and the channels."
+    ]
+  },
+  "lab": {
+    "title": "Simulate a leaky neuron",
+    "prompt": "Write two small functions. The first simulates a leaky integrate-and-fire neuron and returns its spike times. The second turns spike times into a firing rate.\n\n**Contracts.** `spikeTimes(inputs, options)`: `inputs` is a list of `{ t, mv }`, a nudge of `mv` millivolts at tick `t` (whole ms, any order). `options` is `{ duration, rest = -70, threshold = -55, leak = 1, refractory = 2 }`. The voltage starts at `rest`. Run ticks `t` = 0 to `duration - 1`. On each tick, first lower the voltage by `leak`, but never below `rest`. Then add every input with that `t`. When the voltage is at or above `threshold`, record `t`, set the voltage to `rest` and ignore inputs for the next `refractory` ticks. Return the spike ticks in rising order.\n\n`firingRate(spikes, duration)` returns spikes per second for a run of `duration` ms. Throw a `RangeError` whose message contains `duration` when `duration` is 0 or less.\n\n**Example.** `spikeTimes([{ t: 10, mv: 5 }, { t: 10, mv: 5 }, { t: 10, mv: 5 }], { duration: 20 })` returns `[10]`, because -70 + 3 x 5 = -55. `firingRate([10, 20], 100)` returns `20`.\n\n**Simplification.** Real neurons leak in proportion to the voltage, and the spike has a shape. Here the leak is a fixed number of mV per tick and a spike is one instant.",
+    "hints": [
+      "Keep the voltage in a variable and loop over the ticks. Lower it by `leak` with `Math.max(rest, v - leak)`.",
+      "Track the last tick that ignores inputs. After a spike at `t`, that tick is `t + refractory`. Skip the inputs while `t` is at or below it.",
+      "On each tick, loop over `inputs` and add the `mv` of every input whose `t` equals the tick."
+    ]
+  }
+}
