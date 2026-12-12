@@ -504,7 +504,7 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
   .ad-lesson .hd { order: 0; } .ad-lesson .stage { order: 1; height: min(66vh, 560px); min-height: 380px; flex: none; } .ad-lesson .narr { order: 2; overflow: visible; flex: none; } .ad-lesson .narr-body { overflow: visible; } .ad-lesson .stepper { order: 3; } .ad-lesson .learn { order: 4; }
   .chips { right: 10px; left: 10px; top: 52px; gap: 6px; flex-wrap: wrap; } .chip { flex: 1 1 calc(50% - 6px); min-width: 0; padding: 4px 9px 5px; border-radius: 8px; } .chip-v { font-size: 12.5px; white-space: nowrap; } .chip-l { font-size: 9.5px; letter-spacing: .04em; white-space: nowrap; overflow: visible; } .chip-l .gl { display: none; }
   .stage-actions { top: 10px; } .stage-bar { top: 10px; left: 10px; }
-  .stp { padding: 6px 6px 4px; } .stp li span { display: none; } .stp li.active span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: center; position: absolute; top: 40px; width: 170px; left: 50%; transform: translateX(-50%); } .stepper { padding-bottom: 46px; }
+  .stp { padding: 6px 6px 4px; container-type: inline-size; } /* the label centres on its dot, measured in the stepper's own width */ .stp li span { display: none; } .stp li.active span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: center; position: absolute; top: 46px; left: 0; right: auto; width: max-content; max-width: 170px; transform: translateX(clamp(0px, calc(6px + (var(--i) + .5) * 100cqw / var(--n) - 50%), calc(100cqw + 12px - 100%))); } .stp li { position: static; } .stepper { padding-bottom: 46px; }
   .stp .dot { width: 26px; height: 26px; font-size: 10px; }
   .stp::before { top: 19px; left: calc(6px + 100% / var(--n, 10) / 2); right: calc(6px + 100% / var(--n, 10) / 2); }
   .keys { display: none; }
@@ -518,9 +518,6 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
   .mbar .btn { flex: 0 0 auto; } .mbar .primary { flex: 1 1 auto; justify-content: space-between; min-width: 0; } .mbar .primary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .mb-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .narr-nav { display: none; }
-  .stp li.active span { max-width: none; width: 170px; text-align: center; }
-  .stp li:first-child.active span { left: 0; transform: none; text-align: left; }
-  .stp li:last-child.active span { left: auto; right: 0; transform: none; text-align: right; }
   .ad-network .ctrls { display: none; }
   .mbar .primary { justify-content: center !important; gap: 8px; }
   .mbar .btn.icon { padding: 7px 12px; }
@@ -539,6 +536,498 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
 [data-embed] .more-below { display: inline-flex; position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1.5px solid var(--edge); background: var(--panel); color: var(--head); font: inherit; font-size: 11px; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
 [data-embed] .more-below .down { transform: rotate(90deg); width: 13px; height: 13px; }
 [data-style="paper"][data-embed] .more-below { border: 2px solid var(--ink); border-radius: 11px; box-shadow: 0 3px 0 var(--ink); }
+
+/* ---------- flat stages: a step with a "stage" draws a chart in screen pixels on its own layer ---------- */
+.flat-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; pointer-events: none; }
+.stage.is-flat .stage-legend { visibility: hidden; } /* hidden, not removed, so the diagram layout still reserves its room */
+.ft { font-family: var(--f-mono); fill: var(--text); }
+.ft-l { font-family: var(--f-name); fill: var(--head); font-weight: 700; }
+[data-style="blueprint"] .ft-l { font-weight: 600; letter-spacing: .02em; }
+.ft-v { fill: var(--head); font-weight: 700; }
+.ft-n, .ft-c { fill: var(--muted); }
+.ft-s { fill: var(--muted); font-weight: 700; }
+.ft-g { fill: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; } /* a group heading: as strong as the row labels. The halo keeps a floor edge from running through a letter */
+.ft-r { fill: var(--text); } /* the two readings of a lens: a hollow dot and plain text, the one on show has a filled dot and a bold --head name. Not links: no underline */
+.ft-ro { fill: var(--head); font-weight: 700; }
+.fz { stroke: var(--text); stroke-width: 1.6; opacity: .8; }
+[data-style="paper"] .fz { stroke-width: 2; }
+[data-style="blueprint"] .fz { stroke-dasharray: 6 5; }
+.fb { --tc: var(--accent); }
+[data-style="paper"] .fb.t-info { --tc: var(--ac); } /* .tone-blue gives paper its blue */
+.fb.t-ok { --tc: var(--ok); } .fb.t-error { --tc: var(--err); } .fb.t-warn { --tc: var(--warn); } .fb.t-muted { --tc: var(--muted); }
+.fh-bg { fill: var(--panel-2); } .fh-l { stroke: var(--muted); stroke-width: 2; }
+.fb-r { rx: 5px; }
+[data-style="paper"] .fb-r { fill: color-mix(in srgb, var(--tc) 62%, var(--pill-bg)); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="paper"] .fb-sh { fill: var(--ink); rx: 5px; }
+[data-style="blueprint"] .fb-r { rx: 1px; fill: color-mix(in srgb, var(--tc) 35%, transparent); stroke: var(--tc); stroke-width: 1.4; }
+[data-style="blueprint"] .fb-sh { display: none; }
+.fb.l-hatched .fb-r { fill: url(#f-hatch); stroke: var(--muted); stroke-width: 2; }
+.fb.l-outline .fb-r { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.fb.l-hatched .fb-sh, .fb.l-outline .fb-sh { display: none; }
+.fb.thin .fb-sh { display: none; } .fb.thin.l-solid .fb-r { fill: color-mix(in srgb, var(--tc) 70%, var(--text)); stroke: none; } .fb.thin.l-hatched .fb-r { stroke-width: 1; }
+/* stage bars in 3D: each bar is a column on the diamond plinth of its row, in the engine's isometric projection. The light is the light of the board stage (left face darkest, right face lighter, top lightest). The height, the text and the lane carry the meaning, the shading only gives depth. */
+.f-bars, .f-floor { --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-bars, [data-theme="dark"] .f-floor { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.fb3-ft, .fb3-ff, .fb3-fr { stroke: var(--b-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.fb3-ft { fill: var(--b-board); } .fb3-ff { fill: var(--b-l); } .fb3-fr { fill: var(--b-r); }
+.fb3-dv { stroke: var(--b-ink); stroke-width: 1.4; stroke-dasharray: 4 4; opacity: .55; }
+.fb3-l, .fb3-r, .fb3-t { stroke-linejoin: round; stroke-linecap: round; }
+[data-style="paper"] .fb3-l { fill: color-mix(in srgb, color-mix(in srgb, var(--tc) 62%, var(--pill-bg)) 86%, #000); stroke: var(--ink); stroke-width: 1.8; }
+[data-style="paper"] .fb3-r { fill: color-mix(in srgb, var(--tc) 52%, #fff); stroke: var(--ink); stroke-width: 1.8; }
+[data-style="paper"] .fb3-t { fill: color-mix(in srgb, var(--tc) 30%, #fff); stroke: var(--ink); stroke-width: 1.8; }
+[data-style="blueprint"] .fb3-l { fill: color-mix(in srgb, var(--tc) 38%, transparent); stroke: var(--tc); stroke-width: 1.4; }
+[data-style="blueprint"] .fb3-r { fill: color-mix(in srgb, var(--tc) 22%, transparent); stroke: var(--tc); stroke-width: 1.4; }
+[data-style="blueprint"] .fb3-t { fill: color-mix(in srgb, var(--tc) 55%, transparent); stroke: var(--tc); stroke-width: 1.4; }
+.fb3.l-hatched .fb3-l { fill: url(#f-hatch); stroke: var(--muted); stroke-width: 1.8; }
+.fb3.l-hatched .fb3-r { fill: color-mix(in srgb, var(--muted) 26%, var(--panel-2)); stroke: var(--muted); stroke-width: 1.8; } .fb3.l-hatched .fb3-t { fill: var(--panel-2); stroke: var(--muted); stroke-width: 1.8; }
+.fb3.l-outline .fb3-l, .fb3.l-outline .fb3-r, .fb3.l-outline .fb3-t { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 4; }
+/* stage panels */
+/* a quiet panel: thin muted frame, panel fill. A lit panel: the strong frame (--stroke), a fill tinted with the figure's colour, and in paper the offset shadow. The lit layer fades in over the quiet one. */
+.fp-r { fill: var(--panel-2); stroke: var(--muted); stroke-width: 1.4; rx: 10px; }
+.fp-rl { fill: color-mix(in srgb, var(--ac) 20%, var(--panel-2)); stroke: var(--stroke); stroke-width: 2.4; rx: 10px; opacity: 0; }
+[data-theme="dark"] .fp-rl { fill: color-mix(in srgb, var(--ac) 11%, var(--panel-2)); } /* a lighter tint in dark, so the figure keeps 3:1 on it */
+.fp-sh { fill: var(--ink); rx: 10px; opacity: 0; }
+[data-style="blueprint"] .fp-sh { display: none; } [data-style="blueprint"] .fp-r, [data-style="blueprint"] .fp-rl { rx: 4px; }
+[data-style="blueprint"] .fp-rl { stroke-width: 1.8; }
+.fp-b { fill: var(--pill-bg); stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; }
+.fp-bl { fill: var(--pill-bg); stroke: var(--stroke); stroke-width: 2.2; stroke-linejoin: round; opacity: 0; }
+.fg { fill: var(--bt); stroke-width: 2; stroke-linejoin: round; }
+[data-style="paper"] .fg { stroke: var(--ink); }
+[data-style="blueprint"] .fg { stroke: var(--line); stroke-width: 1.6; }
+.ft-ps { fill: var(--head); font-weight: 700; } /* what the lit person says */
+.ft-pu { fill: color-mix(in srgb, var(--muted) 62%, var(--text)); } /* what an unlit person says: muted text, never faded. Mixed toward --text so it keeps 4.5:1 on the stage in all four pairs */
+.ft-pw { fill: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; } /* the name under a figure */
+/* the 3D figures of the panels: a shaded pawn (a cone and a sphere) on an isometric floor tile. The tile of the lit panel takes the colour of its figure. The light is the light of the board stage (top lightest, left darkest). The .fg rules above stay: the path stage draws its walker with them. */
+.f-panels { --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; --fp-ln: var(--text); }
+[data-theme="dark"] .f-panels { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+[data-style="paper"] .f-panels { --fp-ln: var(--ink); } [data-style="blueprint"] .f-panels { --fp-ln: var(--line); }
+.f-panels path, .f-panels ellipse, .f-panels circle { stroke-linejoin: round; }
+.fp-fT, .fp-fL, .fp-fR { stroke: var(--b-ink); stroke-width: 1.2; }
+.fp-fT { fill: var(--b-board); } .fp-fL { fill: var(--b-l); } .fp-fR { fill: var(--b-r); }
+.fp-fG { fill: none; stroke: var(--b-ink); stroke-width: 1; opacity: .14; }
+.fp-r, .fp-rl, .fp-sh { display: none; } /* the cards are gone: the floor slab holds the panels, and the lit panel shows by its tile, its bubble frame and its figure */
+.fp-ft, .fp-fl, .fp-fr { stroke: var(--b-ink); stroke-width: 1.2; }
+.fp-ft { fill: var(--b-board); } .fp-fl { fill: var(--b-l); } .fp-fr { fill: var(--b-r); }
+.fp-flt { fill: color-mix(in srgb, var(--ac) 55%, var(--b-board)); stroke: var(--b-ink); stroke-width: 1.2; opacity: 0; }
+.fp-fb, .fp-fh { stroke: var(--fp-ln); stroke-width: 1.8; }
+.fp-fb { fill: var(--br); } .fp-fh { fill: var(--bt); }
+.fp-fs { stroke: none; } .fp-fsh { fill: #000; opacity: .28; stroke: none; }
+/* end stage panels */
+/* stage line */
+.fl-p { --tc: var(--accent); fill: none; stroke: var(--tc); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[data-style="paper"] .fl-p { stroke: color-mix(in srgb, var(--tc) 82%, var(--ink)); stroke-width: 3.4; }
+[data-style="paper"] .fl-p.t-info { --tc: var(--ac); }
+.fl-p.t-ok { --tc: var(--ok); } .fl-p.t-error { --tc: var(--err); } .fl-p.t-warn { --tc: var(--warn); } .fl-p.t-muted { --tc: var(--muted); }
+.fl-p.d1 { stroke-dasharray: 10 6; stroke-linecap: butt; } .fl-p.d2 { stroke-dasharray: 0.1 7; } .fl-p.d3 { stroke-dasharray: 14 5 3 5; stroke-linecap: butt; }
+.fl-ax { stroke: var(--text); stroke-width: 1.6; opacity: .8; }
+[data-style="paper"] .fl-ax { stroke-width: 2; }
+.fl-mk { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 5; }
+[data-style="paper"] .fl-dot .fb-r { stroke-width: 2; }
+[data-style="blueprint"] .fl-dot .fb-r { stroke-width: 2; fill: color-mix(in srgb, var(--tc) 70%, transparent); }
+/* lanes: raised panels with depth, traces with a shadow of depth, a cursor through every panel */
+.fl-pn .pn-t { fill: color-mix(in srgb, var(--panel-2) 70%, var(--stage)); stroke: var(--edge); stroke-width: 1.2; }
+.fl-pn .pn-r { fill: color-mix(in srgb, var(--text) 38%, var(--stage)); } .fl-pn .pn-b { fill: color-mix(in srgb, var(--text) 24%, var(--stage)); }
+.fl-p.fl-sh { stroke: color-mix(in srgb, var(--text) 40%, var(--stage)); opacity: .55; fill: none; }
+.fl-p.fl-rb { stroke: color-mix(in srgb, var(--tc) 40%, #000); opacity: 1; }
+.fl-ds { fill: color-mix(in srgb, var(--text) 40%, var(--stage)); opacity: .55; stroke: none; } .fl-gs { fill: none; stroke: color-mix(in srgb, var(--text) 40%, var(--stage)); stroke-width: 2.6; stroke-linecap: round; opacity: .55; }
+.fl-cu { fill: none; stroke: var(--b-acc); stroke-width: 2.4; } .fl-cs { fill: none; stroke: color-mix(in srgb, var(--b-acc) 45%, var(--stage)); stroke-width: 2.4; opacity: .6; } .fl-ch { fill: var(--b-acc); }
+.fl-gp { fill: none; stroke: var(--b-acc); stroke-width: 2.6; stroke-linecap: round; } /* the bracket of the gap between a guess and what happened: the coral accent of the board stage */
+/* end stage line */
+/* stage path: a road through time in 3D. The ground is a raised slab with an isometric lattice, the roads stand on it with a wall, the signposts are blocks, the past marks are posts and the walker is a pawn. The light is the light of the board stage (top light, left dark, right light). */
+.f-path { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-path { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.f-path path, .f-path rect, .f-path ellipse, .f-path circle { stroke-linejoin: round; }
+.pt { --tc: var(--accent); }
+[data-style="paper"] .pt.t-info { --tc: var(--ac); }
+.pt.t-ok { --tc: var(--ok); } .pt.t-error { --tc: var(--err); } .pt.t-warn { --tc: var(--warn); } .pt.t-muted { --tc: var(--muted); }
+.pg-t, .pg-b, .pg-r { stroke: var(--b-ink); stroke-width: 1.2; }
+.pg-t { fill: color-mix(in srgb, var(--b-board) 60%, var(--stage)); } .pg-b { fill: color-mix(in srgb, var(--b-l) 70%, var(--stage)); } .pg-r { fill: color-mix(in srgb, var(--b-r) 70%, var(--stage)); }
+.pg-lat { fill: url(#pg-lat); stroke: none; } .pg-l { fill: none; stroke: var(--b-ink); stroke-width: 1; opacity: .07; }
+.pr-edge, .pr-surf, .pr-mid, .pr-we, .pr-wf { fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+.pr-edge.k-past, .pr-surf.k-past, .pr-we.k-past, .pr-wf.k-past { stroke-linecap: round; } /* the road behind: hatched and solid-edged, with no centre line. The roads ahead: plain, dashed centre line */
+.pr-edge, .pr-we { stroke: var(--b-ink); stroke-width: calc(var(--rw) + 2.4px); }
+.pr-wf { stroke: color-mix(in srgb, var(--tc) 30%, var(--b-l)); stroke-width: var(--rw); }
+.pr-wf.k-past { stroke: var(--b-l); }
+.pr-surf { stroke-width: var(--rw); }
+[data-style="paper"] .pr-surf.k-ahead { stroke: color-mix(in srgb, var(--tc) 30%, var(--pill-bg)); }
+[data-style="blueprint"] .pr-surf.k-ahead { stroke: color-mix(in srgb, var(--tc) 16%, var(--stage)); }
+.pr-surf.k-past { stroke: url(#f-hatch); }
+.pr-mid { stroke: var(--text); stroke-width: 2; stroke-dasharray: 9 8; }
+.pk { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.ps-t, .ps-l, .ps-r { stroke: var(--b-ink); stroke-width: 1.2; } .ps-t { fill: var(--b-top); } .ps-l { fill: var(--b-l); } .ps-r { fill: var(--b-r); }
+.ps-s, .pf-s { fill: var(--b-ink); stroke: none; opacity: .22; }
+.pp-r { rx: 3px; }
+.pp-b, .pp-rs { stroke: var(--b-ink); stroke-width: 1.2; }
+.pp-b { fill: color-mix(in srgb, var(--tc) 42%, var(--b-l)); } .pp-rs { fill: color-mix(in srgb, var(--tc) 28%, var(--b-r)); }
+[data-style="paper"] .pp-r { fill: color-mix(in srgb, var(--tc) 22%, var(--pill-bg)); stroke: var(--b-ink); stroke-width: 1.6; }
+[data-style="blueprint"] .pp-r { fill: color-mix(in srgb, var(--tc) 14%, var(--panel-2)); stroke: var(--tc); stroke-width: 1.4; }
+.pp.k-past .pp-r { fill: var(--panel-2); stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.pp.k-past .pp-b { fill: var(--b-l); } .pp.k-past .pp-rs { fill: var(--b-r); }
+.pl-sh { fill: none; stroke: var(--b-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .2; transform: translate(2px, 3px); }
+.pl-halo { fill: none; stroke: var(--stage); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.pl-line { fill: none; stroke: var(--warn); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-head { fill: var(--warn); stroke: var(--warn); stroke-width: 1; stroke-linejoin: round; }
+.pf-b { stroke-linejoin: round; stroke: var(--b-ink); stroke-width: 1.4; }
+[data-style="paper"] .pf-b { fill: color-mix(in srgb, var(--tc) 62%, var(--pill-bg)); }
+[data-style="blueprint"] .pf-b { fill: color-mix(in srgb, var(--tc) 45%, var(--stage)); }
+.pf-o { stroke: none; pointer-events: none; }
+[data-style="paper"] .pl-line { stroke: color-mix(in srgb, var(--warn) 55%, var(--stroke)); } /* plain --warn is 2.4:1 on the light paper stage: mixed with --stroke it passes 3:1 */
+[data-style="paper"] .pl-head { fill: color-mix(in srgb, var(--warn) 55%, var(--stroke)); stroke: color-mix(in srgb, var(--warn) 55%, var(--stroke)); }
+[data-style="paper"] .pp.k-pull .pp-r { stroke: color-mix(in srgb, var(--warn) 55%, var(--stroke)); }
+/* end stage path */
+/* stage dig: a 3D cut-away of the ground. The front face is the cut, with four layers of soil. The top face (grass) and the right face run up and to the right. A pit is a notch with a left wall, a back wall and a floor. The chest is a box and the digger a shaded pawn. The soil colours are earth tones mixed into the stage panel, so the texts that lie on the cut stay readable in both themes. */
+.f-dig { --fd-ln: var(--text); --c0: color-mix(in srgb, #7a5236 36%, var(--panel-2)); --c1: color-mix(in srgb, #a8794f 28%, var(--panel-2)); --c2: color-mix(in srgb, #b89a6e 26%, var(--panel-2)); --c3: color-mix(in srgb, #8a8f99 28%, var(--panel-2)); }
+[data-style="paper"] .f-dig { --fd-ln: var(--ink); } [data-style="blueprint"] .f-dig { --fd-ln: var(--line); }
+.f-dig path, .f-dig ellipse, .f-dig circle { stroke-linejoin: round; }
+.fd-b0 { fill: var(--c0); } .fd-b1 { fill: var(--c1); } .fd-b2 { fill: var(--c2); } .fd-b3 { fill: var(--c3); }
+.fd-r0 { fill: color-mix(in srgb, var(--c0) 74%, #000); } .fd-r1 { fill: color-mix(in srgb, var(--c1) 74%, #000); } .fd-r2 { fill: color-mix(in srgb, var(--c2) 74%, #000); } .fd-r3 { fill: color-mix(in srgb, var(--c3) 74%, #000); }
+.fd-top { fill: color-mix(in srgb, var(--ok) 34%, var(--panel-2)); }
+.fd-ly { fill: none; stroke: var(--text); stroke-width: 1; opacity: .22; }
+.fd-gl { fill: none; stroke: var(--fd-ln); stroke-width: 2; stroke-linejoin: round; }
+[data-style="paper"] .fd-gl { stroke-width: 2.4; } [data-style="blueprint"] .fd-gl { stroke-width: 1.6; }
+.fd-pb { fill: color-mix(in srgb, var(--c1) 50%, #000); } .fd-pl { fill: color-mix(in srgb, var(--c1) 66%, #000); } .fd-pf { fill: color-mix(in srgb, var(--c1) 80%, #000); }
+.fd-pe { fill: none; stroke: var(--fd-ln); stroke-width: 1.2; opacity: .7; }
+.fd-pw { fill: none; stroke: var(--fd-ln); stroke-width: 2; stroke-linejoin: round; }
+[data-style="paper"] .fd-pw { stroke-width: 2.4; } [data-style="blueprint"] .fd-pw { stroke-width: 1.8; }
+.fd-x { fill: none; stroke: var(--fd-ln); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.fd-rl { fill: none; stroke: var(--text); stroke-width: 2; opacity: .75; }
+.fd-ds { fill: none; stroke: var(--ok); stroke-width: 2.6; stroke-dasharray: 6 5; } /* the part still to dig */
+[data-style="paper"] .fd-ds { stroke: color-mix(in srgb, var(--ok) 55%, var(--stroke)); } /* mixed with --stroke so it keeps 3:1 on the light paper stage */
+.fd-cr, .fd-ct, .fd-cs { stroke: var(--fd-ln); stroke-width: 2; stroke-linejoin: round; }
+[data-style="paper"] .fd-cr, [data-style="paper"] .fd-ct, [data-style="paper"] .fd-cs { stroke-width: 2.4; } [data-style="blueprint"] .fd-cr, [data-style="blueprint"] .fd-ct, [data-style="blueprint"] .fd-cs { stroke: var(--warn); stroke-width: 1.6; }
+.fd-cr { fill: color-mix(in srgb, var(--warn) 62%, var(--pill-bg)); } .fd-ct { fill: color-mix(in srgb, var(--warn) 40%, #fff); } .fd-cs { fill: color-mix(in srgb, var(--warn) 62%, #000); }
+[data-style="blueprint"] .fd-cr { fill: color-mix(in srgb, var(--warn) 34%, var(--stage)); } [data-style="blueprint"] .fd-ct { fill: color-mix(in srgb, var(--warn) 22%, var(--stage)); } [data-style="blueprint"] .fd-cs { fill: color-mix(in srgb, var(--warn) 22%, #000); }
+.fd-cl { fill: none; stroke-width: 2; stroke: var(--fd-ln); } [data-style="blueprint"] .fd-cl { stroke: var(--warn); }
+.fd-ck { fill: var(--fd-ln); } [data-style="blueprint"] .fd-ck { fill: var(--warn); }
+.fd-fb, .fd-fh { fill: var(--bt); stroke: var(--fd-ln); stroke-width: 1.8; stroke-linejoin: round; }
+.fd-fb { fill: var(--br); }
+.fd-fs { stroke: none; } .fd-fsh { fill: #000; opacity: .28; stroke: none; }
+.fd-bp, .fd-bd { fill: var(--pill-bg); stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
+.ft-dl, .ft-dp { fill: var(--text); } /* the words beside the ruler and the prize sit on the ground: plain text, not muted */
+.ft-dt { fill: var(--head); font-weight: 700; } /* what the digger thinks */
+/* end stage dig */
+/* stage scales: a solid balance in 3D. The pillar is a shaded cylinder on an isometric floor slab. The beam, the dishes and the weights are blocks with a flat front face (the text lies on it), a top face and a right face. The light is the light of the board stage (top lightest, front darkest). A weight keeps its tone on the front face, and the top and right faces are lighter and darker mixes of it. */
+.f-scales { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-scales { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.f-scales path, .f-scales ellipse, .f-scales circle { stroke-linejoin: round; }
+.sc { --tc: var(--accent); --wf: color-mix(in srgb, var(--tc) 22%, var(--pill-bg)); }
+[data-style="paper"] .sc.t-info { --tc: var(--ac); }
+.sc.t-ok { --tc: var(--ok); } .sc.t-error { --tc: var(--err); } .sc.t-warn { --tc: var(--warn); } .sc.t-muted { --tc: var(--muted); }
+[data-style="blueprint"] .sc { --wf: color-mix(in srgb, var(--tc) 14%, var(--panel-2)); }
+.sc-ft, .sc-fl, .sc-fr, .sc-fe, .sc-post, .sc-br, .sc-bt, .sc-bm, .sc-pv, .sc-pc, .sc-pr2, .sc-pt2, .sc-pi, .sc-pf { stroke: var(--b-ink); stroke-width: 1.2; }
+.sc-ft { fill: var(--b-board); } .sc-fl { fill: var(--b-l); } .sc-fr { fill: var(--b-r); }
+.sc-fe { fill: var(--b-top); }
+.sc-fgr { fill: none; stroke: var(--b-ink); stroke-width: 1; opacity: .16; }
+.sc-post { fill: var(--b-r); } .sc-ps2 { stroke: none; }
+.sc-bm { fill: var(--b-l); } .sc-bt { fill: var(--b-top); } .sc-br { fill: var(--b-r); }
+.sc-pv { fill: var(--b-top); } .sc-pc { fill: var(--b-ink); }
+.sc-pf { fill: var(--b-l); } .sc-pt2 { fill: var(--b-top); } .sc-pr2 { fill: var(--b-r); }
+.sc-pi { fill: color-mix(in srgb, var(--b-l) 70%, var(--b-ink)); stroke-width: .8; }
+.sc-st { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; opacity: .8; }
+.sc-st.sc-sb { stroke-width: 1.2; opacity: .35; }
+.sc-wr, .sc-wt, .sc-wd { stroke-linejoin: round; stroke-width: 1.2; }
+.sc-wr { fill: var(--wf); stroke: var(--b-ink); }
+.sc-wt { fill: color-mix(in srgb, var(--wf) 55%, #fff); stroke: var(--b-ink); }
+.sc-wd { fill: color-mix(in srgb, var(--wf) 78%, #000); stroke: var(--b-ink); }
+[data-style="paper"] .sc-wr, [data-style="paper"] .sc-wt, [data-style="paper"] .sc-wd { stroke-width: 1.8; }
+[data-style="blueprint"] .sc-wr, [data-style="blueprint"] .sc-wt, [data-style="blueprint"] .sc-wd { stroke: var(--tc); stroke-width: 1.4; }
+.sc-wh { fill: url(#f-hatch); display: none; }
+.sc.l-hatched .sc-wh { display: block; }
+.sc.l-hatched .sc-wr, .sc.l-hatched .sc-wt, .sc.l-hatched .sc-wd, .sc.l-outline .sc-wr, .sc.l-outline .sc-wt, .sc.l-outline .sc-wd { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.sc.l-hatched .sc-wr, .sc.l-hatched .sc-wt, .sc.l-hatched .sc-wd { fill: var(--panel-2); }
+.sc.l-outline .sc-wr, .sc.l-outline .sc-wt, .sc.l-outline .sc-wd { fill: var(--stage); }
+.sc-bk { fill: var(--stage); }
+.sc-sk { stroke: var(--err); stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.sc-gh { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-dasharray: 7 6; stroke-linecap: round; opacity: .5; }
+.ft-gh { fill: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; } /* the words by the ghost beam */
+/* end stage scales */
+/* stage pull: a number line in 3D. Each lane is a rail with a top face, the anchor is a tall post and the guess a squat puck (shaded cylinders), the trail is a band that lies on the rail. The light is the light of the board stage (top lightest, front darkest). The tone fills the post, the puck and the band. */
+.f-pull { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-pull { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.f-pull path, .f-pull ellipse { stroke-linejoin: round; }
+.pu { --tc: var(--accent); --tcf: color-mix(in srgb, var(--tc) 62%, var(--pill-bg)); }
+[data-style="paper"] .pu.t-info { --tc: var(--ac); }
+.pu.t-ok { --tc: var(--ok); } .pu.t-error { --tc: var(--err); } .pu.t-warn { --tc: var(--warn); } .pu.t-muted { --tc: var(--muted); }
+[data-style="blueprint"] .pu { --tcf: color-mix(in srgb, var(--tc) 40%, var(--stage)); }
+.pu-fT, .pu-fL, .pu-fR { stroke: var(--b-ink); stroke-width: 1.2; }
+.pu-fT { fill: var(--b-board); } .pu-fL { fill: var(--b-l); } .pu-fR { fill: var(--b-r); }
+.pu-fG { fill: none; stroke: var(--b-ink); stroke-width: 1; opacity: .14; }
+.pu-gr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 5; opacity: .4; }
+.pu-gd { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 0.1 5; stroke-linecap: round; opacity: .8; }
+.pu-rt, .pu-rf, .pu-rc { stroke: var(--b-ink); stroke-width: 1.2; }
+.pu-rt { fill: var(--b-top); } .pu-rf { fill: var(--b-l); } .pu-rc { fill: var(--b-r); }
+.pu-tk { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: .85; }
+.pu-pb, .pu-pt, .pu-gb, .pu-gt, .pu-bt, .pu-bf, .pu-bc { stroke: var(--b-ink); stroke-width: 1.6; }
+[data-style="blueprint"] .pu-pb, [data-style="blueprint"] .pu-pt, [data-style="blueprint"] .pu-gb, [data-style="blueprint"] .pu-gt, [data-style="blueprint"] .pu-bt, [data-style="blueprint"] .pu-bf, [data-style="blueprint"] .pu-bc { stroke: var(--tc); stroke-width: 1.5; }
+.pu-pb, .pu-gb, .pu-bf { fill: var(--tcf); }
+.pu-pt, .pu-gt, .pu-bt { fill: color-mix(in srgb, var(--tcf) 50%, #fff); }
+.pu-bc { fill: color-mix(in srgb, var(--tcf) 78%, #000); }
+.pu-sh { stroke: none; }
+.pu-br { fill: none; stroke: var(--head); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* the texts of the pull stage sit over the guides and the grid: a halo in the stage colour keeps a line from running through a letter */
+.ft-pa, .ft-pg, .ft-pb, .ft-pt, .ft-pl { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; }
+.ft-pa, .ft-pg, .ft-pb { fill: var(--head); font-weight: 700; }
+.ft-pt { fill: var(--muted); font-weight: 700; }
+.ft-pl { font-family: var(--f-name); fill: var(--head); font-weight: 700; }
+[data-style="blueprint"] .ft-pl { font-weight: 600; letter-spacing: .02em; }
+/* end stage pull */
+/* stage timeline: events on a time scale in 3D. Each lane is a raised track, each event a block that stands on it, the cursor a post with a cube on its head. The light is the light of the board stage (top light, left dark, right light). The cursor and the result use the accent of the board stage (--b-acc). */
+.f-timeline { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-timeline { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.f-timeline path, .f-timeline ellipse { stroke-linejoin: round; }
+.tl-tt, .tl-tb, .tl-tr, .tl-at, .tl-ab, .tl-ar, .tl-bt, .tl-bl, .tl-br { stroke: var(--b-ink); stroke-width: 1.2; }
+.tl-tt { fill: var(--b-board); } .tl-tb { fill: var(--b-l); } .tl-tr { fill: var(--b-r); }
+.tl-at, .tl-ab, .tl-ar { stroke-width: 1; } .tl-at { fill: var(--b-top); } .tl-ab { fill: var(--b-l); } .tl-ar { fill: var(--b-r); }
+.tl-gr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 5; opacity: .4; }
+.tl-ax { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: .85; }
+.tl-ld { stroke: var(--muted); stroke-width: 1.4; opacity: .8; }
+.f-timeline { --tc: var(--accent); } [data-style="paper"] .f-timeline { --tc: var(--ac); }
+.tl-bt { fill: color-mix(in srgb, var(--tc) 30%, var(--b-top)); } .tl-bl { fill: color-mix(in srgb, var(--tc) 62%, var(--b-l)); } .tl-br { fill: color-mix(in srgb, var(--tc) 42%, var(--b-r)); }
+.tl-bs { fill: var(--b-ink); stroke: none; opacity: .22; }
+.tl-rg { fill: none; stroke: var(--b-acc); stroke-width: 2; display: none; }
+.tl-e.res .tl-bt, .tl-ht { fill: color-mix(in srgb, var(--b-acc) 70%, #fff); } .tl-e.res .tl-bl, .tl-hl { fill: color-mix(in srgb, var(--b-acc) 78%, #000); } .tl-e.res .tl-br, .tl-hr { fill: var(--b-acc); }
+.tl-e.res .tl-rg { display: block; }
+.tl-ht, .tl-hl, .tl-hr { stroke: var(--b-ink); stroke-width: 1.2; }
+.tl-pp { fill: color-mix(in srgb, var(--b-acc) 20%, transparent); stroke: none; } .tl-pe { fill: none; stroke: var(--b-acc); stroke-width: 3; stroke-linecap: round; }
+.tl-ps, .tl-pw, .tl-pc, .tl-ph { fill: none; stroke-linecap: round; }
+.tl-ps { stroke: var(--b-ink); opacity: .2; } .tl-pw { stroke: color-mix(in srgb, var(--b-acc) 60%, #000); } .tl-pc { stroke: var(--b-acc); } .tl-ph { stroke: #fff; opacity: .5; }
+.tl-pf { fill: var(--b-ink); opacity: .25; }
+/* the texts of the timeline sit over the cursor and the grid: a halo in the stage colour keeps a line from running through a letter */
+.ft-tl, .ft-tr, .ft-tn, .ft-tt, .ft-px { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; }
+.ft-tl { fill: var(--text); font-weight: 700; } .ft-tr { fill: var(--head); font-weight: 700; }
+.ft-tn { font-family: var(--f-name); fill: var(--head); font-weight: 700; }
+[data-style="blueprint"] .ft-tn { font-weight: 600; letter-spacing: .02em; }
+.ft-tt { fill: var(--muted); font-weight: 700; } .ft-px { fill: var(--muted); }
+/* end stage timeline */
+/* stage tally in 3D, in the engine's isometric projection: open trays on diamond plinths and the cube cases that drop into them. The two back walls of a tray lie behind the cases, its two glass walls in front. The light is the light of the board stage (left face darkest, right face lighter, top lightest). The bin tone fills the cases, the bin name and the count carry the meaning. */
+.f-tally { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-tally { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.ty, .ty-b { --tc: var(--accent); }
+[data-style="paper"] .ty.t-info, [data-style="paper"] .ty-b.t-info { --tc: var(--ac); }
+.ty.t-ok, .ty-b.t-ok { --tc: var(--ok); } .ty.t-error, .ty-b.t-error { --tc: var(--err); } .ty.t-warn, .ty-b.t-warn { --tc: var(--warn); } .ty.t-muted, .ty-b.t-muted { --tc: var(--muted); }
+.ty-pt, .ty-pl, .ty-pr, .ty-wl, .ty-wr, .ty-fl, .ty-fr, .ty-rm, .ty-cl, .ty-cr, .ty-ct { stroke-linejoin: round; stroke-linecap: round; }
+.ty-pt { fill: var(--b-board); stroke: var(--b-ink); stroke-width: 1.3; } .ty-pl { fill: var(--b-l); stroke: var(--b-ink); stroke-width: 1.3; } .ty-pr { fill: var(--b-r); stroke: var(--b-ink); stroke-width: 1.3; }
+.ty-wl { fill: color-mix(in srgb, var(--tc) 22%, var(--b-l)); stroke: var(--b-ink); stroke-width: 1.2; } .ty-wr { fill: color-mix(in srgb, var(--tc) 16%, var(--b-top)); stroke: var(--b-ink); stroke-width: 1.2; }
+.ty-fl { fill: color-mix(in srgb, var(--tc) 20%, transparent); stroke: var(--text); stroke-width: 2; opacity: .95; } .ty-fr { fill: color-mix(in srgb, var(--tc) 12%, transparent); stroke: var(--text); stroke-width: 2; opacity: .95; }
+.ty-rm { fill: none; stroke: var(--text); stroke-width: 2; opacity: .95; }
+[data-style="paper"] .ty-cl { fill: color-mix(in srgb, color-mix(in srgb, var(--tc) 62%, var(--pill-bg)) 86%, #000); stroke: var(--ink); stroke-width: 1.6; }
+[data-style="paper"] .ty-cr { fill: color-mix(in srgb, var(--tc) 52%, #fff); stroke: var(--ink); stroke-width: 1.6; }
+[data-style="paper"] .ty-ct { fill: color-mix(in srgb, var(--tc) 30%, #fff); stroke: var(--ink); stroke-width: 1.6; }
+[data-style="blueprint"] .ty-cl { fill: color-mix(in srgb, var(--tc) 38%, transparent); stroke: var(--tc); stroke-width: 1.5; }
+[data-style="blueprint"] .ty-cr { fill: color-mix(in srgb, var(--tc) 22%, transparent); stroke: var(--tc); stroke-width: 1.5; }
+[data-style="blueprint"] .ty-ct { fill: color-mix(in srgb, var(--tc) 55%, transparent); stroke: var(--tc); stroke-width: 1.5; }
+.ft-tc { fill: var(--head); font-weight: 800; } .ft-tb { font-family: var(--f-name); fill: var(--head); font-weight: 700; }
+[data-style="blueprint"] .ft-tb { font-weight: 600; letter-spacing: .02em; }
+/* end stage tally */
+/* stage subset in 3D: one cylinder inside another, seen at an angle. The area of the top is the value. The inner cylinder stands on the outer top. The light is the light of the board stage (left of the wall darker, right lighter). The tones tint the cylinders, the labels and the inner position carry the meaning. */
+.f-subset { pointer-events: none; }
+.sb { --tc: var(--accent); }
+[data-style="paper"] .sb.t-info { --tc: var(--ac); }
+.sb.t-ok { --tc: var(--ok); } .sb.t-error { --tc: var(--err); } .sb.t-warn { --tc: var(--warn); } .sb.t-muted { --tc: var(--muted); }
+.f-subset { --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-subset { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.sb-pt { fill: var(--b-board); stroke: var(--b-ink); stroke-width: 1.3; stroke-linejoin: round; } .sb-pl { fill: var(--b-l); stroke: var(--b-ink); stroke-width: 1.3; stroke-linejoin: round; } .sb-pr { fill: var(--b-r); stroke: var(--b-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.sb-w, .sb-t { stroke-linejoin: round; }
+.sb-ws { stroke: none; }
+[data-style="paper"] .sb-o .sb-w { fill: color-mix(in srgb, var(--tc) 40%, var(--pill-bg)); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="paper"] .sb-o .sb-t { fill: color-mix(in srgb, var(--tc) 30%, #fff); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="paper"] .sb-i .sb-w { fill: color-mix(in srgb, var(--tc) 62%, var(--pill-bg)); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="paper"] .sb-i .sb-t { fill: color-mix(in srgb, var(--tc) 40%, #fff); stroke: var(--ink); stroke-width: 2.4; }
+[data-style="paper"] .sb-cs { fill: var(--ink); opacity: .22; }
+[data-style="blueprint"] .sb-o .sb-w { fill: color-mix(in srgb, var(--tc) 14%, var(--stage)); stroke: var(--tc); stroke-width: 1.8; }
+[data-style="blueprint"] .sb-o .sb-t { fill: color-mix(in srgb, var(--tc) 22%, var(--stage)); stroke: var(--tc); stroke-width: 1.8; }
+[data-style="blueprint"] .sb-i .sb-w { fill: color-mix(in srgb, var(--tc) 35%, var(--stage)); stroke: var(--tc); stroke-width: 1.8; }
+[data-style="blueprint"] .sb-i .sb-t { fill: color-mix(in srgb, var(--tc) 48%, var(--stage)); stroke: var(--tc); stroke-width: 1.8; }
+[data-style="blueprint"] .sb-cs { display: none; }
+.sb-ld { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .85; }
+.ft-sl { font-family: var(--f-name); fill: var(--head); font-weight: 700; } .ft-sv { fill: var(--text); font-weight: 700; }
+[data-style="blueprint"] .ft-sl { font-weight: 600; letter-spacing: .02em; }
+/* end stage subset */
+
+/* stage tank: stocks and flows in 3D. A glass cylinder on an isometric plinth, shaded tubes that carry marching dashes, a ring for the threshold and a spike flag. The light is the light of the board stage (left dark, right light). The tone fills the liquid and the dashes, the numbers and the flag text carry the meaning. */
+.f-tank { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-tank { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.tk, .tk-p { --tc: var(--accent); }
+[data-style="paper"] .tk.t-info, [data-style="paper"] .tk-p.t-info { --tc: var(--ac); }
+.tk.t-ok, .tk-p.t-ok { --tc: var(--ok); } .tk.t-error, .tk-p.t-error { --tc: var(--err); } .tk.t-warn, .tk-p.t-warn { --tc: var(--warn); } .tk.t-muted, .tk-p.t-muted { --tc: var(--muted); }
+.tk-plt, .tk-pll, .tk-plr { stroke: var(--b-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tk-plt { fill: var(--b-board); } .tk-pll { fill: var(--b-l); } .tk-plr { fill: var(--b-r); }
+.tk-gb { fill: color-mix(in srgb, var(--b-r) 38%, transparent); } .tk-gs { stroke: none; opacity: .5; }
+.tk-in { fill: color-mix(in srgb, var(--b-ink) 22%, transparent); }
+.tk-v, .tk-r { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: .95; }
+.tk-v.hot, .tk-r.hot { stroke: var(--b-acc); stroke-width: 3.4; opacity: 1; }
+.tk-gl { fill: none; stroke: var(--b-acc); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
+[data-style="paper"] .tk-l { fill: color-mix(in srgb, var(--tc) 46%, var(--pill-bg)); }
+[data-style="blueprint"] .tk-l { fill: color-mix(in srgb, var(--tc) 34%, transparent); }
+.tk-ls { stroke: none; opacity: .75; }
+.tk-s { fill: color-mix(in srgb, var(--tc) 55%, #fff); stroke: var(--tc); stroke-width: 1.6; }
+[data-style="paper"] .tk-s { stroke: var(--ink); stroke-width: 1.4; }
+.tk-m { fill: none; stroke: var(--b-acc); stroke-width: 2.6; stroke-dasharray: 7 5; stroke-linecap: round; }
+.tk-fr, .tk-ft { fill: var(--b-acc-fill); }
+.tk-pw, .tk-pb, .tk-ph, .tk-pd { fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+.tk-pw { stroke: var(--text); opacity: .92; } .tk-pb { stroke: var(--b-r); } .tk-ph { stroke: var(--b-top); opacity: .85; }
+[data-style="blueprint"] .tk-pb { stroke: color-mix(in srgb, var(--b-l) 55%, var(--stage)); } [data-style="blueprint"] .tk-ph { opacity: .45; }
+.tk-pd { stroke: color-mix(in srgb, var(--tc) 72%, var(--text)); } .tk-p.dry .tk-pd, .tk-p.dry .tk-ph { display: none; } .tk-p.spill .tk-pw { opacity: .55; }
+.tk-cap { stroke: var(--text); stroke-width: 1.6; fill: var(--b-l); } .tk-cap.mouth { fill: color-mix(in srgb, var(--text) 55%, var(--stage)); }
+.ft-kl { font-family: var(--f-name); fill: var(--head); font-weight: 700; } .ft-kv { fill: var(--head); font-weight: 800; } .ft-kr { fill: var(--text); font-weight: 700; }
+[data-style="blueprint"] .ft-kl { font-weight: 600; letter-spacing: .02em; }
+.tk-tg { fill: var(--pill-bg); stroke: var(--b-acc); stroke-width: 1.6; rx: 6px; }
+.ft-km { fill: var(--head); font-weight: 700; }
+.ft-kf { fill: #fff; font-weight: 800; }
+/* end stage tank */
+
+/* stage loop: a closed circuit in 3D. A track of shaded tube on an isometric floor, parts as solid objects and a gauge column beside each part. The light is the light of the board stage (left dark, right light). The numbers and the part names carry the meaning, not the colour. */
+.f-loop { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-ink: #1d1d1f; --lc: var(--accent); }
+[data-theme="dark"] .f-loop { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+[data-style="paper"] .f-loop { --lc: var(--ac); }
+.f-loop path { stroke-linejoin: round; }
+.lp-tw, .lp-tb, .lp-th, .lp-td { fill: none; stroke-linecap: butt; }
+.lp-tw { stroke: var(--text); opacity: .92; } .lp-tb { stroke: var(--b-r); } .lp-th { stroke: var(--b-top); opacity: .85; }
+[data-style="blueprint"] .lp-tb { stroke: color-mix(in srgb, var(--b-l) 55%, var(--stage)); } [data-style="blueprint"] .lp-th { opacity: .45; }
+.lp-td { stroke: color-mix(in srgb, var(--lc) 72%, var(--text)); }
+.lp-bd, .lp-bl, .lp-br, .lp-bt, .lp-bc, .lp-ba, .lp-sl, .lp-sr, .lp-st, .lp-col { stroke: var(--b-ink); stroke-width: 1.2; }
+.lp-bd { fill: var(--b-l); } .lp-bl { fill: var(--b-l); } .lp-br { fill: var(--b-r); } .lp-bt { fill: var(--b-top); } .lp-bc { fill: var(--b-r); } .lp-col { fill: var(--b-l); }
+.lp-ba { fill: var(--b-acc); } .lp-sl { fill: color-mix(in srgb, var(--b-acc) 78%, #000); } .lp-sr { fill: var(--b-acc); } .lp-st { fill: color-mix(in srgb, var(--b-acc) 70%, #fff); }
+.lp-ov { stroke: none; pointer-events: none; opacity: .5; }
+.lp-bulb { fill: url(#lp-bulbg); stroke: var(--b-ink); stroke-width: 1.2; } .lp-lit { fill: color-mix(in srgb, var(--warn) 80%, #fff); stroke: none; } .lp-halo { fill: url(#lp-halog); stroke: none; } .lp-fil { fill: none; stroke: var(--b-ink); stroke-width: 1.4; stroke-linecap: round; }
+.lp-lvw { fill: none; stroke: var(--b-ink); stroke-width: 6; stroke-linecap: round; } .lp-lv { fill: none; stroke: var(--b-top); stroke-width: 3; stroke-linecap: round; }
+.lp-gfl, .lp-gfr, .lp-gft { stroke: color-mix(in srgb, var(--text) 70%, transparent); stroke-width: 0.9; }
+.lp-gfl { fill: color-mix(in srgb, var(--b-l) 22%, transparent); } .lp-gfr { fill: color-mix(in srgb, var(--b-r) 22%, transparent); } .lp-gft { fill: color-mix(in srgb, var(--b-top) 30%, transparent); }
+.lp-gll, .lp-glr, .lp-glt, .lp-gdl, .lp-gdr, .lp-gdt, .lp-gul, .lp-gur, .lp-gut { stroke: var(--b-ink); stroke-width: 1; }
+.lp-gll { fill: color-mix(in srgb, var(--lc) 70%, #000); } .lp-glr { fill: color-mix(in srgb, var(--lc) 78%, #fff); } .lp-glt { fill: color-mix(in srgb, var(--lc) 55%, #fff); }
+.lp-gdl, .lp-gdr { fill: url(#lp-hatch); } .lp-gdt { fill: color-mix(in srgb, var(--b-acc) 60%, #fff); }
+.lp-gul { fill: color-mix(in srgb, var(--ok) 70%, #000); } .lp-gur { fill: var(--ok); } .lp-gut { fill: color-mix(in srgb, var(--ok) 60%, #fff); }
+.lp-ld { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 4; stroke-linecap: round; }
+.lp-h1 { fill: #f6b8a8; } .lp-h2 { fill: var(--b-acc); }
+.ft-lpl, .ft-lpt { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; } /* the loop texts sit over the pipes: the same halo as the pull texts */
+.ft-lpl { font-family: var(--f-name); fill: var(--head); font-weight: 700; } .ft-lpt { fill: var(--text); font-weight: 700; } .ft-pd { fill: var(--head); font-weight: 800; } .ft-pf { fill: var(--head); font-weight: 800; }
+[data-style="blueprint"] .ft-lpl { font-weight: 600; letter-spacing: .02em; }
+/* end stage loop */
+/* stage cycle: a ring on an isometric floor. The pads, the tracks and the puck are shaded like the cubes of the board stage (top, left, right faces, ink outline). The lit pad, the lit track and the event pill use the accent (--b-acc, --b-acc-fill). A refused event is red (--err) with an X, so colour is never the only sign. */
+.f-cycle { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #e0d8ca; --b-ink: #1d1d1f; }
+[data-theme="dark"] .f-cycle { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; }
+.f-cycle path, .f-cycle line, .f-cycle ellipse { stroke-linejoin: round; }
+.cy-ft { fill: var(--b-board); stroke: var(--b-ink); stroke-width: 1.3; } .cy-fl { fill: var(--b-l); stroke: var(--b-ink); stroke-width: 1.3; } .cy-fr { fill: var(--b-r); stroke: var(--b-ink); stroke-width: 1.3; }
+.cy-ph { --tc: transparent; }
+.cy-ph.t-info { --tc: var(--accent); } [data-style="paper"] .cy-ph.t-info { --tc: var(--ac); }
+.cy-ph.t-ok { --tc: var(--ok); } .cy-ph.t-error { --tc: var(--err); } .cy-ph.t-warn { --tc: var(--warn); } .cy-ph.t-muted { --tc: var(--muted); }
+.cy-dt { fill: color-mix(in srgb, var(--tc) 38%, var(--b-top)); } .cy-dl { fill: color-mix(in srgb, var(--tc) 38%, var(--b-l)); } .cy-dr { fill: color-mix(in srgb, var(--tc) 38%, var(--b-r)); }
+.cy-dt, .cy-dl, .cy-dr, .cy-ht, .cy-hl, .cy-hr { stroke: var(--b-ink); stroke-width: 1.3; }
+.cy-ht { fill: var(--b-acc); } .cy-hl { fill: var(--b-acc-fill); } .cy-hr { fill: color-mix(in srgb, var(--b-acc-fill) 70%, #fff); }
+.cy-ds { fill: var(--b-ink); opacity: .22; } .cy-gl { fill: none; stroke: var(--b-acc); stroke-width: 2.4; }
+.cy-ao { fill: none; stroke: var(--b-ink); stroke-width: 9.4; stroke-linecap: butt; opacity: .85; }
+.cy-aw { fill: none; stroke: var(--b-l); stroke-width: 7; } .cy-at { fill: none; stroke: var(--b-top); stroke-width: 7; }
+.cy-lw { fill: none; stroke: var(--b-acc-fill); stroke-width: 7; } .cy-lt { fill: none; stroke: var(--b-acc); stroke-width: 7; }
+.cy-ah { fill: var(--b-ink); opacity: .8; stroke: none; } .cy-ahl { fill: var(--b-acc-fill); opacity: 1; }
+.cy-xw { stroke: var(--b-ink); stroke-width: 3.4; stroke-linecap: round; opacity: .3; } .cy-xs { stroke: var(--text); stroke-width: 3.4; stroke-dasharray: 7 5; stroke-linecap: round; } .cy-xh { fill: var(--text); }
+.cy-ex.lit .cy-xw { stroke: var(--b-acc-fill); opacity: 1; stroke-width: 5.4; } .cy-ex.lit .cy-xs { stroke: var(--b-acc); stroke-dasharray: none; stroke-width: 5.4; } .cy-ex.lit .cy-xh { fill: var(--b-acc-fill); }
+.cy-xp { fill: var(--pill-bg); stroke: var(--text); stroke-width: 1.8; stroke-dasharray: 5 3; }
+.cy-xpl { fill: color-mix(in srgb, var(--b-acc) 22%, var(--pill-bg)); stroke: var(--b-acc); stroke-width: 3; stroke-dasharray: none; opacity: 0; }
+.cy-sh { fill: var(--b-ink); }
+.cy-vp { fill: var(--b-acc-fill); }
+.cy-ld { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .85; }
+.cy-lp { fill: var(--pill-bg); stroke: var(--text); stroke-width: 1.6; } .cy-lp.pop { stroke: var(--b-acc); }
+.cy-rp { fill: var(--pill-bg); stroke: var(--err); stroke-width: 2; }
+.cy-rs { stroke: var(--err); stroke-width: 2; stroke-dasharray: 4 4; stroke-linecap: round; }
+.cy-rg { fill: var(--err); }
+.cy-rx line { stroke: var(--err); stroke-width: 3.4; stroke-linecap: round; } .cy-rx line.cy-rxs { stroke: var(--b-ink); opacity: .35; }
+.cy-ts { fill: var(--b-ink); } .cy-pt { fill: #fff; } .cy-pl { fill: var(--b-acc-fill); } .cy-pr { fill: var(--b-acc); }
+.cy-pt, .cy-pl, .cy-pr { stroke: var(--b-ink); stroke-width: 1.3; }
+.cy-ru { stroke: var(--muted); stroke-width: 1.4; opacity: .6; stroke-linecap: round; }
+/* the texts of the cycle sit over the floor, the tracks and the leaders: a halo in the stage colour keeps a line from running through a letter. The event pill has an opaque back, so its text has none. */
+.ft-cyp, .ft-cyn, .ft-cyx, .ft-cyt, .ft-cyd, .ft-cyr { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; }
+.ft-cyp { font-family: var(--f-name); fill: var(--head); font-weight: 700; } [data-style="blueprint"] .ft-cyp { font-weight: 600; letter-spacing: .02em; }
+.ft-cyn { fill: var(--muted); } .ft-cyd { fill: var(--text); }
+.ft-cyx { fill: var(--text); font-weight: 700; } .ft-cyt { fill: var(--head); font-weight: 700; } .ft-cyr { fill: var(--head); font-weight: 700; }
+.ft-cyv { fill: #fff; font-weight: 700; } .ft-cyl { fill: var(--head); font-weight: 700; }
+/* end stage cycle */
+
+/* stage gears: thick gears on an isometric floor slab, shaded like the cubes of the board stage (top face, a darker side wall, ink outline). A hot gear has a coral rim and a tint on its top; the force arrows and the spokes use the accent (--b-acc, --b-acc-fill). */
+.f-gears { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #e0d8ca; --b-ink: #1d1d1f; --gw: #a99f90; }
+[data-theme="dark"] .f-gears { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-ink: #ece9e3; --gw: #8b857a; }
+.f-gears path, .f-gears polygon, .f-gears line, .f-gears circle { stroke-linejoin: round; }
+.gr-ft { fill: var(--b-board); stroke: var(--b-ink); stroke-width: 1.3; } .gr-fl { fill: var(--b-l); stroke: var(--b-ink); stroke-width: 1.3; } .gr-fr { fill: var(--b-r); stroke: var(--b-ink); stroke-width: 1.3; }
+.gr-w { fill: var(--gw); stroke: none; } .gr-wb { stroke: var(--b-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.gr-t { fill: var(--b-top); stroke: var(--b-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.gr-th { fill: color-mix(in srgb, var(--b-acc) 26%, var(--b-top)); stroke: var(--b-acc); stroke-width: 3.2; vector-effect: non-scaling-stroke; opacity: 0; }
+.gr-hw { fill: var(--gw); stroke: none; } .gr-hwb { stroke: var(--b-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.gr-hb { fill: var(--b-top); stroke: var(--b-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; } .gr-hc { fill: var(--b-ink); }
+.gr-sp { stroke: var(--b-acc-fill); stroke-width: 3.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gr-ar { fill: none; stroke: var(--b-ink); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; } .gr-ah { fill: var(--b-ink); }
+.gr-ld { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .85; }
+.gr-aw { fill: var(--b-acc-fill); stroke: none; } .gr-at { fill: var(--b-acc); stroke: var(--b-ink); stroke-width: 1.3; }
+/* the texts of the gears sit over the leaders: a halo in the stage colour keeps a line from running through a letter */
+.ft-grl, .ft-grs, .ft-grf { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; }
+.ft-grl { font-family: var(--f-name); fill: var(--head); font-weight: 700; } [data-style="blueprint"] .ft-grl { font-weight: 600; letter-spacing: .02em; }
+.ft-grs { fill: var(--text); font-weight: 700; } .ft-grf { fill: var(--head); font-weight: 700; }
+/* end stage gears */
+
+/* stage board: an isometric board of cubes. The tokens are the same in both styles, so cubes look alike everywhere. Outlines and pills follow the page style. */
+:root { --b-acc: #e25c42; --b-acc-fill: #cc4529; }
+.f-board { --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-side: #2b2b2e; --b-ok: #4a9f7a; --b-ok-soft: #d5eadf; --b-ink: #1d1d1f; --b-hot-t: #f6b8a8; --b-hot-l: #f0a08c; }
+[data-theme="dark"] .f-board { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-side: #0c0d10; --b-ok: #6cc497; --b-ok-soft: #20392d; --b-ink: #ece9e3; }
+.f-board path, .f-board line { stroke-linejoin: round; }
+.f-board .bd-f { fill: var(--b-side); } .f-board .bd-r { fill: url(#b-hatch); } .f-board .bd-t { fill: var(--b-board); }
+.f-board .bd path, .f-board .bc path { stroke: var(--b-ink); stroke-width: 1.3; }
+.f-board .b-h1 { fill: #f6b8a8; } .f-board .b-h2 { fill: var(--b-acc); } .f-board .b-mk { fill: var(--b-acc); }
+.f-board .bc-plain .bc-t, .f-board .bc-out .bc-t { fill: var(--b-top); } .f-board .bc-plain .bc-l, .f-board .bc-out .bc-l { fill: var(--b-l); } .f-board .bc-plain .bc-r, .f-board .bc-out .bc-r { fill: var(--b-r); }
+.f-board .bc-hot .bc-t { fill: var(--b-hot-t); } .f-board .bc-hot .bc-l { fill: var(--b-hot-l); } .f-board .bc-hot .bc-r { fill: url(#b-hatch); }
+.f-board .bc-done .bc-t { fill: var(--b-ok-soft); } .f-board .bc-done .bc-l, .f-board .bc-done .bc-r { fill: var(--b-ok); }
+.f-board .bc-v { font-family: var(--f-mono); font-weight: 700; fill: #1d1d1f; stroke: none; }
+.f-board .b-idx { font-family: var(--f-mono); font-weight: 700; fill: #f4efe7; }
+.f-board .b-edge { stroke: var(--b-l); stroke-width: 2.5; stroke-linecap: round; }
+.f-board .b-edge.hot { stroke: var(--b-acc); stroke-width: 4; }
+.f-board .b-ln { fill: none; stroke-linecap: round; }
+.f-board .b-ln.b-arr { stroke: var(--b-acc); stroke-width: 2.5; } .f-board .b-ln.b-acc2 { stroke: var(--b-acc); stroke-width: 2; } .f-board .b-ln.b-ink2 { stroke: var(--b-ink); stroke-width: 2; } .f-board .b-ln.b-ink1 { stroke: var(--b-ink); stroke-width: 1.3; }
+.f-board .b-dot.acc { fill: var(--b-acc); } .f-board .b-dot.ink { fill: var(--b-ink); }
+.f-board .b-pill { fill: var(--pill-bg); stroke: var(--stroke); stroke-width: 1.3; } .f-board .b-pill.acc { fill: var(--b-acc-fill); stroke: var(--b-acc-fill); }
+.f-board .b-badge { fill: var(--b-acc-fill); }
+.ft-bp { fill: var(--head); font-weight: 700; } .ft-bpa, .ft-bb { fill: #fff; font-weight: 700; } .ft-bn { fill: var(--muted); }
+
+/* side panels of a lesson step: code, counters, memory and the guess. They sit in the narrative panel, under the text. */
+.sp { margin-top: 16px; }
+.sp-h { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+.sp-code { margin: 0; padding: 4px 0; list-style: none; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel-2); font-size: 11px; line-height: 1.75; overflow-x: auto; }
+[data-style="paper"] .sp-code { border: 1.6px solid var(--ink); border-radius: 12px; }
+.sp-code li { display: flex; gap: 8px; padding: 0 10px; border-left: 3px solid transparent; color: var(--muted); white-space: pre; transition: background .3s; width: max-content; min-width: 100%; }
+.sp-code li.on { background: color-mix(in srgb, var(--b-acc) 18%, var(--panel-2)); border-left-color: var(--b-acc); color: var(--head); font-weight: 700; }
+.sp-code li i { flex: none; width: 2ch; text-align: right; font-style: normal; opacity: .6; }
+.sp-cnt { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sp-cnt li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; font-size: 12px; color: var(--text); }
+.sp-cnt li.hot { background: color-mix(in srgb, var(--b-acc) 18%, var(--panel)); color: var(--head); font-weight: 700; }
+.sp-cnt .cl { min-width: 0; } .sp-cnt .cl em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; font-size: 11px; }
+.sp-cnt .num, .sp-cnt .sp-chips b { font-family: var(--f-mono); font-weight: 700; font-size: 12px; min-width: 26px; text-align: center; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--edge); color: var(--head); background: var(--panel); }
+[data-style="paper"] .sp-cnt .num, [data-style="paper"] .sp-cnt .sp-chips b { border-color: var(--ink); }
+.sp-cnt li.hot .num, .sp-cnt li.hot .chips b:first-child { background: var(--b-acc-fill); border-color: var(--b-acc-fill); color: #fff; }
+.sp-cnt .sp-chips { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.sp-cnt .sp-chips b { min-width: 24px; padding: 2px 4px; }
+.sp-cnt .sp-chips small { color: var(--muted); font-size: 11px; }
+.sp-mem { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.sp-mem th { font-size: 11px; font-weight: 700; color: var(--muted); text-align: left; padding: 4px 8px; }
+.sp-mem td { padding: 3px 8px; border-top: 1px solid var(--edge); color: var(--head); }
+.sp-mem td.chg { background: var(--b-acc-fill); color: #fff; font-weight: 700; border-radius: 4px; }
+.guess { margin-top: 12px; padding: 10px 12px; border: 1.8px dashed var(--b-acc); border-radius: 10px; }
+.guess .g-q { display: block; font-weight: 700; color: var(--head); font-size: 13px; line-height: 1.45; margin-bottom: 8px; }
+.guess .g-k { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--b-acc-fill); font-weight: 700; margin-bottom: 2px; }
+[data-theme="dark"] .guess .g-k { color: #f08a72; }
+.guess .g-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.guess .g-opt { padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--panel-2); color: var(--head); font-size: 12.5px; font-weight: 700; text-align: left; }
+[data-style="paper"] .guess .g-opt { border: 2px solid var(--ink); border-radius: 11px; background: var(--pill-bg); box-shadow: 0 2px 0 var(--ink); }
+.guess .g-opt:hover:not([aria-disabled="true"]) { border-color: var(--b-acc); }
+.guess .g-opt[aria-disabled="true"] { cursor: default; }
+.guess .g-opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, var(--panel)); }
+.guess .g-opt.wrong { border-color: var(--b-acc); background: color-mix(in srgb, var(--b-acc) 24%, var(--panel)); }
+.guess .g-opt.right::before { content: "\2713\00a0"; } .guess .g-opt.wrong::before { content: "\2715\00a0"; }
+.guess .g-why { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.guess .g-why b { color: var(--head); }
+@media (prefers-reduced-motion: reduce) { .sp-code li { transition: none; } }
+
+/* a laptop screen: the step panel of a lesson with side panels takes the room of the outcomes list, so counters and code are not cut */
+@media (min-width: 1100px) and (max-height: 1000px) { [data-side] .learn { display: none; } }
+.sp-cnt li { padding: 4px 8px; }
+@media (min-width: 1100px) { [data-side] .keys { display: none; } [data-side] .sp { margin-top: 12px; } }
+.sp-code { line-height: 1.6; }
+.sp-cnt .cl { flex: 1 1 auto; min-width: min-content; overflow-wrap: break-word; } .sp-cnt .num { flex: none; white-space: nowrap; } .sp-cnt .sp-chips { flex: 0 1 auto; min-width: 0; } /* the label keeps its words whole and the chips wrap in what is left */
 
 html[data-style="blueprint"][data-theme="dark"] body { background: #070d22; }
 html[data-style="blueprint"][data-theme="light"] body { background: #e6edfb; }
@@ -899,6 +1388,65 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     s += fR(-24, -8, 16, 30, 34, 'al');
     return s;
   });
+  // The painted outline of each drawing, per style: a convex polygon in local units, the convex hull of every shape edge widened
+  // by half its stroke. Text, link ends and the check all read it: measure again when a drawing changes.
+  var OUTLINE = {
+    paper: {
+      plinth: [[-62.8, 0.8], [-61.7, -1.9], [-57.4, -6.4], [-7.6, -34.8], [-0.6, -36.2], [6.4, -35.2], [12.9, -32.2], [58.4, -5.6], [61.8, -1.7], [62.7, 0.3], [62.9, 1.8], [62.8, 13.2], [61.7, 16], [56.8, 20.4], [7.9, 48.1], [0.6, 49.5], [-6.7, 48.5], [-13.5, 45.4], [-59.4, 18.5], [-61.8, 15.7], [-62.7, 13.7], [-62.9, 12.2]],
+      laptop: [[-53.3, -8.9], [-53, -9.8], [-11.8, -85.8], [-7.3, -88.4], [-6.2, -88.3], [52.9, -53.9], [53.4, -52.8], [53.3, 4.4], [52.7, 5.2], [7.5, 31.3], [5.7, 30.9], [-53, -3], [-53.4, -4]],
+      phone: [[-27.4, -83.4], [-26.7, -84.2], [15.2, -108.4], [16.3, -108.3], [27, -102], [27.4, -101], [27.4, -8.6], [26.7, -7.8], [-15.2, 16.4], [-16.3, 16.2], [-27, 10], [-27.4, 9]],
+      desktop: [[-40.3, -92.8], [-39.3, -94], [-27.2, -100.9], [-26.2, -100.8], [39.8, -62.6], [40.4, -60.9], [40.4, -5.1], [33.6, 4.2], [5.5, 20.4], [4.4, 20.2], [-33.9, -2], [-34.3, -2.6], [-40.4, -36.5]],
+      server: [[-58.5, -63.3], [-57.3, -64.6], [-9, -92.4], [-8, -92.3], [57.8, -54.2], [58.6, -52.6], [58.5, 5.4], [57.9, 6.2], [9, 34.3], [7.6, 34.1], [-58.2, -4], [-58.6, -5]],
+      'server-rack': [[-49.9, -139.8], [-49.4, -140.9], [-48.1, -141.9], [-0.4, -169.4], [0.7, -169.3], [49, -141.3], [49.7, -140.3], [49.9, -139.4], [49.9, 0.4], [49.2, 1.2], [0.8, 29.1], [-1.2, 29], [-49.5, 1], [-49.9, 0]],
+      database: [[-42.9, -76.5], [-41, -81.8], [-35.5, -88.5], [-22.7, -95.7], [0.7, -99.5], [20.5, -96.4], [32.9, -90.5], [39.8, -83.8], [42.3, -78.8], [43.1, -74], [42.8, 3], [40.4, 8.9], [33.8, 15.9], [18.6, 23], [-4.8, 25.3], [-23.5, 21.4], [-34.5, 15.3], [-40, 9.6], [-42.6, 3.8], [-43.1, -0.3]],
+      router: [[-67.2, -16.1], [-3.6, -101.8], [-1.9, -102.9], [0.8, -103.2], [2.5, -102.6], [42.2, -71.3], [43, -69.9], [67.3, -15.7], [67.2, 0.4], [66.6, 1.2], [0.8, 39.2], [-1.1, 39], [-66.8, 1], [-67.3, 0]],
+      switch: [[-63.7, -26.4], [-63.1, -27.2], [-10.8, -57.4], [-9.7, -57.3], [63.4, -15], [63.8, -14], [63.7, 6.4], [63.1, 7.2], [10.9, 37.3], [9.5, 37.2], [-63.4, -5], [-63.8, -6]],
+      firewall: [[-51.6, -71.1], [-50.4, -72.5], [-12.5, -94.4], [-11.4, -94.3], [51.1, -58.1], [51.7, -56.6], [51.6, 7.4], [51, 8.2], [12.4, 30.4], [11.4, 30.2], [-51.3, -6], [-51.7, -7]],
+      cloud: [[-55.7, -48.3], [-52.9, -52.9], [-38.6, -63.8], [-20.9, -73.7], [-16.2, -74], [-9.9, -72.2], [27.2, -54.5], [36.4, -46], [40.4, -40.2], [57.8, -10.2], [60.2, 0.4], [59.4, 8.1], [56.5, 13.4], [54.2, 15.2], [37, 24.9], [32.2, 25.1], [29.6, 24.3], [-46.1, -19.8], [-51.7, -26.2], [-55.7, -35.1], [-56.6, -41.4]],
+      dns: [[-63.7, -65.4], [-63.1, -66.2], [-0.4, -102.4], [0.7, -102.3], [63.4, -66], [63.8, -65], [63.7, 0.4], [63.1, 1.2], [0.5, 37.3], [-0.9, 37.2], [-63.4, 1], [-63.8, 0]],
+      'load-balancer': [[-65.5, -28.8], [-64.3, -30.5], [-5.6, -64.4], [-4.5, -64.3], [64.6, -24.3], [65.5, -22.5], [65.5, 3.4], [64.8, 4.2], [6.1, 38.1], [4.8, 38.2], [4, 37.9], [-65.1, -2], [-65.5, -3]],
+      cache: [[-67.2, -6.4], [-66.8, -7], [-48.7, -23.5], [-0.4, -51.4], [0.7, -51.3], [49, -23.3], [67.1, -6.7], [67.3, -6], [67.2, 0.4], [66.6, 1.2], [0.7, 39.2], [-1, 39.1], [-66.8, 1], [-67.3, 0]],
+      queue: [[-58.5, -27.4], [-58.2, -28], [-42.2, -40.3], [-23.7, -50.9], [-22.7, -50.8], [44.9, -11.8], [58.4, -1.7], [58.6, -0.9], [58.5, 13.4], [57.9, 14.2], [23.1, 34.3], [21.3, 33.9], [-58.2, -12], [-58.6, -13]],
+      'api-gateway': [[-49, -82.6], [-48.1, -83.9], [-18.6, -100.9], [-17.5, -100.8], [48.3, -62.7], [49.1, -61.2], [49, 10.9], [48.4, 11.7], [18.8, 28.7], [17, 28.5], [-48.7, -9.5], [-49.1, -10.5]],
+      storage: [[-44.6, -61.5], [-40.4, -68.5], [-29.9, -76.3], [-8.9, -82.4], [15.3, -81.4], [31.8, -75.3], [39.9, -69], [43.9, -63.2], [45.5, -57.5], [45.2, -52.7], [33.5, 5], [30, 10.2], [21.7, 16], [5.2, 20.3], [-13, 19], [-24.5, 14.5], [-30.6, 9.6], [-33.2, 5.6], [-34.3, 2.4], [-45.5, -56]],
+      cdn: [[-56, -20.7], [-35.3, -71.7], [-26.7, -81.7], [-15.2, -88.5], [-1.6, -91.4], [12, -89.7], [23.8, -83.9], [33.8, -73.9], [39.8, -61.4], [56.1, -6], [55.9, 8.9], [54.8, 10.8], [53.3, 11.9], [10, 32.5], [6, 32.9], [2.4, 32], [-54.6, -3], [-55.8, -4.8], [-56.1, -6.6]],
+      container: [[-58.5, -56.8], [-57.9, -58.2], [-22.9, -78.4], [-21.8, -78.3], [58.2, -32], [58.6, -31], [58.5, 13.4], [57.9, 14.2], [23.1, 34.3], [21.3, 34], [-58.2, -12], [-58.6, -13]],
+      'function': [[-56.8, -52], [-55.8, -53.4], [-0.4, -85.4], [0.7, -85.3], [56.1, -53.2], [56.9, -51.7], [56.8, 0.4], [56.2, 1.2], [0.7, 33.2], [-1, 33.1], [-56.5, 1], [-56.9, 0]],
+      user: [[-25.8, -45.7], [-20.4, -76.6], [-16.9, -83.2], [-11.5, -88.1], [-4.9, -90.9], [2, -91.3], [9.2, -89.3], [15.1, -85.2], [19.3, -79.4], [21.1, -74], [25.9, -44], [25.7, 1.9], [24.2, 5.7], [19.4, 10.4], [9.4, 14.5], [-4.3, 15.4], [-15.8, 12.4], [-21.8, 8.5], [-24.8, 4.7], [-25.8, 1.2]],
+      'browser-window': [[-40.4, -89.8], [-39.5, -90.9], [-30.7, -95.9], [-29.6, -95.8], [40, -55.4], [40.4, -54.4], [40.4, 11.9], [39.7, 12.7], [30.9, 17.8], [30.3, 17.8], [7.1, 14.8], [-24.4, -3.5], [-40.4, -23.1]],
+      mail: [[-40.4, -78.9], [-39.5, -79.9], [-30.7, -84.9], [-29.6, -84.8], [40, -44.4], [40.4, -43.4], [40.4, 10.9], [39.7, 11.7], [30.7, 16.8], [9.2, 15.8], [-26.1, -4.5], [-40.4, -24.1]],
+      lock: [[-41.2, -47.3], [-40.8, -48], [-14.2, -77.9], [-11.9, -79.5], [-8.2, -80.7], [-4.7, -80.9], [0.1, -79.8], [5.6, -76.8], [10.6, -72.2], [41.2, -37.2], [41.2, 5.4], [40.6, 6.2], [9.2, 24.3], [7.4, 23.9], [-40.9, -4], [-41.3, -5]],
+      'generic-box': [[-60.3, -52], [-59.1, -53.5], [-0.4, -87.4], [0.7, -87.3], [59.4, -53.3], [60.3, -52], [60.3, 0.4], [59.6, 1.2], [0.4, 35.4], [-0.7, 35.2], [-59.9, 1], [-60.3, 0]]
+    },
+    blueprint: {
+      plinth: [[-66.4, -0.5], [0.2, -38.7], [66.1, -0.6], [66.5, 0.2], [66.4, 10.5], [-0.2, 48.7], [-65.9, 10.8], [-66.5, 9.8]],
+      laptop: [[-52.9, -8.7], [-52.6, -9.6], [-11.3, -85.5], [-6.9, -87.9], [52.8, -53.2], [52.8, 4.5], [6.9, 30.8], [5.9, 30.5], [-52.8, -3.5]],
+      phone: [[-26.8, -83.5], [15.6, -107.9], [26.8, -101.5], [26.8, -8.5], [-15.6, 15.9], [-26.8, 9.5]],
+      desktop: [[-39.7, -92.9], [-39, -93.5], [-26.8, -100.4], [39.6, -62.1], [39.9, -60.9], [39.8, -5.1], [33.4, 3.8], [5.1, 19.9], [-33.7, -2.5], [-39.9, -36.5]],
+      server: [[-57.9, -63.4], [-57.1, -64.1], [-8.7, -91.9], [57.5, -53.7], [58.1, -52.6], [58, 5.5], [8.7, 33.9], [7.2, 33.2], [-58, -4.5]],
+      'server-rack': [[-49.4, -139.6], [-49, -140.6], [-47.8, -141.5], [0, -168.9], [48.7, -140.9], [49.2, -140.2], [49.4, -139.4], [49.3, 0.5], [0.5, 28.7], [-0.9, 28.5], [-49.3, 0.5]],
+      database: [[-42.4, -76.4], [-40.6, -81.6], [-35.1, -88.1], [-22.5, -95.2], [0.7, -99], [21.1, -95.7], [33.3, -89.6], [39.4, -83.6], [41.8, -78.7], [42.6, -74], [42.3, 2.9], [40, 8.6], [33.5, 15.4], [18.4, 22.5], [-4.8, 24.8], [-24, 20.6], [-34.8, 14.4], [-39.9, 8.7], [-42.1, 3.7], [-42.6, -0.3]],
+      router: [[-66.6, -16.2], [-3, -101.1], [-1.6, -102], [0.5, -102.3], [2, -101.8], [41.4, -70.8], [42.2, -69.5], [66.7, -15.7], [66.6, 0.5], [0.4, 38.7], [-0.8, 38.6], [-66.6, 0.5]],
+      switch: [[-63.2, -26.5], [-10.4, -56.9], [63.2, -14.5], [63.2, 6.5], [10.6, 36.8], [9.8, 36.7], [-63.2, -5.5]],
+      firewall: [[-51, -71.1], [-50.2, -72.1], [-12.1, -93.9], [50.9, -57.6], [51.2, -56.5], [51, 7.5], [12.1, 29.9], [-51, -6.5]],
+      cloud: [[-54, -47.8], [-51.6, -51.6], [-37.7, -62.2], [-20.4, -71.9], [-15.4, -72.1], [-10.8, -70.6], [26.3, -52.9], [35.1, -44.7], [38.9, -39.3], [55.7, -10.5], [58.3, -0.4], [57.6, 7.6], [55.6, 11.7], [53.3, 13.6], [36.5, 23.1], [32.7, 23.3], [30.6, 22.7], [-44.8, -21.1], [-49.7, -26.4], [-53.4, -33.9], [-54.8, -41.4]],
+      dns: [[-63.2, -65.5], [0, -101.9], [63.2, -65.5], [63.2, 0.5], [0.2, 36.8], [-0.6, 36.7], [-63.2, 0.5]],
+      'load-balancer': [[-65, -28.7], [-64.1, -30.1], [-5.2, -63.9], [64.3, -23.9], [65, -22.5], [64.9, 3.5], [6, 37.6], [5, 37.7], [4.2, 37.5], [-64.9, -2.5]],
+      cache: [[-66.6, -6.4], [-48.5, -23.1], [0, -50.9], [48.7, -22.9], [66.7, -6.3], [66.6, 0.5], [0.3, 38.7], [-0.8, 38.6], [-66.6, 0.5]],
+      queue: [[-58, -27.4], [-42, -39.8], [-23.4, -50.4], [44.6, -11.3], [58.1, -1.2], [58, 13.5], [22.5, 33.8], [20.9, 33.1], [-58, -12.5]],
+      'api-gateway': [[-48.4, -82.7], [-47.8, -83.5], [-18.2, -100.4], [48.1, -62.2], [48.6, -61.2], [48.4, 11], [18.5, 28.3], [17.3, 28], [-48.4, -10]],
+      storage: [[-44.1, -61.4], [-40, -68.1], [-29.7, -75.9], [-8.9, -81.9], [15.1, -80.9], [31.6, -74.9], [39.5, -68.7], [43.5, -62.9], [44.9, -57.5], [44.7, -52.8], [33.1, 4.7], [29.6, 9.9], [21.5, 15.5], [5.2, 19.8], [-12.9, 18.5], [-24.2, 14.1], [-30.2, 9.2], [-33.2, 4.4], [-33.8, 2.2], [-45, -56]],
+      cdn: [[-55.5, -20.5], [-34.8, -71.5], [-26.4, -81.3], [-15.1, -88], [-1.6, -90.9], [11.8, -89.2], [24.1, -83.1], [33.8, -73.1], [39.3, -61.3], [55.5, -6], [55.4, 8.9], [54.5, 10.4], [53.1, 11.4], [9.9, 32.1], [6, 32.4], [2.7, 31.6], [-54.2, -3.3], [-55.3, -4.9], [-55.5, -6.6]],
+      container: [[-58, -56.9], [-57.3, -58], [-22.5, -77.9], [58, -31.5], [58, 13.5], [22.8, 33.8], [21.6, 33.5], [-58, -12.5]],
+      'function': [[-56.2, -52.1], [-55.6, -53], [0, -84.9], [55.9, -52.7], [56.4, -51.7], [56.2, 0.5], [0.4, 32.7], [-0.8, 32.6], [-56.2, 0.5]],
+      user: [[-25.3, -45.6], [-19.9, -76.5], [-16.5, -82.9], [-11.3, -87.6], [-4.8, -90.4], [2, -90.8], [9, -88.9], [14.7, -84.9], [18.8, -79.2], [20.6, -73.9], [25.4, -44], [25.2, 1.8], [23.7, 5.4], [19.2, 9.9], [9.3, 14], [-4.3, 14.9], [-15.6, 11.9], [-21.4, 8.2], [-24.3, 4.4], [-25.3, 1.2]],
+      'browser-window': [[-39.8, -89.8], [-39.2, -90.4], [-30.3, -95.4], [39.8, -54.9], [39.8, 12], [30.3, 17.3], [7.3, 14.3], [-24, -3.8], [-39.9, -23.5]],
+      mail: [[-39.8, -79], [-30.3, -84.4], [39.8, -43.9], [39.8, 11], [30.3, 16.3], [9.4, 15.4], [-25.9, -5], [-39.9, -24.5]],
+      lock: [[-40.6, -47.5], [-9.6, -74.4], [-5.9, -75.4], [-1.1, -74.3], [4.3, -70.7], [40.7, -37.1], [40.7, 5.5], [8.7, 23.8], [7.7, 23.5], [-40.7, -4.5]],
+      'generic-box': [[-59.7, -52], [-58.9, -53.1], [0, -86.9], [59.1, -52.9], [59.8, -51.6], [59.7, 0.5], [0, 34.9], [-1.7, 34.1], [-59.7, 0.5]]
+    }
+  };
+  Object.keys(META).forEach(function (n) { META[n].out = { paper: OUTLINE.paper[n], blueprint: OUTLINE.blueprint[n] }; });
 
   /* 2D glyphs for pills, chips and badges. 24 x 24 grid, drawn with stroke currentColor. */
   var GLYPHS = {
@@ -929,7 +1477,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (!fn) return '';
     return fn();
   }
-  return { names: Object.keys(I), glyphNames: Object.keys(GLYPHS), glyphs: GLYPHS, meta: META, render: render, util: { P: P, K: K } };
+  return { names: Object.keys(I), glyphNames: Object.keys(GLYPHS), glyphs: GLYPHS, meta: META, outline: OUTLINE, render: render, util: { P: P, K: K } };
 });
 
 </script>
@@ -957,6 +1505,23 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     changed: 64, changedItems: 5, calloutText: 280, calloutTitle: 28, tag: 16, facts: 8, meta: 4, metaText: 20,
     outcomes: 6, outcomeText: 80, metrics: 6, metricLabel: 22, metricValue: 14, summaryRows: 6
   };
+  // Stage limits come from the layout guarantees: they hold on a 1024 x 768 screen with 6 metric chips and on a 300 px wide phone.
+  var STAGE_TYPES = ['bars', 'panels', 'line'], BTONES = ['info', 'ok', 'error', 'warn', 'muted'], BLOOKS = ['solid', 'hatched', 'outline'];
+  // the line stage lives in stage-line.js: required in node, a global in the page (loaded before the page starts)
+  function stageLine() { return typeof module === 'object' && module.exports ? require('./stage-line.js') : window.AD_STAGE_LINE; }
+  var DIAGRAM_FIELDS = ['packets', 'show', 'focus', 'labels', 'status'];
+  var SIDE = { codeLines: 16, codeLen: 40, activeLines: 8, counterTitle: 24, counters: 4, counterLabel: 28, counterNote: 16, counterValue: 12, chips: 10, chipLen: 4, memTitle: 24, memCols: 4, memRows: 6, memCell: 10, guessQ: 100, guessOpts: 4, guessOpt: 32, guessWhy: 200 };
+  var BARS = { rows: 6, label: 24, text: 16, note: 40, caption: 90, side: 12, word: 30, max: 1e12, group: 24, groups: 2, readings: 2, readingName: 20, unit: 12 };
+  // shared-change path: the path stage keeps its keys, aliases, limits and checks in stage-path.js. Node loads it here (it reaches core only when called).
+  // The page loads it after core and never validates, so it finds the module when it builds the model (pathM).
+  var PATHM = typeof module === 'object' && module.exports ? require('./stage-path.js') : null;
+  function pathM() { return PATHM || self.AD_STAGE_PATH; }
+  // shared-change scales: the scales stage keeps its keys, aliases, limits and checks in stage-scales.js, loaded the same way as the path stage
+  var SCALESM = typeof module === 'object' && module.exports ? require('./stage-scales.js') : null;
+  function scalesM() { return SCALESM || self.AD_STAGE_SCALES; }
+  // hook pull: the pull stage keeps its keys, aliases, limits and checks in stage-pull.js, loaded the same way
+  var PULLM = typeof module === 'object' && module.exports ? require('./stage-pull.js') : null;
+  function pullM() { return PULLM || self.AD_STAGE_PULL; }
   // Text sizes in screen pixels. Text never scales with the camera, so it stays readable on every screen.
   var SCREENS = {
     desk: { name: 14, nameWrap: 190, textWrap: 230, sub: 11.5, pill: 12.5, tag: 12, tagSub: 11, sMax: 2.2, sMin: 0.42, sComfort: 0.42, pad: 18, gap: 6, sRef: 0.85, tMax: 1.6, fill: 0.92, sNice: 0.7, sWhole: 0.5 },
@@ -998,19 +1563,29 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     return best !== null && bs <= lim && bs < s.length ? best : null;
   }
   var ALIAS = {
-    top: { name: 'title', heading: 'title', header: 'title', type: 'layout', mode: 'theme', node: 'nodes', edges: 'links', edge: 'links', connections: 'links', arrows: 'links', stages: 'steps', step: 'steps', scenes: 'steps', colors: 'kinds', colours: 'kinds', legend: 'kinds', packettypes: 'kinds', types: 'kinds', intro: 'description', overview: 'description', tags: 'meta', pills: 'meta', goals: 'outcomes', objectives: 'outcomes', learn: 'outcomes', wrapup: 'summary', conclusion: 'summary', chips: 'metrics', counters: 'metrics', info: 'facts' },
+    top: { name: 'title', heading: 'title', header: 'title', type: 'layout', mode: 'theme', node: 'nodes', edges: 'links', edge: 'links', connections: 'links', arrows: 'links', stages: 'steps', step: 'steps', scenes: 'steps', colors: 'kinds', colours: 'kinds', legend: 'kinds', packettypes: 'kinds', types: 'kinds', intro: 'description', overview: 'description', tags: 'meta', pills: 'meta', goals: 'outcomes', objectives: 'outcomes', learn: 'outcomes', wrapup: 'summary', conclusion: 'summary', chips: 'metrics', counters: 'metrics', info: 'facts', pseudocode: 'code', program: 'code', listing: 'code', countertitle: 'counterTitle', counterlabel: 'counterTitle', counterheading: 'counterTitle' },
     node: { name: 'label', title: 'label', text: 'label', type: 'icon', kind: 'icon', shape: 'icon', description: 'sub', subtitle: 'sub', detail: 'sub', address: 'sub', ip: 'sub', host: 'sub', caption: 'sub', color: 'tone', colour: 'tone', column: 'col', key: 'id' },
     link: { source: 'from', target: 'to', src: 'from', dst: 'to', start: 'from', end: 'to', text: 'label', name: 'label', protocol: 'label', style: 'dashed', dash: 'dashed', arrows: 'arrow', direction: 'arrow', head: 'arrow', route: 'bend', curve: 'bend', shape: 'bend', key: 'id' },
     kind: { name: 'label', text: 'label', title: 'label', colour: 'color', tone: 'color' },
-    step: { description: 'body', text: 'body', content: 'body', details: 'body', narration: 'body', explanation: 'body', name: 'title', heading: 'title', note: 'callout', tip: 'callout', warning: 'callout', nodes: 'show', reveal: 'show', add: 'show', appear: 'show', camera: 'focus', zoom: 'focus', frame: 'focus', annotations: 'labels', callouts: 'labels', notes: 'labels', messages: 'packets', events: 'packets', flows: 'packets', requests: 'packets', packet: 'packets', states: 'status', badges: 'status', badge: 'status', table: 'info', facts: 'info', detailstable: 'info', new: 'changed', changes: 'changed', whatchanged: 'changed', label: 'tag', pill: 'tag', badgetext: 'tag', caption: 'subtitle', summary: 'subtitle', shorttitle: 'short', nav: 'short' },
+    step: { description: 'body', text: 'body', content: 'body', details: 'body', narration: 'body', explanation: 'body', name: 'title', heading: 'title', note: 'callout', tip: 'callout', warning: 'callout', nodes: 'show', reveal: 'show', add: 'show', appear: 'show', camera: 'focus', zoom: 'focus', frame: 'focus', annotations: 'labels', callouts: 'labels', notes: 'labels', messages: 'packets', events: 'packets', flows: 'packets', requests: 'packets', packet: 'packets', states: 'status', badges: 'status', badge: 'status', table: 'info', facts: 'info', detailstable: 'info', new: 'changed', changes: 'changed', whatchanged: 'changed', label: 'tag', pill: 'tag', badgetext: 'tag', caption: 'subtitle', summary: 'subtitle', shorttitle: 'short', nav: 'short', scene: 'stage', visual: 'stage', chart: 'stage', picture: 'stage', activelines: 'code', codelines: 'code', highlight: 'code', highlights: 'code', counts: 'counters', tally: 'counters', costs: 'counters', mem: 'memory', ram: 'memory', heap: 'memory', quiz: 'guess', question: 'guess', predict: 'guess', prediction: 'guess' },
     packet: { type: 'kind', source: 'from', target: 'to', src: 'from', dst: 'to', name: 'label', text: 'label', title: 'label', message: 'label', description: 'info', detail: 'info', details: 'info', bytes: 'size', length: 'size', duration: 'time', latency: 'time', timestamp: 'time', at: 'time', dropped: 'drop', lost: 'drop', fail: 'drop', failed: 'drop', parallel: 'together', concurrent: 'together', withprevious: 'together', via: 'path', route: 'path', hops: 'path' },
     label: { node: 'at', target: 'at', on: 'at', id: 'at', link: 'at', anchor: 'at', label: 'text', name: 'text', title: 'text', type: 'tone', kind: 'tone', color: 'tone', status: 'tone', glyph: 'icon' },
     callout: { type: 'kind', tone: 'kind', label: 'title', heading: 'title', body: 'text', description: 'text', content: 'text' },
     metric: { name: 'label', title: 'label', text: 'label', glyph: 'icon', key: 'id' },
-    summary: { heading: 'title', description: 'body', text: 'body', facts: 'rows', info: 'rows', table: 'rows', caption: 'subtitle' }
+    summary: { heading: 'title', description: 'body', text: 'body', facts: 'rows', info: 'rows', table: 'rows', caption: 'subtitle' },
+    bars: { units: 'unit', measure: 'unit', kind: 'type', views: 'readings', framings: 'readings', lenses: 'readings', bars: 'rows', items: 'rows', data: 'rows', entries: 'rows', note: 'caption', footnote: 'caption', title: 'caption', text: 'caption', origin: 'zero', baseline: 'zero', today: 'zero', now: 'zero', leftlabel: 'left', rightlabel: 'right' },
+    reading: { label: 'name', title: 'name', heading: 'name', data: 'rows', items: 'rows', bars: 'rows' },
+    barrow: { lane: 'group', world: 'group', section: 'group', category: 'group', name: 'label', title: 'label', text: 'label', description: 'note', detail: 'note', comment: 'note', caption: 'note', key: 'id', before: 'left', after: 'right' },
+    panels: { units: 'unit', kind: 'type', people: 'panels', speakers: 'panels', frames: 'panels', items: 'panels', story: 'panels', highlight: 'lit', active: 'lit', speaker: 'lit', focus: 'lit', current: 'lit' },
+    panel: { name: 'who', speaker: 'who', person: 'who', role: 'who', text: 'says', line: 'says', quote: 'says', speech: 'says', say: 'says', colour: 'tone', color: 'tone', key: 'id', style: 'bubble', shape: 'bubble', balloon: 'bubble', bubbletype: 'bubble' },
+    counter: { name: 'label', title: 'label', text: 'label', number: 'value', count: 'value', amount: 'value', items: 'chips', list: 'chips', queue: 'chips', highlight: 'hot', active: 'hot', lit: 'hot', sub: 'note', caption: 'note', hint: 'note' },
+    memory: { name: 'title', heading: 'title', headers: 'columns', header: 'columns', head: 'columns', cols: 'columns', data: 'rows', cells: 'rows', changedcell: 'changed', change: 'changed', highlight: 'changed', hot: 'changed' },
+    guess: { question: 'q', prompt: 'q', ask: 'q', choices: 'options', answers: 'options', opts: 'options', correct: 'answer', right: 'answer', solution: 'answer', index: 'answer', explanation: 'why', reason: 'why', because: 'why' },
+    barseg: { amount: 'value', number: 'value', size: 'value', label: 'text', display: 'text', shown: 'text', color: 'tone', colour: 'tone', style: 'look', fill: 'look', pattern: 'look', name: 'id', key: 'id' }
   };
   var VALUE_ALIAS = {
     icon: { db: 'database', sql: 'database', postgres: 'database', mysql: 'database', 'web-server': 'server', webserver: 'server', web: 'server', service: 'server', backend: 'server', app: 'server', host: 'server', vm: 'server', client: 'laptop', computer: 'desktop', pc: 'desktop', workstation: 'desktop', mobile: 'phone', smartphone: 'phone', lb: 'load-balancer', balancer: 'load-balancer', gateway: 'api-gateway', api: 'api-gateway', proxy: 'api-gateway', ingress: 'api-gateway', bucket: 'storage', s3: 'storage', disk: 'storage', blob: 'storage', files: 'storage', 'message-queue': 'queue', mq: 'queue', kafka: 'queue', topic: 'queue', broker: 'queue', bus: 'queue', redis: 'cache', memcached: 'cache', lambda: 'function', serverless: 'function', worker: 'container', email: 'mail', smtp: 'mail', person: 'user', people: 'user', users: 'user', customer: 'user', browser: 'browser-window', webapp: 'browser-window', spa: 'browser-window', internet: 'cloud', network: 'cloud', key: 'lock', auth: 'lock', identity: 'lock', security: 'lock', docker: 'container', pod: 'container', kubernetes: 'container', k8s: 'container', box: 'generic-box', resolver: 'dns', edge: 'cdn', rack: 'server-rack', datacenter: 'server-rack', wall: 'firewall', waf: 'firewall', hub: 'switch' },
+    bubble: { think: 'thought', thinks: 'thought', thinking: 'thought', thoughts: 'thought', cloud: 'thought', say: 'speech', says: 'speech', saying: 'speech', speak: 'speech', talk: 'speech', round: 'speech' },
     color: { red: 'rose', pink: 'rose', crimson: 'rose', yellow: 'amber', gold: 'amber', grey: 'gray', violet: 'purple', indigo: 'purple', cyan: 'teal', aqua: 'teal', lime: 'green', navy: 'blue', sky: 'blue', brown: 'orange', white: 'cream', beige: 'cream' },
     state: { healthy: 'ok', success: 'ok', up: 'ok', done: 'ok', green: 'ok', failed: 'error', fail: 'error', failure: 'error', err: 'error', red: 'error', offline: 'down', dead: 'down', removed: 'down', pending: 'busy', waiting: 'busy', loading: 'busy', working: 'busy', warning: 'warn', degraded: 'warn', slow: 'warn', off: 'none', clear: 'none' },
     ltone: { success: 'ok', good: 'ok', danger: 'error', fail: 'error', failed: 'error', bad: 'error', warning: 'warn', caution: 'warn', note: 'info', neutral: 'info', default: 'info' },
@@ -1019,7 +1594,11 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     bend: { none: 'straight', direct: 'straight', line: 'straight', elbow: 'auto', orthogonal: 'auto' },
     layout: { flow: 'network', diagram: 'network', packets: 'network', story: 'lesson', tutorial: 'lesson', steps: 'lesson' },
     style: { dark: 'blueprint', technical: 'blueprint', blue: 'blueprint', light: 'paper', warm: 'paper', cream: 'paper' },
-    theme: { system: 'auto', os: 'auto', default: 'auto' }
+    theme: { system: 'auto', os: 'auto', default: 'auto' },
+    stage: { amounts: 'bars', amount: 'bars', bar: 'bars', chart: 'bars', lens: 'bars', worlds: 'bars', comic: 'panels', story: 'panels', dialogue: 'panels', panel: 'panels', speech: 'panels', lines: 'line', linechart: 'line', graph: 'line', trend: 'line', plot: 'line' }, // panels: comic to speech
+    btone: { success: 'ok', good: 'ok', danger: 'error', fail: 'error', failed: 'error', bad: 'error', loss: 'error', warning: 'warn', caution: 'warn', note: 'info', default: 'info', neutral: 'muted', grey: 'muted', gray: 'muted', dim: 'muted' },
+    shape: { square: 'step', stepped: 'step', steps: 'step', digital: 'step', clock: 'step', linear: 'line', smooth: 'line', straight: 'line' },
+    look: { striped: 'hatched', hatch: 'hatched', stripes: 'hatched', pattern: 'hatched', fill: 'solid', filled: 'solid', full: 'solid', empty: 'outline', hollow: 'outline', dashed: 'outline', ghost: 'outline' }
   };
   function valueHint(v, list, aliasKey) {
     var al = VALUE_ALIAS[aliasKey], lv = String(v).toLowerCase();
@@ -1027,6 +1606,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (al && al[lv] && list.indexOf(al[lv]) >= 0) return ' Use "' + al[lv] + '".';
     var s = suggest(v, list);
     return s ? ' Did you mean "' + s + '"?' : '';
+  }
+  // Splits text into lines at spaces only. A word is never cut. With maxLines, the rest of the words fold into the last line.
+  function wrapWords(text, maxW, px, font, maxLines, measure) {
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '';
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (cur && measure(t, px, font) > maxW) { lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    if (maxLines && lines.length > maxLines) { var keep = lines.slice(0, maxLines - 1); keep.push(lines.slice(maxLines - 1).join(' ')); lines = keep; }
+    return lines;
   }
   function listOf(list, max) {
     var l = list.slice(0, max || 12);
@@ -1041,6 +1631,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (t.length <= max) return t;
     var words = t.split(/\s+/), out = '';
     for (var i = 0; i < words.length; i++) { var nx = out ? out + ' ' + words[i] : words[i]; if (nx.length > max) break; out = nx; }
+    // a title that has a clause break (a comma, a colon, a dash) inside the limit is cut at the break, so the name never ends in the middle of the second clause ("Four motor turns, one")
+    var cb = /[,:;](?=\s)|\s[-–]\s/g, brk = -1, r0, head = t.slice(0, max + 1);
+    while ((r0 = cb.exec(head))) brk = r0.index;
+    if (brk >= 8 && brk < out.length) out = t.slice(0, brk);
     var weak = /\s+(a|an|the|to|of|and|or|but|so|for|with|in|on|at|by|from|as|into|onto|than|that|which|who|when|while|before|after|until|then|it|its|is|are|was|were|be|been|becomes|become|gets|get|has|have|can|will|no|not)$/i, prev;
     do { prev = out; out = out.replace(weak, '').replace(/[ ,.:;-]+$/, ''); } while (out !== prev);
     return out || t.slice(0, max);
@@ -1055,17 +1649,131 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
   /* ---------- validation ---------- */
   var KEYS = {
-    top: ['title', 'subtitle', 'description', 'facts', 'layout', 'style', 'theme', 'meta', 'kinds', 'nodes', 'links', 'steps', 'metrics', 'outcomes', 'summary'],
+    top: ['title', 'subtitle', 'description', 'facts', 'layout', 'style', 'theme', 'meta', 'kinds', 'nodes', 'links', 'steps', 'metrics', 'outcomes', 'summary', 'code', 'counterTitle'],
     node: ['id', 'label', 'sub', 'icon', 'x', 'y', 'col', 'row', 'tone'],
     link: ['id', 'from', 'to', 'label', 'dashed', 'arrow', 'bend'],
     kind: ['label', 'color'],
-    step: ['title', 'short', 'subtitle', 'tag', 'body', 'callout', 'changed', 'show', 'focus', 'labels', 'status', 'packets', 'metrics', 'info'],
+    step: ['title', 'short', 'subtitle', 'tag', 'body', 'callout', 'changed', 'show', 'focus', 'labels', 'status', 'packets', 'metrics', 'info', 'stage', 'code', 'counters', 'memory', 'guess'],
     packet: ['from', 'to', 'path', 'kind', 'label', 'info', 'size', 'time', 'drop', 'together'],
     label: ['at', 'text', 'tone', 'icon'],
     callout: ['kind', 'title', 'text'],
     metric: ['id', 'label', 'icon'],
-    summary: ['title', 'subtitle', 'body', 'rows']
+    summary: ['title', 'subtitle', 'body', 'rows'],
+    bars: ['type', 'unit', 'rows', 'readings', 'left', 'right', 'zero', 'caption'],
+    barrow: ['id', 'label', 'group', 'left', 'right', 'note'],
+    reading: ['name', 'rows'],
+    barseg: ['id', 'value', 'text', 'tone', 'look'],
+    panels: ['type', 'unit', 'panels', 'lit'],
+    panel: ['id', 'who', 'says', 'tone', 'bubble'],
+    counter: ['label', 'value', 'chips', 'hot', 'note'],
+    memory: ['title', 'columns', 'rows', 'changed'],
+    guess: ['q', 'options', 'answer', 'why']
   };
+
+  if (PATHM) { // shared-change path: add the path stage to the tables above
+    STAGE_TYPES.push('path');
+    Object.keys(PATHM.KEYS).forEach(function (k) { KEYS[k] = PATHM.KEYS[k]; });
+    Object.keys(PATHM.ALIAS).forEach(function (k) { ALIAS[k] = PATHM.ALIAS[k]; });
+    Object.keys(PATHM.VALUE_ALIAS.stage).forEach(function (k) { VALUE_ALIAS.stage[k] = PATHM.VALUE_ALIAS.stage[k]; });
+  }
+  // hook dig: the dig stage keeps its keys, aliases and checks in stage-dig.js. Node loads it here (it reaches core only when called). The page loads it after core and never validates (digM finds it when the model is built).
+  var DIGM = typeof module === 'object' && module.exports ? require('./stage-dig.js') : null;
+  function digM() { return DIGM || self.AD_STAGE_DIG; }
+  if (DIGM) { STAGE_TYPES.push('dig'); [KEYS, ALIAS].forEach(function (t, i) { var m = i ? DIGM.ALIAS : DIGM.KEYS; Object.keys(m).forEach(function (k) { t[k] = m[k]; }); }); Object.keys(DIGM.VALUE_ALIAS.stage).forEach(function (k) { VALUE_ALIAS.stage[k] = DIGM.VALUE_ALIAS.stage[k]; }); }
+
+  if (SCALESM) { // hook scales: add the scales stage to the tables above
+    STAGE_TYPES.push('scales');
+    Object.keys(SCALESM.KEYS).forEach(function (k) { KEYS[k] = SCALESM.KEYS[k]; });
+    Object.keys(SCALESM.ALIAS).forEach(function (k) { ALIAS[k] = SCALESM.ALIAS[k]; });
+    Object.keys(SCALESM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(SCALESM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = SCALESM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  if (PULLM) { // hook pull: add the pull stage to the tables above
+    STAGE_TYPES.push('pull');
+    Object.keys(PULLM.KEYS).forEach(function (k) { KEYS[k] = PULLM.KEYS[k]; });
+    Object.keys(PULLM.ALIAS).forEach(function (k) { ALIAS[k] = PULLM.ALIAS[k]; });
+    Object.keys(PULLM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(PULLM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = PULLM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook board: the board stage keeps its keys, aliases, limits and checks in stage-board.js, loaded the same way
+  var BOARDM = typeof module === 'object' && module.exports ? require('./stage-board.js') : null;
+  function boardM() { return BOARDM || self.AD_STAGE_BOARD; }
+  if (BOARDM) {
+    STAGE_TYPES.push('board');
+    Object.keys(BOARDM.KEYS).forEach(function (k) { KEYS[k] = BOARDM.KEYS[k]; });
+    Object.keys(BOARDM.ALIAS).forEach(function (k) { ALIAS[k] = BOARDM.ALIAS[k]; });
+    Object.keys(BOARDM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(BOARDM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = BOARDM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook timeline: the timeline stage keeps its keys, aliases, limits and checks in stage-timeline.js, loaded the same way
+  var TIMELINEM = typeof module === 'object' && module.exports ? require('./stage-timeline.js') : null;
+  function timelineM() { return TIMELINEM || self.AD_STAGE_TIMELINE; }
+  if (TIMELINEM) {
+    STAGE_TYPES.push('timeline');
+    Object.keys(TIMELINEM.KEYS).forEach(function (k) { KEYS[k] = TIMELINEM.KEYS[k]; });
+    Object.keys(TIMELINEM.ALIAS).forEach(function (k) { ALIAS[k] = TIMELINEM.ALIAS[k]; });
+    Object.keys(TIMELINEM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(TIMELINEM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = TIMELINEM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook tally: the tally stage keeps its keys, aliases, limits and checks in stage-tally.js, loaded the same way
+  var TALLYM = typeof module === 'object' && module.exports ? require('./stage-tally.js') : null;
+  function tallyM() { return TALLYM || self.AD_STAGE_TALLY; }
+  if (TALLYM) {
+    STAGE_TYPES.push('tally');
+    Object.keys(TALLYM.KEYS).forEach(function (k) { KEYS[k] = TALLYM.KEYS[k]; });
+    Object.keys(TALLYM.ALIAS).forEach(function (k) { ALIAS[k] = TALLYM.ALIAS[k]; });
+    Object.keys(TALLYM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(TALLYM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = TALLYM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook tank: the tank stage keeps its keys, aliases, limits and checks in stage-tank.js, loaded the same way
+  var TANKM = typeof module === 'object' && module.exports ? require('./stage-tank.js') : null;
+  function tankM() { return TANKM || self.AD_STAGE_TANK; }
+  if (TANKM) {
+    STAGE_TYPES.push('tank');
+    Object.keys(TANKM.KEYS).forEach(function (k) { KEYS[k] = TANKM.KEYS[k]; });
+    Object.keys(TANKM.ALIAS).forEach(function (k) { ALIAS[k] = TANKM.ALIAS[k]; });
+    Object.keys(TANKM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(TANKM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = TANKM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook loop: the loop stage keeps its keys, aliases, limits and checks in stage-loop.js, loaded the same way
+  var LOOPM = typeof module === 'object' && module.exports ? require('./stage-loop.js') : null;
+  function loopM() { return LOOPM || self.AD_STAGE_LOOP; }
+  if (LOOPM) {
+    STAGE_TYPES.push('loop');
+    Object.keys(LOOPM.KEYS).forEach(function (k) { KEYS[k] = LOOPM.KEYS[k]; });
+    Object.keys(LOOPM.ALIAS).forEach(function (k) { ALIAS[k] = LOOPM.ALIAS[k]; });
+    Object.keys(LOOPM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(LOOPM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = LOOPM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook subset: the subset stage keeps its keys, aliases, limits and checks in stage-subset.js, loaded the same way
+  var SUBSETM = typeof module === 'object' && module.exports ? require('./stage-subset.js') : null;
+  function subsetM() { return SUBSETM || self.AD_STAGE_SUBSET; }
+  if (SUBSETM) {
+    STAGE_TYPES.push('subset');
+    Object.keys(SUBSETM.KEYS).forEach(function (k) { KEYS[k] = SUBSETM.KEYS[k]; });
+    Object.keys(SUBSETM.ALIAS).forEach(function (k) { ALIAS[k] = SUBSETM.ALIAS[k]; });
+    Object.keys(SUBSETM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(SUBSETM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = SUBSETM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook cycle: the cycle stage keeps its keys, aliases, limits and checks in stage-cycle.js, loaded the same way
+  var CYCLEM = typeof module === 'object' && module.exports ? require('./stage-cycle.js') : null;
+  function cycleM() { return CYCLEM || self.AD_STAGE_CYCLE; }
+  if (CYCLEM) {
+    STAGE_TYPES.push('cycle');
+    Object.keys(CYCLEM.KEYS).forEach(function (k) { KEYS[k] = CYCLEM.KEYS[k]; });
+    Object.keys(CYCLEM.ALIAS).forEach(function (k) { ALIAS[k] = CYCLEM.ALIAS[k]; });
+    Object.keys(CYCLEM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(CYCLEM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = CYCLEM.VALUE_ALIAS[k][v]; }); });
+  }
+
+  // hook gears: the gears stage keeps its keys, aliases, limits and checks in stage-gears.js, loaded the same way
+  var GEARSM = typeof module === 'object' && module.exports ? require('./stage-gears.js') : null;
+  function gearsM() { return GEARSM || self.AD_STAGE_GEARS; }
+  if (GEARSM) {
+    STAGE_TYPES.push('gears');
+    Object.keys(GEARSM.KEYS).forEach(function (k) { KEYS[k] = GEARSM.KEYS[k]; });
+    Object.keys(GEARSM.ALIAS).forEach(function (k) { ALIAS[k] = GEARSM.ALIAS[k]; });
+    Object.keys(GEARSM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(GEARSM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = GEARSM.VALUE_ALIAS[k][v]; }); });
+  }
 
   function aliasFor(obj, kind, field) {
     var al = ALIAS[kind] || {};
@@ -1080,6 +1788,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       Object.keys(obj).forEach(function (k) {
         if (KEYS[kind].indexOf(k) >= 0) return;
         var a = ALIAS[kind] && ALIAS[kind][k.toLowerCase().replace(/[\s_-]/g, '')];
+        if (k === 'value' && kind === 'barrow') { err(where + ': unknown field "value". A row holds its bars in "left" and "right", for example "right": {"value": 100, "text": "+$100k"}.'); return; }
         if (k === 'position' && kind === 'node') { err(where + ': unknown field "position". Put "x" and "y" (or "col" and "row") directly on the node, for example {"id": "a", "x": 0, "y": 0}.'); return; }
         if (a && KEYS[kind].indexOf(a) >= 0 && obj[a] === undefined) { err(where + ': unknown field "' + k + '". Rename it to "' + a + '".'); return; }
         var s = suggest(k, KEYS[kind]);
@@ -1139,6 +1848,105 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (layout === 'network' && data.metrics !== undefined) notes.push('note (no action needed): "metrics" shows only in the lesson layout. This page does not show the chips.');
     if (layout === 'lesson' && data.summary !== undefined) notes.push('note (no action needed): "summary" shows only in the network layout. This lesson does not show it.');
 
+    // side panels of a lesson step: code (lines at the top, active lines in each step), counters, memory, and a guess that locks Next
+    var codeN = 0, sideSeen = false;
+    if (data.code !== undefined) {
+      if (!Array.isArray(data.code) || data.code.some(function (x) { return typeof x !== 'string'; })) err('root: "code" must be an array of strings, one per line, for example ["find_pair(a, target):", "  left = 0"].');
+      else if (!data.code.length) err('root: "code" is empty. Write 1 to ' + SIDE.codeLines + ' lines, or remove it.');
+      else {
+        codeN = data.code.length;
+        if (codeN > SIDE.codeLines) err('root: "code" has ' + codeN + ' lines. The limit is ' + SIDE.codeLines + '. Remove ' + (codeN - SIDE.codeLines) + '.');
+        data.code.forEach(function (ln, i) { if (ln.length > SIDE.codeLen) err('root: "code" line ' + (i + 1) + ' is ' + ln.length + ' characters, the limit is ' + SIDE.codeLen + '. Shorten it, so the line fits the side panel.'); });
+      }
+      if (layout === 'network') notes.push('note (no action needed): "code" shows only in the lesson layout. This page does not show it.');
+    }
+    str(data, 'counterTitle', 'root', { max: SIDE.counterTitle });
+    // one text or number for a counter value or a memory cell
+    function cellText(v, where, field, max) {
+      if (typeof v !== 'string' && !(typeof v === 'number' && isFinite(v))) { err(where + ': "' + field + '" must be a short text or a number, got ' + typeName(v) + '.'); return; }
+      if (String(v).length > max) err(where + ': "' + field + '" is ' + String(v).length + ' characters, the limit is ' + max + '. Shorten it.');
+    }
+    function sideStep(s, w) {
+      ['code', 'counters', 'memory', 'guess'].forEach(function (f) { if (s[f] !== undefined) sideSeen = true; });
+      if (s.code !== undefined) {
+        if (!codeN) err(w + ': "code" lists the active lines, but the top level has no "code". Add "code": ["first line", "second line"] to the root.');
+        if (!Array.isArray(s.code) || s.code.some(function (n) { return typeof n !== 'number' || n % 1 || !isFinite(n); })) err(w + ': "code" must be an array of line numbers, counted from 1, for example [2, 3].');
+        else if (codeN) {
+          if (s.code.length > SIDE.activeLines) err(w + ': "code" lists ' + s.code.length + ' lines. The limit is ' + SIDE.activeLines + '.');
+          s.code.forEach(function (n, i) {
+            if (n < 1 || n > codeN) err(w + ': "code" names line ' + n + ', but the lesson code has ' + codeN + ' line' + (codeN === 1 ? '' : 's') + '. Use 1 to ' + codeN + (n === 0 ? '. Lines count from 1' : '') + '.');
+            else if (s.code.indexOf(n) !== i) err(w + ': "code" names line ' + n + ' twice. Remove one.');
+          });
+        }
+      }
+      if (s.counters !== undefined) {
+        if (!Array.isArray(s.counters) || !s.counters.length) err(w + ': "counters" must be an array of 1 to ' + SIDE.counters + ' rows like {"label": "Looks so far", "value": 3}.');
+        else {
+          if (s.counters.length > SIDE.counters) err(w + ': "counters" has ' + s.counters.length + ' rows. The limit is ' + SIDE.counters + '. Remove ' + (s.counters.length - SIDE.counters) + '.');
+          s.counters.forEach(function (c, i) {
+            var cw = w + ', counter ' + (i + 1);
+            if (!isObj(c)) { err(cw + ' must be an object like {"label": "Looks so far", "value": 3}, got ' + typeName(c) + '.'); return; }
+            checkKeys(c, 'counter', cw);
+            str(c, 'label', cw, { req: true, max: SIDE.counterLabel, kind: 'counter', what: 'the name of the row' });
+            str(c, 'note', cw, { max: SIDE.counterNote });
+            var hasV = c.value !== undefined, hasC = c.chips !== undefined;
+            if (hasV && hasC) err(cw + ': give either "value" or "chips", not both. Use "chips" for a list such as a queue.');
+            else if (!hasV && !hasC && aliasFor(c, 'counter', 'value') === undefined && aliasFor(c, 'counter', 'chips') === undefined) err(cw + ': missing "value" (a number) or "chips" (a list of short texts).');
+            if (hasV) cellText(c.value, cw, 'value', SIDE.counterValue);
+            if (hasC) {
+              if (!Array.isArray(c.chips) || c.chips.some(function (x) { return typeof x !== 'string' && typeof x !== 'number'; })) err(cw + ': "chips" must be an array of short texts, for example ["A", "B"].');
+              else {
+                if (c.chips.length > SIDE.chips) err(cw + ': "chips" has ' + c.chips.length + ' items. The limit is ' + SIDE.chips + '.');
+                c.chips.forEach(function (x, k) { if (String(x).length > SIDE.chipLen) err(cw + ': chip ' + (k + 1) + ' is ' + String(x).length + ' characters, the limit is ' + SIDE.chipLen + '. Shorten it.'); });
+              }
+            }
+            if (c.hot !== undefined && typeof c.hot !== 'boolean') err(cw + ': "hot" must be true or false without quotes, got ' + typeName(c.hot) + '.');
+          });
+        }
+      }
+      if (s.memory !== undefined) {
+        var mw = w + ', memory', m = s.memory;
+        if (!isObj(m)) err(mw + ' must be an object like {"columns": ["Address", "Value"], "rows": [["0x14", "45"]]}, got ' + typeName(m) + '.');
+        else {
+          checkKeys(m, 'memory', mw);
+          str(m, 'title', mw, { max: SIDE.memTitle });
+          var cols = Array.isArray(m.columns) ? m.columns : null;
+          if (m.columns === undefined) { if (aliasFor(m, 'memory', 'columns') === undefined) err(mw + ': missing required field "columns" (2 to ' + SIDE.memCols + ' column names), for example "columns": ["Address", "Value", "Next"].'); }
+          else if (!cols || cols.length < 2 || cols.length > SIDE.memCols || cols.some(function (x) { return typeof x !== 'string' || !x.trim() || x.length > SIDE.memCell; })) { err(mw + ': "columns" must be 2 to ' + SIDE.memCols + ' names of ' + SIDE.memCell + ' characters or fewer, for example ["Address", "Value", "Next"].'); cols = null; }
+          if (m.rows === undefined) { if (aliasFor(m, 'memory', 'rows') === undefined) err(mw + ': missing required field "rows" (1 to ' + SIDE.memRows + ' rows), for example "rows": [["0x14", "45", "null"]].'); }
+          else if (!Array.isArray(m.rows) || !m.rows.length) err(mw + ': "rows" must be an array of 1 to ' + SIDE.memRows + ' rows, each an array of cells.');
+          else {
+            if (m.rows.length > SIDE.memRows) err(mw + ': "rows" has ' + m.rows.length + ' rows. The limit is ' + SIDE.memRows + '. Remove ' + (m.rows.length - SIDE.memRows) + '.');
+            m.rows.forEach(function (r, i) {
+              if (!Array.isArray(r)) { err(mw + ', row ' + (i + 1) + ' must be an array of cells like ["0x14", "45", "null"], got ' + typeName(r) + '.'); return; }
+              if (cols && r.length !== cols.length) err(mw + ', row ' + (i + 1) + ' has ' + r.length + ' cells, but there are ' + cols.length + ' columns. Give every row one cell per column.');
+              r.forEach(function (x, k) { cellText(x, mw + ', row ' + (i + 1) + ', cell ' + (k + 1), 'cell', SIDE.memCell); });
+            });
+          }
+          if (m.changed !== undefined) {
+            var okc = Array.isArray(m.changed) && m.changed.length === 2 && m.changed.every(function (n) { return typeof n === 'number' && n % 1 === 0; });
+            if (!okc) err(mw + ': "changed" must be [row, column], two whole numbers counted from 1, for example [2, 3].');
+            else if (Array.isArray(m.rows) && cols && (m.changed[0] < 1 || m.changed[0] > m.rows.length || m.changed[1] < 1 || m.changed[1] > cols.length)) err(mw + ': "changed" is ' + JSON.stringify(m.changed) + ', but the table has ' + m.rows.length + ' row' + (m.rows.length === 1 ? '' : 's') + ' and ' + cols.length + ' column' + (cols.length === 1 ? '' : 's') + '. Both numbers count from 1.');
+          }
+        }
+      }
+      if (s.guess !== undefined) {
+        var gw = w + ', guess', g = s.guess;
+        if (!isObj(g)) err(gw + ' must be an object like {"q": "Which moves?", "options": ["Left", "Right"], "answer": 1, "why": "Right moves."}, got ' + typeName(g) + '.');
+        else {
+          checkKeys(g, 'guess', gw);
+          str(g, 'q', gw, { req: true, max: SIDE.guessQ, kind: 'guess', what: 'the question' });
+          str(g, 'why', gw, { req: true, max: SIDE.guessWhy, kind: 'guess', what: 'the explanation that shows after the answer' });
+          var op = g.options;
+          if (op === undefined) { if (aliasFor(g, 'guess', 'options') === undefined) err(gw + ': missing required field "options" (2 to ' + SIDE.guessOpts + ' short answers), for example "options": ["Left steps right", "Right steps left"].'); }
+          else if (!Array.isArray(op) || op.length < 2 || op.length > SIDE.guessOpts || op.some(function (x) { return typeof x !== 'string' || !x.trim() || x.length > SIDE.guessOpt; })) err(gw + ': "options" must be 2 to ' + SIDE.guessOpts + ' answers of ' + SIDE.guessOpt + ' characters or fewer.' + (Array.isArray(op) && op.length > SIDE.guessOpts ? ' It has ' + op.length + '.' : ''));
+          if (g.answer === undefined) { if (aliasFor(g, 'guess', 'answer') === undefined) err(gw + ': missing required field "answer" (the number of the right option, counted from 0: 0 is the first option).'); }
+          else if (typeof g.answer !== 'number' || g.answer % 1 || g.answer < 0) err(gw + ': "answer" must be the number of the right option, counted from 0 (0 is the first option), got ' + (typeof g.answer === 'number' ? g.answer : typeName(g.answer)) + '.');
+          else if (Array.isArray(op) && g.answer >= op.length) err(gw + ': "answer" is ' + g.answer + ', but there are ' + op.length + ' options, numbered 0 to ' + (op.length - 1) + '. Options count from 0.');
+        }
+      }
+    }
+
     // kinds
     var kindIds = [];
     if (data.kinds !== undefined) {
@@ -1162,7 +1970,14 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
     // nodes
     var nodeIds = [];
-    if (!Array.isArray(data.nodes) || !data.nodes.length) err('root: "nodes" must be a non-empty array of {"id", "label", "icon", "x", "y"}.');
+    // a step with a "stage" draws a chart in 3D. "nodes" is needed only when some step has none and draws the diagram.
+    function hasStage(s) { return isObj(s) && (s.stage !== undefined || aliasFor(s, 'step', 'stage') !== undefined); }
+    var steps0 = Array.isArray(data.steps) ? data.steps : [], firstStage = -1, firstPlain = -1;
+    steps0.forEach(function (s, i) { if (hasStage(s)) { if (firstStage < 0) firstStage = i; } else if (firstPlain < 0) firstPlain = i; });
+    if (firstStage >= 0 && layout !== 'lesson') err('root: "layout" is ' + (data.layout === undefined ? 'not set, so it is "network"' : JSON.stringify(data.layout)) + ', but step ' + (firstStage + 1) + ' has a "stage". Stages work in the lesson layout. Set "layout": "lesson".');
+    if (data.nodes === undefined && firstStage >= 0 && firstPlain < 0) { /* every step has a stage: the page has no diagram */ }
+    else if (data.nodes === undefined && firstStage >= 0) err('step ' + (firstPlain + 1) + ' has no "stage", so it draws the diagram, and the diagram needs "nodes". Add "nodes", or give step ' + (firstPlain + 1) + ' a "stage".');
+    else if (!Array.isArray(data.nodes) || !data.nodes.length) err('root: "nodes" must be a non-empty array of {"id", "label", "icon", "x", "y"}.');
     else {
       if (data.nodes.length > LIMITS.nodes) err('root: ' + data.nodes.length + ' nodes. The limit is ' + LIMITS.nodes + '. Merge or remove ' + (data.nodes.length - LIMITS.nodes) + '.');
       data.nodes.forEach(function (n, i) {
@@ -1244,6 +2059,124 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       }
     }
 
+    // stages
+    function words(text, where, field) {
+      if (typeof text !== 'string') return;
+      text.split(/\s+/).forEach(function (wd) { if (wd.length > BARS.word) err(where + ': "' + field + '" has the word "' + wd.slice(0, 40) + '" (' + wd.length + ' characters). Words wrap at spaces only, so the limit is ' + BARS.word + ' per word.'); });
+    }
+    // One bar of a row. Returns its id.
+    function segCheck(seg, sw, rowId, side, ids) {
+      if (seg === undefined) return null;
+      if (!isObj(seg)) { err(sw + ' must be an object like {"value": 100, "text": "+$100k"}.'); return null; }
+      checkKeys(seg, 'barseg', sw);
+      var v = seg.value;
+      if (v === undefined) { if (aliasFor(seg, 'barseg', 'value') === undefined) err(sw + ': missing required field "value" (a number, the size of the bar).'); }
+      else if (typeof v !== 'number') err(sw + ': "value" must be a number, got ' + typeName(v) + '. Put the number in "value" and the text in "text", for example "value": 400, "text": "$400k".');
+      else if (!isFinite(v)) err(sw + ': "value" must be a finite number, got ' + v + '. Use a number from 0 to 1e12.');
+      else if (v < 0) err(sw + ': "value" is ' + v + '. Use 0 or more, and put a loss on the "left" side.');
+      else if (v > BARS.max) err(sw + ': "value" is ' + v + '. The limit is 1e12.');
+      str(seg, 'text', sw, { max: BARS.text });
+      oneOf(seg, 'tone', BTONES, sw, 'btone');
+      oneOf(seg, 'look', BLOOKS, sw, 'look');
+      if (seg.id !== undefined && (typeof seg.id !== 'string' || !/^[A-Za-z][A-Za-z0-9_.-]*$/.test(seg.id))) { err(sw + ': "id" must be a short word of letters, digits, "-", "_" or "." that starts with a letter, got ' + JSON.stringify(seg.id) + '.'); return null; }
+      var id = typeof seg.id === 'string' ? seg.id : rowId + '.' + side;
+      if (ids.indexOf(id) >= 0) err(sw + ': duplicate id "' + id + '". Another bar has this id, or gets it by default (the row id, a dot and "left" or "right"). Give each bar its own "id".');
+      ids.push(id);
+      return id;
+    }
+    // The rows of one stage or reading. Returns the row ids. ids collects the bar ids.
+    function rowsCheck(rows, sw, ids) {
+      var rowIds = [], groups = [], withGroup = 0, objs = 0;
+      if (!Array.isArray(rows) || !rows.length) { err(sw + ': "rows" must be an array of 1 to ' + BARS.rows + ' rows like {"id": "a", "label": "Option A", "right": {"value": 100, "text": "+$100k"}}.'); return null; }
+      if (rows.length > BARS.rows) err(sw + ': "rows" has ' + rows.length + ' rows. The limit is ' + BARS.rows + '. Remove ' + (rows.length - BARS.rows) + ' or split the step.');
+      rows.forEach(function (r, ri) {
+        var rw = sw + ', row ' + (ri + 1);
+        if (!isObj(r)) { err(rw + ' must be an object like {"id": "a", "label": "Option A", "right": {"value": 100}}.'); return; }
+        objs++;
+        checkKeys(r, 'barrow', rw);
+        str(r, 'label', rw, { req: true, max: BARS.label, kind: 'barrow', what: 'the name at the start of the row' });
+        if (typeof r.label === 'string' && r.label !== '' && !r.label.trim()) err(rw + ': "label" is blank. Write the name at the start of the row.');
+        str(r, 'note', rw, { max: BARS.note }); words(r.note, rw, 'note');
+        if (r.group === undefined && aliasFor(r, 'barrow', 'group') !== undefined) withGroup++; // reported as a rename
+        if (r.group !== undefined) {
+          str(r, 'group', rw, { max: BARS.group });
+          if (typeof r.group === 'string') {
+            withGroup++;
+            if (!r.group.trim()) err(rw + ': "group" is blank. Name the group, or remove the field.');
+            else {
+              var gi = groups.indexOf(r.group);
+              if (gi < 0) groups.push(r.group);
+              else if (gi !== groups.length - 1) err(rw + ': group ' + JSON.stringify(r.group) + ' comes again after ' + JSON.stringify(groups[groups.length - 1]) + '. Keep the rows of one group together.');
+            }
+          }
+        }
+        if (r.id !== undefined && (typeof r.id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(r.id))) err(rw + ': "id" must be a short word of letters, digits, "-" or "_" that starts with a letter, got ' + JSON.stringify(r.id) + '.');
+        var rid = typeof r.id === 'string' ? r.id : r.label;
+        if (typeof rid === 'string') { if (rowIds.indexOf(rid) >= 0) err(rw + ': duplicate id "' + rid + '". Give each row its own "id".'); rowIds.push(rid); }
+        ['left', 'right'].forEach(function (side) { segCheck(r[side], rw + ', ' + side, rid, side, ids); });
+      });
+      if (withGroup && withGroup !== objs) err(sw + ': some rows have a "group" and others do not. Give every row a group, or none.');
+      if (groups.length > BARS.groups) err(sw + ': ' + groups.length + ' groups. The limit is ' + BARS.groups + '. Merge groups or split the step.');
+      return rowIds;
+    }
+    // The two readings of a lens: the same row ids in both, so each bar can move from one reading to the other.
+    function readingsCheck(rd, sw, ids) {
+      if (!Array.isArray(rd)) { err(sw + ': "readings" must be an array of ' + BARS.readings + ' readings like {"name": "How it feels", "rows": [...]}.'); return; }
+      if (rd.length !== BARS.readings) { err(sw + ': "readings" has ' + rd.length + ' entries. A lens has exactly ' + BARS.readings + '.'); return; }
+      var sets = [];
+      rd.forEach(function (r, i) {
+        var rw = sw + ', reading ' + (i + 1), own = [];
+        if (!isObj(r)) { err(rw + ' must be an object like {"name": "How it feels", "rows": [...]}.'); sets.push(null); return; }
+        checkKeys(r, 'reading', rw);
+        str(r, 'name', rw, { req: true, max: BARS.readingName, kind: 'reading', what: 'shown above the rows' });
+        if (typeof r.name === 'string' && r.name !== '' && !r.name.trim()) err(rw + ': "name" is blank. Name the reading.');
+        if (r.rows === undefined) { if (aliasFor(r, 'reading', 'rows') === undefined) err(rw + ': missing required field "rows" (1 to ' + BARS.rows + ' rows of bars).'); sets.push(null); return; }
+        sets.push(rowsCheck(r.rows, rw, own));
+        own.forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+      });
+      if (sets[0] && sets[1]) {
+        var extra = sets[1].filter(function (id) { return sets[0].indexOf(id) < 0; }), lost = sets[0].filter(function (id) { return sets[1].indexOf(id) < 0; });
+        extra.forEach(function (id) { err(sw + ', reading 2 has row id "' + id + '" that reading 1 does not have.' + idHint(id, sets[0]) + ' Give both readings the same row ids.'); });
+        lost.forEach(function (id) { // a typo in reading 2 is already named above, so its twin is not named again
+          if (!extra.some(function (e) { return suggest(e, [id]) === id; })) err(sw + ', reading 1 has row id "' + id + '" that reading 2 does not have.' + idHint(id, sets[1]) + ' Give both readings the same row ids.');
+        });
+      }
+    }
+    // The stage of one step.
+    function stageCheck(s, w) {
+      var st = s.stage, sw = w + ' stage', ids = [];
+      if (!isObj(st)) { err(w + ': "stage" must be an object like {"type": "bars", "rows": [{"id": "a", "label": "Option A", "right": {"value": 100, "text": "+$100k"}}]}.'); return ids; }
+      var name = typeof st.type === 'string' ? st.type : 'stage';
+      DIAGRAM_FIELDS.forEach(function (f) { if (s[f] !== undefined) err(w + ': "' + f + '" draws on the diagram, but this step has a ' + JSON.stringify(name) + ' stage. Remove "' + f + '", or remove "stage" to use the diagram.'); });
+      oneOf(st, 'type', STAGE_TYPES, sw, 'stage', true);
+      if (STAGE_TYPES.indexOf(st.type) < 0) return ids;
+      if (st.type === 'panels') return PANELS().check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName });
+      if (st.type === 'dig') return DIGM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName }); // hook dig
+      if (st.type === 'line') { stageLine().check(st, sw, { err: err, str: str, oneOf: oneOf, suggest: suggest, typeName: typeName, isObj: isObj, tones: BTONES }); return ids; }
+      if (st.type === 'path') return PATHM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, valueHint: valueHint, tones: BTONES }); // shared-change path: its checks live in stage-path.js
+      if (st.type === 'scales') return SCALESM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, tones: BTONES }); // hook scales: its checks live in stage-scales.js
+      if (st.type === 'board') return BOARDM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest }); // hook board: its checks live in stage-board.js
+      if (st.type === 'timeline') return TIMELINEM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest }); // hook timeline: its checks live in stage-timeline.js
+      if (st.type === 'tally') return TALLYM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook tally: its checks live in stage-tally.js
+      if (st.type === 'tank') return TANKM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook tank: its checks live in stage-tank.js
+      if (st.type === 'loop') return LOOPM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook loop: its checks live in stage-loop.js
+      if (st.type === 'subset') return SUBSETM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook subset: its checks live in stage-subset.js
+      if (st.type === 'cycle') return CYCLEM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook cycle: its checks live in stage-cycle.js
+      if (st.type === 'gears') return GEARSM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest }); // hook gears: its checks live in stage-gears.js
+      if (st.type === 'pull') return PULLM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook pull: its checks live in stage-pull.js
+      checkKeys(st, 'bars', sw);
+      ['left', 'right', 'zero'].forEach(function (k) { str(st, k, sw, { max: BARS.side }); });
+      str(st, 'unit', sw, { max: BARS.unit });
+      if (typeof st.unit === 'string' && !st.unit.trim()) err(sw + ': "unit" is blank. Name the unit, for example "$k", or remove the field.');
+      str(st, 'caption', sw, { max: BARS.caption }); words(st.caption, sw, 'caption');
+      var hasRows = st.rows !== undefined, hasRead = st.readings !== undefined;
+      if (hasRows && hasRead) err(sw + ': give either "rows" or "readings", not both. Remove one.');
+      else if (hasRead) readingsCheck(st.readings, sw, ids);
+      else if (!hasRows) { if (aliasFor(st, 'bars', 'rows') === undefined) err(sw + ': missing required field "rows" (1 to ' + BARS.rows + ' rows of bars), or "readings" for a lens of ' + BARS.readings + ' readings.'); }
+      else rowsCheck(st.rows, sw, ids);
+      return ids.filter(function (id, k) { return ids.indexOf(id) === k; });
+    }
+
     // steps
     var allIds = nodeIds.concat(linkIds);
     var seen = {};
@@ -1255,6 +2188,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         var w = 'step ' + (si + 1);
         if (!isObj(s)) { err(w + ' must be an object like {"title": "...", "packets": [...]}.'); return; }
         checkKeys(s, 'step', w);
+        var flat = s.stage !== undefined;
+        if (flat) stageCheck(s, w);
         str(s, 'title', w, { req: true, max: LIMITS.title, kind: 'step' });
         str(s, 'subtitle', w, { max: LIMITS.subtitle });
         str(s, 'short', w, { max: LIMITS.short });
@@ -1266,7 +2201,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
           else { checkKeys(s.callout, 'callout', w + ' callout'); oneOf(s.callout, 'kind', CALLOUTS, w + ' callout', 'callout'); str(s.callout, 'title', w + ' callout', { max: LIMITS.calloutTitle }); str(s.callout, 'text', w + ' callout', { req: true, max: LIMITS.calloutText, kind: 'callout' }); }
         }
         strList(s.changed, w, 'changed', LIMITS.changedItems, LIMITS.changed, '["Cache added", "Latency: 20 ms"]');
-        if (s.show !== undefined) {
+        sideStep(s, w);
+        if (!flat && s.show !== undefined) {
           if (typeof s.show === 'string') err(w + ': "show" must be an array. Write "show": [' + JSON.stringify(s.show) + '].');
           else if (!Array.isArray(s.show)) err(w + ': "show" must be an array of node or link ids.');
           else {
@@ -1279,7 +2215,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
             });
           }
         }
-        if (s.focus !== undefined && s.focus !== 'all') {
+        if (!flat && s.focus !== undefined && s.focus !== 'all') {
           if (typeof s.focus === 'string') err(w + ': "focus" must be an array of node ids or the string "all". Write "focus": [' + JSON.stringify(s.focus) + '].');
           else if (!Array.isArray(s.focus)) err(w + ': "focus" must be an array of node ids or the string "all".');
           else if (!s.focus.length) err(w + ': "focus" is empty. Remove it, or list the node ids the camera should frame.');
@@ -1288,7 +2224,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
             s.focus.forEach(function (id) { if (nodeIds.indexOf(id) < 0) err(w + ': "focus" lists unknown node ' + JSON.stringify(id) + '.' + idHint(id, nodeIds) + (linkIds.indexOf(id) >= 0 ? ' "focus" takes node ids only.' : '') + ' Known nodes: ' + listOf(nodeIds) + '.'); });
           }
         }
-        if (s.labels !== undefined) {
+        if (!flat && s.labels !== undefined) {
           if (!Array.isArray(s.labels)) err(w + ': "labels" must be an array of {"at": "node id", "text": "..."}.');
           else {
             if (s.labels.length > LIMITS.labels) err(w + ': ' + s.labels.length + ' labels. The limit is ' + LIMITS.labels + ' per step. Remove ' + (s.labels.length - LIMITS.labels) + ' or move them to another step.');
@@ -1308,7 +2244,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
             });
           }
         }
-        if (s.status !== undefined) {
+        if (!flat && s.status !== undefined) {
           if (!isObj(s.status)) err(w + ': "status" must be an object keyed by node id, such as {"' + (nodeIds[0] || 'db') + '": "error"}.');
           else Object.keys(s.status).forEach(function (id) {
             if (nodeIds.indexOf(id) < 0) err(w + ': "status" names unknown node "' + id + '".' + idHint(id, nodeIds) + ' Known nodes: ' + listOf(nodeIds) + '.');
@@ -1324,7 +2260,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
           });
         }
         pairs(s.info, w, 'info', LIMITS.infoRows, LIMITS.info);
-        if (s.packets !== undefined) {
+        if (!flat && s.packets !== undefined) {
           if (!Array.isArray(s.packets)) { err(w + ': "packets" must be an array of {"from", "to", "kind"}.'); }
           else {
             if (s.packets.length > LIMITS.packets) err(w + ': ' + s.packets.length + ' packets. The limit is ' + LIMITS.packets + ' per step. Split the step in two.');
@@ -1387,7 +2323,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         linkAp[[l.from, l.to].sort().join('|')] = linkAp[id];
       });
       data.steps.forEach(function (s, si) {
-        if (!isObj(s)) return;
+        if (!isObj(s) || s.stage !== undefined) return;
         var w = 'step ' + (si + 1);
         function chk(id, where) {
           if (typeof id !== 'string') return;
@@ -1413,6 +2349,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         if (Array.isArray(s.focus)) s.focus.forEach(function (id) { chk(id, w + ', focus'); });
       });
     }
+    if (layout === 'network' && sideSeen) notes.push('note (no action needed): "code", "counters", "memory" and "guess" in a step show only in the lesson layout. This page does not show them.');
     if (data.summary !== undefined) {
       if (!isObj(data.summary)) err('root: "summary" must be an object {"title", "body", "rows"}.');
       else {
@@ -1431,6 +2368,41 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   }
 
   /* ---------- model ---------- */
+  // A stage with every default filled in, so the layout and the text alternative read one shape.
+  // Each stage type keeps its own fields here, so a later type (line, path, panels) adds a case and loses nothing.
+  // Every type has a "unit": consecutive steps of one type join one run (one scale, movement by id) when their units are equal.
+  var NORM_STAGE = { bars: normBars, panels: function (s) { return PANELS().norm(s); }, line: function (s) { return stageLine().norm(s); } };
+  // the stage-panels.js module: in Node a require, in the page a global that build.mjs loads only for a lesson with a panels step. Looked up at the call, so core.js loads without it.
+  function PANELS() { return typeof module === 'object' && module.exports ? require('./stage-panels.js') : self.AD_STAGE_PANELS; }
+  NORM_STAGE.path = function (stage) { return pathM().norm(stage); };
+  NORM_STAGE.dig = function (stage) { return digM().norm(stage); }; // hook dig
+  NORM_STAGE.scales = function (stage) { return scalesM().norm(stage); }; // hook scales
+  NORM_STAGE.pull = function (stage) { return pullM().norm(stage); }; // hook pull
+  NORM_STAGE.board = function (stage) { return boardM().norm(stage); }; // hook board
+  NORM_STAGE.timeline = function (stage) { return timelineM().norm(stage); }; // hook timeline
+  NORM_STAGE.tally = function (stage) { return tallyM().norm(stage); }; // hook tally
+  NORM_STAGE.tank = function (stage) { return tankM().norm(stage); }; // hook tank
+  NORM_STAGE.loop = function (stage) { return loopM().norm(stage); }; // hook loop
+  NORM_STAGE.subset = function (stage) { return subsetM().norm(stage); }; // hook subset
+  NORM_STAGE.cycle = function (stage) { return cycleM().norm(stage); }; // hook cycle
+  NORM_STAGE.gears = function (stage) { return gearsM().norm(stage); }; // hook gears
+  function normStage(stage) {
+    var n = NORM_STAGE[stage.type](stage);
+    n.type = stage.type; n.unit = stage.unit || '';
+    return n;
+  }
+  function normBars(stage) {
+    function norm(rows) {
+      return (rows || []).map(function (r) {
+        var id = r.id || r.label;
+        function seg(g, side) { return g ? { id: g.id || id + '.' + side, value: g.value, text: g.text !== undefined ? g.text : String(+Number(g.value).toPrecision(8)), tone: g.tone || 'info', look: g.look || 'solid' } : null; }
+        return { id: id, label: r.label, group: r.group || '', note: r.note || '', left: seg(r.left, 'left'), right: seg(r.right, 'right') };
+      });
+    }
+    // readings: the two readings of a lens. rows is the end state, the second reading, so a reader of rows sees what the stage ends on.
+    var readings = stage.readings ? stage.readings.map(function (r) { return { name: r.name, rows: norm(r.rows) }; }) : null;
+    return { left: stage.left || '', right: stage.right || '', zero: stage.zero || '', caption: stage.caption || '', readings: readings, rows: readings ? readings[readings.length - 1].rows : norm(stage.rows) };
+  }
   function buildModel(data) {
     var layout = data.layout || 'network';
     var m = {
@@ -1438,15 +2410,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       style: data.style || (layout === 'lesson' ? 'paper' : 'blueprint'), theme: data.theme || 'auto',
       meta: data.meta || [], facts: toPairs(data.facts || []) || [], outcomes: data.outcomes || [],
       summary: data.summary ? { title: data.summary.title, subtitle: data.summary.subtitle || '', body: data.summary.body || '', rows: toPairs(data.summary.rows || []) || [] } : null,
-      metrics: data.metrics || [], kinds: {}, nodes: [], links: [], steps: [], beats: [], packets: []
+      metrics: data.metrics || [], kinds: {}, nodes: [], links: [], steps: [], beats: [], packets: [],
+      code: data.code || [], counterTitle: data.counterTitle || 'Counters', hasSide: false
     };
     Object.keys(data.kinds || {}).forEach(function (k) { m.kinds[k] = { id: k, label: data.kinds[k].label || k, color: data.kinds[k].color }; });
     var byId = {};
-    data.nodes.forEach(function (n, i) {
+    (data.nodes || []).forEach(function (n, i) {
       var x = n.x, y = n.y;
       if (n.col !== undefined) { x = n.col + n.row; y = n.row - n.col; }
       var meta = ICONS.meta[n.icon], p = project(x, y);
-      var node = { id: n.id, label: n.label, sub: n.sub || '', icon: n.icon, x: x, y: y, sx: p.x, sy: p.y, tone: n.tone || meta.tone, h: meta.h, idx: i, appear: -1 };
+      var node = { id: n.id, label: n.label, sub: n.sub || '', icon: n.icon, x: x, y: y, sx: p.x, sy: p.y, tone: n.tone || meta.tone, h: meta.h, body: meta.out[m.style], plinth: ICONS.outline[m.style].plinth, idx: i, appear: -1 };
+      node.face = hull(node.body.concat(node.plinth));
       m.nodes.push(node); byId[n.id] = node;
     });
     m.nodeById = byId;
@@ -1474,8 +2448,14 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         idx: si, title: s.title, short: s.short || shortTitle(s.title, 22), subtitle: s.subtitle || '', tag: s.tag || '', body: s.body || '',
         callout: s.callout ? { kind: s.callout.kind || 'idea', title: s.callout.title || '', text: s.callout.text } : null,
         changed: s.changed || [], labels: (s.labels || []).map(function (l, i) { return { i: i, at: l.at, text: l.text, tone: l.tone || 'info', icon: l.icon || '' }; }),
-        status: s.status || {}, metrics: s.metrics || {}, info: toPairs(s.info || []) || [], show: s.show || [], focusSpec: s.focus, packets: []
+        status: s.status || {}, metrics: s.metrics || {}, info: toPairs(s.info || []) || [], show: s.show || [], focusSpec: s.focus, packets: [],
+        flat: s.stage !== undefined, sn: s.stage !== undefined ? normStage(s.stage) : null,
+        codeOn: s.code || [],
+        counters: (s.counters || []).map(function (c) { return { label: c.label, value: c.chips === undefined ? String(c.value) : null, chips: c.chips === undefined ? null : c.chips.map(String), hot: !!c.hot, note: c.note || '' }; }),
+        memory: s.memory ? { title: s.memory.title || 'In memory', columns: s.memory.columns, rows: s.memory.rows.map(function (r) { return r.map(String); }), changed: s.memory.changed || null } : null,
+        guess: s.guess ? { q: s.guess.q, options: s.guess.options, answer: s.guess.answer, why: s.guess.why } : null
       };
+      if (st.counters.length || st.memory || st.guess) m.hasSide = true;
       (s.packets || []).forEach(function (p) {
         var path = p.path || [p.from, p.to], hops = [];
         for (var h = 0; h + 1 < path.length; h++) { var b = between(path[h], path[h + 1]); hops.push({ link: b.link.id, dir: b.dir, a: path[h], b: path[h + 1] }); if (b.dir > 0) b.link.fwd = true; else b.link.back = true; }
@@ -1484,6 +2464,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       });
       m.steps.push(st);
     });
+    if (m.code.length) m.hasSide = true;
     m.links.forEach(function (l) { if (!l.arrowSet && l.fwd && l.back) l.arrow = 'both'; });
     m.hasTime = m.packets.some(function (p) { return p.time; });
     m.hasSize = m.packets.some(function (p) { return p.size; });
@@ -1532,11 +2513,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
   /* ---------- geometry ---------- */
   // Silhouette of icon plus plinth, as a convex polygon around the node centre (world units).
-  function faceLocal(h) { return [[-HW - 2, 6], [-60, -h + 8], [0, -h - 22], [60, -h + 8], [HW + 2, 6], [0, 52]]; }
-  function faceWorld(n) { return faceLocal(n.h).map(function (p) { return [n.sx + p[0], n.sy + p[1]]; }); }
-  // The icon drawing alone, without the plinth. Text may never touch it.
-  function bodyLocal(h) { return [[-60, 8], [-60, -h + 8], [0, -h - 22], [60, -h + 8], [60, 8], [0, 40]]; }
-  function bodyWorld(n) { return bodyLocal(n.h).map(function (p) { return [n.sx + p[0], n.sy + p[1]]; }); }
+  // The painted outlines come from icons.js: body = the icon alone (text may never touch it), plinth = its base,
+  // face = the convex hull of both.
+  function faceWorld(n) { return n.face.map(function (p) { return [n.sx + p[0], n.sy + p[1]]; }); }
+  function bodyWorld(n) { return n.body.map(function (p) { return [n.sx + p[0], n.sy + p[1]]; }); }
+  function hull(p) { // convex hull, monotone chain
+    var q = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], up = [], i;
+    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    for (i = 0; i < q.length; i++) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q[i]) <= 0) lo.pop(); lo.push(q[i]); }
+    for (i = q.length - 1; i >= 0; i--) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q[i]) <= 0) up.pop(); up.push(q[i]); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
   function polyBounds(poly) {
     var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
     poly.forEach(function (p) { b.x0 = Math.min(b.x0, p[0]); b.x1 = Math.max(b.x1, p[0]); b.y0 = Math.min(b.y0, p[1]); b.y1 = Math.max(b.y1, p[1]); });
@@ -1581,6 +2568,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   }
   // arrowheads and badges shrink with the zoom, so they never cover a small icon
   function markScale(s) { return clamp(s, 0.5, 1); }
+  // screen pixels between an arrowhead tip and the drawing it points at, at every zoom
+  var HEAD_GAP = 4;
   function boxDist(a, b) { var dx = Math.max(0, a.x0 - b.x1, b.x0 - a.x1), dy = Math.max(0, a.y0 - b.y1, b.y0 - a.y1); return Math.hypot(dx, dy); }
   function boxHit(a, b, pad) { pad = pad || 0; return a.x0 < b.x1 + pad && b.x0 < a.x1 + pad && a.y0 < b.y1 + pad && b.y0 < a.y1 + pad; }
   function inter(a, b, pad) {
@@ -1620,18 +2609,57 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   /* ---------- link routing ---------- */
   // Cut the polyline where it leaves the start silhouette and where it enters the end silhouette.
   function plinthWorld(n) { return [[n.sx - HW - 2, n.sy], [n.sx, n.sy - 40], [n.sx + HW + 2, n.sy], [n.sx, n.sy + 50]]; }
-  function trimPath(raw, a, b) {
-    var pa = plinthWorld(a), pb = plinthWorld(b), fb = faceWorld(b), dense = samplePoly(raw, 2), i0 = -1, i1 = -1, i;
+  // Where a polyline running toward node n first meets n's painted plinth or icon: { x, y, len } with len along pts.
+  // The last segment runs on past the end, so a line that stops just short of the drawing still finds it.
+  function enterAt(pts, n) {
+    var k = pts.length, a = pts[k - 2], b = pts[k - 1], L = Math.hypot(b.x - a.x, b.y - a.y) || 1, p = pts.concat([{ x: b.x + (b.x - a.x) / L * 60, y: b.y + (b.y - a.y) / L * 60 }]);
+    var body = bodyWorld(n), pl = n.plinth.map(function (q) { return [n.sx + q[0], n.sy + q[1]]; }), acc = 0, i, j;
+    function at(s0, s1, t) { return { x: s0.x + (s1.x - s0.x) * t, y: s0.y + (s1.y - s0.y) * t }; }
+    function inside(q) { return ptInPoly(q.x, q.y, body, 0) || ptInPoly(q.x, q.y, pl, 0); }
+    for (i = 0; i + 1 < p.length; i++) {
+      var sl = Math.hypot(p[i + 1].x - p[i].x, p[i + 1].y - p[i].y), m = Math.max(1, Math.ceil(sl / 1.5));
+      for (j = 1; j <= m; j++) {
+        if (!inside(at(p[i], p[i + 1], j / m))) continue;
+        var lo = (j - 1) / m, hi = j / m;
+        for (var t = 0; t < 24; t++) { var md = (lo + hi) / 2; if (inside(at(p[i], p[i + 1], md))) hi = md; else lo = md; }
+        var e = at(p[i], p[i + 1], lo); e.len = acc + sl * lo; return e;
+      }
+      acc += sl;
+    }
+    return null;
+  }
+  // The polyline a packet or an arrowhead follows on link l in direction dir: blueprint draws a two-way link as two lanes.
+  function rides(m, l, routes, dir) {
+    var pts = routes[l.id].pts;
+    if (m.style === 'blueprint' && l.arrow === 'both') pts = pts.map(function (p, i) { var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b.x - a.x, ty = b.y - a.y, L = Math.hypot(tx, ty) || 1, d = dir > 0 ? 4.5 : -4.5; return { x: p.x - ty / L * d, y: p.y + tx / L * d }; });
+    return dir > 0 ? pts : pts.slice().reverse();
+  }
+  // The painted arrowheads of link l at zoom s, as boxes in screen units: the tip HEAD_GAP pixels before the drawing it
+  // points at, on the path the runtime draws it on (runtime placeOverlay).
+  function headBoxes(m, l, routes, s) {
+    var out = [], mk = markScale(s), r = routes[l.id];
+    [[1, l.to, 'hEnd'], [-1, l.from, 'hStart']].forEach(function (e) {
+      if (e[0] > 0 ? l.arrow === 'none' : l.arrow !== 'both') return;
+      if (!r[e[2]]) { var pts = rides(m, l, routes, e[0]); r[e[2]] = { pts: pts, hit: enterAt(pts, m.nodeById[e[1]]) || { len: polyLen(pts) } }; }
+      var t = r[e[2]], len = t.hit.len - HEAD_GAP / s, acc = 0, q = null;
+      for (var i = 0; i + 1 < t.pts.length && !q; i++) { var a = t.pts[i], b = t.pts[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y) || 1; if (len <= acc + L || i + 2 === t.pts.length) { var u = (len - acc) / L; q = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, tx: (b.x - a.x) / L, ty: (b.y - a.y) / L }; } acc += L; }
+      var cx = q.x * s - q.tx * 6.25 * mk, cy = q.y * s - q.ty * 6.25 * mk; // the middle of the 12.5 px long head
+      out.push({ x0: cx - 9 * mk, x1: cx + 9 * mk, y0: cy - 9 * mk, y1: cy + 9 * mk });
+    });
+    return out;
+  }
+  function trimPath(raw, a, b, headAtStart) {
+    var pa = plinthWorld(a), dense = samplePoly(raw, 2), i0 = -1, i, total = polyLen(raw);
     // the tail starts at the plinth edge: where it runs behind the icon, the icon hides it
     for (i = 0; i < dense.length; i++) if (!ptInPoly(dense[i].x, dense[i].y, pa, 5)) { i0 = i; break; }
-    // the head stops at the plinth edge when that edge is in view, else at the icon outline
-    for (i = dense.length - 1; i >= 0; i--) if (!ptInPoly(dense[i].x, dense[i].y, pb, 8)) { i1 = i; break; }
-    if (i1 >= 0 && dense[i1].y < b.sy - 6) { for (i = dense.length - 1; i >= 0; i--) if (!ptInPoly(dense[i].x, dense[i].y, fb, 9)) { i1 = i; break; } }
-    if (i0 < 0 || i1 < 0 || i1 - i0 < 8) return null;
-    var lenTo = [0]; for (i = 1; i < dense.length; i++) lenTo[i] = lenTo[i - 1] + Math.hypot(dense[i].x - dense[i - 1].x, dense[i].y - dense[i - 1].y);
-    var s0 = lenTo[i0], s1 = lenTo[i1], out = [dense[i0]], acc = 0;
+    var s0 = i0 < 0 ? -1 : polyLen(dense.slice(0, i0 + 1));
+    // an end with an arrowhead stops right on the drawing; the runtime keeps the arrowhead HEAD_GAP pixels short of it
+    var e1 = enterAt(raw, b), s1 = e1 ? e1.len : -1;
+    if (headAtStart) { var e0 = enterAt(raw.slice().reverse(), a); s0 = e0 ? total - e0.len : -1; }
+    if (s0 < 0 || s1 < 0 || s1 - s0 < 16) return null;
+    var p0 = pointAt(raw, s0 / total), out = [{ x: p0.x, y: p0.y }], acc = 0;
     for (i = 1; i + 1 < raw.length; i++) { acc += Math.hypot(raw[i].x - raw[i - 1].x, raw[i].y - raw[i - 1].y); if (acc > s0 + 4 && acc < s1 - 4) out.push(raw[i]); }
-    out.push(dense[i1]);
+    out.push({ x: e1.x, y: e1.y });
     return out;
   }
   function routeAll(m) {
@@ -1654,7 +2682,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       var others = m.nodes.filter(function (o) { return o.id !== a.id && o.id !== b.id; }).map(faceWorld);
       var best = null;
       cands.forEach(function (c, ci) {
-        var pts = trimPath(g(c), a, b);
+        var pts = trimPath(g(c), a, b, l.arrow === 'both');
         if (!pts) return;
         var samples = samplePoly(pts, 6), hits = 0, blocker = null;
         samples.forEach(function (s) { others.forEach(function (f, oi) { if (ptInPoly(s.x, s.y, f, 6)) { hits++; blocker = oi; } }); });
@@ -1892,9 +2920,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       visL.forEach(function (l) {
         var r = routes[l.id];
         lines.push({ id: l.id, pts: r.samples.map(function (p) { return { x: p.x * s, y: p.y * s }; }) });
-        function head(pt, dir) { var L = Math.hypot(dir.x, dir.y) || 1, cx = pt.x * s - dir.x / L * 6, cy = pt.y * s - dir.y / L * 6; heads.push({ x0: cx - 9 * mk, x1: cx + 9 * mk, y0: cy - 9 * mk, y1: cy + 9 * mk }); }
-        if (l.arrow !== 'none') head(r.pts[r.pts.length - 1], r.endDir);
-        if (l.arrow === 'both') head(r.pts[0], { x: -r.startDir.x, y: -r.startDir.y });
+        headBoxes(m, l, routes, s).forEach(function (b) { heads.push(b); });
       });
       Object.keys(status).forEach(function (id) { var n = m.nodeById[id]; if (n && visIds.indexOf(id) >= 0 && status[id] !== 'none') { var bx = (n.sx + 58) * s, by = (n.sy - 22) * s; badges.push({ x0: bx - 12 * mk, x1: bx + 12 * mk, y0: by - 12 * mk, y1: by + 12 * mk }); } });
       visN.forEach(function (n) { var b = plateBox(n); plates.push({ x0: b.x0 * s, x1: b.x1 * s, y0: b.y0 * s, y1: b.y1 * s }); });
@@ -2286,16 +3312,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     m.links.forEach(function (l) {
       if (V.nodeState[l.from] === undefined || V.nodeState[l.to] === undefined) return;
       var r = routes[l.id];
-      function hd(pt, dir) { var L = Math.hypot(dir.x, dir.y) || 1, cx = pt.x * s - dir.x / L * 6, cy = pt.y * s - dir.y / L * 6; heads.push({ x0: cx - 9 * mk, x1: cx + 9 * mk, y0: cy - 9 * mk, y1: cy + 9 * mk }); }
-      if (l.arrow !== 'none') hd(r.pts[r.pts.length - 1], r.endDir);
-      if (l.arrow === 'both') hd(r.pts[0], { x: -r.startDir.x, y: -r.startDir.y });
+      headBoxes(m, l, routes, s).forEach(function (b) { heads.push(b); });
     });
     var area = { x0: V.ox + 4, x1: V.ox + V.W - 4, y0: V.oy + (V.top || 0) + 4, y1: V.oy + V.H - (V.bottom || 0) - 4 };
-    var pts = [];
-    pk.hops.forEach(function (hp) { var rp = routes[hp.link].pts.slice(); if (hp.dir < 0) rp.reverse(); rp.forEach(function (p) { if (!pts.length || Math.hypot(p.x - pts[pts.length - 1].x, p.y - pts[pts.length - 1].y) > 0.5) pts.push(p); }); });
-    var total = polyLen(pts) * s, n = Math.max(12, Math.ceil(total / 14)), out = [], prevC = -1, others = o.others || [];
+    // the dot runs hop by hop on the drawn paths (blueprint lanes included) and jumps across the nodes between hops,
+    // so a fraction of the flight maps to the hops by their drawn lengths, which the runtime passes as hopLens
+    var hopPts = pk.hops.map(function (hp) { return rides(m, m.linkById[hp.link], routes, hp.dir); });
+    var hl = o.hopLens || hopPts.map(polyLen), tot = hl.reduce(function (a, b) { return a + b; }, 0) || 1;
+    function at(f) { var want = f * tot, acc = 0; for (var q = 0; q < hl.length; q++) { if (want <= acc + hl[q] || q === hl.length - 1) return pointAt(hopPts[q], hl[q] ? (want - acc) / hl[q] : 0); acc += hl[q]; } }
+    var total = tot * s, n = Math.max(12, Math.ceil(total / 14)), out = [], prevC = -1, others = o.others || [];
     for (var i = 0; i < n; i++) {
-      var f = i / (n - 1), p = pointAt(pts, f), x = p.x * s, y = p.y * s, nx = -p.ty, ny = p.tx;
+      var f = i / (n - 1), p = at(f), x = p.x * s, y = p.y * s, nx = -p.ty, ny = p.tx;
       if (ny > 0 || (Math.abs(ny) < 0.2 && nx < 0)) { nx = -nx; ny = -ny; }
       var d = Math.abs(nx) * w / 2 + Math.abs(ny) * h / 2 + 12;
       var cands = [[nx * d, ny * d], [-nx * d, -ny * d], [0, -(h / 2 + 14)], [0, h / 2 + 14], [nx * d * 1.6, ny * d * 1.6], [-nx * d * 1.6, -ny * d * 1.6]];
@@ -2350,7 +3377,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var v = variant(m, si, o, {});
     if (si < 0) return { mode: 'step', views: [solveWhole(m, si, o, m.nodes.filter(function (n) { return n.appear <= 0; }).map(function (n) { return n.id; }), m.steps[0].involved)], byBeat: {} };
     // a step frames its active neighbourhood close up: drop the neighbours when they make everything small
-    if (pb.length && v.s < scr.sNice && st.involved.length < v.frame.length) {
+    if (pb.length && !st.focusSpec && v.s < scr.sNice && st.involved.length < v.frame.length) { // never past an author's "focus"
       var vn = variant(m, si, o, { frameOverride: st.involved });
       if (vn.fits && !vn.lost && vn.s > v.s * 1.15) v = vn;
     }
@@ -2369,8 +3396,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       if (!bv.fits || bv.lost || bv.s < scr.sComfort - 1e-6) { var b2 = variant(m, si, o, { beat: b.idx }); if (better(b2, bv)) bv = b2; }
       if (!bv.fits || bv.lost) { var b3 = variant(m, si, o, { beat: b.idx, sMin: scr.sMin * 0.75 }); if (better(b3, bv)) bv = b3; }
       if ((!bv.fits || bv.lost) && o.screen === 'phone') { var b5 = variant(m, si, o, { beat: b.idx, sMin: scr.sMin * 0.75, dense: true }); if (better(b5, bv)) bv = b5; }
-      // a long single packet that still does not fit: the camera follows it hop by hop
-      if (o.screen === 'phone' && (!bv.fits || bv.lost || bv.s < scr.sComfort - 1e-6) && b.packets.length === 1 && b.packets[0].hops.length > 1) {
+      // a short stage: zoom out further rather than let framed nodes run off it, as a step without packets does
+      if (!bv.fits) { var b6 = variant(m, si, o, { beat: b.idx, sMin: scr.sMin * 0.5, lowZoom: true, dense: o.screen === 'phone' }); if (better(b6, bv)) bv = b6; }
+      // a long single packet that only fits below the zoom floor (or, on a phone, reads small): the camera follows it hop by hop
+      if ((!bv.fits || bv.s < scr.sMin - 1e-6 || (o.screen === 'phone' && (bv.lost || bv.s < scr.sComfort - 1e-6))) && b.packets.length === 1 && b.packets[0].hops.length > 1) {
         var pk = b.packets[0], hv = pk.hops.map(function (h) { return variant(m, si, o, { beat: b.idx, frameOverride: [h.a, h.b] }); });
         var hw = hv.reduce(function (acc, v2) { return !acc || better(acc, v2) ? v2 : acc; }, null);
         if (better(hw, bv)) { byHop[b.idx] = hv; hv.forEach(function (v2, i) { v2.hop = i; views.push(v2); }); bv = hv[0]; }
@@ -2380,16 +3409,35 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     });
     // one view for the whole step still wins when it is at least as good as the worst beat view
     if (!better(worst, v) && v.s >= scr.sComfort - 1e-6) return { mode: 'step', views: [v], byBeat: {} };
-    return { mode: 'beats', views: views, byBeat: byBeat, byHop: byHop, first: views[0] };
+    return { mode: 'beats', views: views, byBeat: byBeat, byHop: byHop, first: views[0], rest: restView(m, si, o, scr) };
+  }
+  // The nodes a step must show at rest: the ones its author framed with "focus", else the ones its packets, labels and status touch. Neighbours only give context.
+  function mustShow(m, si) { var st = m.steps[si], ids = st.focusSpec && st.focusSpec.length || !st.involved.length ? st.frame : st.involved; return ids.filter(function (id) { return m.nodeById[id].appear <= si; }); }
+  // The resting view of a step that plays beat by beat: when the last packet lands the camera pulls back to the whole step,
+  // so no node it must show stays off screen. It may zoom below the comfort zoom. It takes the first view that loses no label, else the one that loses the fewest.
+  // The last tier (icons under a quarter of their size) is for a step that no other tier shows whole. Null when no view shows every node it must show.
+  function restView(m, si, o, scr) {
+    var ids = mustShow(m, si), dense = o.screen === 'phone', best = null;
+    var tiers = [{}, { sMin: scr.sMin * 0.75 }, { sMin: scr.sMin * 0.75, dense: dense }, { sMin: scr.sMin * 0.5, lowZoom: true, dense: dense }];
+    for (var i = 0; i < tiers.length && !(best && i === 3); i++) {
+      var tries = [tiers[i], Object.assign({ frameOverride: ids }, tiers[i])]; // the step frame with its neighbours first, then only the nodes it must show
+      for (var j = 0; j < tries.length; j++) {
+        var r = variant(m, si, o, tries[j]);
+        if (!r.fits || !ids.every(function (id) { return r.nodeState[id] === 'frame' || r.nodeState[id] === 'ctx'; })) continue;
+        if (!r.lost) return r;
+        if (better(r, best)) best = r;
+      }
+    }
+    return best;
   }
 
   return {
-    K: K, CELL: CELL, PLATE: PLATE, PLATE_T: PLATE_T, HW: HW, LIMITS: LIMITS, SCREENS: SCREENS,
+    K: K, CELL: CELL, HEAD_GAP: HEAD_GAP, enterAt: enterAt, PLATE: PLATE, PLATE_T: PLATE_T, HW: HW, LIMITS: LIMITS, SCREENS: SCREENS,
     LAYOUTS: LAYOUTS, STYLES: STYLES, THEMES: THEMES, TONES: TONES, COLORS: COLORS, STATES: STATES, LTONES: LTONES, CALLOUTS: CALLOUTS,
     project: project, estW: estW, hiddenNote: hiddenNote, hiddenInStep: hiddenInStep, scaleScreen: scaleScreen, textScale: textScale, validate: validate, buildModel: buildModel, layoutIssues: layoutIssues, overlapIssues: overlapIssues,
-    routeAll: routeAll, tagTrack: tagTrack, solveWhole: solveWhole, markScale: markScale, suggestLayout: suggestLayout, posText: posText, crossingHint: crossingHint, solveView: solveView, solveStep: solveStep,
+    routeAll: routeAll, tagTrack: tagTrack, solveWhole: solveWhole, markScale: markScale, suggestLayout: suggestLayout, posText: posText, crossingHint: crossingHint, solveView: solveView, solveStep: solveStep, mustShow: mustShow,
     faceWorld: faceWorld, bodyWorld: bodyWorld, polyBounds: polyBounds, ptInPoly: ptInPoly, polyHitsBox: polyHitsBox, pointAt: pointAt, itemDims: itemDims, tagDetail: tagDetail,
-    toPairs: toPairs, suggest: suggest, shortTitle: shortTitle, inter: inter, boxHit: boxHit
+    toPairs: toPairs, suggest: suggest, shortTitle: shortTitle, inter: inter, boxHit: boxHit, wrapWords: wrapWords
   };
 });
 
@@ -2401,7 +3449,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
  * AD_CORE.solveStep decides the camera and every text position for each step on this screen. */
 (function () {
   'use strict';
-  var C = window.AD_CORE, ICONS = window.AD_ICONS;
+  var C = window.AD_CORE, ICONS = window.AD_ICONS, ST = window.AD_STAGES;
   var DATA = window.__AD_DATA__;
   var M = C.buildModel(DATA);
   var NS = 'http://www.w3.org/2000/svg';
@@ -2411,6 +3459,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || Q.get('reduce') === '1';
   var CANCEL = { cancel: true };
   var isNet = M.layout === 'network';
+  var HAS_FLAT = !isNet && M.steps.some(function (s) { return s.flat; }); // no step has a "stage": every flat-stage branch below stays off
   var issues = [], warnings = [];
 
   /* ---------- small helpers ---------- */
@@ -2457,6 +3506,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   function applyTheme() { root.setAttribute('data-theme', effTheme()); syncThemeButtons(); }
   root.setAttribute('data-style', M.style);
   root.setAttribute('data-layout', M.layout);
+  if (M.hasSide) root.setAttribute('data-side', '1'); // the lesson has code, counters, memory or a guess: the step panel needs the room
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (themeMode === 'auto') applyTheme(); });
 
   /* ---------- embed mode: the host sets the theme, the page reports each step ---------- */
@@ -2579,6 +3629,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var n = out.length;
     return { pts: out, d: 'M' + out.map(function (p) { return f2(p.x) + ' ' + f2(p.y); }).join('L'), startDir: { x: out[1].x - out[0].x, y: out[1].y - out[0].y }, endDir: { x: out[n - 1].x - out[n - 2].x, y: out[n - 1].y - out[n - 2].y } };
   }
+  // An arrowhead end: where the line meets the node's drawing, and a mask circle that ends the line under the head.
+  function headTip(pts, n, mask) {
+    var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    var hit = C.enterAt(pts, n) || { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y, len: L };
+    return { pts: pts, hit: hit, c: SV('circle', { fill: '#000', cx: f2(hit.x), cy: f2(hit.y), r: 0 }, mask) };
+  }
+  // the point len along pts, with its direction; past the end the last segment runs on
+  function along(pts, len) {
+    for (var i = 0; i + 1 < pts.length; i++) { var a = pts[i], b = pts[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y) || 1; if (len <= L || i + 2 === pts.length) return { x: a.x + (b.x - a.x) * len / L, y: a.y + (b.y - a.y) * len / L, tx: (b.x - a.x) / L, ty: (b.y - a.y) / L }; len -= L; }
+    return { x: pts[0].x, y: pts[0].y, tx: 1, ty: 0 };
+  }
   function buildWorld(host) {
     svg = SV('svg', { class: 'world-svg', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': M.title }, host);
     var defs = SV('defs', null, svg);
@@ -2626,6 +3687,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       var base = SV('path', { class: 'link-base', fill: 'none', mask: 'url(#' + mid + ')', d: lanes ? fw.d : r.d }, g);
       var baseRev = lanes ? SV('path', { class: 'link-base lane-b', fill: 'none', mask: 'url(#' + mid + ')', d: bw.d }, g) : null;
       linkEls[l.id] = { g: g, base: base, baseRev: baseRev, fw: fw, bw: bw, mask: mp, heads: [], len: 1, lenRev: 1, link: l, drawn: 0 };
+      // the line never draws over the drawings at its ends
+      [M.nodeById[l.from], M.nodeById[l.to]].forEach(function (n) { [C.bodyWorld(n), n.plinth.map(function (q) { return [n.sx + q[0], n.sy + q[1]]; })].forEach(function (poly) { SV('path', { fill: '#000', d: 'M' + poly.map(function (q) { return f2(q[0]) + ' ' + f2(q[1]); }).join('L') + 'Z' }, mask); }); });
+      if (l.arrow !== 'none') linkEls[l.id].tEnd = headTip(lanes ? fw.pts : r.pts, M.nodeById[l.to], mask);
+      if (l.arrow === 'both') linkEls[l.id].tStart = headTip((lanes ? bw.pts : r.pts).slice().reverse(), M.nodeById[l.from], mask);
     });
     M.nodes.slice().sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.x - b.x; }).forEach(function (n) {
       var g = SV('g', { class: 'node tone-' + n.tone, 'data-id': n.id }, gNodes);
@@ -2710,10 +3775,14 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var s = camScale();
     M.links.forEach(function (l) {
       var e = linkEls[l.id], r = routes[l.id];
-      function put(h, pt, dir) { if (!h) return; var p = toScreen(pt.x, pt.y), a = Math.atan2(dir.y, dir.x) * 180 / Math.PI; h.setAttribute('transform', 'translate(' + f2(p.x) + ' ' + f2(p.y) + ') rotate(' + f2(a) + ') scale(' + f2(C.markScale(camScale())) + ')'); }
-      if (e.fw) { put(e.hEnd, e.fw.pts[e.fw.pts.length - 1], e.fw.endDir); put(e.hStart, e.bw.pts[0], { x: -e.bw.startDir.x, y: -e.bw.startDir.y }); return; }
-      put(e.hEnd, r.pts[r.pts.length - 1], r.endDir);
-      put(e.hStart, r.pts[0], { x: -r.startDir.x, y: -r.startDir.y });
+      // the tip stops HEAD_GAP screen pixels before the drawing at every zoom; the line ends under the head
+      function put(h, t) {
+        if (!h || !t) return;
+        var mk = C.markScale(s), q = along(t.pts, t.hit.len - C.HEAD_GAP / s), p = toScreen(q.x, q.y), a = Math.atan2(q.ty, q.tx) * 180 / Math.PI;
+        h.setAttribute('transform', 'translate(' + f2(p.x - q.tx * 1.5 * mk) + ' ' + f2(p.y - q.ty * 1.5 * mk) + ') rotate(' + f2(a) + ') scale(' + f2(mk) + ')');
+        t.c.setAttribute('r', f2((C.HEAD_GAP + 8 * mk) / s));
+      }
+      put(e.hEnd, e.tEnd); put(e.hStart, e.tStart);
     });
     M.nodes.forEach(function (n) {
       var ne = nameEls[n.id];
@@ -2765,7 +3834,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var k = si < 0 ? -1 : si;
     if (!LAY[k]) {
       LAY[k] = C.solveStep(M, k, solveOpts());
-      LAY[k].views.forEach(function (v) { v.items.forEach(function (it) { it.view = v; }); });
+      LAY[k].views.concat(LAY[k].rest || []).forEach(function (v) { v.items.forEach(function (it) { it.view = v; }); });
       // a label counts as lost only when no view of the step shows it; the wording matches the build notes
       C.hiddenInStep(LAY[k]).forEach(function (it) { var n = C.hiddenNote(it, k, screenKind()); if (n && n.action && !hiddenSeen[n.text]) { hiddenSeen[n.text] = 1; issues.push(n.text); } });
     }
@@ -2781,6 +3850,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (beatIdx != null) for (var b = st.beatStart; b <= beatIdx && b < st.beatEnd; b++) if (L.byBeat[b]) best = L.byBeat[b];
     return best;
   }
+  // The view a step rests in: once its last beat is done, a beat-by-beat step pulls back to show every node of the step.
+  function restViewFor(si, lastBeat, done) { var L = layoutFor(si); return done && L.rest ? L.rest : viewFor(si, lastBeat); }
   // On narrow screens the stage is as tall as the tallest step needs, so it is never mostly empty.
   function sizeStage() {
     NARROW = stageEl.clientWidth < 600;
@@ -2793,6 +3864,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     readGeom();
     var needs = [], lostAtMax = {};
     for (var si = isNet ? -1 : 0; si < M.steps.length; si++) {
+      if (HAS_FLAT && si >= 0 && M.steps[si].flat) continue;
       var L = C.solveStep(M, si, solveOpts(maxH));
       L.views.forEach(function (v) { needs.push(v.used.h); });
       lostAtMax[si] = L.views.reduce(function (a, v) { return a + (v.lost || 0); }, 0);
@@ -2804,12 +3876,96 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var h = Math.round(clamp(need + 6, 320, maxH));
     // a shorter stage must not cost any label: if it does, use the full height
     for (var sj = isNet ? -1 : 0; sj < M.steps.length && h < maxH; sj++) {
+      if (HAS_FLAT && sj >= 0 && M.steps[sj].flat) continue;
       var L2 = C.solveStep(M, sj, solveOpts(h));
       if (L2.views.reduce(function (a, v) { return a + (v.lost || 0); }, 0) > lostAtMax[sj]) h = Math.round(clamp(needs[needs.length - 1] + 6, 320, maxH));
     }
+    if (HAS_FLAT) h = Math.max(h, flatNeed()); // a flat stage cannot zoom out: the stage grows to hold the tallest one
     var px = h + 'px';
     if (stageEl.style.height !== px) { ignoreRO = Date.now() + 300; stageEl.style.height = px; }
   }
+
+  /* ---------- flat stages ---------- */
+  // A step with a "stage" draws on the flat layer (AD_STAGEVIEW) in screen pixels. The diagram layers stay in place, hidden,
+  // so the diagram step that follows finds its nodes and its camera as they were.
+  var LAYF = {}; // flat layouts, by the first step of their run
+  // A new stage size makes new layouts. A move that is still running holds the old one, so it must stop drawing (FL.gen counts the sizes).
+  function resetFlat() { LAYF = {}; FL.gen++; }
+  function flatO(H) { return { W: geom.W, H: H || geom.H, top: geom.top, bottom: 12, screen: screenKind(), measure: measure, style: M.style }; }
+  function flatLayout(si) {
+    var run = ST.runOf(M, si);
+    if (!LAYF[run.from]) {
+      LAYF[run.from] = ST.layoutRun(M, run, flatO());
+      for (var s = run.from; s <= run.to; s++) {
+        var L = LAYF[run.from].layouts[s], msg = 'on a ' + (screenKind() === 'phone' ? 'phone' : 'desktop') + ', step ' + (s + 1) + ' does not fit its stage: ' + (L.problems || []).slice(0, 2).join('; ') + '.';
+        if (!L.fits && !hiddenSeen[msg]) { hiddenSeen[msg] = 1; issues.push(msg); }
+      }
+    }
+    return LAYF[run.from].layouts[si];
+  }
+  function flatNeed() {
+    var h = 0, si = 0;
+    while (si < M.steps.length) {
+      if (!M.steps[si].flat) { si++; continue; }
+      var run = ST.runOf(M, si); h = Math.max(h, ST.need(M, run, flatO(), 640)); si = run.to + 1;
+    }
+    return h ? h + Math.max(0, stageEl.offsetHeight - geom.H) : 0; // the stage's own border takes some of the height
+  }
+  function setLayers(d, f) { // d: how much of the diagram shows, f: how much of the flat layer, both 0 to 1
+    [svg, ov].forEach(function (el) { el.style.opacity = d; el.style.visibility = d > 0.001 ? 'visible' : 'hidden'; });
+    FL.view.svg.style.opacity = f; FL.view.svg.style.visibility = f > 0.001 ? 'visible' : 'hidden';
+    stageEl.classList.toggle('is-flat', f > 0.001);
+  }
+  // The end state of flat step si (si < 0: an empty layer, for a lesson whose first step is flat).
+  function showFlat(si) {
+    FL.view.size(geom.W, geom.H); setLayers(0, 1); FL.on = true; FL.moving = false;
+    if (si < 0) { FL.view.render(ST.EMPTY); FL.view.label(''); FL.cur = null; return; }
+    var L = flatLayout(si); FL.view.render(ST.frameOf(L)); FL.view.label(ST.describe(M.steps[si].sn)); FL.cur = L;
+    if (RESUME && RESUME.si === si && L.first) quiet(enterFlat(si, RESUME.phase)); // a relayout in the middle of a lens: carry on from the same phase
+  }
+  function hideFlat() { if (FL.on) { setLayers(1, 0); FL.on = false; FL.cur = null; FL.moving = false; } }
+  // the layout the step moves from: the previous step's, when it is a stage of the same type and still on screen.
+  // Bars with an id in both move when both steps are in one run. Steps of another run share no scale (interp): the old bars shrink away and the new ones grow in.
+  function flatFrom(L) { return FL.on && FL.cur && FL.cur.step === L.step - 1 && FL.cur.type === L.type ? FL.cur : null; }
+  // A lens enters on its first reading, holds it, then moves to its second. FL.ph names the phase, so a relayout (late fonts, a new size)
+  // carries on from the same phase on the new layout: resumed is the phase it stopped in.
+  async function enterFlat(si, resumed) {
+    var L = flatLayout(si), first = L.first, ph = FL.ph = { si: si, phase: 'in', tok: S.token, lens: !!first }, gen = FL.gen;
+    FL.view.size(geom.W, geom.H); FL.view.label(ST.describe(M.steps[si].sn));
+    if (!resumed) {
+      var from = flatFrom(L);
+      if (!FL.on) { // from the diagram: cross-fade, then the stage's own entry
+        FL.view.render(ST.EMPTY); FL.on = true; FL.cur = null;
+        await tween(280, function (p) { setLayers(1 - p, p); }, E.sine);
+      }
+      setLayers(0, 1); FL.moving = true;
+      await tween(L.dur || 650, function (p, raw) { if (FL.gen === gen) FL.view.render(ST.interp(from, first || L, p, raw)); }, L.type === 'pull' || L.type === 'timeline' || L.type === 'tally' || L.type === 'tank' || L.type === 'loop' || L.type === 'cycle' || L.type === 'gears' ? E.lin : E.cub); // a pull, timeline, tally, tank, loop, cycle or gears stage plays its own timeline (interp reads raw) over its own duration
+      if (FL.gen !== gen) return; // the stage was resized: showFlat drew the end state of the new layout, or carries on
+    }
+    if (first) {
+      ph.phase = 'hold'; FL.view.render(ST.frameOf(first)); FL.moving = false;
+      if (resumed !== 'move') { await wait(900); if (FL.gen !== gen) return; }
+      ph.phase = 'move'; FL.moving = true;
+      await tween(650, function (p, raw) { if (FL.gen === gen) FL.view.render(ST.interp(first, L, p, raw)); }, E.cub);
+      if (FL.gen !== gen) return;
+    }
+    FL.view.render(ST.frameOf(L)); FL.cur = L; FL.moving = false; FL.ph = null;
+  }
+  async function fadeToDiagram() {
+    await tween(280, function (p) { setLayers(p, 1 - p); }, E.sine);
+    hideFlat();
+  }
+  // the halfway frame of the move into flat step si, for the test API. frac 'r1': the first reading of a lens (a step without readings shows its end state)
+  function frozenFlat(si, frac) {
+    S.token++; clearPacketEls(); S.playing = false;
+    applyState(M.steps[si].beatStart, si - 1, si);
+    var L = flatLayout(si), r1 = frac === 'r1', from = L.first || flatFrom(L), f = frac == null || r1 ? 0.5 : frac; // a lens: halfway between its two readings
+    S.active = si; renderSideState(si, false); renderMetrics(si, null);
+    FL.view.size(geom.W, geom.H); FL.view.label(ST.describe(M.steps[si].sn));
+    setLayers(0, 1); FL.on = true; FL.moving = !r1;
+    FL.view.render(r1 ? ST.frameOf(L.first || L) : ST.interp(from, L, E.cub(f), f));
+  }
+  function flatShown() { return HAS_FLAT && FL.on && S.active >= 0 && M.steps[S.active].flat; }
 
   /* ---------- overlay items: names, pills, callouts, leaders ---------- */
   var liveItems = [];
@@ -2937,6 +4093,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
   /* ---------- stage shells per layout ---------- */
   var stepListEl, stepperEl, panelEl, chipsEl, tblBody, flowBody, ctrl = {};
+  var RESUME = null; // the lens phase a relayout carries on from (see enterFlat)
+  var FL = { view: null, on: false, cur: null, moving: false, gen: 0, ph: null }; // the flat layer: on while it is shown, cur is the layout drawn on it
   if (isNet) buildNetworkShell(); else buildLessonShell();
 
   function buildNetworkShell() {
@@ -3006,12 +4164,13 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     act.innerHTML = '<button type="button" class="btn" data-a="replay">' + glyph('retry') + '<span>Replay</span></button><button type="button" class="btn" data-a="pause">' + pauseSVG() + '<span>Pause</span></button>';
     var body = H('div', 'stage-body', stage);
     buildWorld(body);
+    if (HAS_FLAT) { FL.view = window.AD_STAGEVIEW({ SV: SV, f2: f2, host: body }); setLayers(1, 0); }
     H('div', 'legend stage-legend', stage).innerHTML = legendHTML();
     var stepper = H('nav', 'stepper panel', main); stepper.setAttribute('aria-label', 'Steps');
     stepper.innerHTML = '<div class="panel-h"><h2>Lesson path</h2><span class="stp-count"></span></div><ol class="stp"></ol>';
     stepperEl = stepper.querySelector('ol'); ui.stpCount = stepper.querySelector('.stp-count'); stepperEl.style.setProperty('--n', M.steps.length);
     M.steps.forEach(function (st, i) {
-      var li = H('li', '', stepperEl);
+      var li = H('li', '', stepperEl); li.style.setProperty('--i', i);
       li.innerHTML = '<button type="button" class="dot" aria-label="Step ' + (i + 1) + ': ' + esc(st.title) + '"><b>' + (i + 1) + '</b>' + glyph('check', 'ck') + '</button><span>' + esc(st.short) + '</span>';
       li.querySelector('button').addEventListener('click', function () { gotoStep(i, false); });
     });
@@ -3022,6 +4181,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       '<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> step <kbd>R</kbd> replay <kbd>Space</kbd> pause</div>';
     ui.narrTop = narr.querySelector('.eyebrow'); ui.narrTag = narr.querySelector('.pill.tag'); ui.narrBody = narr.querySelector('.narr-body');
     ui.prev = narr.querySelector('[data-a=prev]'); ui.next = narr.querySelector('[data-a=next]');
+    if (M.hasSide) ui.narrBody.setAttribute('data-scroller', ''); // a step with code, counters, memory or a guess may need more room than the panel has: the panel scrolls by design
     ui.srStep = H('div', 'sr-only', narr); // the diagram in words, for screen readers
     ui.prev.addEventListener('click', function () { gotoStep(Math.max(0, S.active - 1), false); });
     ui.next.addEventListener('click', function () { var s = Math.max(0, S.active); gotoStep(s < M.steps.length - 1 ? s + 1 : 0, false); });
@@ -3054,9 +4214,61 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (key && !app.contains(a)) { var b = app.querySelector(key); if (b && !b.disabled) b.focus({ preventScroll: true }); }
     else if (a && a.disabled && key) { var alt = app.querySelector(key.indexOf('prev') >= 0 ? '[data-a="next"]' : key.indexOf('back') >= 0 ? '[data-a="step"]' : key); if (alt && !alt.disabled) alt.focus({ preventScroll: true }); }
   }
-  function fitNextLabel(btn, span, text) {
+  function fitNextLabel(btn, span, text, alt) {
     span.textContent = text;
-    if (span.scrollWidth > span.clientWidth + 1) span.textContent = text === 'Replay' ? text : 'Next';
+    if (span.scrollWidth > span.clientWidth + 1) span.textContent = alt || (text === 'Replay' ? text : 'Next');
+  }
+  /* ---------- side panels of a lesson step: guess, code, counters, memory ---------- */
+  var GUESS = {}; // the option the reader chose, by step
+  function guessLocked(si) { return !isNet && si >= 0 && !!M.steps[si].guess && GUESS[si] === undefined; }
+  function guessHTML(si) {
+    var g = M.steps[si].guess; if (!g) return '';
+    var a = GUESS[si];
+    return '<div class="guess" role="group" aria-label="Guess first"><span class="g-k">Guess first</span><span class="g-q">' + esc(g.q) + '</span><div class="g-opts">' +
+      g.options.map(function (o, j) { return '<button type="button" class="g-opt' + (a === undefined ? '' : j === g.answer ? ' right' : j === a ? ' wrong' : '') + '" data-j="' + j + '"' + (a !== undefined ? ' aria-disabled="true"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      (a !== undefined ? '<p class="g-why" role="status"><b>' + (a === g.answer ? 'Right. ' : 'Not quite. ') + '</b>' + esc(g.why) + '</p>' : '') + '</div>';
+  }
+  function codeHTML(st) {
+    if (!M.code.length) return '';
+    return '<section class="sp"><small class="sp-h">Code</small><ol class="sp-code" data-scroller aria-label="Code">' + M.code.map(function (ln, j) { var on = st.codeOn.indexOf(j + 1) >= 0; return '<li' + (on ? ' class="on" aria-current="true"' : '') + '><i>' + (j + 1) + '</i><span>' + esc(ln) + '</span></li>'; }).join('') + '</ol></section>';
+  }
+  function countersHTML(st) {
+    if (!st.counters.length) return '';
+    return '<section class="sp"><small class="sp-h">' + esc(M.counterTitle) + '</small><ul class="sp-cnt">' + st.counters.map(function (c) {
+      return '<li' + (c.hot ? ' class="hot"' : '') + '><span class="cl">' + esc(c.label) + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>' +
+        (c.chips ? '<span class="sp-chips">' + (c.chips.length ? c.chips.map(function (x) { return '<b>' + esc(x) + '</b>'; }).join('') : '<small>none</small>') + '</span>' : '<b class="num">' + esc(c.value) + '</b>') + '</li>';
+    }).join('') + '</ul></section>';
+  }
+  function memoryHTML(st) {
+    var m = st.memory; if (!m) return '';
+    return '<section class="sp"><small class="sp-h">' + esc(m.title) + '</small><table class="sp-mem"><thead><tr>' + m.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      m.rows.map(function (r, i) { return '<tr>' + r.map(function (x, k) { var ch = m.changed && m.changed[0] === i + 1 && m.changed[1] === k + 1; return '<td' + (ch ? ' class="chg"' : '') + '>' + esc(x) + (ch ? '<span class="sr-only"> (changed)</span>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></section>';
+  }
+  // Next stays locked until the reader answers the guess of the step. The stepper dots and the Back button stay free.
+  function applyLock(si) {
+    if (isNet) return;
+    var lk = guessLocked(si), next = M.steps[si + 1], text = lk ? 'Answer to continue' : next ? next.short : 'Replay', alt = lk ? 'Answer first' : undefined;
+    ui.next.disabled = lk;
+    ui.next.setAttribute('aria-label', lk ? 'Answer the question to continue' : next ? 'Next step: ' + next.title : 'Replay from step 1');
+    fitNextLabel(ui.next, ui.next.querySelector('.nx-t'), text, alt);
+    if (ui.mbar) {
+      var mn = ui.mbar.querySelector('[data-m=next]'); mn.disabled = lk;
+      mn.setAttribute('aria-label', lk ? 'Answer the question to continue' : next ? 'Next step: ' + next.title : 'Replay from step 1');
+      fitNextLabel(mn, ui.mbar.querySelector('.mb-next'), text, alt);
+    }
+  }
+  function bindGuess(si) {
+    var el = ui.narrBody.querySelector('.guess'); if (!el) return;
+    [].forEach.call(el.querySelectorAll('.g-opt'), function (b) {
+      b.addEventListener('click', function () {
+        if (GUESS[si] !== undefined) return;
+        var j = +b.getAttribute('data-j'), g = M.steps[si].guess;
+        GUESS[si] = j;
+        el.outerHTML = guessHTML(si); bindGuess(si);
+        var again = ui.narrBody.querySelector('.g-opt[data-j="' + j + '"]'); if (again) again.focus({ preventScroll: true });
+        applyLock(si); announce((j === g.answer ? 'Right. ' : 'Not quite. ') + g.why); updateMore();
+      });
+    });
   }
   function srSummary(si) {
     var st = M.steps[si], nodesNow = M.nodes.filter(function (n) { return n.appear <= si; }).map(function (n) { return n.label + (n.sub ? ' (' + n.sub + ')' : ''); });
@@ -3086,23 +4298,21 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         var s = si < 0 ? 0 : si, st2 = M.steps[s], next = M.steps[s + 1];
         ui.narrTop.textContent = 'Step ' + (s + 1) + ' of ' + M.steps.length;
         ui.narrTag.textContent = st2.tag; ui.narrTag.hidden = !st2.tag; ui.narrTag.className = 'pill tag t' + (s % 4);
-        ui.narrBody.innerHTML = '<h3>' + esc(st2.title) + '</h3>' + paras(st2.body) + calloutHTML(st2.callout) + panelCallouts(s) +
+        ui.narrBody.innerHTML = '<h3>' + esc(st2.title) + '</h3>' + paras(st2.body) + calloutHTML(st2.callout) + guessHTML(s) + panelCallouts(s) + codeHTML(st2) + countersHTML(st2) + memoryHTML(st2) +
           (st2.changed.length ? '<div class="changed"><small>New this step</small><ul>' + st2.changed.map(function (c) { return '<li><i>+</i><span>' + rich(c) + '</span></li>'; }).join('') + '</ul></div>' : '');
         ui.prev.disabled = s === 0;
-        ui.next.setAttribute('aria-label', next ? 'Next step: ' + next.title : 'Replay from step 1');
-        fitNextLabel(ui.next, ui.next.querySelector('.nx-t'), next ? next.short : 'Replay');
         ui.next.querySelector('.nx-g').innerHTML = glyph(next ? 'arrow' : 'retry');
+        bindGuess(s);
         var nodesNow = M.nodes.filter(function (n) { return n.appear <= s; }).map(function (n) { return n.label + (n.sub ? ' (' + n.sub + ')' : ''); });
-        ui.srStep.textContent = 'Diagram: ' + nodesNow.join(', ') + '. ' + st2.packets.map(function (pk) { return M.nodeById[pk.from].label + ' sends ' + (pk.label || M.kinds[pk.kind].label) + ' to ' + M.nodeById[pk.to].label + (pk.drop ? ', and it is lost' : '') + '.'; }).join(' ') + ' ' + st2.labels.map(function (l) { return (M.nodeById[l.at] ? M.nodeById[l.at].label : l.at) + ': ' + l.text + '.'; }).join(' ');
+        ui.srStep.textContent = st2.flat ? ST.describe(st2.sn) : 'Diagram: ' + nodesNow.join(', ') + '. ' + st2.packets.map(function (pk) { return M.nodeById[pk.from].label + ' sends ' + (pk.label || M.kinds[pk.kind].label) + ' to ' + M.nodeById[pk.to].label + (pk.drop ? ', and it is lost' : '') + '.'; }).join(' ') + ' ' + st2.labels.map(function (l) { return (M.nodeById[l.at] ? M.nodeById[l.at].label : l.at) + ': ' + l.text + '.'; }).join(' ');
         swapAnim(ui.narrBody);
         announce('Step ' + (s + 1) + ' of ' + M.steps.length + ': ' + st2.title);
         postStep(s + 1);
         if (ui.mbar) {
           ui.mbar.querySelector('.mb-count').textContent = (s + 1) + ' of ' + M.steps.length;
           ui.mbar.querySelector('[data-m=prev]').disabled = s === 0;
-          ui.mbar.querySelector('[data-m=next]').setAttribute('aria-label', next ? 'Next step: ' + next.title : 'Replay from step 1');
-          fitNextLabel(ui.mbar.querySelector('[data-m=next]'), ui.mbar.querySelector('.mb-next'), next ? next.short : 'Replay');
         }
+        applyLock(s);
       }
     });
     updateMore();
@@ -3110,12 +4320,19 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   // Callouts that found no room on the diagram are listed in the step panel, so nothing the JSON says is lost.
   function panelCallouts(si) {
     if (si < 0 || !M.steps[si]) return '';
+    if (M.steps[si].flat) return panelFlat(si);
     var lost = C.hiddenInStep(layoutFor(si)).filter(function (it) { return it.kind === 'callout'; });
     if (!lost.length) return '';
     return '<div class="cl-list"><small>On the diagram</small><ul>' + lost.map(function (it) {
       var at = M.nodeById[it.at] ? M.nodeById[it.at].label : (M.linkById[it.at] ? M.nodeById[M.linkById[it.at].from].label + ' to ' + M.nodeById[M.linkById[it.at].to].label : it.at);
       return '<li class="cap-' + esc(it.tone) + '"><b>' + esc(at) + '</b><span>' + esc(it.text) + '</span></li>';
     }).join('') + '</ul></div>';
+  }
+  // texts a flat stage had no room for, listed in the step panel like the callouts above
+  function panelFlat(si) {
+    var lost = flatLayout(si).dropped;
+    if (!lost.length) return '';
+    return '<div class="cl-list"><small>On the chart</small><ul>' + lost.map(function (d) { return '<li class="cap-info"><b>' + esc(d.kind === 'caption' ? 'Caption' : d.row) + '</b><span>' + esc(d.text) + '</span></li>'; }).join('') + '</ul></div>';
   }
   function setPacketCard(pk) {
     var el = panelEl.querySelector('.pcard'); if (!el) return;
@@ -3225,7 +4442,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     updateButtons();
     if (ui.hint) ui.hint.style.display = (isNet && st < 0 && c === 0) ? '' : 'none';
     var lastBeat = null; if (st >= 0) for (var b = M.steps[st].beatStart; b < Math.min(c, M.steps[st].beatEnd); b++) lastBeat = b;
-    snapTo(st < 0 ? layoutFor(-1).views[0] : S.finished ? endView() : viewFor(st, lastBeat));
+    var shown = st >= 0 ? st : (panelStep != null && panelStep >= 0 ? panelStep : 0); // the step the stage is heading for: a flat step draws no diagram view
+    if (HAS_FLAT && M.steps[shown].flat) { showFlat(st); return; }
+    snapTo(st < 0 ? layoutFor(-1).views[0] : S.finished ? endView() : restViewFor(st, lastBeat, c >= M.steps[st].beatEnd));
+    if (HAS_FLAT) hideFlat();
   }
 
   function pulseNode(id, kindCls) {
@@ -3290,7 +4510,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     beat.packets.forEach(function (q) { q.hops.forEach(function (h) { skip[h.link] = 1; }); if (q.label === vis.pk.label && q.kind === vis.pk.kind) { twins++; if (!first) first = q; } });
     if (first !== vis.pk || !vis.pk.label) return null;
     liveDots.forEach(function (d) { if (d !== vis && d.track && d.trackView === curV) others.push(d.track.samples); });
-    return C.tagTrack(M, curV, vis.pk, routes, measure, { skipLinks: skip, twins: twins, others: others });
+    return C.tagTrack(M, curV, vis.pk, routes, measure, { skipLinks: skip, twins: twins, others: others, hopLens: vis.ps.segs.map(function (g) { return g.L; }) });
   }
   function tagEl(vis, tr) {
     var scr = tr.scr, w = tr.w, h = tr.h, k = M.kinds[vis.pk.kind];
@@ -3410,9 +4630,11 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     downSet = {};
     M.nodes.forEach(function (n) { setBadge(n.id, null); nodeEls[n.id].plate.removeAttribute('data-state'); });
     refreshDown();
-    var V = viewFor(si, beatIdx), first = isNet && si === 0;
-    var tw = tweenTo(V, 950, true);
+    if (st.flat) { await enterFlat(si); return; }
+    var V = viewFor(si, beatIdx), first = isNet && si === 0, fromFlat = HAS_FLAT && FL.on;
+    var tw = tweenTo(V, fromFlat ? 0 : 950, true); // a camera move from a view nobody saw makes no sense: snap, then fade in
     var camP = quiet(tw.done);
+    if (fromFlat) jobs.push(quiet(fadeToDiagram()));
     var delay = 160;
     M.nodes.forEach(function (n) {
       if (n.appear === si && !first) { (function (id, d) { jobs.push(after(d, function () { return tween(560, function (p) { setNodePop(id, p); nameEls[id].op = clamp((p - 0.4) / 0.6, 0, 1) * nameEls[id].top; placeOverlay(); }, E.back); })); })(n.id, delay); delay += 150; }
@@ -3472,6 +4694,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     }
     if (b.packets.length) await Promise.all(b.packets.map(runPacket));
     S.cursor = k + 1; S.fly = -1;
+    var rest = k + 1 >= M.steps[b.step].beatEnd ? layoutFor(b.step).rest : null;
+    if (rest && rest !== curV) await tweenTo(rest, 650, false).done; // the last packet landed: pull the camera back to the whole step
     if (k + 1 >= M.steps[b.step].beatEnd) startAmbient(b.step);
     if (S.cursor >= M.beats.length && isNet) { S.finished = true; renderPanel(S.active, true); renderSideState(S.active, true); await tweenTo(endView(), 1100, false).done; }
     updateButtons();
@@ -3548,16 +4772,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
   /* ---------- sequence view (network layout) ---------- */
   // Splits text into lines at spaces only. A word is never cut.
-  function wrapWords(text, maxW, px, font, maxLines) {
-    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '';
-    words.forEach(function (w) {
-      var t = cur ? cur + ' ' + w : w;
-      if (cur && measure(t, px, font) > maxW) { lines.push(cur); cur = w; } else cur = t;
-    });
-    if (cur) lines.push(cur);
-    if (maxLines && lines.length > maxLines) { var keep = lines.slice(0, maxLines - 1); keep.push(lines.slice(maxLines - 1).join(' ')); lines = keep; }
-    return lines;
-  }
+  function wrapWords(text, maxW, px, font, maxLines) { return C.wrapWords(text, maxW, px, font, maxLines, measure); }
   function longestWord(text, px, font) { return String(text).split(/\s+/).reduce(function (mx, w) { return Math.max(mx, measure(w, px, font)); }, 0); }
   var seqTimes = {};
   function buildSequence() {
@@ -3689,7 +4904,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     }
     if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
     if (e.key === ' ' && (tag === 'BUTTON' || tag === 'A') && kbFocus) return; // keyboard focus: Space presses the button
-    if (e.key === 'ArrowRight') { if (isNet) stepBeat(); else if (S.active < M.steps.length - 1) gotoStep(S.active + 1, false); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { if (isNet) stepBeat(); else if (guessLocked(S.active)) announce('Answer the question to continue.'); else if (S.active < M.steps.length - 1) gotoStep(S.active + 1, false); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { if (isNet) backStep(); else gotoStep(Math.max(0, S.active - 1), false); e.preventDefault(); }
     else if (e.key === 'r' || e.key === 'R') { gotoStep(Math.max(0, S.active), false); }
     else if (e.key === ' ') { e.preventDefault(); if (isNet) onPlayBtn(); else togglePause(); }
@@ -3697,20 +4912,24 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
 
   // Recompute everything that depends on the stage size or the fonts, then show the current state again.
   function softRelayout() {
-    mc = {}; famCache = {}; LAY = {};
+    mc = {}; famCache = {}; LAY = {}; resetFlat();
     readGeom();
     var st = S.active; if (st < 0) return;
+    if (HAS_FLAT && M.steps[st].flat) { showFlat(st); return; }
     var b = null; for (var k = M.steps[st].beatStart; k < Math.min(S.cursor + 1, M.steps[st].beatEnd); k++) if (M.beats[k].packets.length) b = k;
-    var V = S.finished ? endView() : viewFor(st, b);
+    var V = S.finished ? endView() : restViewFor(st, b, S.cursor >= M.steps[st].beatEnd);
     showView(V, false); snapNames(); setCam(V.cam);
     liveDots.forEach(function (d) { if (d.pk) { d.trackView = null; refreshTag(d); } });
   }
+  function lensLive() { return FL.ph && FL.ph.lens && FL.ph.tok === S.token && FL.ph.si === S.active ? FL.ph : null; } // a lens that is entering now
   function relayoutAll() {
-    mc = {}; famCache = {}; LAY = {};
+    var live = lensLive();
+    mc = {}; famCache = {}; LAY = {}; resetFlat();
     sizeStage(); readGeom();
     var c = S.cursor, st = S.active;
     S.token++; clearPacketEls(); S.playing = false; S.paused = false;
-    if (st >= 0 || c > 0 || isNet) applyState(c, st, null, !S.finished); else applyState(M.steps[0].beatEnd, 0);
+    RESUME = live;
+    try { if (st >= 0 || c > 0 || isNet) applyState(c, st, null, !S.finished); else applyState(M.steps[0].beatEnd, 0); } finally { RESUME = null; }
     if (S.view === 'seq') buildSequence();
   }
   var rt = null, ignoreRO = 0, lastSize = '';
@@ -3719,7 +4938,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var sameWidth = lastSize && lastSize.split('x')[0] === String(stageEl.clientWidth);
     lastSize = sz;
     if (sameWidth && stageEl.clientWidth < 600) return; // only the height moved, for example the phone address bar: keep the layout and the play state
-    if (sameWidth && S.playing) { softRelayout(); return; } // desktop height change during playback: new camera, same play state
+    if (sameWidth && S.playing && !lensLive()) { softRelayout(); return; } // desktop height change during playback: new camera, same play state
     relayoutAll();
   }
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(onResize, 90); });
@@ -3746,7 +4965,17 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       hot(q, true); seqSet(q, fq);
     });
   }
+  // flat stage shapes in page pixels, for the test API
+  function flatPage() {
+    var R = FL.view.svg.getBoundingClientRect(), sh = FL.view.shapes();
+    return { R: R, bars: sh.bars.map(function (b) { return { id: b.id, own: b.own, left: b.x0 + R.left, right: b.x1 + R.left, top: b.y0 + R.top, bottom: b.y1 + R.top }; }) };
+  }
   function offscreen() {
+    if (flatShown()) { // a flat stage: bars and texts that run past the edge of the stage
+      var fp = flatPage(), out2 = [];
+      fp.bars.forEach(function (b) { if (b.left < fp.R.left - 1 || b.right > fp.R.right + 1 || b.top < fp.R.top - 1 || b.bottom > fp.R.bottom + 1) out2.push(b.id); });
+      return out2;
+    }
     if (!curV) return [];
     var out = [], x0 = 0, x1 = geom.W, y0 = geom.top - 2, y1 = geom.H - geom.bottom + 2;
     curV.frame.forEach(function (id) {
@@ -3760,10 +4989,18 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     layout: M.layout, style: M.style, steps: M.steps.length, packets: M.packets.length,
     packetSteps: M.steps.filter(function (s) { return s.packets.length; }).map(function (s) { return s.idx; }),
     packetCounts: M.steps.map(function (s) { return s.packets.length; }),
+    stages: M.steps.map(function (s) { return s.flat ? s.sn.type : 'diagram'; }), // the stage type of each step
+    motion: M.steps.map(function (s) { return !!s.flat; }), // a flat step moves into place; mid(i) freezes it halfway (a lens: halfway between its readings)
+    readings: M.steps.map(function (s) { return s.flat && s.sn.readings ? 2 : 0; }), // r1(i) shows the first reading of a lens
+    flatInfo: function () { // the layout's own report for the flat step on screen, else null
+      if (!flatShown()) return null;
+      var L = flatLayout(S.active);
+      return { step: S.active, type: L.type, readings: !!L.first, mode: L.mode, size: L.size, fits: L.fits, problems: L.problems, dropped: L.dropped, minBar: L.minBar, used: L.used, need: L.need, W: L.W, H: L.H };
+    },
     // names and badges on screen whose icon is not drawn
     orphans: function () {
       var out = [];
-      if (S.view === 'seq') return out;
+      if (S.view === 'seq' || flatShown()) return out;
       M.nodes.forEach(function (n) {
         var e = nodeEls[n.id], noIcon = e.icon.classList.contains('is-gone') || e.pop < 0.5, ne = nameEls[n.id], b = badgeEls[n.id];
         if (noIcon && ne.top && ne.op > 0.15 && ne.g.firstChild) out.push('the name "' + n.label + '"');
@@ -3776,6 +5013,10 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     marks: function () {
       var R = svg.getBoundingClientRect(), lines = [], boxes = [];
       if (S.view === 'seq') return { lines: lines, boxes: boxes };
+      if (flatShown()) { // on a frozen move: every bar is a moving part
+        if (FL.moving) { var fb = flatPage().bars, ids = fb.map(function (b) { return b.id; }); fb.forEach(function (b) { boxes.push({ left: b.left, right: b.right, top: b.top, bottom: b.bottom, what: 'the bar "' + b.id + '"', not: ids }); }); } // bars may pass over each other while rows move
+        return { lines: lines, boxes: boxes };
+      }
       M.links.forEach(function (l) { var e = linkEls[l.id]; if (!e.g.classList.contains('hot') || e.g.classList.contains('is-gone')) return; lines.push({ id: l.id, pts: routes[l.id].samples.map(function (p) { var q = toScreen(p.x, p.y); return [q.x + R.left, q.y + R.top]; }) }); });
       function add(el, what) { if (!el || getComputedStyle(el).visibility === 'hidden' || parseFloat(getComputedStyle(el).opacity) < 0.2) return; var b = el.getBoundingClientRect(); if (b.width) boxes.push({ left: b.left, right: b.right, top: b.top, bottom: b.bottom, what: what }); }
       liveDots.forEach(function (d) { if (d.core) add(d.core, 'a packet dot'); });
@@ -3789,11 +5030,16 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     view: function (v) { setView(v); },
     first: function () { S.token++; clearPacketEls(); if (isNet) applyState(0, -1); else applyState(M.steps[0].beatEnd, 0); },
     end: function (si) { si = si == null ? M.steps.length - 1 : si; S.token++; clearPacketEls(); S.playing = false; applyState(M.steps[si].beatEnd, si); if (S.view === 'seq') buildSequence(); },
-    mid: function (si, pi, frac) { frozenPacket(si, pi || 0, frac); },
+    r1: function (si) { if (M.steps[si].flat) frozenFlat(si, 'r1'); else window.__ad.end(si); },
+    mid: function (si, pi, frac) { if (M.steps[si].flat) frozenFlat(si, frac); else frozenPacket(si, pi || 0, frac); },
     offscreen: offscreen,
-    faces: function () { var out = [], R = svg.getBoundingClientRect(); if (!curV || S.view === 'seq') return out; M.nodes.forEach(function (n) { var e = nodeEls[n.id]; if (e.pop < 0.5 || e.icon.classList.contains('is-gone')) return; var poly = C.bodyWorld(n).map(function (p) { var q = toScreen(p[0], p[1]); return [q.x + R.left, q.y + R.top]; }); out.push({ id: n.id, poly: poly }); }); return out; },
+    faces: function () {
+      var out = [], R = svg.getBoundingClientRect();
+      if (flatShown()) { flatPage().bars.forEach(function (b) { out.push({ id: b.id, what: 'the bar "' + b.id + '"', poly: [[b.left, b.top], [b.right, b.top], [b.right, b.bottom], [b.left, b.bottom]] }); }); return out; }
+      if (!curV || S.view === 'seq') return out; M.nodes.forEach(function (n) { var e = nodeEls[n.id]; if (e.pop < 0.5 || e.icon.classList.contains('is-gone')) return; var poly = C.bodyWorld(n).map(function (p) { var q = toScreen(p[0], p[1]); return [q.x + R.left, q.y + R.top]; }); out.push({ id: n.id, poly: poly }); }); return out; },
     linkEnds: function () {
       var out = [], x0 = 0, x1 = geom.W, y0 = 0, y1 = geom.H;
+      if (flatShown()) return out;
       M.links.forEach(function (l) {
         var e = linkEls[l.id]; if (e.drawn <= 0.01 || e.g.classList.contains('is-gone') || S.view === 'seq') return;
         routes[l.id].samples.forEach(function (p) { var q = toScreen(p.x, p.y); if (q.x < x0 - 2 || q.x > x1 + 2 || q.y < y0 - 2 || q.y > y1 + 2) { if (out.indexOf(l.id) < 0) out.push(l.id); } });
@@ -3801,8 +5047,8 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       return out;
     },
     seqInfo: function () { return ui.seqInfo || {}; },
-    lay: function (si) { var L = layoutFor(si); return { mode: L.mode, geom: geom, views: L.views.map(function (v) { return { beat: v.beat, s: Math.round(v.s * 100) / 100, fits: v.fits, lost: v.lost, planB: v.planB, items: v.items.map(function (i) { return i.key + (i.hidden ? ' hidden' : ' ' + [i.box.x0 - v.ox, i.box.x1 - v.ox, i.box.y0 - v.oy, i.box.y1 - v.oy].map(Math.round).join(',')); }) }; }) }; },
-    layoutInfo: function () { return curV ? { s: curV.s, frame: curV.frame, step: curV.step, beat: curV.beat, screen: screenKind(), geom: geom } : null; },
+    lay: function (si) { if (M.steps[si].flat) return { mode: 'flat', geom: geom }; var L = layoutFor(si); return { mode: L.mode, geom: geom, views: L.views.map(function (v) { return { beat: v.beat, s: Math.round(v.s * 100) / 100, fits: v.fits, lost: v.lost, planB: v.planB, items: v.items.map(function (i) { return i.key + (i.hidden ? ' hidden' : ' ' + [i.box.x0 - v.ox, i.box.x1 - v.ox, i.box.y0 - v.oy, i.box.y1 - v.oy].map(Math.round).join(',')); }) }; }) }; },
+    layoutInfo: function () { return flatShown() ? { flat: true, geom: geom } : curV ? { s: curV.s, frame: curV.frame, step: curV.step, beat: curV.beat, screen: screenKind(), geom: geom } : null; },
     play: function () { if (isNet) onPlayBtn(); else gotoStep(0, false); },
     playAll: function () { S.speed = 1.5; if (isNet) { onPlayBtn(); } else { (async function () { for (var i = 0; i < M.steps.length; i++) { gotoStep(i, false); await new Promise(function (r) { var iv = setInterval(function () { if (!S.playing) { clearInterval(iv); r(); } }, 60); }); } })(); } },
     reduced: REDUCED
