@@ -84,7 +84,6 @@
               "of": [
                 "f0"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -194,7 +193,6 @@
                 "f1",
                 "f2"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -327,7 +325,6 @@
                 "f2",
                 "f3"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ]
@@ -442,7 +439,6 @@
                 "f1",
                 "f2"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
@@ -544,7 +540,6 @@
                 "f0",
                 "f1"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
@@ -624,7 +619,6 @@
               "of": [
                 "f0"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ],
@@ -764,7 +758,6 @@
                 "f4",
                 "f5"
               ],
-              "label": "room:\nlimited",
               "height": 4.3
             }
           ]

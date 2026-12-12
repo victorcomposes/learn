@@ -111,7 +111,8 @@
             "label": "Possible pairs",
             "value": 21
           }
-        ]
+        ],
+        "counterNote": "A nested loop over all pairs is O(n²)."
       },
       {
         "title": "Start at both ends",
@@ -521,7 +522,8 @@
             "label": "Possible pairs",
             "value": 21
           }
-        ]
+        ],
+        "counterNote": "4 sums here, against up to 21 pairs."
       },
       {
         "title": "Why it is fast",
@@ -624,7 +626,8 @@
             "label": "Possible pairs",
             "value": 21
           }
-        ]
+        ],
+        "counterNote": "4 sums here, against up to 21 pairs."
       }
     ]
   },

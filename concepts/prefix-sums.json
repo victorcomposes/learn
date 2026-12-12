@@ -170,15 +170,7 @@
                 7,
                 1.1
               ],
-              "index": [
-                " ",
-                "0",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ]
+              "index": 6
             }
           ],
           "cubes": [
@@ -296,7 +288,8 @@
             "label": "From the prefix row",
             "value": "–"
           }
-        ]
+        ],
+        "counterNote": "The build adds each of the 6 values once."
       },
       {
         "title": "One subtraction",
@@ -331,15 +324,7 @@
                 7,
                 1.1
               ],
-              "index": [
-                " ",
-                "0",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ]
+              "index": 6
             }
           ],
           "cubes": [
@@ -438,6 +423,7 @@
           ],
           "bands": [
             {
+              "id": "q",
               "from": 1,
               "to": 4,
               "y": 3,
@@ -494,15 +480,7 @@
                 7,
                 1.1
               ],
-              "index": [
-                " ",
-                "0",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ]
+              "index": 6
             }
           ],
           "cubes": [
@@ -601,6 +579,7 @@
           ],
           "bands": [
             {
+              "id": "q",
               "from": 3,
               "to": 5,
               "y": 3,
@@ -662,15 +641,7 @@
                 7,
                 1.1
               ],
-              "index": [
-                " ",
-                "0",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ]
+              "index": 6
             }
           ],
           "cubes": [
@@ -768,6 +739,7 @@
           ],
           "bands": [
             {
+              "id": "q",
               "from": 0,
               "to": 3,
               "y": 3,
@@ -829,15 +801,7 @@
                 7,
                 1.1
               ],
-              "index": [
-                " ",
-                "0",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ]
+              "index": 6
             }
           ],
           "cubes": [
@@ -942,7 +906,8 @@
             "label": "From the prefix row",
             "value": "–"
           }
-        ]
+        ],
+        "counterNote": "O(n) to build once, then O(1) for each range."
       }
     ]
   },

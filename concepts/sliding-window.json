@@ -180,6 +180,7 @@
           ],
           "bands": [
             {
+              "id": "win",
               "from": 0,
               "to": 2,
               "y": 0,
@@ -208,6 +209,9 @@
             "label": "Window totals seen",
             "chips": [
               "13"
+            ],
+            "hotChips": [
+              1
             ]
           },
           {
@@ -292,6 +296,7 @@
           ],
           "bands": [
             {
+              "id": "win",
               "from": 1,
               "to": 3,
               "y": 0,
@@ -320,6 +325,9 @@
             "chips": [
               "13",
               "10"
+            ],
+            "hotChips": [
+              2
             ]
           },
           {
@@ -398,6 +406,7 @@
           ],
           "bands": [
             {
+              "id": "win",
               "from": 2,
               "to": 4,
               "y": 0,
@@ -427,6 +436,9 @@
               "13",
               "10",
               "16"
+            ],
+            "hotChips": [
+              3
             ]
           },
           {
@@ -505,10 +517,17 @@
           ],
           "bands": [
             {
+              "id": "win",
               "from": 4,
               "to": 6,
               "y": 0,
-              "hot": true
+              "hot": true,
+              "via": [
+                [
+                  3,
+                  5
+                ]
+              ]
             }
           ],
           "callout": {
@@ -538,6 +557,9 @@
               "16",
               "12",
               "17"
+            ],
+            "hotChips": [
+              5
             ]
           },
           {
@@ -621,6 +643,7 @@
           ],
           "bands": [
             {
+              "id": "win",
               "from": 4,
               "to": 6,
               "y": 0,
@@ -649,6 +672,9 @@
               "16",
               "12",
               "17"
+            ],
+            "hotChips": [
+              5
             ]
           },
           {
@@ -656,7 +682,8 @@
             "value": 17,
             "hot": true
           }
-        ]
+        ],
+        "counterNote": "7 values give 5 windows: 1 full sum, then 4 slides."
       }
     ]
   },
