@@ -1367,7 +1367,8 @@
           "track": "eng",
           "lessons": [
             "series-circuit",
-            "gear-ratio"
+            "gear-ratio",
+            "four-stroke-engine"
           ],
           "planned": []
         }

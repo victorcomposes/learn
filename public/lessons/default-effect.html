@@ -622,6 +622,7 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
 .fl-p.d1 { stroke-dasharray: 10 6; stroke-linecap: butt; } .fl-p.d2 { stroke-dasharray: 0.1 7; } .fl-p.d3 { stroke-dasharray: 14 5 3 5; stroke-linecap: butt; }
 .fl-ax { stroke: var(--text); stroke-width: 1.6; opacity: .8; }
 [data-style="paper"] .fl-ax { stroke-width: 2; }
+.fl-ax.fl-zl, [data-style="paper"] .fl-ax.fl-zl { stroke: var(--muted); stroke-width: 1; opacity: .45; }
 .fl-lv { --tc: var(--accent); stroke: var(--tc); stroke-width: 2; stroke-dasharray: 7 5; opacity: .95; } [data-style="paper"] .fl-lv.t-info { --tc: var(--ac); } .fl-lv.t-ok { --tc: var(--ok); } .fl-lv.t-error { --tc: var(--err); } .fl-lv.t-warn { --tc: var(--warn); } .fl-lv.t-muted { --tc: var(--muted); }
 .fl-mk { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 5; }
 [data-style="paper"] .fl-dot .fb-r { stroke-width: 2; }
@@ -968,15 +969,49 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
 .ft-grs { fill: var(--text); font-weight: 700; } .ft-grf { fill: var(--head); font-weight: 700; }
 /* end stage gears */
 
+/* stage piston: a 3D cutaway of a cylinder (an engine block cut open at the front, or a clear pump tube) in the light of the board stage (top light, left dark, right light, ink outline). The cut faces carry the hatching of an engineering section. The gas arrows and the force arrow use the accent (--b-acc). */
+.f-piston { pointer-events: none; --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-ink: #1d1d1f; --pi-dk: #1d1d1f; --gw: #a99f90; --pi-cav: #766d61; --pi-b0: #9f9686; --pi-b1: #cfc6b6; --pi-hbA: #ece5d8; --pi-hbB: #d9d0c0; --pi-glass: rgba(150, 200, 235, .18); }
+[data-theme="dark"] .f-piston { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-ink: #ece9e3; --pi-dk: #1d1d1f; --gw: #8b857a; --pi-cav: #14171c; --pi-b0: #262a31; --pi-b1: #444a54; --pi-hbA: #444a54; --pi-hbB: #2f343c; --pi-glass: rgba(140, 190, 235, .16); }
+.f-piston path { stroke-linejoin: round; }
+.pi-s0 { stop-color: var(--pi-b0); } .pi-s1 { stop-color: var(--pi-b1); } .pi-hbA { fill: var(--pi-hbA); } .pi-hbB { fill: var(--pi-hbB); } .pi-hl { stroke: var(--b-ink); stroke-width: 1; opacity: .42; }
+.pi-fws { fill: var(--gw); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-fw { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.3; }
+.pi-cw { fill: var(--b-l); stroke: var(--pi-dk); stroke-width: 1; } .pi-fwr { fill: none; stroke: var(--pi-dk); stroke-width: 1; opacity: .5; } .pi-tk { fill: none; stroke: var(--pi-dk); stroke-width: 1.6; opacity: .65; }
+.pi-bore { fill: url(#pi-gb); stroke: none; } .pi-cutA { fill: url(#pi-hatchA); stroke: var(--b-ink); stroke-width: 1.3; } .pi-cutB { fill: url(#pi-hatchB); stroke: var(--b-ink); stroke-width: 1.3; }
+.pi-fx { fill: color-mix(in srgb, var(--b-r) 86%, #8a8070); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-fy { fill: color-mix(in srgb, var(--b-l) 78%, #6b6254); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-ft { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-seam { fill: none; stroke: var(--pi-dk); stroke-width: 1.3; opacity: .6; }
+.pi-rods { fill: var(--gw); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-vt, .pi-plt, .pi-cet { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.2; } .pi-cav { fill: var(--pi-cav); stroke: var(--b-ink); stroke-width: 1.3; }
+.pi-armo { fill: none; stroke: var(--pi-dk); stroke-linecap: round; } .pi-arm { fill: none; stroke: var(--gw); stroke-linecap: round; }
+.pi-rod { fill: var(--b-l); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-pin, .pi-hub { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-hc { fill: var(--pi-dk); }
+.pi-pst { fill: var(--b-l); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-pct { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-ring { fill: none; stroke: var(--pi-dk); stroke-width: 1.2; }
+.pi-vl { fill: var(--b-r); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-plg { fill: var(--gw); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-cer { fill: #f7f3ec; stroke: var(--pi-dk); stroke-width: 1.3; }
+.pi-plgs { fill: none; stroke: var(--pi-dk); stroke-width: 2.4; stroke-linecap: round; }
+.pi-gas, .pi-dot { stroke: none; } .pi-glow { fill: url(#pi-gl); stroke: none; }
+.pi-spg { fill: url(#pi-gl); stroke: none; } .pi-spo { fill: none; stroke: var(--pi-dk); stroke-width: 4.8; stroke-linecap: round; } .pi-sp { fill: none; stroke: #ffe14a; stroke-width: 2.4; stroke-linecap: round; }
+.pi-fo { fill: none; stroke: var(--pi-dk); stroke-width: 6.4; stroke-linecap: round; stroke-dasharray: 9 11; animation: pi-march .7s linear infinite; }
+.pi-fl { fill: none; stroke: var(--b-acc); stroke-width: 3.4; stroke-dasharray: 9 11; animation: pi-march .7s linear infinite; }
+.pi-fh, .pi-push { fill: var(--b-acc); stroke: var(--pi-dk); stroke-width: 1.3; }
+@keyframes pi-march { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) { .pi-fo, .pi-fl { animation: none; } }
+.pi-ro { fill: none; stroke: var(--pi-dk); stroke-linecap: round; } .pi-r { fill: none; stroke: var(--gw); stroke-linecap: round; } .pi-hd { fill: none; stroke: var(--b-acc); stroke-linecap: round; }
+.pi-cs { fill: var(--b-l); stroke: var(--pi-dk); stroke-width: 1.3; } .pi-cf { fill: var(--b-top); stroke: var(--pi-dk); stroke-width: 1.3; }
+.pi-hole { fill: var(--pi-cav); stroke: var(--b-ink); stroke-width: 1.2; } .pi-hole2 { fill: #0b0c0e; stroke: none; }
+.pi-gl { fill: var(--pi-glass); stroke: var(--b-ink); stroke-width: 1.6; } .pi-glh { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .6; }
+.pi-th { fill: #e8b48d; stroke: var(--pi-dk); stroke-width: 1.5; } .pi-thn { fill: #f6d9c3; stroke: var(--pi-dk); stroke-width: 1; }
+.pi-ld { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .85; } .pi-ldd { fill: var(--text); stroke: none; }
+/* the texts of the piston sit over the leaders: a halo in the stage colour keeps a line from running through a letter */
+.ft-pil, .ft-pit { paint-order: stroke; stroke: var(--stage); stroke-width: 4px; stroke-linejoin: round; }
+.ft-pil { font-family: var(--f-name); fill: var(--head); font-weight: 700; } [data-style="blueprint"] .ft-pil { font-weight: 600; letter-spacing: .02em; }
+.ft-pit { fill: var(--text); font-weight: 700; }
+/* end stage piston */
+
 /* stage board: an isometric board of cubes. The tokens are the same in both styles, so cubes look alike everywhere. Outlines and pills follow the page style. */
 :root { --b-acc: #e25c42; --b-acc-fill: #cc4529; }
 .f-board { --b-top: #f4efe7; --b-l: #d9d1c4; --b-r: #e8e1d6; --b-board: #ece6dc; --b-side: #2b2b2e; --b-ok: #4a9f7a; --b-ok-soft: #d5eadf; --b-ink: #1d1d1f; --b-hot-t: #f6b8a8; --b-hot-l: #f0a08c; }
-[data-theme="dark"] .f-board { --b-top: #e9e4dc; --b-l: #b9b2a6; --b-r: #cfc8bc; --b-board: #2a2e35; --b-side: #0c0d10; --b-ok: #6cc497; --b-ok-soft: #20392d; --b-ink: #ece9e3; }
+[data-theme="dark"] .f-board { --b-top: #e7e3db; --b-l: #d3cfc6; --b-r: #cfc8bc; --b-board: #e6e3dc; --b-side: #0c0d10; --b-ok: #6cc497; --b-ok-soft: #20392d; --b-ink: #ece9e3; }
 .f-board path, .f-board line { stroke-linejoin: round; }
 .f-board .bd-f { fill: var(--b-side); } .f-board .bd-r { fill: url(#b-hatch); } .f-board .bd-t { fill: var(--b-board); }
-.f-board .bd path, .f-board .bc path { stroke: var(--b-ink); stroke-width: 1.3; }
-.f-board .b-h1 { fill: #f6b8a8; } .f-board .b-h2 { fill: var(--b-acc); } .f-board .b-mk { fill: var(--b-acc); }
-.f-board .bc-plain .bc-t, .f-board .bc-out .bc-t { fill: var(--b-top); } .f-board .bc-plain .bc-l, .f-board .bc-out .bc-l { fill: var(--b-l); } .f-board .bc-plain .bc-r, .f-board .bc-out .bc-r { fill: var(--b-r); }
+.f-board .bd path, .f-board .bc path { stroke: var(--b-ob); stroke-width: 1.3; }
+.f-board .b-h1 { fill: var(--b-acc); } .f-board .b-h2 { fill: #f8cfc2; } .f-board .b-mk { fill: var(--b-acc); }
+.f-board .bc-plain .bc-t, .f-board .bc-out .bc-t { fill: var(--b-top); } .f-board .bc-plain .bc-l, .f-board .bc-out .bc-l { fill: var(--b-l); } .f-board .bc-plain .bc-r { fill: url(#b-hatch); } .f-board .bc-out .bc-r { fill: var(--b-r); }
 .f-board .bc-hot .bc-t { fill: var(--b-hot-t); } .f-board .bc-hot .bc-l { fill: var(--b-hot-l); } .f-board .bc-hot .bc-r { fill: url(#b-hatch); }
 .f-board .bc-done .bc-t { fill: var(--b-ok-soft); } .f-board .bc-done .bc-l, .f-board .bc-done .bc-r { fill: var(--b-ok); }
 .f-board .bc-v { font-family: var(--f-mono); font-weight: 700; fill: #1d1d1f; stroke: none; }
@@ -987,8 +1022,28 @@ li:not(:last-child) > .st::after { content: ""; position: absolute; left: 19px; 
 .f-board .b-ln.b-arr { stroke: var(--b-acc); stroke-width: 2.5; } .f-board .b-ln.b-acc2 { stroke: var(--b-acc); stroke-width: 2; } .f-board .b-ln.b-ink2 { stroke: var(--b-ink); stroke-width: 2; } .f-board .b-ln.b-ink1 { stroke: var(--b-ink); stroke-width: 1.3; }
 .f-board .b-dot.acc { fill: var(--b-acc); } .f-board .b-dot.ink { fill: var(--b-ink); }
 .f-board .b-pill { fill: var(--pill-bg); stroke: var(--stroke); stroke-width: 1.3; } .f-board .b-pill.acc { fill: var(--b-acc-fill); stroke: var(--b-acc-fill); }
-.f-board .b-badge { fill: var(--b-acc-fill); }
+.f-board .b-badge { fill: var(--b-acc-fill); } .f-board .b-badge.q { fill: var(--pill-bg); stroke: var(--stroke); stroke-width: 1.3; }
 .ft-bp { fill: var(--head); font-weight: 700; } .ft-bpa, .ft-bb { fill: #fff; font-weight: 700; } .ft-bn { fill: var(--muted); }
+/* board: found cubes, stacked cubes, list nodes, flows, bands, slots, a rim tray, group boxes, weighted and directed edges */
+.f-board { --b-blush-t: #f0cdc1; --b-blush-l: #e6b8a9; --b-ob: #1d1d1f; --b-lead: var(--b-ink); }
+[data-theme="dark"] .f-board { --b-ob: #25272c; --b-lead: #8b8e96; }
+.f-board .b-ln.b-ink2 { stroke: var(--b-lead); } .f-board .b-ln.b-ink1 { stroke: var(--b-lead); } .f-board .b-dot.ink { fill: var(--b-lead); } .f-board .b-mk3 { fill: var(--b-lead); }
+.f-board .bc-found .bc-t { fill: var(--b-acc); } .f-board .bc-found .bc-l { fill: var(--b-l); } .f-board .bc-found .bc-r { fill: url(#b-hatch); }
+.f-board .bc path.bc-sh { fill: var(--b-side); stroke: none; }
+.f-board .bc-node .bc-r { fill: url(#b-hatch); }
+.f-board .bc-pt { fill: var(--b-blush-t); } .f-board .bc-pl { fill: var(--b-blush-l); } .f-board .bc-dot { fill: #1d1d1f; stroke: none; }
+.f-board .bc-hot .bc-pt { fill: var(--b-hot-t); } .f-board .bc-hot .bc-pl { fill: var(--b-hot-l); }
+.f-board .bc-found .bc-pt { fill: var(--b-acc); } .f-board .bc-found .bc-pl { fill: var(--b-hot-l); }
+.f-board .bc-done .bc-pt { fill: var(--b-ok-soft); } .f-board .bc-done .bc-pl { fill: var(--b-ok); }
+.f-board .bd-rim { fill: url(#b-hatch); } .f-board .bd-well { fill: var(--b-side); }
+.f-board .bd path.bd-slot { fill: var(--b-blush-t); stroke: var(--b-acc); stroke-width: 1.1; } .f-board .bd path.bd-slot.hot { fill: var(--b-hot-t); }
+.f-board .b-flow { fill: var(--b-top); stroke: var(--b-ob); stroke-width: 1.3; }
+.f-board .b-band { fill: url(#b-hatch); stroke: var(--b-acc); stroke-width: 1.4; } .f-board .b-band.hot { stroke-width: 2.2; }
+.f-board .b-btx { font-family: var(--f-mono); font-weight: 700; fill: #f4efe7; }
+.f-board .bc-out .bc-t, .f-board .bc-out .bc-pt { fill: color-mix(in srgb, var(--b-top) 30%, var(--stage)); } .f-board .bc-out .bc-l, .f-board .bc-out .bc-pl { fill: color-mix(in srgb, var(--b-l) 30%, var(--stage)); } .f-board .bc-out .bc-r { fill: color-mix(in srgb, var(--b-r) 30%, var(--stage)); }
+.f-board .bc-out path { stroke: color-mix(in srgb, var(--b-ob) 35%, var(--stage)); } .f-board .bc-out .bc-v { fill: color-mix(in srgb, #1d1d1f 30%, var(--b-l)); } .f-board .bc-out .bc-dot { fill: color-mix(in srgb, #1d1d1f 35%, var(--stage)); }
+.f-board .b-edge.cold { opacity: .35; } .f-board .b-mk2 { fill: var(--b-l); }
+.f-board .b-ln.b-dash { stroke: var(--b-lead); stroke-width: 1.6; stroke-dasharray: 6 5; }
 
 /* side panels of a lesson step: code, counters, memory and the guess. They sit in the narrative panel, under the text. */
 .sp { margin-top: 16px; }
@@ -1781,6 +1836,16 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     Object.keys(GEARSM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(GEARSM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = GEARSM.VALUE_ALIAS[k][v]; }); });
   }
 
+  // hook piston: the piston stage keeps its keys, aliases, limits and checks in stage-piston.js, loaded the same way
+  var PISTONM = typeof module === 'object' && module.exports ? require('./stage-piston.js') : null;
+  function pistonM() { return PISTONM || self.AD_STAGE_PISTON; }
+  if (PISTONM) {
+    STAGE_TYPES.push('piston');
+    Object.keys(PISTONM.KEYS).forEach(function (k) { KEYS[k] = PISTONM.KEYS[k]; });
+    Object.keys(PISTONM.ALIAS).forEach(function (k) { ALIAS[k] = PISTONM.ALIAS[k]; });
+    Object.keys(PISTONM.VALUE_ALIAS).forEach(function (k) { VALUE_ALIAS[k] = VALUE_ALIAS[k] || {}; Object.keys(PISTONM.VALUE_ALIAS[k]).forEach(function (v) { VALUE_ALIAS[k][v] = PISTONM.VALUE_ALIAS[k][v]; }); });
+  }
+
   function aliasFor(obj, kind, field) {
     var al = ALIAS[kind] || {};
     for (var k in obj) if (obj.hasOwnProperty(k) && KEYS[kind].indexOf(k) < 0 && al[k.toLowerCase().replace(/[\s_-]/g, '')] === field) return obj[k];
@@ -2169,6 +2234,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       if (st.type === 'subset') return SUBSETM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook subset: its checks live in stage-subset.js
       if (st.type === 'cycle') return CYCLEM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook cycle: its checks live in stage-cycle.js
       if (st.type === 'gears') return GEARSM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest }); // hook gears: its checks live in stage-gears.js
+      if (st.type === 'piston') return PISTONM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest }); // hook piston: its checks live in stage-piston.js
       if (st.type === 'pull') return PULLM.check(st, sw, { err: err, str: str, oneOf: oneOf, checkKeys: checkKeys, aliasFor: aliasFor, isObj: isObj, typeName: typeName, suggest: suggest, tones: BTONES }); // hook pull: its checks live in stage-pull.js
       checkKeys(st, 'bars', sw);
       ['left', 'right', 'zero'].forEach(function (k) { str(st, k, sw, { max: BARS.side }); });
@@ -2401,6 +2467,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   NORM_STAGE.subset = function (stage) { return subsetM().norm(stage); }; // hook subset
   NORM_STAGE.cycle = function (stage) { return cycleM().norm(stage); }; // hook cycle
   NORM_STAGE.gears = function (stage) { return gearsM().norm(stage); }; // hook gears
+  NORM_STAGE.piston = function (stage) { return pistonM().norm(stage); }; // hook piston
   function normStage(stage) {
     var n = NORM_STAGE[stage.type](stage);
     n.type = stage.type; n.unit = stage.unit || '';
@@ -4319,6 +4386,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
   var LOOP = typeof module === 'object' && module.exports ? require('./stage-loop.js') : self.AD_STAGE_LOOP; // hook loop: the loop stage lives in stage-loop.js
   var SUBSET = typeof module === 'object' && module.exports ? require('./stage-subset.js') : self.AD_STAGE_SUBSET; // hook subset: the subset stage lives in stage-subset.js
   var CYCLE = typeof module === 'object' && module.exports ? require('./stage-cycle.js') : self.AD_STAGE_CYCLE; // hook cycle: the cycle stage lives in stage-cycle.js
+  var PISTON = typeof module === 'object' && module.exports ? require('./stage-piston.js') : self.AD_STAGE_PISTON; // hook piston: the piston stage lives in stage-piston.js
   var GEARS = typeof module === 'object' && module.exports ? require('./stage-gears.js') : self.AD_STAGE_GEARS; // hook gears: the gears stage lives in stage-gears.js
   // bars in 3D: a bar is a column that stands on a plinth, one plinth per row. The engine's isometric projection of the plan axes: u goes to (PX, PY), v to (-PX, PY) and up is -y,
   // so the plan of a column is a rhombus and its height is the value. Texts stay flat. A row without a bar on one side still keeps the lane of that side, so rows stay in line.
@@ -4518,6 +4586,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (run.type === 'subset') return SUBSET.layoutRun(M, run, o); // hook subset
     if (run.type === 'cycle') return CYCLE.layoutRun(M, run, o); // hook cycle
     if (run.type === 'gears') return GEARS.layoutRun(M, run, o); // hook gears
+    if (run.type === 'piston') return PISTON.layoutRun(M, run, o); // hook piston
     var scr = esize(o), padX = scr.pad, area = { x0: padX, x1: o.W - padX, y0: o.top, y1: o.H - o.bottom }, W = area.x1 - area.x0;
     return placeRun(M, run, o, scr, area, runStats(M, run, o, scr), W);
   }
@@ -4576,6 +4645,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (run.type === 'subset') return SUBSET.need(M, run, o, cap); // hook subset
     if (run.type === 'cycle') return CYCLE.need(M, run, o, cap); // hook cycle
     if (run.type === 'gears') return GEARS.need(M, run, o, cap); // hook gears
+    if (run.type === 'piston') return PISTON.need(M, run, o, cap); // hook piston
     var t, r, h, s;
     for (t = 0; t < VARIANTS.length; t++) {
       r = layoutRun(M, run, Object.assign({}, o, { H: 1e6, tier: t })); h = 0;
@@ -4606,6 +4676,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (L.type === 'subset') return SUBSET.frameOf(L); // hook subset
     if (L.type === 'cycle') return CYCLE.frameOf(L); // hook cycle
     if (L.type === 'gears') return GEARS.frameOf(L); // hook gears
+    if (L.type === 'piston') return PISTON.frameOf(L); // hook piston
     return {
       floors: (L.floors || []).map(function (f) { return { key: f.key, ox: f.ox, oy: f.oy, U: f.U, V: f.V, T: f.T, mid: f.mid, op: 1 }; }),
       bars: L.bars.map(function (b) { return { id: b.id, side: b.side, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, g: b.g, tone: b.tone, look: b.look, own: b.row }; }),
@@ -4634,6 +4705,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if ((b || a) && (b || a).type === 'subset') return SUBSET.interp(a, b, p, raw); // hook subset
     if ((b || a) && (b || a).type === 'cycle') return CYCLE.interp(a, b, p, raw); // hook cycle
     if ((b || a) && (b || a).type === 'gears') return GEARS.interp(a, b, p, raw); // hook gears
+    if ((b || a) && (b || a).type === 'piston') return PISTON.interp(a, b, p, raw); // hook piston
     if (a && b && a.run !== b.run) a = apart(a);
     var A = frameOf(a), B = frameOf(b), out = { floors: lerpFloors(A.floors, B.floors, p), bars: [], texts: [], lines: [] }, ba = byKey(A.bars, 'id'), bb = byKey(B.bars, 'id');
     B.bars.forEach(function (n) {
@@ -4689,6 +4761,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     if (sn.type === 'subset') return SUBSET.describe(sn); // hook subset
     if (sn.type === 'cycle') return CYCLE.describe(sn); // hook cycle
     if (sn.type === 'gears') return GEARS.describe(sn); // hook gears
+    if (sn.type === 'piston') return PISTON.describe(sn); // hook piston
     var out = ['Bar chart.'];
     if (sn.readings) out.push('A lens with two readings: "' + sn.readings[0].name + '", then "' + sn.readings[1].name + '". The chart ends on the second.');
     if (sn.left) out.push('Left side: ' + sn.left + '.');
@@ -4739,7 +4812,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
           if (L.dropped.some(function (d) { return d.kind === 'note'; })) msgs.push('note (no action needed, estimated): ' + on + 'step ' + (s + 1) + (run.type === 'cycle' ? ' lists the phase notes in the step panel, because the ring has no room for them beside the phases. To show them on the ring, shorten them or use fewer phases.' : ' lists the row notes in the step panel, because the chart has no room beside the bars. To show them on the chart, shorten them.'));
           if (L.dropped.some(function (d) { return d.kind === 'caption'; })) msgs.push('note (no action needed, estimated): ' + on + 'step ' + (s + 1) + ' lists the caption in the step panel, because the chart has no room for it. To show it on the chart, shorten it.');
           if (run.type === 'path') PATH.notes(L, s, on, msgs); // shared-change path
-          if (!L.fits) msgs.push('note (action suggested, estimated): ' + on + 'step ' + (s + 1) + ' does not fit its stage. ' + (run.type === 'scales' ? 'Remove a weight or shorten the weight texts.' : run.type === 'pull' ? 'Remove a row, drop some ticks or shorten the texts.' : run.type === 'board' ? 'Remove a cube or shorten the pill texts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'timeline' ? 'Remove an event or shorten the event texts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'tally' ? 'Shorten the bin names or count fewer cases. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'subset' ? 'Shorten the labels or bring the outer values of the run closer. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'loop' ? 'Shorten the part labels or texts, or use fewer parts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'tank' ? 'Shorten the tank labels, the rate texts or the mark texts, or use fewer tanks. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'gears' ? 'Shorten the gear names and texts, or use fewer teeth. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'cycle' ? 'Shorten the phase labels, the event texts or the detail, or use fewer phases. ' + L.problems.slice(0, 2).join('; ') + '.' : 'Remove a row or shorten the texts.'));
+          if (!L.fits) msgs.push('note (action suggested, estimated): ' + on + 'step ' + (s + 1) + ' does not fit its stage. ' + (run.type === 'scales' ? 'Remove a weight or shorten the weight texts.' : run.type === 'pull' ? 'Remove a row, drop some ticks or shorten the texts.' : run.type === 'board' ? 'Remove a cube or shorten the pill texts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'timeline' ? 'Remove an event or shorten the event texts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'tally' ? 'Shorten the bin names or count fewer cases. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'subset' ? 'Shorten the labels or bring the outer values of the run closer. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'loop' ? 'Shorten the part labels or texts, or use fewer parts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'tank' ? 'Shorten the tank labels, the rate texts or the mark texts, or use fewer tanks. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'gears' ? 'Shorten the gear names and texts, or use fewer teeth. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'piston' ? 'Shorten the piston, gas, valve and push texts. ' + L.problems.slice(0, 2).join('; ') + '.' : run.type === 'cycle' ? 'Shorten the phase labels, the event texts or the detail, or use fewer phases. ' + L.problems.slice(0, 2).join('; ') + '.' : 'Remove a row or shorten the texts.'));
           msgs.forEach(function (m) { if (!seen[m]) { seen[m] = 1; out.push(m); } });
         }
         si = run.to + 1;
@@ -4786,6 +4859,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
     var sb = root.AD_STAGEVIEW_SUBSET ? root.AD_STAGEVIEW_SUBSET(svg, env, gTexts) : null; // hook subset: its drawing lies under the texts
     var cyc = root.AD_STAGEVIEW_CYCLE ? root.AD_STAGEVIEW_CYCLE(svg, env, gTexts) : null; // hook cycle: its drawing lies under the texts
     var grs = root.AD_STAGEVIEW_GEARS ? root.AD_STAGEVIEW_GEARS(svg, env, gTexts) : null; // hook gears: its drawing lies under the texts
+    var pis = root.AD_STAGEVIEW_PISTON ? root.AD_STAGEVIEW_PISTON(svg, env, gTexts) : null; // hook piston: its drawing lies under the texts
     var pl = root.AD_STAGEVIEW_PULL ? root.AD_STAGEVIEW_PULL(svg, env, gTexts) : null; // hook pull: its drawing lies under the texts
     function P4(a, b, c, d, e, f, g, h) { return 'M' + f2(a) + ' ' + f2(b) + 'L' + f2(c) + ' ' + f2(d) + 'L' + f2(e) + ' ' + f2(f) + 'L' + f2(g) + ' ' + f2(h) + 'Z'; }
     var PX = 0.7071, PY = 0.4082; // the engine's isometric projection of the plan axes (see stages.js)
@@ -4813,6 +4887,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
       if (sb) sb.render(frame.kind === 'subset' ? frame : null); // hook subset
       if (cyc) cyc.render(frame.kind === 'cycle' ? frame : null); // hook cycle
       if (grs) grs.render(frame.kind === 'gears' ? frame : null); // hook gears
+      if (pis) pis.render(frame.kind === 'piston' ? frame : null); // hook piston
       last = frame;
       if (PV) PV.render(frame.panels || []); // hook panels
       if (DV) DV.render(frame.dig || null); // hook dig
@@ -5370,7 +5445,7 @@ html[data-style="paper"][data-theme="dark"] body { background: #17140f; }
         await tween(280, function (p) { setLayers(1 - p, p); }, E.sine);
       }
       setLayers(0, 1); FL.moving = true;
-      await tween(L.dur || 650, function (p, raw) { if (FL.gen === gen) FL.view.render(ST.interp(from, first || L, p, raw)); }, L.type === 'pull' || L.type === 'timeline' || L.type === 'tally' || L.type === 'tank' || L.type === 'loop' || L.type === 'cycle' || L.type === 'gears' ? E.lin : E.cub); // a pull, timeline, tally, tank, loop, cycle or gears stage plays its own timeline (interp reads raw) over its own duration
+      await tween(L.dur || 650, function (p, raw) { if (FL.gen === gen) FL.view.render(ST.interp(from, first || L, p, raw)); }, L.type === 'pull' || L.type === 'timeline' || L.type === 'tally' || L.type === 'tank' || L.type === 'loop' || L.type === 'cycle' || L.type === 'gears' || L.type === 'piston' ? E.lin : E.cub); // a pull, timeline, tally, tank, loop, cycle or gears stage plays its own timeline (interp reads raw) over its own duration
       if (FL.gen !== gen) return; // the stage was resized: showFlat drew the end state of the new layout, or carries on
     }
     if (first) {

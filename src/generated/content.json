@@ -1,6 +1,6 @@
 {
-  "sourceHash": "1a8212fcc4087d8973c4e4d880e06633bda2d0e1f8301db64111ba09a4f25180",
-  "generatedHash": "f3846da32eccff3744855bc50527e09b49c43c4fe1857fa1043b09f7c6aed475",
+  "sourceHash": "2f0883e09f474800d7b32a8ef382852fba4a6700c1cba6245e6fd7ecafcbf194",
+  "generatedHash": "9bab6787f421146ff4cabd396b0115862a96f1d967b3284753eea1d55cdda948",
   "courses": [
     {
       "id": "patterns",
@@ -1369,7 +1369,8 @@
           "track": "eng",
           "lessons": [
             "series-circuit",
-            "gear-ratio"
+            "gear-ratio",
+            "four-stroke-engine"
           ],
           "planned": []
         }
@@ -1872,6 +1873,27 @@
         "pitfalls": 2
       },
       "labTitle": "Decode tags and skip unknown fields"
+    },
+    {
+      "id": "four-stroke-engine",
+      "track": "eng",
+      "title": "Four-stroke engine",
+      "why": "When you wonder why an engine has four steps, why it turns twice per power stroke, or why a car has more than one cylinder.",
+      "steps": 14,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "A four-stroke engine repeats intake, compression, power, exhaust. Only the power stroke gives work. One cycle takes 2 crankshaft turns, 720 degrees.",
+        "points": 6,
+        "pitfalls": 3
+      },
+      "labTitle": "Name the stroke and count the power strokes"
     },
     {
       "id": "framing-effect",

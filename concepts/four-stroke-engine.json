@@ -1,0 +1,761 @@
+{
+  "id": "four-stroke-engine",
+  "track": "eng",
+  "title": "Four-stroke engine",
+  "why": "When you wonder why an engine has four steps, why it turns twice per power stroke, or why a car has more than one cylinder.",
+  "sources": [
+    "https://www.grc.nasa.gov/www/K-12/airplane/engstage.html",
+    "https://www.grc.nasa.gov/www/K-12/airplane/otto.html",
+    "https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency",
+    "https://openstax.org/books/university-physics-volume-2/pages/4-challenge-problems",
+    "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Four%20Stroke%20Cycle%20Engines.htm",
+    "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Flywheel.htm",
+    "https://www.govinfo.gov/content/pkg/GOVPUB-W-4251326e95fd1360d74b0778679fed0d/html/GOVPUB-W-4251326e95fd1360d74b0778679fed0d.htm"
+  ],
+  "lesson": {
+    "title": "Four-stroke engine",
+    "subtitle": "Suck, squeeze, push, blow: one piston, four strokes, two turns",
+    "layout": "lesson",
+    "style": "paper",
+    "meta": [
+      "10 min",
+      "Beginner"
+    ],
+    "outcomes": [
+      "How a bicycle pump sucks, squeezes, pushes and blows",
+      "The four strokes in order, and what each valve does",
+      "Which stroke gives work, and what carries the piston through the rest",
+      "Why one cycle takes 2 crankshaft turns, or 720 degrees",
+      "Why the mix is squeezed first: the compression ratio",
+      "How more cylinders smooth the push"
+    ],
+    "metrics": [
+      {
+        "id": "space",
+        "label": "Space inside",
+        "icon": "layers"
+      },
+      {
+        "id": "turns",
+        "label": "Crank turns",
+        "icon": "retry"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Suck, then squeeze",
+        "short": "Suck, squeeze",
+        "tag": "Suck, squeeze",
+        "body": "Take a bicycle pump and leave the hole at its end open. Pull the handle out of the pump. Air rushes in through the hole and fills the space behind the handle. This is the suck.\n\nCall that space 10 parts. Each trip of the handle, out or in, is one **stroke**. The suck is one stroke.\n\nNow press your thumb over the hole and push the handle into the pump. The air cannot leave. The pump squeezes it into a tenth of the space: 10 parts / 10 = 1 part.\n\nThe squeezed air pushes back hard on your hand. This is the squeeze.",
+        "callout": {
+          "kind": "note",
+          "text": "Made-up numbers: 10 parts is a size we pick, and a real pump squeezes less. A real bike pump has its own one-way valves. Here the hole is the only way in and out."
+        },
+        "metrics": {
+          "space": "10 to 1 part"
+        },
+        "changed": [
+          "Handle out: 10 parts of air",
+          "Thumb on: 10 parts / 10 = 1 part"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "pump",
+          "look": "pump",
+          "piston": {
+            "at": 0
+          },
+          "gas": {
+            "fill": "air",
+            "squeeze": 10,
+            "text": "Squeezed air"
+          },
+          "hole": "covered",
+          "holeText": "Thumb on the hole",
+          "push": {
+            "dir": "down",
+            "text": "you push"
+          },
+          "caption": "10 parts / 10 = 1 part. The air pushes back hard."
+        },
+        "guess": {
+          "q": "Your thumb stays on the hole and you release the handle. What does the handle do?",
+          "options": [
+            "It stays where it is",
+            "It moves back out",
+            "It sinks in further"
+          ],
+          "answer": 1,
+          "why": "It moves back out. The squeezed air pushes on the handle. The next step looks at that push."
+        }
+      },
+      {
+        "title": "Push: the air shoves back",
+        "short": "Push",
+        "tag": "Push",
+        "body": "Now release the handle, with your thumb still on the hole. The squeezed air shoves the handle back out. It can lift your hand.\n\nThe squeezed air pushes on the plug at the end of the handle. That plug is the **piston**.\n\nThe space grows from 1 part back to nearly 10 parts. This is the push.\n\nThe push is work the air does for you. The squeeze took work from you. The push gives back nearly all of that work, never more. A little is lost as heat and rubbing.",
+        "metrics": {
+          "space": "near 10 parts"
+        },
+        "changed": [
+          "Handle shoves out",
+          "The push gives back nearly all the work"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "pump",
+          "look": "pump",
+          "piston": {
+            "at": 0.95,
+            "text": "Piston"
+          },
+          "gas": {
+            "fill": "air",
+            "text": "Air spreads out"
+          },
+          "hole": "covered",
+          "holeText": "Thumb on the hole",
+          "push": {
+            "dir": "up",
+            "text": "air pushes"
+          },
+          "caption": "The push gives back nearly all the work of the squeeze, never more."
+        }
+      },
+      {
+        "title": "Blow: let the air out",
+        "short": "Blow",
+        "tag": "Blow",
+        "body": "Last, remove your thumb from the hole. Push the handle into the pump. The air now has a way out, so it leaves through the hole. This is the blow.\n\nThe air is out and the handle is in. You can suck again.\n\nFour moves, in order: suck, squeeze, push, blow. Four strokes in order make one **cycle**. Your hand went out and back twice.",
+        "metrics": {
+          "space": "1 part"
+        },
+        "changed": [
+          "Handle in, hole open",
+          "Air leaves",
+          "4 strokes make 1 cycle"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "pump",
+          "look": "pump",
+          "piston": {
+            "at": 0,
+            "text": "Piston"
+          },
+          "gas": {
+            "fill": "air",
+            "text": "Air leaves"
+          },
+          "hole": "open",
+          "holeText": "Hole, open",
+          "flow": "out",
+          "push": {
+            "dir": "down",
+            "text": "you push"
+          },
+          "caption": "Suck, squeeze, push, blow."
+        }
+      },
+      {
+        "title": "Add a spark: the engine",
+        "short": "A spark",
+        "tag": "Spark plug",
+        "body": "An engine does the same four moves, with one addition. A part called the **spark plug** fires a spark in the squeezed air. The air has fuel mixed in, so the spark makes it burn.\n\nBurning adds a lot of heat at the top of the squeeze. The hot gas pushes back harder than the air alone did.\n\nSo the push gives back more work than the squeeze took. The engine is the pump, plus a spark.",
+        "callout": {
+          "kind": "note",
+          "text": "The squeeze alone heats the mix a lot. Squeeze too far and it lights by itself. Burning the fuel adds far more heat."
+        },
+        "metrics": {
+          "space": "1 part"
+        },
+        "changed": [
+          "Burning fuel adds heat",
+          "The push is bigger than the squeeze"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston"
+          },
+          "gas": {
+            "fill": "burning"
+          },
+          "spark": true,
+          "crank": {
+            "deg": 360,
+            "show": false
+          },
+          "push": {
+            "dir": "down",
+            "text": "hot gas pushes"
+          },
+          "caption": "The spark adds heat, so the push gives back more than the squeeze took."
+        }
+      },
+      {
+        "title": "One piston in one cylinder",
+        "short": "Piston, cylinder",
+        "tag": "Cylinder",
+        "body": "Look inside an engine. It has a barrel called the **cylinder**. The piston slides up and down in it.\n\nThese are the pump's barrel and handle. Take just one piston in one cylinder.\n\nWith the piston down, the cylinder has 10 parts of space. With the piston up, it has 10 parts / 10 = 1 part. Watch the piston go down and up.",
+        "metrics": {
+          "space": "10 or 1 part"
+        },
+        "changed": [
+          "One piston, one cylinder",
+          "Piston down: 10 parts of space",
+          "Piston up: 1 part of space"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston at the top"
+          },
+          "gas": {
+            "fill": "none",
+            "text": "1 part of space"
+          },
+          "crank": {
+            "deg": 720,
+            "show": false
+          },
+          "caption": "Down: 10 parts of space. Up: 10 parts / 10 = 1 part."
+        }
+      },
+      {
+        "title": "Two valves, two doors",
+        "short": "Valves",
+        "tag": "Valve",
+        "body": "The pump has one hole, and your thumb opens and shuts it. An engine has two holes. Each hole has a door called a **valve**. A valve opens and shuts.\n\nThe intake valve lets the fuel-air mix into the cylinder. The exhaust valve lets the burnt gas out of it.\n\nThe engine has no thumb. It opens and shuts each valve at the right moment, by itself.",
+        "changed": [
+          "Two valves",
+          "Intake valve: mix in",
+          "Exhaust valve: burnt gas out"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "gas": {
+            "fill": "mix",
+            "text": "Fuel-air mix"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": true
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "crank": {
+            "deg": 720,
+            "show": false
+          },
+          "flow": "in",
+          "caption": "The intake valve is open, so the mix comes in. The exhaust valve is shut."
+        }
+      },
+      {
+        "title": "Intake stroke: piston down",
+        "short": "Intake",
+        "tag": "Intake",
+        "body": "Now the engine's four moves, one at a time. The pump's suck is the first stroke: the **intake stroke**.\n\nThe intake valve is open and the exhaust valve is shut. The piston goes down and draws in a mix of fuel and air.\n\nThe cylinder now has 10 parts of space, full of mix.",
+        "metrics": {
+          "space": "10 parts"
+        },
+        "changed": [
+          "Intake valve open",
+          "Piston down: 10 parts of space"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston goes down"
+          },
+          "gas": {
+            "fill": "mix",
+            "text": "Fuel-air mix"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": true
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "crank": {
+            "deg": 180,
+            "show": false
+          },
+          "flow": "in",
+          "caption": "Intake valve open, exhaust valve shut. The mix flows in."
+        }
+      },
+      {
+        "title": "Compression stroke: piston up",
+        "short": "Compress",
+        "tag": "Compression",
+        "body": "The intake valve shuts, so both valves are shut. The piston goes up and squeezes the mix into a tenth of the space.\n\n10 parts / 10 = 1 part.\n\nThis is the pump's squeeze. It is the **compression stroke**.",
+        "metrics": {
+          "space": "1 part"
+        },
+        "changed": [
+          "Both valves shut",
+          "10 parts / 10 = 1 part"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston goes up"
+          },
+          "gas": {
+            "fill": "mix",
+            "squeeze": 10,
+            "text": "Squeezed mix"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": false
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "crank": {
+            "deg": 360,
+            "show": false
+          },
+          "caption": "Both valves shut. The mix is squeezed into a tenth of the space."
+        },
+        "guess": {
+          "q": "Next the spark fires. Which stroke gives the engine its push?",
+          "options": [
+            "Intake stroke",
+            "Compression stroke",
+            "The stroke after the spark",
+            "Exhaust stroke"
+          ],
+          "answer": 2,
+          "why": "The stroke after the spark. The burning gas pushes the piston down and does work. The other strokes use work."
+        }
+      },
+      {
+        "title": "Power stroke: the spark fires",
+        "short": "Power",
+        "tag": "Power",
+        "body": "Both valves stay shut. Near the top of the squeeze, the spark plug fires. The fuel burns and the hot gas pushes the piston down hard.\n\nThe space grows from 1 part back to 10 parts.\n\nThis is the pump's push, made bigger by the burning. It is the **power stroke**. It is the only stroke that gives work.",
+        "metrics": {
+          "space": "10 parts"
+        },
+        "changed": [
+          "Spark fires",
+          "The only stroke that gives work"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston goes down"
+          },
+          "gas": {
+            "fill": "burning",
+            "text": "Hot gas expands"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": false
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "spark": true,
+          "crank": {
+            "deg": 540,
+            "show": false
+          },
+          "push": {
+            "dir": "down",
+            "text": "gas pushes"
+          },
+          "caption": "Both valves shut. The spark fires and the burning gas pushes the piston."
+        }
+      },
+      {
+        "title": "Exhaust stroke: piston up",
+        "short": "Exhaust",
+        "tag": "Exhaust",
+        "body": "The exhaust valve opens and the intake valve stays shut. The piston goes up and pushes most of the burnt gas out of the cylinder.\n\nThe space shrinks from 10 parts to 1 part.\n\nThis is the pump's blow. It is the **exhaust stroke**.\n\nThe piston spins a shaft. One trip down and one trip up spin the shaft once. Answer the question below.",
+        "metrics": {
+          "space": "1 part"
+        },
+        "changed": [
+          "Exhaust valve open",
+          "Burnt gas pushed out"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston goes up"
+          },
+          "gas": {
+            "fill": "burnt",
+            "text": "Burnt gas leaves"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": false
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": true
+            }
+          ],
+          "crank": {
+            "deg": 720,
+            "show": true,
+            "text": "Shaft turns"
+          },
+          "flow": "out",
+          "caption": "Exhaust valve open, intake valve shut. The burnt gas is pushed out."
+        },
+        "guess": {
+          "q": "Down then up spins the shaft once. How many turns make 4 strokes?",
+          "options": [
+            "1 turn",
+            "2 turns",
+            "4 turns"
+          ],
+          "answer": 1,
+          "why": "2 turns. Each turn has 2 strokes, one down and one up. So 4 strokes / 2 strokes per turn = 2 turns."
+        }
+      },
+      {
+        "title": "Round again: two turns, 720 degrees",
+        "short": "Two turns",
+        "tag": "Cycle",
+        "body": "The exhaust valve shuts and the intake valve opens. The four strokes start again, in the same order. Four strokes make one cycle.\n\nThe shaft is the **crankshaft**. One turn is 360 degrees. In each turn the piston goes down and up, like your hand on the pump going out and back. That is 2 strokes per turn.\n\n4 strokes / 2 strokes per turn = 2 turns per cycle. 2 turns x 360 degrees = 720 degrees.\n\nEach stroke takes 720 degrees / 4 strokes = 180 degrees. There is one power stroke per cycle.",
+        "callout": {
+          "kind": "note",
+          "text": "Real valves open and shut a little before or after each stroke's end. A real spark fires about 20 degrees of crank turn before the top."
+        },
+        "metrics": {
+          "space": "1 to 10 parts",
+          "turns": "2 turns"
+        },
+        "changed": [
+          "4 strokes / 2 strokes per turn = 2 turns",
+          "720 degrees / 4 strokes = 180 degrees"
+        ],
+        "stage": {
+          "type": "cycle",
+          "unit": "ring",
+          "phases": [
+            {
+              "id": "intake",
+              "label": "Intake stroke",
+              "note": "0 to 180 degrees"
+            },
+            {
+              "id": "compress",
+              "label": "Compression stroke",
+              "note": "180 to 360 degrees"
+            },
+            {
+              "id": "power",
+              "label": "Power stroke",
+              "note": "360 to 540 degrees"
+            },
+            {
+              "id": "exhaust",
+              "label": "Exhaust stroke",
+              "note": "540 to 720 degrees"
+            }
+          ],
+          "at": "intake",
+          "via": "valves swap",
+          "lap": {
+            "value": 2,
+            "text": "cycle 2"
+          },
+          "detail": "Each stroke takes 180 degrees. 4 strokes make 720 degrees, or 2 turns."
+        }
+      },
+      {
+        "title": "The flywheel carries the piston",
+        "short": "Flywheel",
+        "tag": "Flywheel",
+        "body": "Only one stroke in four gives work. In the other three strokes, the engine must carry on turning by itself.\n\nA heavy wheel on the crankshaft, the **flywheel**, stores some of the power stroke's work as spin. It gives that work back during the other three strokes.\n\nSo the piston keeps moving through intake, compression and exhaust.",
+        "metrics": {
+          "space": "",
+          "turns": "2 turns"
+        },
+        "changed": [
+          "1 stroke in 4 gives work",
+          "The flywheel carries the other 3"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston goes up"
+          },
+          "gas": {
+            "fill": "mix",
+            "text": "Mix squeezed"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": false
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "crank": {
+            "deg": 270,
+            "show": true,
+            "text": "Flywheel spins"
+          },
+          "push": {
+            "dir": "up"
+          },
+          "caption": "Compression stroke: no power now, so the flywheel pushes the piston up."
+        }
+      },
+      {
+        "title": "Why squeeze first?",
+        "short": "Why squeeze",
+        "tag": "Ratio",
+        "body": "Why not skip the squeeze? The squeeze costs work, as the pump showed. The squeezed mix burns to a much higher pressure, so the push pays back far more. The same fuel gives more work.\n\nThe size of the squeeze is the **compression ratio**: space before / space after.\n\n10 parts / 1 part = 10:1.\n\nPetrol engines squeeze by different ratios. 10:1 is a typical one.",
+        "callout": {
+          "kind": "warn",
+          "text": "Squeeze too far and the mix may light by itself before the spark. The engine knocks, loses power and can be damaged."
+        },
+        "metrics": {
+          "space": "10 to 1 part",
+          "turns": ""
+        },
+        "changed": [
+          "The squeeze costs work, the push pays back more",
+          "10 parts / 1 part = 10:1"
+        ],
+        "stage": {
+          "type": "piston",
+          "unit": "stroke",
+          "look": "engine",
+          "piston": {
+            "text": "Piston at the top"
+          },
+          "gas": {
+            "fill": "mix",
+            "squeeze": 10,
+            "text": "Mix squeezed"
+          },
+          "valves": [
+            {
+              "id": "in",
+              "label": "Intake valve",
+              "open": false
+            },
+            {
+              "id": "out",
+              "label": "Exhaust valve",
+              "open": false
+            }
+          ],
+          "crank": {
+            "deg": 360,
+            "show": true,
+            "text": "360 degrees"
+          },
+          "caption": "10 parts / 1 part = 10:1."
+        }
+      },
+      {
+        "title": "More cylinders, smoother push",
+        "short": "More cylinders",
+        "tag": "Cylinders",
+        "body": "One cylinder has one power stroke per 720 degrees. The flywheel carries the rest. Add more cylinders and let them fire in turn. Their power strokes then come closer together.\n\n720 degrees / 2 cylinders = 360 degrees, one turn.\n\n720 degrees / 4 cylinders = 180 degrees between power strokes.\n\n180 degrees / 360 degrees = half a turn.\n\nSo a 4-cylinder engine has a power stroke every half turn. Some cylinder is always pushing, and the push is smoother.",
+        "callout": {
+          "kind": "note",
+          "text": "This assumes the cylinders fire at regular intervals."
+        },
+        "metrics": {
+          "space": "",
+          "turns": "1/2 turn"
+        },
+        "changed": [
+          "720 degrees / 4 = 180 degrees",
+          "A power stroke every half turn"
+        ],
+        "stage": {
+          "type": "bars",
+          "unit": "degrees",
+          "left": "gap, degrees",
+          "rows": [
+            {
+              "id": "one",
+              "label": "1 cylinder",
+              "left": {
+                "id": "onebar",
+                "value": 720,
+                "text": "720 degrees",
+                "tone": "warn"
+              },
+              "note": "every 2 turns"
+            },
+            {
+              "id": "two",
+              "label": "2 cylinders",
+              "left": {
+                "id": "twobar",
+                "value": 360,
+                "text": "360 degrees"
+              },
+              "note": "every turn"
+            },
+            {
+              "id": "four",
+              "label": "4 cylinders",
+              "left": {
+                "id": "fourbar",
+                "value": 180,
+                "text": "180 degrees",
+                "tone": "ok"
+              },
+              "note": "every half turn"
+            }
+          ],
+          "caption": "Degrees between power strokes. A shorter bar is a smoother push."
+        }
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "q": "In a four-stroke engine, which stroke gives work, and why only that one?",
+      "a": "The power stroke. Only then does burning gas push the piston down. The other three strokes use work.",
+      "points": [
+        "The power stroke gives the work",
+        "Burning gas pushes the piston down only then",
+        "The other three strokes use work"
+      ],
+      "step": 9
+    },
+    {
+      "id": "c2",
+      "q": "How many crankshaft turns make one cycle, and why?",
+      "a": "2 turns, or 720 degrees. One turn holds one stroke down and one up, so 4 strokes / 2 strokes per turn = 2 turns.",
+      "points": [
+        "2 turns, or 720 degrees, for one cycle",
+        "One turn has 2 strokes: 4 strokes / 2 strokes per turn = 2 turns"
+      ],
+      "step": 11
+    },
+    {
+      "id": "c3",
+      "q": "Why does the engine keep turning through the three strokes that give no work?",
+      "a": "The flywheel stores some of the power stroke's work as spin and gives it back during the other three strokes.",
+      "points": [
+        "The flywheel stores some of the power stroke's work as spin",
+        "It gives that work back during the other three strokes"
+      ],
+      "step": 12
+    },
+    {
+      "id": "c4",
+      "q": "Why does the engine squeeze the mix before the spark fires?",
+      "a": "The squeeze costs work. The squeezed mix burns to a much higher pressure, so the push pays back far more.",
+      "points": [
+        "The squeeze costs work, as the pump showed",
+        "The squeezed mix burns to a much higher pressure",
+        "So the push pays back far more work"
+      ],
+      "step": 13
+    },
+    {
+      "id": "c5",
+      "q": "What goes wrong if the mix is squeezed too far?",
+      "a": "The mix may light by itself before the spark. The engine knocks, loses power and can be damaged.",
+      "points": [
+        "The mix may light by itself before the spark",
+        "The engine knocks, loses power and can be damaged"
+      ],
+      "step": 13
+    },
+    {
+      "id": "c6",
+      "q": "How often does a 4-cylinder engine have a power stroke?",
+      "a": "Every half turn. 720 degrees / 4 cylinders = 180 degrees between power strokes, and 180 degrees is half a turn.",
+      "points": [
+        "720 degrees / 4 cylinders = 180 degrees between power strokes",
+        "180 degrees is half a turn"
+      ],
+      "step": 14
+    }
+  ],
+  "cheatsheet": {
+    "summary": "A four-stroke engine repeats intake, compression, power, exhaust. Only the power stroke gives work. One cycle takes 2 crankshaft turns, 720 degrees.",
+    "points": [
+      "**Intake**: piston down, intake valve open, fuel-air mix drawn in.",
+      "**Compression**: both valves shut, piston up, mix squeezed to about a tenth of its space (10:1).",
+      "**Power**: the spark fires and burning gas pushes the piston down. The only stroke that gives work.",
+      "**Exhaust**: exhaust valve open, piston up, burnt gas pushed out. Then the cycle repeats.",
+      "**One cycle**: 4 strokes, 2 crankshaft turns, 720 degrees. 720 degrees / 4 = 180 degrees per stroke.",
+      "**Cylinders**: a power stroke every `720 degrees / cylinders`. A 4-cylinder engine fires every half turn."
+    ],
+    "pitfalls": [
+      "Each cylinder has one power stroke per 2 turns, not one per turn.",
+      "The strokes here are the ideal cycle. A real engine cannot push out all of the burnt gas.",
+      "Petrol engines squeeze by different ratios. 10:1 is a typical one. A ratio that is too high lets the mix light by itself before the spark."
+    ]
+  },
+  "lab": {
+    "title": "Name the stroke and count the power strokes",
+    "prompt": "Write three small functions about the four-stroke cycle.\n\n**Contracts.** `strokeAt(degrees)`: `degrees` is the crankshaft angle, with 0 at the start of intake. One cycle lasts 720 degrees, so wrap the angle into 0 up to, but not including, 720. Intake is 0 up to 180, compression is 180 up to 360, power is 360 up to 540 and exhaust is 540 up to 720. Return `{ stroke, intakeValve, exhaustValve }`. `stroke` is `'intake'`, `'compression'`, `'power'` or `'exhaust'`. Each valve is `'open'` or `'shut'`. The intake valve is open only in intake. The exhaust valve is open only in exhaust. Throw a `RangeError` whose message contains `degrees` when `degrees` is not a finite number.\n\n`firingInterval(cylinders)`: return the degrees between power strokes, `720 / cylinders`, for cylinders that fire at regular intervals. Throw a `RangeError` whose message contains `cylinders` when `cylinders` is not a whole number above 0.\n\n`powerStrokesPerSecond(rpm, cylinders)`: `rpm` is crankshaft turns per minute. Each cylinder has one power stroke per 2 turns. Return the power strokes per second of the whole engine. Throw a `RangeError` whose message contains `rpm` when `rpm` is not a finite number above 0. Check `cylinders` as above.\n\n**Example.** `strokeAt(400)` returns `{ stroke: 'power', intakeValve: 'shut', exhaustValve: 'shut' }`. `strokeAt(-90)` is the same as `strokeAt(630)`, which is exhaust. `firingInterval(4)` returns `180`: 720 / 4 = 180.\n\n`powerStrokesPerSecond(3000, 4)` returns `100`. The sums: 3000 rpm / 60 = 50 turns per second. 50 turns / 2 = 25 power strokes per cylinder. 25 x 4 cylinders = 100.\n\n**Simplification.** Each valve opens and shuts exactly at a stroke boundary. The tests allow a tiny rounding error, so do not round your answers.",
+    "hints": [
+      "Wrap with `((degrees % 720) + 720) % 720` so a negative angle works. Then `Math.floor(angle / 180)` is the stroke number, 0 to 3.",
+      "Keep the four stroke names in an array and pick one by the stroke number. The intake valve is open when the number is 0 and the exhaust valve when it is 3.",
+      "Turns per second is `rpm / 60`. Each cylinder fires once per 2 turns, so multiply by `cylinders / 2`."
+    ]
+  }
+}
