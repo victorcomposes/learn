@@ -48,6 +48,12 @@ export const tests = [
     },
   },
   {
+    name: 'The 350 ohm resistor on the 7 V the LED leaves carries 0.02 A',
+    run: async (m) => {
+      assertClose(m.seriesCircuit(9 - 2, [350]).current, 0.02, 'current');
+    },
+  },
+  {
     name: 'More resistance means less current',
     run: async (m) => {
       const one = m.seriesCircuit(9, [9]).current;

@@ -9,7 +9,8 @@
     "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
     "https://openstax.org/books/college-physics-2e/pages/20-1-current",
     "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
-    "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force"
+    "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force",
+    "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
   ],
   "lesson": {
     "title": "Series circuit",
@@ -45,10 +46,10 @@
         "title": "A torch with one bulb",
         "short": "One bulb",
         "tag": "Current",
-        "body": "A torch has a 9 V battery, a switch and one bulb. You close the switch and the bulb lights.\n\nElectricity runs round the loop: battery, switch, bulb, and back to the battery. The dashes show it.\n\nThis flow is called **current**. We count it in amps, A. Here the current is **1 A**.\n\nThe gauges beside the parts come in step 2.",
+        "body": "A torch has a battery, a switch and one bulb. You close the switch and the bulb lights.\n\nElectricity runs round the loop: battery, switch, bulb, and back to the battery. The dashes show it.\n\nThis flow is called **current**. We count it in amps, A. Here the current is **1 A**.",
         "callout": {
           "kind": "note",
-          "text": "Made-up numbers. The battery is ideal: it has no resistance of its own. Each bulb keeps one fixed resistance."
+          "text": "Made-up numbers. The battery is perfect: its push never sags."
         },
         "metrics": {
           "current": "1 A"
@@ -65,45 +66,41 @@
               "id": "bat",
               "kind": "source",
               "label": "Battery",
-              "text": "9 V",
               "drop": {
-                "value": 9,
-                "text": "+9 V"
-              },
-              "left": "9 V"
+                "value": 9
+              }
             },
             {
               "id": "sw",
               "kind": "switch",
               "label": "Switch",
-              "text": "closed",
               "drop": {
                 "value": 0
               }
             },
             {
-              "id": "bulb",
+              "id": "a",
               "kind": "lamp",
               "label": "Bulb",
               "drop": {
-                "value": 9,
-                "text": "-9 V"
+                "value": 9
               },
-              "left": "0 V left"
+              "glow": 1
             }
           ],
           "flow": {
             "rate": 1,
             "text": "1 A flow"
           },
-          "caption": "One loop. The current runs round it."
+          "caption": "One loop. The current runs round it.",
+          "gauges": false
         }
       },
       {
         "title": "The battery's push",
         "short": "The push",
         "tag": "Voltage",
-        "body": "The battery pushes the current round the loop. This push is called **voltage**. We count it in volts, V. This battery gives **9 V**.\n\nThe gauge beside the battery shows 9 V. The gauge beside the bulb shows 0 V left. The bulb takes -9 V, so it uses up all of the push.",
+        "body": "The battery pushes the current round the loop. This push is called **voltage**. We count it in volts, V. This battery gives **9 V**.\n\nThe gauge beside the battery shows 9 V. The gauge beside the bulb shows 0 V left. The bulb's drop is 9 V, so it uses up all of the push.",
         "metrics": {
           "current": "1 A"
         },
@@ -136,14 +133,15 @@
               }
             },
             {
-              "id": "bulb",
+              "id": "a",
               "kind": "lamp",
               "label": "Bulb",
               "drop": {
                 "value": 9,
                 "text": "-9 V"
               },
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 1
             }
           ],
           "flow": {
@@ -157,7 +155,7 @@
         "title": "Add a second bulb",
         "short": "Two bulbs",
         "tag": "Series",
-        "body": "Now add a second bulb to the same loop, after the first. Two parts wired one after the other in one loop are **in series**.\n\nBoth bulbs now glow dimmer than the single bulb did. The current falls from 1 A to **0.5 A**.\n\nThe 9 V is now shared: each bulb takes 4.5 V. 4.5 V + 4.5 V = 9 V.",
+        "body": "The first bulb is now bulb A. Add bulb B to the same loop, after bulb A. Two parts wired one after the other in one loop are **in series**.\n\nBoth bulbs now glow dimmer than the single bulb did. The current falls from 1 A to **0.5 A**.\n\nThe 9 V is now shared: each bulb takes 4.5 V. Equal bulbs take equal shares. 4.5 V + 4.5 V = 9 V.",
         "metrics": {
           "current": "0.5 A"
         },
@@ -167,7 +165,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -197,7 +195,8 @@
                 "value": 4.5,
                 "text": "-4.5 V"
               },
-              "left": "4.5 V left"
+              "left": "4.5 V left",
+              "glow": 0.25
             },
             {
               "id": "b",
@@ -207,7 +206,8 @@
                 "value": 4.5,
                 "text": "-4.5 V"
               },
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 0.25
             }
           ],
           "flow": {
@@ -232,7 +232,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -263,7 +263,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "4.5 V left"
+              "left": "4.5 V left",
+              "glow": 0.25
             },
             {
               "id": "b",
@@ -274,7 +275,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 0.25
             }
           ],
           "flow": {
@@ -282,13 +284,17 @@
             "text": "0.5 A flow"
           },
           "caption": "9 ohm + 9 ohm = 18 ohm in the loop."
+        },
+        "callout": {
+          "kind": "note",
+          "text": "Each bulb keeps one fixed resistance here. A real bulb's resistance rises as it heats."
         }
       },
       {
         "title": "One rule ties them",
         "short": "Ohm's law",
         "tag": "Ohm's law",
-        "body": "Work out both torches.\n\nOne bulb: 9 V / 9 ohm = 1 A.\n\nTwo bulbs: 9 V / 18 ohm = 0.5 A.\n\nThe rule behind these sums is **Ohm's law**: V = I x R. Voltage equals current times resistance. Divide both sides by R and you get I = V / R.\n\nMore resistance means less current.",
+        "body": "Work out both torches.\n\nOne bulb: 9 V / 9 ohm = 1 A.\n\nTwo bulbs: 9 ohm + 9 ohm = 18 ohm, so 9 V / 18 ohm = 0.5 A.\n\nThe rule behind these sums is **Ohm's law**: V = I x R. I stands for current. Voltage equals current times resistance. Divide both sides by R and you get I = V / R.\n\nMore resistance means less current.",
         "metrics": {
           "current": "0.5 A",
           "resist": "18 ohm"
@@ -299,7 +305,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -330,7 +336,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "4.5 V left"
+              "left": "4.5 V left",
+              "glow": 0.25
             },
             {
               "id": "b",
@@ -341,7 +348,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 0.25
             }
           ],
           "flow": {
@@ -365,7 +373,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -396,7 +404,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "4.5 V left"
+              "left": "4.5 V left",
+              "glow": 0.25
             },
             {
               "id": "b",
@@ -407,7 +416,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 0.25
             }
           ],
           "flow": {
@@ -424,14 +434,14 @@
             "More than 0.5 A"
           ],
           "answer": 1,
-          "why": "Exactly 0.5 A. The same current runs round the whole loop. A bulb does not use up current."
+          "why": "Exactly 0.5 A. There is one path, and charge that enters bulb A must leave it. A bulb does not use up current."
         }
       },
       {
         "title": "Voltage gets used up",
         "short": "Voltage used",
         "tag": "Voltage drop",
-        "body": "The current is the same everywhere in the loop: **0.5 A** at the battery, at bulb A and at bulb B. A bulb does not use up current.\n\nA bulb uses up voltage. Each use is a **voltage drop**. Ohm's law gives it: V = I x R.\n\nBulb A: 0.5 A x 9 ohm = 4.5 V.\n\nBulb B: 0.5 A x 9 ohm = 4.5 V.\n\nThe drops add up to the battery: 4.5 V + 4.5 V = 9 V.",
+        "body": "The current is the same everywhere in the loop: **0.5 A** at the battery, at bulb A and at bulb B. A bulb does not use up current. The loop has one path. Charge that flows into a bulb must flow out of it. None is used up or stored.\n\nA bulb uses up voltage. Each use is a **voltage drop**. Ohm's law gives it: V = I x R.\n\nBulb A: 0.5 A x 9 ohm = 4.5 V.\n\nBulb B: 0.5 A x 9 ohm = 4.5 V.\n\nThe drops add up to the battery: 4.5 V + 4.5 V = 9 V.",
         "metrics": {
           "current": "0.5 A",
           "resist": "18 ohm"
@@ -442,7 +452,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -473,7 +483,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "4.5 V left"
+              "left": "4.5 V left",
+              "glow": 0.25
             },
             {
               "id": "b",
@@ -484,7 +495,8 @@
                 "text": "-4.5 V"
               },
               "text": "9 ohm",
-              "left": "0 V left"
+              "left": "0 V left",
+              "glow": 0.25
             }
           ],
           "flow": {
@@ -492,13 +504,27 @@
             "text": "0.5 A flow"
           },
           "caption": "Same 0.5 A everywhere. The 9 V is used up in steps."
+        },
+        "callout": {
+          "kind": "note",
+          "text": "Strictly, the bulb turns the charge's energy into light and heat. The voltage drop measures that energy for each bit of charge."
+        },
+        "guess": {
+          "q": "Next you open the switch. Which bulb stays lit?",
+          "options": [
+            "Bulb A only",
+            "Bulb B only",
+            "Neither bulb"
+          ],
+          "answer": 2,
+          "why": "Neither. There is one path, so an open switch breaks it for both bulbs. No current runs anywhere in the loop."
         }
       },
       {
         "title": "Open the switch",
         "short": "Open switch",
         "tag": "Open loop",
-        "body": "Now open the switch. The loop has a gap, so the current has no path. It stops at the gap and everywhere else at once.\n\nBoth bulbs go dark. Each bulb: 0 A x 9 ohm = 0 V.\n\nThe whole 9 V now falls across the open switch. Its gauge shows 0 V left.",
+        "body": "Now open the switch. The loop has a gap, so the current has no path. It stops everywhere in the loop, not only at the gap. Each charge drifts slowly, but the push changes all round the loop almost at once.\n\nBoth bulbs go dark. Each bulb: 0 A x 9 ohm = 0 V.\n\nThe whole 9 V now falls across the open switch. Its gauge shows 0 V left.",
         "metrics": {
           "current": "0 A",
           "resist": "open"
@@ -509,7 +535,7 @@
         ],
         "stage": {
           "type": "loop",
-          "unit": "volts",
+          "unit": "V",
           "parts": [
             {
               "id": "bat",
@@ -558,26 +584,16 @@
             "text": "0 A flow"
           },
           "caption": "An open switch stops the flow in every part."
-        },
-        "guess": {
-          "q": "You open the switch. Which bulb stays lit?",
-          "options": [
-            "Bulb A only",
-            "Bulb B only",
-            "Neither bulb"
-          ],
-          "answer": 2,
-          "why": "Neither. The open switch breaks the only path, so no current runs anywhere in the loop."
         }
       },
       {
         "title": "A resistor for an LED",
         "short": "LED resistor",
         "tag": "Work case",
-        "body": "It is the torch loop again, with an LED in place of the bulb. An LED is a small light. This made-up LED uses 2 V and is rated for 0.02 A. A resistor in series with it sets the current.\n\nThe current is the same everywhere: 0.02 A through the resistor and the LED. The drops add up to 9 V, so the resistor must take 9 V - 2 V = 7 V.\n\nOhm's law gives its size: R = V / I = 7 V / 0.02 A = **350 ohm**.\n\nCheck: 0.02 A x 350 ohm = 7 V, and 7 V + 2 V = 9 V.",
+        "body": "It is the 9 V loop again, without the switch. A resistor is a part that only has resistance, like a bulb that gives no light. An LED is a small light. This LED uses 2 V and is rated for 0.02 A. A resistor in series with it sets the current.\n\nAn LED is not like the bulb. Its voltage stays near 2 V even as its current climbs. Without the resistor, nothing limits the current and the LED burns out.\n\nThe same 0.02 A runs through both. The drops add up to 9 V, so the resistor takes 9 V - 2 V = 7 V.\n\nOhm's law gives its size: R = V / I = 7 V / 0.02 A = **350 ohm**.\n\nReal resistors come in set sizes. Pick the next size up, 390 ohm. That gives 7 V / 390 ohm = about 0.018 A, a little under the rating.",
         "metrics": {
           "current": "0.02 A",
-          "resist": ""
+          "resist": "–"
         },
         "changed": [
           "R = 7 V / 0.02 A = 350 ohm"
@@ -676,10 +692,11 @@
     {
       "id": "c5",
       "q": "Why does an LED on a 9 V battery need a 350 ohm resistor in series?",
-      "a": "The resistor must take the voltage the LED does not: 9 V - 2 V = 7 V. At 0.02 A that is R = 7 V / 0.02 A = 350 ohm.",
+      "a": "The resistor must take the voltage the LED does not: 9 V - 2 V = 7 V. At 0.02 A that is R = 7 V / 0.02 A = 350 ohm. Without the resistor, nothing limits the current.",
       "points": [
         "The resistor takes what the LED does not: 9 V - 2 V = 7 V",
-        "R = V / I = 7 V / 0.02 A = 350 ohm"
+        "R = V / I = 7 V / 0.02 A = 350 ohm",
+        "Without the resistor, nothing limits the current"
       ],
       "step": 9
     },
@@ -706,7 +723,8 @@
     ],
     "pitfalls": [
       "Do not say a bulb uses up current. It uses up voltage.",
-      "These sums assume an ideal battery and fixed resistances. A real battery has internal resistance, and a hot filament has more resistance than a cold one."
+      "These sums assume an ideal battery and fixed resistances. A real battery has internal resistance, and a hot filament has more resistance than a cold one.",
+      "An LED has no fixed resistance. Its voltage stays near a set value, so a series resistor must set its current."
     ]
   },
   "lab": {

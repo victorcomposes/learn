@@ -1,6 +1,6 @@
 {
-  "sourceHash": "5c6ffcd05e5f699da942820aadd646c1ef9644dccd4304f05a71c4654e7d7736",
-  "generatedHash": "d01a56ab4255067d83f997b6cc5e5d9f314d25fa9ba10be42911c14c7af9ba62",
+  "sourceHash": "73f5dc66bea9d0a3679c1054bf57b76d87a2368278147fa10acfb22c8065e8ee",
+  "generatedHash": "75cc5fbb24f33fedfc2daad23924bf4aa56c19dcb8f85c7c592c8ebaf665b38d",
   "courses": [
     {
       "id": "patterns",
@@ -1885,7 +1885,7 @@
       "sheet": {
         "summary": "In a series loop the current is the same everywhere. Each part uses up some voltage, and the drops add up to the battery voltage.",
         "points": 6,
-        "pitfalls": 2
+        "pitfalls": 3
       },
       "labTitle": "Size a series loop and an LED resistor"
     },
