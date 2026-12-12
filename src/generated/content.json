@@ -1,6 +1,6 @@
 {
-  "sourceHash": "e73c25830629d09f8d11ce76182af26056fd9179d170c29828ebd8496cae331f",
-  "generatedHash": "dcd80190ba18e273880bee67e03bf08a83313eb64f5d4d101ffffb50d80d2e2b",
+  "sourceHash": "5c6ffcd05e5f699da942820aadd646c1ef9644dccd4304f05a71c4654e7d7736",
+  "generatedHash": "d01a56ab4255067d83f997b6cc5e5d9f314d25fa9ba10be42911c14c7af9ba62",
   "courses": [
     {
       "id": "patterns",
@@ -1347,6 +1347,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering fundamentals",
+      "note": "How physical things work, taught on an everyday example first. Facts come from textbook and standards sources.",
+      "modules": [
+        {
+          "id": "how-things-work",
+          "title": "How things work",
+          "track": "eng",
+          "lessons": [
+            "series-circuit"
+          ],
+          "planned": []
+        }
+      ]
     }
   ],
   "concepts": [
@@ -1851,6 +1867,27 @@
         "pitfalls": 2
       },
       "labTitle": "Write back a record without losing fields"
+    },
+    {
+      "id": "series-circuit",
+      "track": "eng",
+      "title": "Series circuit",
+      "why": "When you size a resistor for an LED, or wonder why one dead part stops a whole string of lights.",
+      "steps": 9,
+      "cardIds": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "sheet": {
+        "summary": "In a series loop the current is the same everywhere. Each part uses up some voltage, and the drops add up to the battery voltage.",
+        "points": 6,
+        "pitfalls": 2
+      },
+      "labTitle": "Size a series loop and an LED resistor"
     },
     {
       "id": "sunk-cost-fallacy",

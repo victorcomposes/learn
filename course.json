@@ -1345,6 +1345,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering fundamentals",
+      "note": "How physical things work, taught on an everyday example first. Facts come from textbook and standards sources.",
+      "modules": [
+        {
+          "id": "how-things-work",
+          "title": "How things work",
+          "track": "eng",
+          "lessons": [
+            "series-circuit"
+          ],
+          "planned": []
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-export const TRACKS = ['swe', 'security', 'devops', 'data', 'mind'] as const;
+export const TRACKS = ['swe', 'security', 'devops', 'data', 'mind', 'eng'] as const;
 export type Track = (typeof TRACKS)[number];
 
 export const TRACK_NAMES: Record<Track, string> = {
@@ -7,6 +7,7 @@ export const TRACK_NAMES: Record<Track, string> = {
   devops: 'DevOps',
   data: 'Data systems',
   mind: 'Mind and reasoning',
+  eng: 'Engineering fundamentals',
 };
 
 export interface Card {
